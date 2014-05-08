@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+http://www.springframework.org/schema/beans/spring-beans.xsd
+http://www.springframework.org/schema/context
+http://www.springframework.org/schema/context/spring-context.xsd
+http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+  <bean id="applicationContext" class="ru.iozee.common.IozeeApplication"/>
+
+  <context:annotation-config/>
+  <!-- for development mode -->
+  <context:component-scan base-package="ru.iozee"/>
+
+  <aop:config proxy-target-class="true"/>
+
+  <context:property-placeholder
+      location="classpath:/config/iozeeApplication.properties,
+      classpath:/config/database/db.properties"/>
+
+  <import resource="dataSource.xml"/>
+  <import resource="hibernateSessionFactory.xml"/>
+
+  <bean id="fileServiceFSImpl" class="ru.iozee.common.file.FileServiceFSImpl"/>
+  <bean id="googleDriveService" class="ru.iozee.common.file.FileServiceGoogleDriveImpl"/>
+</beans>
