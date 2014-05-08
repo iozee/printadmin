@@ -10,4 +10,24 @@
     <pattern value="/index"/>
     <view-id value="/index.xhtml"/>
   </url-mapping>
+  <url-mapping>
+    <pattern value="/клиенты"/>
+    <view-id value="/clients.xhtml"/>
+  </url-mapping>
+  <url-mapping>
+    <pattern value="/заказы"/>
+    <view-id value="/orders.xhtml"/>
+  </url-mapping>
+  <url-mapping>
+    <pattern value="/сотрудники"/>
+    <view-id value="/employees.xhtml"/>
+  </url-mapping>
+  <url-mapping>
+    <pattern value="/оборудование"/>
+    <view-id value="/machines.xhtml"/>
+  </url-mapping>
+  <url-mapping>
+    <pattern value="/услуги"/>
+    <view-id value="/services.xhtml"/>
+  </url-mapping>
 </pretty-config>

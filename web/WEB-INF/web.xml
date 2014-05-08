@@ -23,7 +23,8 @@
   <context-param>
     <param-name>contextConfigLocation</param-name>
     <param-value>
-      classpath:/config/spring/applicationContext.xml
+      classpath:/config/spring/applicationContext.xml,
+      classpath:/config/spring/security.xml
     </param-value>
   </context-param>
 
@@ -39,7 +40,7 @@
 
   <context-param>
     <param-name>webAppRootKey</param-name>
-    <param-value>root-dog-app</param-value>
+    <param-value>root-app</param-value>
   </context-param>
 
   <context-param>
@@ -51,6 +52,33 @@
     <param-name>primefaces.CLIENT_SIDE_VALIDATION</param-name>
     <param-value>true</param-value>
   </context-param>
+
+  <context-param>
+    <param-name>javax.faces.FACELETS_LIBRARIES</param-name>
+    <param-value>/WEB-INF/springsecurity.taglib.xml</param-value>
+  </context-param>
+
+  <filter>
+    <filter-name>PrimeFaces FileUpload Filter</filter-name>
+    <filter-class>
+      org.primefaces.webapp.filter.FileUploadFilter
+    </filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>PrimeFaces FileUpload Filter</filter-name>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>/*</url-pattern>
+    <dispatcher>FORWARD</dispatcher>
+  </filter-mapping>
+
+  <filter>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>springSecurityFilterChain</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
 
   <listener>
     <listener-class>org.springframework.web.util.Log4jConfigListener</listener-class>
