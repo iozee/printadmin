@@ -8,8 +8,11 @@
       xmlns:pe="http://primefaces.org/ui/extensions">
 <ui:include src="head.xhtml"/>
 <h:body>
+    <p:growl showSummary="false" showDetail="false"/>
     <ui:include src="header.xhtml"/>
-    <ui:insert name="content"/>
+    <h:form id="form">
+        <ui:insert name="content"/>
+    </h:form>
     <ui:include src="footer.xhtml"/>
 </h:body>
 </html>

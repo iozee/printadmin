@@ -6,10 +6,43 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="title">Клиенты</ui:define>
     <ui:define name="content">
-        <h:form id="form">
-            <p:panel id="myPanel">
-                <h:outputText value="Здесь будет система учета"/>
-            </p:panel>
-        </h:form>
+        <p:dataTable var="client" value="#{clientMB.all}" paginator="true" rows="10" selection="#{clientMB.entity}"
+                     selectionMode="single"
+                     rowKey="#{client.id}"
+                     paginatorPosition="bottom">
+            <p:ajax event="rowSelect" update=":form:clientModal" oncomplete="PF('clientDialog').show();"/>
+            <p:column headerText="id" sortBy="model" filterBy="model" id="model">
+                #{client.id}
+            </p:column>
+            <p:column headerText="Имя (Наименование)" sortBy="year" filterBy="year" id="year">
+                #{client.name}
+            </p:column>
+        </p:dataTable>
+
+        <p:dialog widgetVar="clientDialog" resizable="false" draggable="false"
+                  closeOnEscape="true" modal="true">
+            <p:outputPanel id="clientModal">
+                <h:outputText value="#{clientMB.entity.name}"/>
+            </p:outputPanel>
+        </p:dialog>
+
+        <p:panel>
+            <p:commandButton value="Добавить" styleClass="ui-priority-primary" icon="ui-icon-circle-plus"
+                             onclick="PF('addClientDialog').show();"/>
+        </p:panel>
+
+        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false"
+                  draggable="false" closeOnEscape="true">
+            <h:panelGrid columns="2">
+                <p:outputLabel for="name" value="Имя"/>
+                <p:inputText id="name" value="#{clientMB.entity.name}" required="true"
+                             validatorMessage="Имя должно состоять из русских или английских букв"
+                             requiredMessage="Заполните имя">
+                    <f:validateRegex pattern="^[a-zA-Zа-яА-Я]{2,25}$"/>
+                </p:inputText>
+            </h:panelGrid>
+            <p:commandButton value="Добавить" action="#{clientMB.add}" styleClass="ui-priority-primary"
+                             validateClient="true" ajax="false"/>
+        </p:dialog>
     </ui:define>
 </ui:composition>
