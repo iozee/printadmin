@@ -20,7 +20,7 @@
 
   <properties>
     <spring>4.0.3.RELEASE</spring>
-    <spring-security>3.2.1.RELEASE</spring-security>
+    <spring-security>3.2.3.RELEASE</spring-security>
     <spring-batch>2.2.5.RELEASE</spring-batch>
     <hibernate>4.3.4.Final</hibernate>
     <primefaces>5.0.RC2</primefaces>
@@ -38,6 +38,24 @@
           <warSourceDirectory>web</warSourceDirectory>
           <attachClasses>true</attachClasses>
         </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>native2ascii-maven-plugin</artifactId>
+        <version>1.0-beta-1</version>
+        <executions>
+          <execution>
+            <id>native2ascii-utf8-resources</id>
+            <goals>
+              <goal>native2ascii</goal>
+            </goals>
+            <configuration>
+              <dest>target/resources</dest>
+              <src>src/main/resources</src>
+              <encoding>UTF8</encoding>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
     </plugins>
   </build>

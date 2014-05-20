@@ -2,10 +2,8 @@ package ru.iozee.easprint.model;
 
 import ru.iozee.common.model.NamedCommonEntity;
 
-import javax.persistence.Access;
-import javax.persistence.AccessType;
-import javax.persistence.Entity;
-import javax.persistence.Table;
+import javax.persistence.*;
+import java.util.Set;
 
 /**
  * @author izerenev
@@ -15,4 +13,17 @@ import javax.persistence.Table;
 @Table(name = "service")
 @Access(AccessType.FIELD)
 public class Service extends NamedCommonEntity {
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(name = "service_machine",
+      joinColumns = {@JoinColumn(name = "machineId")},
+      inverseJoinColumns = {@JoinColumn(name = "serviceId")})
+  private Set<Machine> machines;
+
+  public Set<Machine> getMachines() {
+    return machines;
+  }
+
+  public void setMachines(Set<Machine> machines) {
+    this.machines = machines;
+  }
 }

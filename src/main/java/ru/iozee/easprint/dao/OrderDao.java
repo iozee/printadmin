@@ -10,8 +10,4 @@ import ru.iozee.easprint.model.Order;
  */
 @Repository
 public class OrderDao extends CommonDaoImpl<Order> {
-  @Override
-  protected Class<Order> getEntityClass() {
-    return Order.class;
-  }
 }

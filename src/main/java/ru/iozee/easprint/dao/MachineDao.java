@@ -10,8 +10,4 @@ import ru.iozee.easprint.model.Machine;
  */
 @Repository
 public class MachineDao extends CommonDaoImpl<Machine> {
-  @Override
-  protected Class<Machine> getEntityClass() {
-    return Machine.class;
-  }
 }

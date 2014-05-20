@@ -6,43 +6,91 @@
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="title">Клиенты</ui:define>
     <ui:define name="content">
-        <p:dataTable var="client" value="#{clientMB.all}" paginator="true" rows="10" selection="#{clientMB.entity}"
+
+        <p:toolbar id="tb">
+            <f:facet name="left">
+                <p:commandButton value="Добавить" styleClass="ui-priority-primary" icon="ui-icon-circle-plus"
+                                 onclick="PF('addClientDialog').show();"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');"/>
+            </f:facet>
+        </p:toolbar>
+        <p:sticky target="tb"/>
+
+        <p:dataTable id="clientTable"
+                     var="client"
+                     value="#{clientMB.lazyDataModel}"
+                     rows="10"
+                     selection="#{clientMB.client}"
                      selectionMode="single"
                      rowKey="#{client.id}"
-                     paginatorPosition="bottom">
-            <p:ajax event="rowSelect" update=":form:clientModal" oncomplete="PF('clientDialog').show();"/>
-            <p:column headerText="id" sortBy="model" filterBy="model" id="model">
-                #{client.id}
-            </p:column>
-            <p:column headerText="Имя (Наименование)" sortBy="year" filterBy="year" id="year">
+                     paginator="true"
+                     paginatorPosition="bottom"
+                     paginatorTemplate="{RowsPerPageDropdown} {FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink}"
+                     rowsPerPageTemplate="10,50,100"
+                     lazy="true">
+            <p:ajax event="rowSelect" update=":form:clGrid" oncomplete="PF('clientDialog').show();"/>
+
+            <p:column headerText="Имя (Наименование)" sortBy="name" filterBy="name" id="name">
                 #{client.name}
             </p:column>
+
+            <p:column headerText="Телефон (моб.)" sortBy="phoneFirst" filterBy="phoneFirst" id="phoneFirst">
+                <h:outputText value="#{client.mobileFirst}"/>
+            </p:column>
+
+            <p:column headerText="Телефон (моб.)" sortBy="mobileFirst" filterBy="mobileFirst" id="mobileFirst">
+                <h:outputText value="#{client.mobileFirst}"/>
+            </p:column>
+
+            <p:column headerText="Email" sortBy="email" filterBy="email" id="email">
+                #{client.email}
+            </p:column>
+
         </p:dataTable>
 
-        <p:dialog widgetVar="clientDialog" resizable="false" draggable="false"
-                  closeOnEscape="true" modal="true">
-            <p:outputPanel id="clientModal">
-                <h:outputText value="#{clientMB.entity.name}"/>
-            </p:outputPanel>
+        <p:dialog header="Клиент" widgetVar="clientDialog" resizable="false" draggable="false" closeOnEscape="true"
+                  modal="true"
+                  width="500">
+            <h:panelGrid columns="2" id="clGrid">
+                <h:outputText value="Имя: "/>
+                <h:outputText value="#{clientMB.client.name}"/>
+
+                <h:outputText value="Телефон (моб.): "/>
+                <h:outputText value="#{clientMB.client.mobileFirst}"/>
+
+                <h:outputText value="Телефон: "/>
+                <h:outputText value="#{clientMB.client.phoneFirst}"/>
+
+                <h:outputText value="Email: "/>
+                <h:outputText value="#{clientMB.client.email}"/>
+
+            </h:panelGrid>
         </p:dialog>
 
-        <p:panel>
-            <p:commandButton value="Добавить" styleClass="ui-priority-primary" icon="ui-icon-circle-plus"
-                             onclick="PF('addClientDialog').show();"/>
-        </p:panel>
-
         <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false"
-                  draggable="false" closeOnEscape="true">
-            <h:panelGrid columns="2">
-                <p:outputLabel for="name" value="Имя"/>
-                <p:inputText id="name" value="#{clientMB.entity.name}" required="true"
-                             validatorMessage="Имя должно состоять из русских или английских букв"
-                             requiredMessage="Заполните имя">
-                    <f:validateRegex pattern="^[a-zA-Zа-яА-Я]{2,25}$"/>
+                  draggable="false" closeOnEscape="true" minWidth="500">
+            <h:panelGrid columns="2" id="addClGrid">
+
+                <h:outputText value="Имя"/>
+                <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="50"/>
+
+                <h:outputText value="Телефон (моб.): "/>
+                <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
+
+                <h:outputText value="Телефон: "/>
+                <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
+
+                <h:outputText value="Email: "/>
+                <p:inputText required="true" label="Email" size="40"
+                             validatorMessage="Неверный формат электронный почты"
+                             value="#{clientMB.client.email}">
+                    <f:validateRegex
+                            pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
                 </p:inputText>
             </h:panelGrid>
-            <p:commandButton value="Добавить" action="#{clientMB.add}" styleClass="ui-priority-primary"
-                             validateClient="true" ajax="false"/>
+            <p:commandButton value="Добавить" action="#{clientMB.createClient}" id="addClientBtn"
+                             styleClass="ui-priority-primary" update=":form:clientTable :form:addClGrid :form:growl"/>
+            <p:defaultCommand target="addClientBtn"/>
         </p:dialog>
     </ui:define>
 </ui:composition>

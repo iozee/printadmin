@@ -19,9 +19,14 @@
     <logout logout-success-url="/"/>
   </http>
 
+  <beans:bean id="myUserService" class="ru.iozee.common.service.UserServiceImpl"/>
+
+  <beans:bean id="springSHAPasswordEncoder"
+              class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+
   <authentication-manager>
-    <authentication-provider user-service-ref="userService">
-      <password-encoder hash="sha-256"/>
+    <authentication-provider user-service-ref="myUserService">
+      <password-encoder ref="springSHAPasswordEncoder"/>
     </authentication-provider>
   </authentication-manager>
 </beans:beans>

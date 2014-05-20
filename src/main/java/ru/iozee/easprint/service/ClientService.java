@@ -1,23 +1,21 @@
 package ru.iozee.easprint.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import ru.iozee.common.service.CommonServiceImpl;
-import ru.iozee.easprint.dao.ClientDao;
+import ru.iozee.common.dao.IozeeSortOrder;
 import ru.iozee.easprint.model.Client;
 
-import javax.transaction.Transactional;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author izerenev
- *         Date: 08.05.2014
+ *         Date: 13.05.2014
  */
-@Service
-@Transactional
-public class ClientService extends CommonServiceImpl<Client, ClientDao> {
-  @Autowired
-  @Override
-  public void setDao(ClientDao clientDao) {
-    dao = clientDao;
-  }
+public interface ClientService {
+  List<Client> getAll();
+
+  List<Client> getAll(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters);
+
+  void create(Client client);
+
+  int getClientsCount();
 }

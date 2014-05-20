@@ -10,8 +10,4 @@ import ru.iozee.easprint.model.Client;
  */
 @Repository
 public class ClientDao extends CommonDaoImpl<Client> {
-  @Override
-  protected Class<Client> getEntityClass() {
-    return Client.class;
-  }
 }

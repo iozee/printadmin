@@ -10,8 +10,4 @@ import ru.iozee.easprint.model.Service;
  */
 @Repository
 public class ServiceDao extends CommonDaoImpl<Service> {
-  @Override
-  protected Class<Service> getEntityClass() {
-    return Service.class;
-  }
 }

@@ -10,8 +10,4 @@ import ru.iozee.easprint.model.Employee;
  */
 @Repository
 public class EmployeeDao extends CommonDaoImpl<Employee> {
-  @Override
-  protected Class<Employee> getEntityClass() {
-    return Employee.class;
-  }
 }
