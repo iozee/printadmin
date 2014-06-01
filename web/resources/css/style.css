@@ -1,3 +1,38 @@
+body {
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+
+.ui-paginator {
+  font-weight: normal !important;
+}
+
 .ui-growl {
   z-index: 999999 !important;
+}
+
+.old {
+  background: #EBEBF5 none !important;
+  color: #000000 !important;
+}
+
+.old.ui-state-hover {
+  background: #E4E4F7 none !important;
+  color: #000000 !important;
+}
+
+.old.ui-state-highlight {
+  background: #ffef8f none !important;
+  color: #000000 !important;
+}
+
+.transparentButton {
+  border: 0 !important;
+  background: none !important;
+  font-weight: normal !important;
+}
+
+.transparentButton.ui-state-active {
+  display: none !important;
 }

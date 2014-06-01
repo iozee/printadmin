@@ -13,9 +13,13 @@ import java.util.Map;
 public interface ClientService {
   List<Client> getAll();
 
-  List<Client> getAll(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters);
+  List<Client> getAllByCriteria(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters);
 
   void create(Client client);
 
   int getClientsCount();
+
+  void update(Client client);
+
+  void delete(Client client);
 }

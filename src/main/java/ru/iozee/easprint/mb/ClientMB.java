@@ -1,9 +1,10 @@
 package ru.iozee.easprint.mb;
 
-import org.primefaces.event.CloseEvent;
+import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
+import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
@@ -37,10 +38,6 @@ public class ClientMB {
     this.clientService = clientService;
   }
 
-  public List<Client> getAll() {
-    return clientService.getAll();
-  }
-
   public void setClient(Client client) {
     this.client = client;
   }
@@ -53,16 +50,27 @@ public class ClientMB {
   }
 
   public void createClient() {
+    if (client == null) {
+      ViewUtils.showMessage("Произошла ошибка");
+      return;
+    }
     clientService.create(client);
     resetEntity();
+    RequestContext.getCurrentInstance().execute("PF('addClientDialog').hide();");
+    ViewUtils.showMessage("Клиент внесен в базу данных");
+  }
+
+  public void updateClient() {
+    if (client == null) {
+      ViewUtils.showMessage("Произошла ошибка");
+      return;
+    }
+    clientService.update(client);
+    ViewUtils.showMessage("Изменения сохранены");
   }
 
   public void resetEntity() {
     client = new Client();
-  }
-
-  public void handleClose(CloseEvent event) {
-    resetEntity();
   }
 
   public LazyDataModel<Client> getLazyDataModel() {
@@ -70,7 +78,7 @@ public class ClientMB {
       lazyDataModel = new LazyDataModel<Client>() {
         @Override
         public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Client> result = clientService.getAll(first, pageSize, sortField, PFSortOrderConverter.getSortOrder(sortOrder), filters);
+          List<Client> result = clientService.getAllByCriteria(first, pageSize, sortField, PFSortOrderConverter.getSortOrder(sortOrder), filters);
           lazyDataModel.setRowCount(clientService.getClientsCount());
           return result;
         }
@@ -81,5 +89,14 @@ public class ClientMB {
 
   public void setLazyDataModel(LazyDataModel<Client> lazyDataModel) {
     this.lazyDataModel = lazyDataModel;
+  }
+
+  public void deleteClient() {
+    if (client == null) {
+      ViewUtils.showMessage("Произошла ошибка");
+      return;
+    }
+    clientService.delete(client);
+    ViewUtils.showMessage("Запись удалена");
   }
 }

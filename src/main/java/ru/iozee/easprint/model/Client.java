@@ -19,13 +19,11 @@ public class Client extends NamedCommonEntity {
   @Column(name = "phoneSecond")
   private String phoneSecond;
 
-
   @Column(name = "mobileFirst")
   private String mobileFirst;
 
   @Column(name = "mobileSecond")
   private String mobileSecond;
-
 
   @Column(name = "email")
   private String email;

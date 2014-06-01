@@ -5,14 +5,30 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://www.springframework.org/security/tags">
+    <h:form>
+        <p:growl id="growl" autoUpdate="true" showDetail="true" showSummary="false" life="3800"/>
 
-    <p:growl id="growl" showDetail="true" showSummary="false" life="3800"/>
+        <p:idleMonitor timeout="600000" onidle="PF('idleDialog').show()" onactive="PF('idleDialog').hide()"/>
+        <p:dialog header="Отсутствие активности" resizable="false" widgetVar="idleDialog" modal="true" width="400">
+            <h:outputText value="Вы еще здесь?"/>
+        </p:dialog>
 
-    <p:idleMonitor timeout="600000" onidle="PF('idleDialog').show()" onactive="PF('idleDialog').hide()"/>
-    <p:dialog header="Отсутствие активности" resizable="false" widgetVar="idleDialog" modal="true" width="400">
-        <h:outputText value="Вы еще здесь?"/>
-    </p:dialog>
+        <p:ajaxStatus onstart="showStatusDialog();" onsuccess="hideStatusDialog();"/>
+        <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false"
+                  showHeader="false">
+            <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
+        </p:dialog>
 
-    <ui:include src="menu.xhtml"/>
+        <p:confirmDialog header="Внимание" message="Имеются несохраненные данные. Вы хотите закрыть страницу?"
+                         styleClass="infoModal" widgetVar="editMonitorAlert" closeOnEscape="true">
+            <div align="right">
+                <p:commandButton type="button" value="Да" styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
+                                 onclick="formEdited = false; hideModals();"/>
+                <p:commandButton type="button" value="Нет" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+                                 onclick="PF('editMonitorAlert').hide();"/>
+            </div>
+        </p:confirmDialog>
 
+        <ui:include src="menu.xhtml"/>
+    </h:form>
 </ui:composition>

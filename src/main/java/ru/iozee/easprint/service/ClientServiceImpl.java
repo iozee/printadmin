@@ -34,8 +34,8 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  public List<Client> getAll(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters) {
-    return dao.getAll(first, count, sortField, sortOrder, filters);
+  public List<Client> getAllByCriteria(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters) {
+    return dao.getAllByCriteria(first, count, sortField, sortOrder, filters);
   }
 
   @Override
@@ -46,5 +46,15 @@ public class ClientServiceImpl implements ClientService {
   @Override
   public int getClientsCount() {
     return dao.getAllRowCount();
+  }
+
+  @Override
+  public void update(Client client) {
+    dao.update(client);
+  }
+
+  @Override
+  public void delete(Client client) {
+    dao.delete(client);
   }
 }

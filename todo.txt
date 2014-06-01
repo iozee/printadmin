@@ -2,3 +2,13 @@ orders
 http://www.primefaces.org/showcase/ui/progressBar.jsf
 
 http://www.primefaces.org/showcase/ui/exceptionHandler.jsf
+
+http://www.primefaces.org/showcase/ui/data/datatable/summaryRow.xhtml
+
+http://www.primefaces.org/showcase/ui/data/datatable/contextMenu.xhtml
+
+http://www.primefaces.org/showcase/ui/data/datatable/columnToggler.xhtml
+
+http://www.primefaces.org/showcase-ext/sections/timeline/basic.jsf
+
+http://www.primefaces.org/showcase-ext/sections/timeline/custom.jsf
