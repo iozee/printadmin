@@ -40,7 +40,7 @@
 
   <context-param>
     <param-name>webAppRootKey</param-name>
-    <param-value>root-app</param-value>
+    <param-value>app-root</param-value>
   </context-param>
 
   <context-param>

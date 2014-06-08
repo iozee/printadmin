@@ -29,10 +29,10 @@ jQuery(document).ready(function () {
 
   jQuery("body").keyup(function (event) {
     switch (event.which) {
-      case 13:
-//        event.preventDefault();
-        return;
-      case 27:
+      /*case 13:
+       event.preventDefault();
+       return;*/
+      case 27:    // close on escape
         closeEditDialog();
         return;
     }
@@ -47,7 +47,7 @@ function closeEditDialog() {
   if (formEdited) {
     PF("editMonitorAlert").show();
   } else {
-    jQuery(".infoModal:visible .ui-dialog-titlebar-close").click();
+    jQuery(".ui-dialog-titlebar-close").click();
   }
 }
 

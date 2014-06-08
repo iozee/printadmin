@@ -2,13 +2,12 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import ru.iozee.common.dao.IozeeSortOrder;
+import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.model.Client;
 
 import javax.transaction.Transactional;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author izerenev
@@ -34,8 +33,8 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  public List<Client> getAllByCriteria(int first, int count, String sortField, IozeeSortOrder sortOrder, Map<String, Object> filters) {
-    return dao.getAllByCriteria(first, count, sortField, sortOrder, filters);
+  public List<Client> getAllByCriteria(DataGridSortWrapper wrapper) {
+    return dao.getAllByCriteria(wrapper);
   }
 
   @Override
@@ -44,7 +43,7 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  public int getClientsCount() {
+  public int getAllCount() {
     return dao.getAllRowCount();
   }
 
@@ -56,5 +55,10 @@ public class ClientServiceImpl implements ClientService {
   @Override
   public void delete(Client client) {
     dao.delete(client);
+  }
+
+  @Override
+  public Client getClientByName(String name) {
+    return dao.getClientByName(name);
   }
 }

@@ -3,24 +3,11 @@
                 xmlns:f="http://java.sun.com/jsf/core"
                 xmlns:h="http://java.sun.com/jsf/html"
                 xmlns:ui="http://java.sun.com/jsf/facelets"
-                xmlns:p="http://primefaces.org/ui">
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions">
     <ui:define name="title">Клиенты</ui:define>
     <ui:define name="content">
-
-        <h:form>
-            <p:toolbar id="tb">
-                <f:facet name="left">
-                    <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                     oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
-                                     actionListener="#{clientMB.resetEntity}"
-                                     update=":addClientForm:addClGrid"
-                                     process="@this"/>
-                </f:facet>
-            </p:toolbar>
-            <p:sticky target="tb"/>
-        </h:form>
-
-        <h:form id="clientTableForm">
+        <h:form id="clientTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
             <p:dataTable id="clientTable"
                          var="client"
                          value="#{clientMB.lazyDataModel}"
@@ -35,10 +22,24 @@
                          currentPageReportTemplate="{currentPage} из {totalPages}"
                          rowsPerPageTemplate="20,50,100"
                          rowsPerPageLabel="показывать по"
-                         lazy="true">
-                <p:ajax event="rowSelect" update=":clientForm:clientDialog" oncomplete="PF('clientDialog').show();"/>
+                         lazy="true"
+                         emptyMessage="Список клиентов пуст">
+                <p:ajax event="rowSelect" update=":clientForm:clientDialog"
+                        oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('clientDialog').show();"/>
 
-                <p:column headerText="Имя (Наименование)" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
+                <f:facet name="footer">
+                    <p:toolbar id="tb">
+                        <f:facet name="left">
+                            <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                             oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
+                                             actionListener="#{clientMB.resetEntity}"
+                                             update=":addClientForm:addClGrid"
+                                             process="@this"/>
+                        </f:facet>
+                    </p:toolbar>
+                </f:facet>
+
+                <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
                     #{client.name}
                 </p:column>
 
@@ -66,9 +67,8 @@
         </h:form>
 
         <h:form>
-            <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmClientDelete"
-                             styleClass="infoModal" closeOnEscape="true">
-                <div align="right">
+            <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmClientDelete">
+                <div class="formControls">
                     <p:commandButton actionListener="#{clientMB.deleteClient}" process="@this"
                                      update=":clientTableForm:clientTable" value="Да" styleClass="ui-confirmdialog-yes"
                                      icon="ui-icon-check" oncomplete="PF('confirmClientDelete').hide();"/>
@@ -81,7 +81,7 @@
         <h:form id="clientForm" styleClass="editMonitor">
             <p:dialog widgetVar="clientDialog" id="clientDialog" header="Клиент: #{clientMB.client.name}"
                       resizable="false"
-                      modal="true" width="1000" height="500" position="center center" styleClass="infoModal">
+                      modal="true" width="1000" height="500" position="center center">
                 <p:tabView prependId="false" id="clientTabView" cache="true">
                     <p:tab title="Общая информация" id="clientTab">
                         <h:panelGrid columns="2" id="clientGrid">
@@ -103,7 +103,7 @@
                             </p:inputText>
                         </h:panelGrid>
 
-                        <div align="right">
+                        <div class="formControls">
                             <p:commandButton value="Сохранить" action="#{clientMB.updateClient}" id="saveClientBtn"
                                              styleClass="ui-priority-primary" update=":clientTableForm:clientTable"
                                              oncomplete="formEdited = false;"/>
@@ -119,35 +119,34 @@
         </h:form>
 
         <h:form id="addClientForm" styleClass="editMonitor">
-            <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false"
-                      styleClass="infoModal">
-                <h:panelGrid columns="2" id="addClGrid">
-                    Имя *
-                    <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="50"
-                                 styleClass="addClientClass"/>
+            <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false">
+                <p:panel>
+                    <h:panelGrid columns="2" id="addClGrid">
+                        Имя *
+                        <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="50"/>
 
-                    Телефон (моб.)
-                    <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"
-                                 styleClass="addClientClass"/>
+                        Телефон (моб.)
+                        <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
 
-                    Телефон
-                    <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
+                        Телефон
+                        <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
 
-                    Email
-                    <p:inputText label="Email" validatorMessage="Неверный формат электронной почты"
-                                 value="#{clientMB.client.email}">
-                        <f:validateRegex
-                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
-                    </p:inputText>
-                </h:panelGrid>
+                        Email
+                        <p:inputText label="Email" validatorMessage="Неверный формат электронной почты"
+                                     value="#{clientMB.client.email}">
+                            <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                        </p:inputText>
+                    </h:panelGrid>
 
-                <div align="right">
-                    <p:commandButton value="Добавить" action="#{clientMB.createClient}" id="addClientBtn"
-                                     styleClass="ui-priority-primary"
-                                     update=":clientTableForm:clientTable :addClientForm:addClGrid"/>
-                    <p:commandButton value="Отмена" type="button" onclick="PF('addClientDialog').hide();"/>
-                    <p:defaultCommand target="addClientBtn"/>
-                </div>
+                    <div class="formControls">
+                        <p:commandButton value="Добавить" action="#{clientMB.createClient}" id="addClientBtn"
+                                         styleClass="ui-priority-primary"
+                                         update=":clientTableForm:clientTable :addClientForm:addClGrid"/>
+                        <p:commandButton value="Отмена" type="button" onclick="PF('addClientDialog').hide();"/>
+                        <p:defaultCommand target="addClientBtn"/>
+                    </div>
+                </p:panel>
             </p:dialog>
         </h:form>
 

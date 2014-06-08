@@ -1,10 +1,11 @@
-package ru.iozee.easprint.mb;
+package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
+import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
@@ -57,7 +58,7 @@ public class ClientMB {
     clientService.create(client);
     resetEntity();
     RequestContext.getCurrentInstance().execute("PF('addClientDialog').hide();");
-    ViewUtils.showMessage("Клиент внесен в базу данных");
+    ViewUtils.showMessage("Клиент добавлен в базу данных");
   }
 
   public void updateClient() {
@@ -78,8 +79,8 @@ public class ClientMB {
       lazyDataModel = new LazyDataModel<Client>() {
         @Override
         public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Client> result = clientService.getAllByCriteria(first, pageSize, sortField, PFSortOrderConverter.getSortOrder(sortOrder), filters);
-          lazyDataModel.setRowCount(clientService.getClientsCount());
+          List<Client> result = clientService.getAllByCriteria(new DataGridSortWrapper(first, pageSize, sortField, sortOrder, filters, Client.class));
+          lazyDataModel.setRowCount(clientService.getAllCount());
           return result;
         }
       };
@@ -97,6 +98,14 @@ public class ClientMB {
       return;
     }
     clientService.delete(client);
-    ViewUtils.showMessage("Запись удалена");
+    ViewUtils.showMessage("Информация о клиенте удалена");
+  }
+
+  public List<Client> getAllClients() {
+    return clientService.getAll();
+  }
+
+  public Client getClientByName(String name) {
+    return clientService.getClientByName(name);
   }
 }

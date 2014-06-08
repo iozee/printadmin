@@ -13,11 +13,18 @@ import java.util.Set;
 @Table(name = "service")
 @Access(AccessType.FIELD)
 public class Service extends NamedCommonEntity {
+
   @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(name = "service_machine",
       joinColumns = {@JoinColumn(name = "machineId")},
       inverseJoinColumns = {@JoinColumn(name = "serviceId")})
   private Set<Machine> machines;
+
+  @Column(name = "price")
+  private int price;
+
+  @Column(name = "orderCount")
+  private int orderCount;
 
   public Set<Machine> getMachines() {
     return machines;
@@ -25,5 +32,21 @@ public class Service extends NamedCommonEntity {
 
   public void setMachines(Set<Machine> machines) {
     this.machines = machines;
+  }
+
+  public int getPrice() {
+    return price;
+  }
+
+  public void setPrice(int price) {
+    this.price = price;
+  }
+
+  public int getOrderCount() {
+    return orderCount;
+  }
+
+  public void setOrderCount(int orderCount) {
+    this.orderCount = orderCount;
   }
 }

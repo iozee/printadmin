@@ -7,15 +7,10 @@
                  http://www.springframework.org/schema/security/spring-security.xsd">
 
   <http use-expressions="true">
-    <intercept-url pattern="/vote*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/personal*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/myDogs*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/addDog*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/myFriends*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/messages*" access="hasRole('ROLE_USER')"/>
-    <intercept-url pattern="/profile*" access="hasRole('ROLE_USER')"/>
+    <intercept-url pattern="/login*" access="hasRole('ROLE_ANONYMOUS')"/>
+    <intercept-url pattern="/*" access="hasRole('ROLE_USER')"/>
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
-    <form-login login-page="/login" default-target-url="/personal"/>
+    <form-login login-page="/login" default-target-url="/index"/>
     <logout logout-success-url="/"/>
   </http>
 

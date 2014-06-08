@@ -3,7 +3,6 @@ package ru.iozee.easprint.model;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
-import java.util.Set;
 
 /**
  * @author izerenev
@@ -11,13 +10,14 @@ import java.util.Set;
  */
 @Entity
 @Table(name = "order_item")
+@Access(AccessType.FIELD)
 public class OrderItem extends CommonEntity {
   @ManyToOne
   @JoinColumn(name = "orderId")
   private Order order;
 
   @ManyToOne
-  @JoinColumn(name = "serviceId")
+  @JoinColumn(name = "serviceId", nullable = false)
   private Service service;
 
   public Order getOrder() {

@@ -9,7 +9,7 @@
   </appender>
 
   <appender name="hibernateFileAppender" class="org.apache.log4j.RollingFileAppender">
-    <param name="File" value="${root-dog-app}/WEB-INF/logs/hibernate.log"/>
+    <param name="File" value="${app-root}/WEB-INF/logs/hibernate.log"/>
     <param name="Encoding" value="UTF-8"/>
     <param name="MaxFileSize" value="5MB"/>
     <param name="MaxBackupIndex" value="20"/>
@@ -19,7 +19,7 @@
   </appender>
 
   <appender name="boneCPFileAppender" class="org.apache.log4j.RollingFileAppender">
-    <param name="File" value="${root-dog-app}/WEB-INF/logs/boneCP.log"/>
+    <param name="File" value="${app-root}/WEB-INF/logs/boneCP.log"/>
     <param name="Encoding" value="UTF-8"/>
     <param name="MaxFileSize" value="5MB"/>
     <param name="MaxBackupIndex" value="20"/>

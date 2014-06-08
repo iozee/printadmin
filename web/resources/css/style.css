@@ -36,3 +36,24 @@ body {
 .transparentButton.ui-state-active {
   display: none !important;
 }
+
+.alignTop td:first-child {
+  vertical-align: top !important;
+  padding-top: 5px;
+}
+
+.ui-wizard-step-title {
+  font-size: 12px !important;
+  font-weight: normal !important;
+  border: none !important;
+}
+
+.ui-toolbar {
+  border: none !important;
+}
+
+.formControls {
+  text-align: right;
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
