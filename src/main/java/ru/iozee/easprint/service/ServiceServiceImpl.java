@@ -3,7 +3,9 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.dao.ServiceDao;
+import ru.iozee.easprint.dao.ServiceUnitDao;
 import ru.iozee.easprint.model.Service;
+import ru.iozee.easprint.model.ServiceUnit;
 
 import javax.transaction.Transactional;
 import java.util.List;
@@ -17,48 +19,84 @@ import java.util.List;
 public class ServiceServiceImpl implements ServiceService {
 
   @Autowired
-  private ServiceDao dao;
+  private ServiceDao serviceDao;
 
-  public ServiceDao getDao() {
-    return dao;
+  @Autowired
+  private ServiceUnitDao serviceUnitDao;
+
+  public ServiceDao getServiceDao() {
+    return serviceDao;
   }
 
-  public void setDao(ServiceDao dao) {
-    this.dao = dao;
+  public void setServiceDao(ServiceDao serviceDao) {
+    this.serviceDao = serviceDao;
   }
 
   @Override
   public List<Service> getAll() {
-    return dao.getAll();
+    return serviceDao.getAll();
   }
 
   @Override
   public List<Service> getAllByCriteria(DataGridSortWrapper wrapper) {
-    return dao.getAllByCriteria(wrapper);
+    return serviceDao.getAllByCriteria(wrapper);
   }
 
   @Override
   public void create(Service service) {
-    dao.create(service);
+    serviceDao.create(service);
   }
 
   @Override
   public int getAllCount() {
-    return dao.getAllRowCount();
+    return serviceDao.getAllRowCount();
   }
 
   @Override
   public void update(Service service) {
-    dao.update(service);
+    serviceDao.update(service);
   }
 
   @Override
   public void delete(Service service) {
-    dao.delete(service);
+    serviceDao.delete(service);
   }
 
   @Override
   public Service getServiceByName(String name) {
-    return dao.getServiceByName(name);
+    return serviceDao.getServiceByName(name);
+  }
+
+  public ServiceUnitDao getServiceUnitDao() {
+    return serviceUnitDao;
+  }
+
+  public void setServiceUnitDao(ServiceUnitDao serviceUnitDao) {
+    this.serviceUnitDao = serviceUnitDao;
+  }
+
+  @Override
+  public List<ServiceUnit> getAllServiceUnits() {
+    return serviceUnitDao.getAll();
+  }
+
+  @Override
+  public void delete(ServiceUnit serviceUnit) {
+    serviceUnitDao.delete(serviceUnit);
+  }
+
+  @Override
+  public void createServiceUnit(ServiceUnit unit) {
+    serviceUnitDao.create(unit);
+  }
+
+  @Override
+  public ServiceUnit getServiceUnitByName(String submittedValue) {
+    return serviceUnitDao.getUnitByName(submittedValue);
+  }
+
+  @Override
+  public void update(ServiceUnit serviceUnit) {
+    serviceUnitDao.update(serviceUnit);
   }
 }

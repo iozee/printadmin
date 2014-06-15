@@ -26,6 +26,10 @@ public class Service extends NamedCommonEntity {
   @Column(name = "orderCount")
   private int orderCount;
 
+  @ManyToOne
+  @JoinColumn(name = "unit", nullable = false)
+  private ServiceUnit unit;
+
   public Set<Machine> getMachines() {
     return machines;
   }
@@ -48,5 +52,13 @@ public class Service extends NamedCommonEntity {
 
   public void setOrderCount(int orderCount) {
     this.orderCount = orderCount;
+  }
+
+  public ServiceUnit getUnit() {
+    return unit;
+  }
+
+  public void setUnit(ServiceUnit unit) {
+    this.unit = unit;
   }
 }

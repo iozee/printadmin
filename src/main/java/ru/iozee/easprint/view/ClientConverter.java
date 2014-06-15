@@ -1,9 +1,7 @@
 package ru.iozee.easprint.view;
 
 import ru.iozee.common.view.AbstractConverter;
-import ru.iozee.easprint.service.ClientService;
 
-import javax.annotation.Resource;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.convert.FacesConverter;
@@ -14,17 +12,6 @@ import javax.faces.convert.FacesConverter;
  */
 @FacesConverter(value = "clientConverter")
 public class ClientConverter extends AbstractConverter {
-  private ClientService service;
-
-  @Resource
-  public void setService(ClientService service) {
-    this.service = service;
-  }
-
-  public ClientService getService() {
-    return service;
-  }
-
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
     if (submittedValue == null || submittedValue.equals("")) {
       return null;

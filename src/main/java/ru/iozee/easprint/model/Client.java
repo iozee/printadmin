@@ -28,6 +28,9 @@ public class Client extends NamedCommonEntity {
   @Column(name = "email")
   private String email;
 
+  @Column(name = "ordersCount")
+  private int ordersCount;
+
   public String getPhoneFirst() {
     return phoneFirst;
   }
@@ -66,5 +69,13 @@ public class Client extends NamedCommonEntity {
 
   public void setEmail(String email) {
     this.email = email;
+  }
+
+  public int getOrdersCount() {
+    return ordersCount;
+  }
+
+  public void setOrdersCount(int ordersCount) {
+    this.ordersCount = ordersCount;
   }
 }

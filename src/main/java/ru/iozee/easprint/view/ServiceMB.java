@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.model.Service;
+import ru.iozee.easprint.model.ServiceUnit;
 import ru.iozee.easprint.service.ServiceService;
 
 import javax.annotation.Resource;
@@ -31,6 +32,8 @@ public class ServiceMB {
 
   private LazyDataModel<Service> lazyDataModel;
 
+  private ServiceUnit serviceUnit;
+
   public ServiceService getServiceService() {
     return serviceService;
   }
@@ -50,8 +53,12 @@ public class ServiceMB {
     this.service = service;
   }
 
-  public void resetEntity() {
+  public void resetService() {
     service = new Service();
+  }
+
+  public void resetServiceUnit() {
+    serviceUnit = new ServiceUnit();
   }
 
   public LazyDataModel<Service> getLazyDataModel() {
@@ -96,9 +103,20 @@ public class ServiceMB {
       return;
     }
     serviceService.create(service);
-    resetEntity();
+    resetService();
     RequestContext.getCurrentInstance().execute("PF('addServiceDialog').hide();");
-    ViewUtils.showMessage("Услуга добавлена в базу данных");
+    ViewUtils.showMessage("Услуга добавлена");
+  }
+
+  private void createServiceUnit() {
+    if (serviceUnit == null) {
+      ViewUtils.showMessage("Произошла ошибка");
+      return;
+    }
+    serviceService.createServiceUnit(serviceUnit);
+    resetServiceUnit();
+    RequestContext.getCurrentInstance().execute("PF('addServiceUnitDialog').hide();");
+    ViewUtils.showMessage("Единица измерения добавлена");
   }
 
   public List<Service> getAllServices() {
@@ -107,5 +125,35 @@ public class ServiceMB {
 
   public Service getServiceByName(String name) {
     return serviceService.getServiceByName(name);
+  }
+
+  public List<ServiceUnit> getAllServiceUnits() {
+    return serviceService.getAllServiceUnits();
+  }
+
+  public ServiceUnit getServiceUnit() {
+    return serviceUnit;
+  }
+
+  public void setServiceUnit(ServiceUnit serviceUnit) {
+    this.serviceUnit = serviceUnit;
+  }
+
+  private void deleteServiceUnit() {
+    serviceService.delete(serviceUnit);
+    ViewUtils.showMessage("Информация об услуге удалена");
+  }
+
+  public ServiceUnit getServiceUnitByName(String submittedValue) {
+    return serviceService.getServiceUnitByName(submittedValue);
+  }
+
+  private void updateServiceUnit() {
+    if (serviceUnit == null) {
+      ViewUtils.showMessage("Произошла ошибка");
+      return;
+    }
+    serviceService.update(serviceUnit);
+    ViewUtils.showMessage("Изменения сохранены");
   }
 }

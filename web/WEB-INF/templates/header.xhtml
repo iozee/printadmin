@@ -4,11 +4,12 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags">
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
     <h:form>
         <p:growl id="growl" autoUpdate="true" showDetail="true" showSummary="false" life="3800"/>
 
-        <p:idleMonitor timeout="600000" onidle="PF('idleDialog').show()" onactive="PF('idleDialog').hide()"/>
+        <p:idleMonitor timeout="1000000" onidle="PF('idleDialog').show()" onactive="PF('idleDialog').hide()"/>
         <p:dialog header="Отсутствие активности" resizable="false" widgetVar="idleDialog" modal="true" width="400">
             <h:outputText value="Вы еще здесь?"/>
         </p:dialog>
@@ -16,18 +17,23 @@
         <p:ajaxStatus onstart="showStatusDialog();" onsuccess="hideStatusDialog();"/>
         <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false"
                   showHeader="false">
-            <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
+            <div align="center">
+                Загрузка...<br/>
+                <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
+            </div>
         </p:dialog>
 
         <p:confirmDialog header="Внимание" message="Имеются несохраненные данные. Вы хотите закрыть страницу?"
-                         styleClass="infoModal" widgetVar="editMonitorAlert" closeOnEscape="true">
+                         widgetVar="editMonitorAlert" closeOnEscape="false">
             <div align="right">
                 <p:commandButton type="button" value="Да" styleClass="ui-confirmdialog-yes" icon="ui-icon-check"
-                                 onclick="formEdited = false; hideModals();"/>
+                                 onclick="closeConfirm();closeConfirm();"/>
                 <p:commandButton type="button" value="Нет" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
                                  onclick="PF('editMonitorAlert').hide();"/>
             </div>
         </p:confirmDialog>
+
+        <pe:tooltip global="true" myPosition="left center" atPosition="right center" showDelay="500"/>
 
         <ui:include src="menu.xhtml"/>
     </h:form>

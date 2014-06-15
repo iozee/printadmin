@@ -9,15 +9,16 @@
 <ui:include src="WEB-INF/templates/head.xhtml"/>
 <h:body>
     <h:form id="loginForm" prependId="false">
-        <p:dialog header="Войти на сайт" widgetVar="dlg" resizable="false" dynamic="true" visible="true"
-                  closable="false"
-                  draggable="false">
+        <p:dialog header="Войти на сайт" widgetVar="dlg" resizable="false" dynamic="true" visible="true" modal="true"
+                  closable="false" draggable="false">
             <h:panelGrid columns="2" cellpadding="5">
                 <h:outputLabel for="j_username" value="логин:"/>
-                <p:inputText name="j_username" id="j_username" required="true" label="username">
-                </p:inputText>
+                <p:inputText name="j_username" id="j_username" required="true" label="username"/>
                 <h:outputLabel for="j_password" value="пароль:"/>
                 <h:inputSecret name="j_password" id="j_password" required="true" label="password"/>
+            </h:panelGrid>
+
+            <div align="right">
                 <button type="submit"
                         onclick="document.getElementById('loginForm').action='j_spring_security_check';"
                         class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only"
@@ -26,7 +27,7 @@
                             Вход
                         </span>
                 </button>
-            </h:panelGrid>
+            </div>
         </p:dialog>
     </h:form>
 </h:body>

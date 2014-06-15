@@ -3,6 +3,7 @@ package ru.iozee.easprint.model;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
+import java.util.Date;
 import java.util.Set;
 
 /**
@@ -22,6 +23,13 @@ public class Order extends CommonEntity {
 
   @Column(name = "itemCount")
   private int itemCount;
+
+  @Column(name = "dateCreated")
+  private Date dateCreated;
+
+  @ManyToOne
+  @JoinColumn(name = "status", nullable = false)
+  private OrderStatus status;
 
   public Client getClient() {
     return client;
@@ -45,5 +53,21 @@ public class Order extends CommonEntity {
 
   public void setItemCount(int itemCount) {
     this.itemCount = itemCount;
+  }
+
+  public Date getDateCreated() {
+    return dateCreated;
+  }
+
+  public void setDateCreated(Date dateCreated) {
+    this.dateCreated = dateCreated;
+  }
+
+  public OrderStatus getStatus() {
+    return status;
+  }
+
+  public void setStatus(OrderStatus orderStatus) {
+    this.status = orderStatus;
   }
 }

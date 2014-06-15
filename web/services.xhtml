@@ -28,15 +28,11 @@
                 <p:ajax event="rowSelect" update=":serviceForm:serviceDialog" oncomplete="PF('serviceDialog').show();"/>
 
                 <f:facet name="footer">
-                    <p:toolbar id="tb">
-                        <f:facet name="left">
-                            <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                             oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addServiceDialog').show();"
-                                             actionListener="#{serviceMB.resetEntity}"
-                                             update=":addServiceForm:addServiceGrid"
-                                             process="@this"/>
-                        </f:facet>
-                    </p:toolbar>
+                    <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                     oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addServiceDialog').show();"
+                                     actionListener="#{serviceMB.resetService}"
+                                     update=":addServiceForm:addServiceGrid"
+                                     process="@this"/>
                 </f:facet>
 
                 <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}" id="name">
@@ -51,18 +47,19 @@
                     #{service.orderCount}
                 </p:column>
 
-                <p:column style="text-align: center; width: 30px; margin: 0; padding: 0 50px 0 0">
+                <p:column styleClass="transparentButton" width="55">
                     <p:commandButton value="Удалить" oncomplete="PF('confirmServiceDelete').show();"
-                                     process="@this"
-                                     styleClass="transparentButton">
+                                     process="@this" update=":confirmServiceDeleteForm:confirmServiceDelete">
                         <f:setPropertyActionListener value="#{service}" target="#{serviceMB.service}"/>
                     </p:commandButton>
                 </p:column>
             </p:dataTable>
         </h:form>
 
-        <h:form>
-            <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmServiceDelete">
+        <h:form id="confirmServiceDeleteForm">
+            <p:confirmDialog header='Удалить услугу "#{serviceMB.service}"'
+                             message="Удаление услуги затронет все связанные с ней заказы. Вы уверены?"
+                             widgetVar="confirmServiceDelete" id="confirmServiceDelete">
                 <div align="right">
                     <p:commandButton actionListener="#{serviceMB.deleteService}" process="@this"
                                      update=":serviceTableForm:serviceTable" value="Да"
@@ -82,10 +79,19 @@
                         <h:panelGrid columns="2" id="serviceGrid">
                             Название *
                             <p:inputText value="#{serviceMB.service.name}" label="Название" required="true"
-                                         maxlength="50"/>
+                                         maxlength="100"/>
 
-                            Цена, р.
-                            <pe:inputNumber value="#{serviceMB.service.price}" decimalPlaces="0"/>
+                            Цена, р. *
+                            <pe:inputNumber value="#{serviceMB.service.price}" label="Цена" required="true"
+                                            decimalPlaces="0"/>
+
+                            Единица измерения *
+                            <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+                                             required="true" label="Единица измерения">
+                                <f:selectItem itemLabel="" itemValue=""/>
+                                <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit" itemLabel="#{unit.name}"
+                                               itemValue="#{unit}"/>
+                            </p:selectOneMenu>
                         </h:panelGrid>
 
                         <div align="right">
@@ -93,7 +99,6 @@
                                              styleClass="ui-priority-primary" update=":serviceTableForm:serviceTable"
                                              oncomplete="formEdited = false;"/>
                             <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
-                            <p:defaultCommand target="saveServiceBtn"/>
                         </div>
                     </p:tab>
                 </p:tabView>
@@ -104,7 +109,7 @@
             <p:dialog header="Добавить услугу" widgetVar="addServiceDialog" modal="true" resizable="false">
                 <h:panelGrid columns="2" id="addServiceGrid">
                     Название *
-                    <p:inputText value="#{serviceMB.service.name}" label="Название" required="true" maxlength="50"/>
+                    <p:inputText value="#{serviceMB.service.name}" label="Название" required="true" maxlength="100"/>
 
                     Цена, р.
                     <pe:inputNumber value="#{serviceMB.service.price}" decimalPlaces="0"/>
@@ -115,7 +120,6 @@
                                      styleClass="ui-priority-primary"
                                      update=":serviceTableForm:serviceTable :addServiceForm:addServiceGrid"/>
                     <p:commandButton value="Отмена" type="button" onclick="PF('addServiceDialog').hide();"/>
-                    <p:defaultCommand target="addServiceBtn"/>
                 </div>
             </p:dialog>
         </h:form>

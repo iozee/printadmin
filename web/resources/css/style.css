@@ -12,6 +12,9 @@ body {
   z-index: 999999 !important;
 }
 
+/************************/
+/* datatable highlight */
+
 .old {
   background: #EBEBF5 none !important;
   color: #000000 !important;
@@ -27,10 +30,40 @@ body {
   color: #000000 !important;
 }
 
-.transparentButton {
+.orderStatusComplete {
+  background: #E6F7E8 none !important;
+  color: #000000 !important;
+}
+
+/* datatable highlight */
+/************************/
+
+th.transparentButton {
+  text-align: center !important;
+}
+
+td.transparentButton {
+  margin: 0 !important;
+  padding: 0 0 0 0 !important;
+  text-align: center !important;
+}
+
+.transparentButton button {
   border: 0 !important;
   background: none !important;
   font-weight: normal !important;
+  white-space: nowrap !important;
+}
+
+td.transparentButton button span {
+  padding: 0 !important;
+  margin: 0 5px 0 5px !important;
+  text-decoration: none !important;
+  border-bottom: 1px #2779AA dotted !important;
+}
+
+td.transparentButton button:hover span {
+  border-bottom-color: transparent !important;
 }
 
 .transparentButton.ui-state-active {
@@ -39,7 +72,7 @@ body {
 
 .alignTop td:first-child {
   vertical-align: top !important;
-  padding-top: 5px;
+  padding-top: 5px !important;
 }
 
 .ui-wizard-step-title {
@@ -56,4 +89,47 @@ body {
   text-align: right;
   padding-top: 12px;
   padding-bottom: 4px;
+}
+
+.ui-state-highlight {
+  border: inherit !important;
+  background: inherit !important;
+  color: inherit !important;
+}
+
+.ui-state-highlight:hover {
+  border: inherit !important;
+  background: #e4f1fb url("/eaprint/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
+  color: inherit !important;
+}
+
+/*
+li.ui-state-highlight {
+border: none !important;
+}
+
+.ui-state-highlight a {
+color: #362b36 !important;
+} */
+
+.ui-datatable-header {
+  color: #2779AA !important;
+}
+
+.ui-datatable-footer {
+  font-weight: normal !important;
+  color: #2779AA !important;
+}
+
+.hide-columns table thead tr {
+  display: none;
+}
+
+.ui-datatable-footer {
+  text-align: left !important;
+}
+
+span.ui-inplace.ui-hidden-container {
+  text-decoration: none !important;
+  border-bottom: 1px dotted !important;
 }

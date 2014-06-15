@@ -28,15 +28,11 @@
                         oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('clientDialog').show();"/>
 
                 <f:facet name="footer">
-                    <p:toolbar id="tb">
-                        <f:facet name="left">
-                            <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                             oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
-                                             actionListener="#{clientMB.resetEntity}"
-                                             update=":addClientForm:addClGrid"
-                                             process="@this"/>
-                        </f:facet>
-                    </p:toolbar>
+                    <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                     oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
+                                     actionListener="#{clientMB.resetEntity}"
+                                     update=":addClientForm:addClGrid"
+                                     process="@this"/>
                 </f:facet>
 
                 <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
@@ -57,9 +53,13 @@
                     #{client.email}
                 </p:column>
 
-                <p:column style="text-align: center; width: 30px; margin: 0; padding: 0 50px 0 0">
-                    <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();" process="@this"
-                                     styleClass="transparentButton">
+                <p:column headerText="Количество заказов" sortBy="#{client.ordersCount}"
+                          filterBy="#{client.ordersCount}" id="ordersCount" width="110">
+                    #{client.ordersCount}
+                </p:column>
+
+                <p:column styleClass="transparentButton" width="55">
+                    <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();" process="@this">
                         <f:setPropertyActionListener value="#{client}" target="#{clientMB.client}"/>
                     </p:commandButton>
                 </p:column>
@@ -80,14 +80,13 @@
 
         <h:form id="clientForm" styleClass="editMonitor">
             <p:dialog widgetVar="clientDialog" id="clientDialog" header="Клиент: #{clientMB.client.name}"
-                      resizable="false"
-                      modal="true" width="1000" height="500" position="center center">
-                <p:tabView prependId="false" id="clientTabView" cache="true">
+                      resizable="false" width="1000" height="500" dynamic="true" modal="true" position="center center">
+                <p:tabView prependId="false" id="clientTabView">
                     <p:tab title="Общая информация" id="clientTab">
                         <h:panelGrid columns="2" id="clientGrid">
                             Имя *
                             <p:inputText value="#{clientMB.client.name}" label="Имя" required="true"
-                                         maxlength="50"/>
+                                         maxlength="100"/>
 
                             Телефон (моб.)
                             <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
@@ -108,10 +107,40 @@
                                              styleClass="ui-priority-primary" update=":clientTableForm:clientTable"
                                              oncomplete="formEdited = false;"/>
                             <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
-                            <p:defaultCommand target="saveClientBtn"/>
                         </div>
                     </p:tab>
-                    <p:tab title="История заказов">
+                    <p:tab title="История заказов (#{clientMB.client.ordersCount})">
+                        <p:dataTable id="orderTable"
+                                     value="#{orderMB.getOrdersByClient(clientMB.client)}"
+                                     var="order"
+                                     rows="20"
+                                     selection="#{orderMB.order}"
+                                     selectionMode="single"
+                                     rowKey="#{order.id}"
+                                     emptyMessage="Список заказов пуст"
+                                     widgetVar="ordersTable"
+                                     styleClass="#{clientMB.client.ordersCount eq 0 ? ' hide-columns' : null}">
+
+                            <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}"
+                                      filterBy="#{order.itemCount}">
+                                <h:outputText value="#{order.itemCount}"/>
+                            </p:column>
+
+                            <p:column headerText="Дата">
+                                <h:outputText value="#{order.dateCreated}">
+                                    <f:convertDateTime pattern="dd.MM.yyyy"/>
+                                </h:outputText>
+                            </p:column>
+
+                            <p:column styleClass="transparentButton" width="55">
+                                <p:commandButton value="Удалить" oncomplete="PF('confirmOrderDelete').show();"
+                                                 process="@this">
+                                    <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+                    </p:tab>
+                    <p:tab title="Спец. цены на услуги">
 
                     </p:tab>
                 </p:tabView>
@@ -123,7 +152,7 @@
                 <p:panel>
                     <h:panelGrid columns="2" id="addClGrid">
                         Имя *
-                        <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="50"/>
+                        <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="100"/>
 
                         Телефон (моб.)
                         <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
@@ -144,7 +173,6 @@
                                          styleClass="ui-priority-primary"
                                          update=":clientTableForm:clientTable :addClientForm:addClGrid"/>
                         <p:commandButton value="Отмена" type="button" onclick="PF('addClientDialog').hide();"/>
-                        <p:defaultCommand target="addClientBtn"/>
                     </div>
                 </p:panel>
             </p:dialog>

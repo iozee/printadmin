@@ -20,6 +20,21 @@ public class OrderItem extends CommonEntity {
   @JoinColumn(name = "serviceId", nullable = false)
   private Service service;
 
+  @ManyToOne
+  @JoinColumn(name = "status", nullable = false)
+  private OrderItemStatus status;
+
+  @Column(name = "amount")
+  private double amount;
+
+  public double getAmount() {
+    return amount;
+  }
+
+  public void setAmount(double amount) {
+    this.amount = amount;
+  }
+
   public Order getOrder() {
     return order;
   }
@@ -34,5 +49,13 @@ public class OrderItem extends CommonEntity {
 
   public void setService(Service service) {
     this.service = service;
+  }
+
+  public OrderItemStatus getStatus() {
+    return status;
+  }
+
+  public void setStatus(OrderItemStatus status) {
+    this.status = status;
   }
 }

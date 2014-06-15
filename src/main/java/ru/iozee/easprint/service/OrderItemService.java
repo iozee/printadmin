@@ -2,10 +2,21 @@ package ru.iozee.easprint.service;
 
 import ru.iozee.common.service.CrudService;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderItemStatus;
+
+import java.util.List;
 
 /**
  * @author izerenev
  *         Date: 02.06.2014
  */
 public interface OrderItemService extends CrudService<OrderItem> {
+
+  OrderItemStatus getStatusByCode(String code);
+
+  List<OrderItemStatus> getAllStatuses();
+
+  OrderItemStatus getStatusByName(String s);
+
+  void completeOrderItem(OrderItem orderItem);
 }

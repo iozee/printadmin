@@ -2,11 +2,14 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderItemDao;
+import ru.iozee.easprint.dao.OrderItemStatusDao;
 import ru.iozee.easprint.dao.ServiceDao;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderItemStatus;
 
 import javax.transaction.Transactional;
 import java.util.HashSet;
@@ -29,6 +32,9 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Autowired
   private ServiceDao serviceDao;
+
+  @Autowired
+  private OrderItemStatusDao orderItemStatusDao;
 
   public OrderItemDao getOrderItemDao() {
     return orderItemDao;
@@ -61,12 +67,14 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Override
   public void create(OrderItem orderItem) {
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.NEW));
     orderItemDao.create(orderItem);
     changeOrderItemsCount(orderItem, true);
     changeServiceCount(orderItem, true);
     Set<OrderItem> orderItems = orderItem.getOrder().getOrderItems();
     if (orderItems == null) {
       orderItems = new HashSet<OrderItem>();
+      orderItem.getOrder().setOrderItems(orderItems);
     }
     orderItems.add(orderItem);
   }
@@ -84,6 +92,7 @@ public class OrderItemServiceImpl implements OrderItemService {
     Set<OrderItem> orderItems = orderItem.getOrder().getOrderItems();
     if (orderItems == null) {
       orderItems = new HashSet<OrderItem>();
+      orderItem.getOrder().setOrderItems(orderItems);
     }
     orderItems.remove(orderItem);
   }
@@ -100,5 +109,33 @@ public class OrderItemServiceImpl implements OrderItemService {
     int delta = isIncremented ? 1 : -1;
     order.setItemCount(order.getItemCount() + delta);
     orderDao.update(order);
+  }
+
+  public OrderItemStatus getStatusByCode(String code) {
+    return orderItemStatusDao.getStatusByCode(code);
+  }
+
+  @Override
+  public List<OrderItemStatus> getAllStatuses() {
+    return orderItemStatusDao.getAll();
+  }
+
+  @Override
+  public OrderItemStatus getStatusByName(String s) {
+    return orderItemStatusDao.getStatusByName(s);
+  }
+
+  @Override
+  public void completeOrderItem(OrderItem orderItem) {
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.COMPLETE));
+    orderItemDao.update(orderItem);
+  }
+
+  public OrderItemStatusDao getOrderItemStatusDao() {
+    return orderItemStatusDao;
+  }
+
+  public void setOrderItemStatusDao(OrderItemStatusDao orderItemStatusDao) {
+    this.orderItemStatusDao = orderItemStatusDao;
   }
 }

@@ -2,7 +2,7 @@ var statusDlgTimer = null;
 
 function showStatusDialog() {
   if (statusDlgTimer === null) {
-    statusDlgTimer = setTimeout("PF('statusDialog').show()", 700);
+    statusDlgTimer = setTimeout("PF('statusDialog').show()", 500);
   }
 }
 
@@ -28,26 +28,86 @@ jQuery(document).ready(function () {
   });
 
   jQuery("body").keyup(function (event) {
-    switch (event.which) {
-      /*case 13:
-       event.preventDefault();
-       return;*/
-      case 27:    // close on escape
-        closeEditDialog();
-        return;
+    // close on escape
+    if (event.which == 27) {
+      closeEditDialog();
+    }
+
+  });
+
+  jQuery("form").keypress(function (event) {
+    if (event.which == 13) {
+      event.preventDefault();
     }
   });
 });
 
-function hideModals() {
-  jQuery(".ui-dialog-titlebar-close").click();
+Array.max = function (array) {
+  return Math.max.apply(Math, array);
+};
+
+function closeConfirm() {
+  formEdited = false;
+  closeClosestDialog();
 }
 
 function closeEditDialog() {
   if (formEdited) {
     PF("editMonitorAlert").show();
   } else {
-    jQuery(".ui-dialog-titlebar-close").click();
+    closeClosestDialog();
   }
 }
 
+function closeClosestDialog() {
+  var dialogs = jQuery('div.ui-dialog.ui-overlay-visible');
+  var zIndexes = dialogs.map(function () {
+    return jQuery(this).zIndex();
+  }).get();
+
+  dialogs.filter(function () {
+    return jQuery(this).css('z-index') == Array.max(zIndexes);
+  }).each(function () {
+    jQuery(this).find(".ui-dialog-titlebar-close").click();
+  });
+}
+
+PrimeFaces.locales ['ru'] = {
+  closeText: 'Закрыть',
+  prevText: 'Назад',
+  nextText: 'Вперёд',
+  monthNames: ['Январь', 'Февраль' , 'Март' , 'Апрель' , 'Май' , 'Июнь' , 'Июль' , 'Август' , 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь' ],
+  monthNamesShort: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек' ],
+  dayNames: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Субота'],
+  dayNamesShort: ['Воск', 'Пон' , 'Вт' , 'Ср' , 'Четв' , 'Пят' , 'Суб'],
+  dayNamesMin: ['В', 'П', 'Вт', 'С ', 'Ч', 'П ', 'Сб'],
+  weekHeader: 'Неделя',
+  firstDay: 1,
+  isRTL: false,
+  showMonthAfterYear: false,
+  yearSuffix: '',
+  timeOnlyTitle: 'Только время',
+  timeText: 'Время',
+  hourText: 'Час',
+  minuteText: 'Минута',
+  secondText: 'Секунда',
+  currentText: 'Сегодня',
+  ampm: false,
+  month: 'Месяц',
+  week: 'неделя',
+  day: 'День',
+  allDayText: 'Весь день'
+};
+
+PrimeFacesExt.locales.Timeline['ru'] = {
+  'MONTHS': ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+  'MONTHS_SHORT': ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"],
+  'DAYS': ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"],
+  'DAYS_SHORT': ["Вос", "Пон", "Втo", "Срe", "Чет", "Пят", "Суб"],
+  'ZOOM_IN': "Увeличить",
+  'ZOOM_OUT': "Умeньшить",
+  'MOVE_LEFT': "Сдвинуть налeво",
+  'MOVE_RIGHT': "Сдвинуть направо",
+  'NEW': "Новый",
+  'CREATE_NEW_EVENT': "Создать новоe событиe"
+};
