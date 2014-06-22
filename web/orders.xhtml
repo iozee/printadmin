@@ -65,11 +65,11 @@
                                    itemValue="#{client}"/>
                 </p:selectOneMenu>
             </f:facet>
-            <h:outputText value="#{order.client}"/>
+            #{order.client}
         </p:column>
 
         <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
-            <h:outputText value="#{order.itemCount}"/>
+            #{order.itemCount}
         </p:column>
 
         <p:column headerText="Сумма" sortBy="#{order.cost}">
@@ -93,7 +93,7 @@
                                    itemValue="#{status}"/>
                 </p:selectOneMenu>
             </f:facet>
-            <h:outputText value="#{order.status}"/>
+            #{order.status}
         </p:column>
 
         <p:column headerText="Готовность" sortBy="#{order.readiness}">
@@ -122,7 +122,7 @@
                         oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('orderItemDialog').show();"/>
 
                 <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
-                    <h:outputText value="#{item.service.name}"/>
+                    #{item.service.name}
                 </p:column>
 
                 <p:column headerText="Цена" rendered="#{not empty orderMB.order.orderItems}" width="60">
@@ -132,7 +132,7 @@
                 </p:column>
 
                 <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}" width="100">
-                    <h:outputText value="#{item.amount}"/>
+                    #{item.amount}
                 </p:column>
 
                 <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}" width="80">
@@ -142,7 +142,7 @@
                 </p:column>
 
                 <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}" width="70">
-                    <h:outputText value="#{item.status}"/>
+                    #{item.status}
                 </p:column>
 
                 <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}" width="70">
@@ -192,7 +192,7 @@
                 <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
                                itemValue="#{client}"/>
                 <p:column>
-                    <h:outputText value="#{cl.name}"/>
+                    #{cl.name}
                 </p:column>
             </p:selectOneMenu>
 
@@ -249,7 +249,7 @@
             </f:facet>
 
             <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
-                <h:outputText value="#{item.service.name}"/>
+                #{item.service.name}
             </p:column>
 
             <p:column headerText="Цена" rendered="#{not empty orderMB.order.orderItems}" width="60">
@@ -259,7 +259,7 @@
             </p:column>
 
             <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}" width="100">
-                <h:outputText value="#{item.amount}"/>
+                #{item.amount}
             </p:column>
 
             <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}" width="80">
@@ -269,7 +269,7 @@
             </p:column>
 
             <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}" width="70">
-                <h:outputText value="#{item.status}"/>
+                #{item.status}
             </p:column>
 
             <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}" width="70">
@@ -290,7 +290,7 @@
 
             <p:summaryRow>
                 <p:column colspan="3" style="text-align:right">
-                    <h:outputText value="Итого:"/>
+                    Итого:
                 </p:column>
                 <p:column>
                     <h:outputText value="#{orderMB.order.cost}">
@@ -321,7 +321,7 @@
 
 <h:form id="addOrderForm" styleClass="editMonitor">
     <p:dialog header="Добавить заказ" widgetVar="addOrderDialog" modal="true" resizable="false" width="1000"
-              height="500">
+              height="500" dynamic="true">
         <p:wizard widgetVar="addOrderWizard" nextLabel="Далее" backLabel="Назад" id="addOrderWizard"
                   flowListener="#{orderMB.addOrderWizard}">
             <p:tab title="Клиент" id="orderClient">
@@ -341,7 +341,7 @@
                 <p:dataTable value="#{orderMB.order.orderItems}" var="item" id="orderItemsWiz"
                              emptyMessage="Позиций не добавлено">
                     <p:column headerText="Позиции заказа">
-                        <h:outputText value="#{item.service.name}"/>
+                        #{item.service.name}
                     </p:column>
 
                     <f:facet name="footer">
@@ -368,7 +368,7 @@
 
 <h:form id="addOrderItemForm">
     <p:dialog header="Добавить позицию в заказ" widgetVar="addOrderItemDialog" modal="true" resizable="false"
-              width="600" height="100">
+              width="600" height="100" dynamic="true">
         <h:panelGrid columns="2" id="addOrderItemGrid" columnClasses="firstColumn, secondColumn">
             Услуга *
             <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
@@ -426,7 +426,7 @@
 
 <h:form>
     <p:dialog header="История заказов" widgetVar="orderHistoryDialog" modal="true" resizable="false"
-              position="center center">
+              position="center center" dynamic="true">
         <pe:timeline id="timeline" value="#{orderMB.allOrdersTimeline}"
                      width="1000px"
                      height="400px"
@@ -445,7 +445,7 @@
 
 <h:form id="orderItemForm">
     <p:dialog header="Позиция заказа" widgetVar="orderItemDialog" modal="true" resizable="false"
-              position="center center">
+              position="center center" dynamic="true">
         <h:panelGrid columns="2" id="orderItemGrid">
             Статус *
             <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="orderItemStatusConverter" required="true"
@@ -473,7 +473,6 @@
                              oncomplete="formEdited = false;"/>
             <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
         </div>
-
     </p:dialog>
 </h:form>
 

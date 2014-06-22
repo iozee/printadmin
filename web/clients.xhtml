@@ -125,7 +125,7 @@
                                  style="width: 928px !important;">
 
                         <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
-                            <h:outputText value="#{order.itemCount}"/>
+                            #{order.itemCount}
                         </p:column>
 
                         <p:column headerText="Сумма" sortBy="#{order.cost}">
@@ -144,7 +144,7 @@
                         </p:column>
 
                         <p:column headerText="Статус" sortBy="#{order.status}">
-                            <h:outputText value="#{order.status}"/>
+                            #{order.status}
                         </p:column>
 
                         <p:column headerText="Готовность" sortBy="#{order.readiness}">
@@ -170,7 +170,7 @@
     </h:form>
 
     <h:form id="addClientForm" styleClass="editMonitor">
-        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false">
+        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false" dynamic="true">
             <p:panel>
                 <h:panelGrid columns="2" id="addClGrid">
                     Имя *

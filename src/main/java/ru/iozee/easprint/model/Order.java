@@ -1,5 +1,6 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.BatchSize;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
@@ -19,6 +20,7 @@ public class Order extends CommonEntity {
   private Client client;
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
+  @BatchSize(size = 2)
   private Set<OrderItem> orderItems;
 
   @Column(name = "itemCount")

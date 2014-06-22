@@ -1,5 +1,7 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.Cache;
+import org.hibernate.annotations.CacheConcurrencyStrategy;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
@@ -12,6 +14,7 @@ import java.util.Set;
 @Entity
 @Table(name = "service")
 @Access(AccessType.FIELD)
+@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Service extends NamedCommonEntity {
 
   @ManyToMany(fetch = FetchType.LAZY)

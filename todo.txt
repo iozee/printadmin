@@ -3,6 +3,8 @@ http://www.primefaces.org/showcase-ext/sections/timeline/custom.jsf
 
 spring security csrf
 
+clear 2nd level cache after editing/removing read-only objects i.e. Role
+
 portaprint
 printoo
 tipobox
