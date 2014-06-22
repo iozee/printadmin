@@ -20,4 +20,14 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   OrderStatus getStatusByCode(String code);
 
   List<OrderStatus> getAllStatuses();
+
+  Order setOrderReadiness(Order order);
+
+  void changeOrderItemsCount(Order order, boolean isIncremented);
+
+  void setOrderCost(Order order);
+
+  Order getFirstOrder();
+
+  Order getOrderById(int orderId);
 }

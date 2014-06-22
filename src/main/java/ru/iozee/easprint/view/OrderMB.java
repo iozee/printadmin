@@ -1,15 +1,16 @@
 package ru.iozee.easprint.view;
 
+import com.google.common.base.Strings;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.FlowEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
-import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
@@ -17,6 +18,7 @@ import ru.iozee.easprint.service.OrderService;
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 import java.util.List;
 import java.util.Map;
 
@@ -36,26 +38,21 @@ public class OrderMB {
 
   private OrderItem orderItem;
 
+  @Qualifier("orderItemServiceImpl")
   @Resource
   private OrderItemService orderItemService;
 
   private LazyDataModel<Order> lazyDataModel;
 
-  private TimelineModel model;
+  private TimelineModel allOrdersTimeline;
 
-  public OrderService getOrderService() {
-    return orderService;
-  }
-
-  public void setOrderService(OrderService orderService) {
-    this.orderService = orderService;
-  }
+  private TimelineModel clientOrdersTimeline;
 
   private Client client;
 
   public Order getOrder() {
     if (order == null) {
-      order = new Order();
+      order = orderService.getFirstOrder();
     }
     return order;
   }
@@ -95,8 +92,11 @@ public class OrderMB {
       ViewUtils.showMessage("Произошла ошибка");
       return;
     }
+    for (OrderItem orderItem : order.getOrderItems()) {
+      orderItemService.delete(orderItem);
+    }
     orderService.delete(order);
-    ViewUtils.showMessage("Информация о заказе удалена");
+    ViewUtils.showMessage("Заказ удален");
   }
 
   public void updateOrder() {
@@ -115,7 +115,7 @@ public class OrderMB {
     }
     orderService.update(order);
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide();");
-    ViewUtils.showMessage("Заказ добавлен в базу данных");
+    ViewUtils.showMessage("Заказ добавлен");
   }
 
   public Client getClient() {
@@ -133,6 +133,7 @@ public class OrderMB {
   public void createOrderItem() {
     orderItem.setOrder(order);
     orderItemService.create(orderItem);
+    order = orderItem.getOrder();
     resetOrderItem();
     RequestContext.getCurrentInstance().execute("PF('addOrderItemDialog').hide();");
     ViewUtils.showMessage("Позиция добавлена в заказ");
@@ -144,16 +145,8 @@ public class OrderMB {
       return;
     }
     orderItemService.update(orderItem);
-    RequestContext.getCurrentInstance().execute("PF('orderItemDialog').hide();");
+    order = orderItem.getOrder();
     ViewUtils.showMessage("Изменения сохранены");
-  }
-
-  public OrderItemService getOrderItemService() {
-    return orderItemService;
-  }
-
-  public void setOrderItemService(OrderItemService orderItemService) {
-    this.orderItemService = orderItemService;
   }
 
   public OrderItem getOrderItem() {
@@ -184,21 +177,28 @@ public class OrderMB {
 
   public void deleteOrderItem() {
     orderItemService.delete(orderItem);
+    order = orderItem.getOrder();
     ViewUtils.showMessage("Позиция удалена из заказа");
   }
 
-  public TimelineModel getModel() {
-    if (model == null) {
-      model = new TimelineModel();
+  public TimelineModel getAllOrdersTimeline() {
+    if (allOrdersTimeline == null) {
+      allOrdersTimeline = new TimelineModel();
       for (Order order : orderService.getAll()) {
-        model.add(new TimelineEvent(order.getClient().getName(), order.getDateCreated()));
+        allOrdersTimeline.add(new TimelineEvent(order.getClient().getName(), order.getTimeCreated()));
       }
     }
-    return model;
+    return allOrdersTimeline;
   }
 
-  public void setModel(TimelineModel model) {
-    this.model = model;
+  public TimelineModel getClientOrdersTimeline() {
+    if (clientOrdersTimeline == null) {
+      clientOrdersTimeline = new TimelineModel();
+      for (Order order : orderService.getAll()) {
+        clientOrdersTimeline.add(new TimelineEvent(order.getClient().getName(), order.getTimeCreated()));
+      }
+    }
+    return clientOrdersTimeline;
   }
 
   public List<Order> getOrdersByClient(Client client) {
@@ -217,26 +217,34 @@ public class OrderMB {
     return orderItemService.getStatusByName(s);
   }
 
-  public int getProgress() {
-    int readyOrderItems = 0;
-    for (OrderItem orderItem : order.getOrderItems()) {
-      if (EAPrintConsts.OrderItemStatusCode.COMPLETE.equals(orderItem.getStatus().getCode())) {
-        readyOrderItems++;
-      }
-    }
-    return (int) ((double) readyOrderItems / order.getOrderItems().size() * 100);
-  }
-
   public List<OrderItemStatus> getAllOrderItemStatuses() {
     return orderItemService.getAllStatuses();
   }
 
-  public void completeOrderItem() {
+  public void setOrderItemStatus(String status) {
     if (orderItem == null) {
       ViewUtils.showMessage("Произошла ошибка");
       return;
     }
-    orderItemService.completeOrderItem(orderItem);
+    if (orderItem.getStatus().getCode().equals(status)) {
+      return;
+    }
+    orderItemService.setStatus(status, orderItem);
+    order = orderItem.getOrder();
     ViewUtils.showMessage("Позиция заказа выполнена");
+  }
+
+  public void showOrderDialog() {
+    String orderId = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("orderId");
+    if (!Strings.isNullOrEmpty(orderId)) {
+      Order linkedOrder = orderService.getOrderById(Integer.valueOf(orderId));
+      if (linkedOrder != null) {
+        order = linkedOrder;
+        RequestContext.getCurrentInstance().update(":orderForm:orderDialog");
+        RequestContext.getCurrentInstance().execute("PF('orderDialog').show();");
+      } else {
+        ViewUtils.showMessage("Заказ не найден по ссылке");
+      }
+    }
   }
 }

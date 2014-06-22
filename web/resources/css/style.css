@@ -86,18 +86,24 @@ td.transparentButton button:hover span {
 }
 
 .formControls {
-  text-align: right;
-  padding-top: 12px;
-  padding-bottom: 4px;
+  text-align: right !important;
+  padding: 5px !important;
+  padding-right: 0 !important;
 }
 
-.ui-state-highlight {
+.formControlsBottom {
+  position: absolute !important;
+  bottom: 15px !important;
+  right: 15px !important;
+}
+
+.ui-datatable-selectable.ui-state-highlight {
   border: inherit !important;
   background: inherit !important;
   color: inherit !important;
 }
 
-.ui-state-highlight:hover {
+.ui-datatable-selectable.ui-state-highlight:hover {
   border: inherit !important;
   background: #e4f1fb url("/eaprint/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
   color: inherit !important;
@@ -112,7 +118,7 @@ border: none !important;
 color: #362b36 !important;
 } */
 
-.ui-datatable-header {
+.ui-datatable-header, .ui-datatable-summaryrow {
   color: #2779AA !important;
 }
 
@@ -132,4 +138,23 @@ color: #362b36 !important;
 span.ui-inplace.ui-hidden-container {
   text-decoration: none !important;
   border-bottom: 1px dotted !important;
+}
+
+.ui-paginator-rpp-options, .ui-progressbar-label {
+  font-weight: normal !important;
+}
+
+.ui-paginator-rpp-label {
+  padding-left: 10px !important;
+}
+
+.firstColumn {
+  width: 100% !important;
+}
+
+.secondColumn {
+}
+
+.ui-dialog .ui-datatable {
+  width: 972px !important;
 }

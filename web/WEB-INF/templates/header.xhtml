@@ -10,8 +10,9 @@
         <p:growl id="growl" autoUpdate="true" showDetail="true" showSummary="false" life="3800"/>
 
         <p:idleMonitor timeout="1000000" onidle="PF('idleDialog').show()" onactive="PF('idleDialog').hide()"/>
-        <p:dialog header="Отсутствие активности" resizable="false" widgetVar="idleDialog" modal="true" width="400">
-            <h:outputText value="Вы еще здесь?"/>
+        <p:dialog header="Отсутствие активности" resizable="false" widgetVar="idleDialog" modal="true" width="400"
+                  closable="false">
+            Вы еще здесь?
         </p:dialog>
 
         <p:ajaxStatus onstart="showStatusDialog();" onsuccess="hideStatusDialog();"/>

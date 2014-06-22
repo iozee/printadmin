@@ -6,11 +6,18 @@
                  http://www.springframework.org/schema/security
                  http://www.springframework.org/schema/security/spring-security.xsd">
 
+  <http security="none" pattern="/resources/**"/>
+  <http security='none' pattern="/css/**"/>
+  <http security='none' pattern="/images/**"/>
+  <http security='none' pattern="/scripts/**"/>
+  <http security='none' pattern="/templates/**"/>
+  <http security='none' pattern="/javax.faces.resource/**"/>
+
   <http use-expressions="true">
     <intercept-url pattern="/login*" access="hasRole('ROLE_ANONYMOUS')"/>
-    <intercept-url pattern="/*" access="hasRole('ROLE_USER')"/>
+    <intercept-url pattern="/**" access="hasRole('ROLE_USER')"/>
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
-    <form-login login-page="/login" default-target-url="/index"/>
+    <form-login login-page="/login" default-target-url="/"/>
     <logout logout-success-url="/"/>
   </http>
 

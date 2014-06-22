@@ -14,6 +14,7 @@ public interface EAPrintConsts {
   interface OrderItemStatusCode {
     String NEW = "new";
     String COMPLETE = "complete";
+    String IN_WORK = "inWork";
   }
 
   interface ServiceUnitCode {

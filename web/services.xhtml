@@ -19,7 +19,7 @@
                          paginator="true"
                          paginatorPosition="bottom"
                          paginatorAlwaysVisible="false"
-                         paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} записей"
+                         paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
                          currentPageReportTemplate="{currentPage} из {totalPages}"
                          rowsPerPageTemplate="20,50,100"
                          rowsPerPageLabel="показывать по"
@@ -113,6 +113,14 @@
 
                     Цена, р.
                     <pe:inputNumber value="#{serviceMB.service.price}" decimalPlaces="0"/>
+
+                    Единица измерения *
+                    <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+                                     required="true" label="Единица измерения">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit" itemLabel="#{unit.name}"
+                                       itemValue="#{unit}"/>
+                    </p:selectOneMenu>
                 </h:panelGrid>
 
                 <div align="right">

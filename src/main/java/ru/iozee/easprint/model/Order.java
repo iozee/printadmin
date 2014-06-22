@@ -3,8 +3,8 @@ package ru.iozee.easprint.model;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
-import java.util.Date;
-import java.util.Set;
+import java.math.BigDecimal;
+import java.util.*;
 
 /**
  * @author izerenev
@@ -27,9 +27,18 @@ public class Order extends CommonEntity {
   @Column(name = "dateCreated")
   private Date dateCreated;
 
+  @Column(name = "timeCreated")
+  private Date timeCreated;
+
+  @Column(name = "readiness")
+  private int readiness;
+
   @ManyToOne
   @JoinColumn(name = "status", nullable = false)
   private OrderStatus status;
+
+  @Column(name = "cost")
+  private BigDecimal cost;
 
   public Client getClient() {
     return client;
@@ -69,5 +78,39 @@ public class Order extends CommonEntity {
 
   public void setStatus(OrderStatus orderStatus) {
     this.status = orderStatus;
+  }
+
+  public Date getTimeCreated() {
+    return timeCreated;
+  }
+
+  public void setTimeCreated(Date timeCreated) {
+    this.timeCreated = timeCreated;
+  }
+
+  public int getReadiness() {
+    return readiness;
+  }
+
+  public void setReadiness(int readiness) {
+    this.readiness = readiness;
+  }
+
+  public BigDecimal getCost() {
+    return cost;
+  }
+
+  public void setCost(BigDecimal cost) {
+    this.cost = cost;
+  }
+
+  public List<OrderItem> getOrderItemList() {
+    if (orderItems == null) {
+      return null;
+    }
+    List<OrderItem> list = new ArrayList<OrderItem>(orderItems);
+    Collections.sort(list, new IdComparator());
+    List<OrderItem> orderItemList = list;
+    return orderItemList;
   }
 }

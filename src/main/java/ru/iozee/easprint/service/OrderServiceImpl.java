@@ -8,9 +8,11 @@ import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
+import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderStatus;
 
 import javax.transaction.Transactional;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
@@ -23,7 +25,7 @@ import java.util.List;
 public class OrderServiceImpl implements OrderService {
 
   @Autowired
-  private OrderDao dao;
+  private OrderDao orderDao;
 
   @Autowired
   private ClientDao clientDao;
@@ -31,22 +33,22 @@ public class OrderServiceImpl implements OrderService {
   @Autowired
   private OrderStatusDao orderStatusDao;
 
-  public OrderDao getDao() {
-    return dao;
+  public OrderDao getOrderDao() {
+    return orderDao;
   }
 
-  public void setDao(OrderDao dao) {
-    this.dao = dao;
+  public void setOrderDao(OrderDao orderDao) {
+    this.orderDao = orderDao;
   }
 
   @Override
   public List<Order> getAll() {
-    return dao.getAll();
+    return orderDao.getAll();
   }
 
   @Override
   public List<Order> getAllByCriteria(DataGridSortWrapper wrapper) {
-    return dao.getAllByCriteria(wrapper);
+    return orderDao.getAllByCriteria(wrapper);
   }
 
   @Override
@@ -54,7 +56,7 @@ public class OrderServiceImpl implements OrderService {
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(EAPrintConsts.OrderStatusCode.NEW);
     order.setStatus(orderStatus);
-    dao.create(order);
+    orderDao.create(order);
     Client client = order.getClient();
     client.setOrdersCount(client.getOrdersCount() + 1);
     clientDao.update(client);
@@ -62,22 +64,22 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   public int getAllCount() {
-    return dao.getAllRowCount();
+    return orderDao.getAllRowCount();
   }
 
   @Override
   public void update(Order order) {
-    dao.update(order);
+    orderDao.update(order);
   }
 
   @Override
   public void delete(Order order) {
-    dao.delete(order);
+    orderDao.delete(order);
   }
 
   @Override
   public List<Order> getOrdersByClient(Client client) {
-    return dao.getOrdersByClient(client);
+    return orderDao.getOrdersByClient(client);
   }
 
   @Override
@@ -95,6 +97,18 @@ public class OrderServiceImpl implements OrderService {
     return orderStatusDao.getAll();
   }
 
+  @Override
+  public Order setOrderReadiness(Order order) {
+    int readyOrderItems = 0;
+    for (OrderItem orderItem : order.getOrderItems()) {
+      if (EAPrintConsts.OrderItemStatusCode.COMPLETE.equals(orderItem.getStatus().getCode())) {
+        readyOrderItems++;
+      }
+    }
+    order.setReadiness((int) ((double) readyOrderItems / order.getOrderItems().size() * 100));
+    return order;
+  }
+
   public ClientDao getClientDao() {
     return clientDao;
   }
@@ -109,5 +123,31 @@ public class OrderServiceImpl implements OrderService {
 
   public void setOrderStatusDao(OrderStatusDao orderStatusDao) {
     this.orderStatusDao = orderStatusDao;
+  }
+
+  @Override
+  public void changeOrderItemsCount(Order order, boolean isIncremented) {
+    int delta = isIncremented ? 1 : -1;
+    order.setItemCount(order.getItemCount() + delta);
+    orderDao.update(order);
+  }
+
+  @Override
+  public void setOrderCost(Order order) {
+    BigDecimal totalCost = BigDecimal.ZERO;
+    for (OrderItem orderItem : order.getOrderItems()) {
+      totalCost = totalCost.add(orderItem.getCost());
+    }
+    order.setCost(totalCost);
+  }
+
+  @Override
+  public Order getFirstOrder() {
+    return orderDao.getFirstDESC("id");
+  }
+
+  @Override
+  public Order getOrderById(int orderId) {
+    return orderDao.getById(orderId);
   }
 }

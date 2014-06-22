@@ -42,6 +42,19 @@ jQuery(document).ready(function () {
   });
 });
 
+
+function resetFilterOrderItemsByStatus() {
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val('');
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append('&nbsp;');
+  PF('ordersTable').filter()
+}
+
+function filterOrderItemsByStatus(status) {
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val(status);
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append(status);
+  PF('ordersTable').filter()
+}
+
 Array.max = function (array) {
   return Math.max.apply(Math, array);
 };
@@ -70,6 +83,7 @@ function closeClosestDialog() {
   }).each(function () {
     jQuery(this).find(".ui-dialog-titlebar-close").click();
   });
+  formEdited = false;
 }
 
 PrimeFaces.locales ['ru'] = {

@@ -3,6 +3,7 @@ package ru.iozee.easprint.model;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 
 /**
  * @author izerenev
@@ -26,6 +27,9 @@ public class OrderItem extends CommonEntity {
 
   @Column(name = "amount")
   private double amount;
+
+  @Column(name = "cost")
+  private BigDecimal cost;
 
   public double getAmount() {
     return amount;
@@ -57,5 +61,13 @@ public class OrderItem extends CommonEntity {
 
   public void setStatus(OrderItemStatus status) {
     this.status = status;
+  }
+
+  public BigDecimal getCost() {
+    return cost;
+  }
+
+  public void setCost(BigDecimal cost) {
+    this.cost = cost;
   }
 }
