@@ -1,0 +1,55 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="addOrderItemForm">
+        <p:dialog header="Добавить позицию в заказ" widgetVar="addOrderItemDialog" modal="true" resizable="false"
+                  width="600" height="100" dynamic="true">
+            <h:panelGrid columns="2" id="addOrderItemGrid" columnClasses="firstColumn, secondColumn">
+                Услуга *
+                <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
+                                 filterMatchMode="contains" required="true" label="Услуга">
+                    <f:selectItem itemLabel="" itemValue=""/>
+                    <f:selectItems value="#{serviceMB.allServices}" var="service" itemLabel="#{service.name}"
+                                   itemValue="#{service}"/>
+                    <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
+                </p:selectOneMenu>
+
+                <pe:switch value="#{orderMB.orderItem.service.unit.code}" id="serviceUnitSwitch">
+                    <pe:defaultCase/>
+                    <pe:case value="#{null}"/>
+
+                    <pe:case value="squareMeter">
+                        Количество, м. *
+                        <td>
+                            <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"/>
+                        </td>
+                    </pe:case>
+
+                    <pe:case value="piece">
+                        Количество, шт. *
+                        <td>
+                            <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
+                                            rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}"
+                                            decimalPlaces="0"/>
+                        </td>
+                    </pe:case>
+                </pe:switch>
+            </h:panelGrid>
+
+            <div class="formControlsBottom">
+                <p:commandButton value="Добавить" action="#{orderMB.createOrderItem}" id="addOrderItemBtn"
+                                 styleClass="ui-priority-primary"
+                                 update=":orderForm:orderItems :orderTableForm:orderTable :addOrderForm:addOrderWizard"/>
+                <p:commandButton value="Отмена" type="button" onclick="PF('addOrderItemDialog').hide();"/>
+            </div>
+
+        </p:dialog>
+    </h:form>
+
+</ui:composition>

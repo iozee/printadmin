@@ -5,6 +5,10 @@ spring security csrf
 
 clear 2nd level cache after editing/removing read-only objects i.e. Role
 
+login error
+
+fragment WEB-INF/templates/clients/clientForm.xhtml:35
+
 portaprint
 printoo
 tipobox

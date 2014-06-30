@@ -1,0 +1,41 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="addClientForm" styleClass="editMonitor">
+        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false" dynamic="true">
+            <p:panel>
+                <h:panelGrid columns="2" id="addClGrid">
+                    Имя *
+                    <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="100"/>
+
+                    Телефон (моб.)
+                    <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
+
+                    Телефон
+                    <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
+
+                    Email
+                    <p:inputText label="Email" validatorMessage="Неверный формат электронной почты"
+                                 value="#{clientMB.client.email}">
+                        <f:validateRegex
+                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                    </p:inputText>
+                </h:panelGrid>
+
+                <div class="formControls">
+                    <p:commandButton value="Добавить" action="#{clientMB.createClient}" id="addClientBtn"
+                                     styleClass="ui-priority-primary"
+                                     update=":clientTableForm:clientTable :addClientForm:addClGrid"/>
+                    <p:commandButton value="Отмена" type="button" onclick="PF('addClientDialog').hide();"/>
+                </div>
+            </p:panel>
+        </p:dialog>
+    </h:form>
+
+</ui:composition>

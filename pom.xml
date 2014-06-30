@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>ru.iozee</groupId>
-  <artifactId>eaPrint</artifactId>
+  <artifactId>printAdmin</artifactId>
   <version>1.0-SNAPSHOT</version>
   <packaging>war</packaging>
 
@@ -19,10 +19,9 @@
   </repositories>
 
   <properties>
-    <spring>4.0.3.RELEASE</spring>
-    <spring-security>3.2.3.RELEASE</spring-security>
-    <spring-batch>2.2.5.RELEASE</spring-batch>
-    <hibernate>4.3.4.Final</hibernate>
+    <spring>4.0.5.RELEASE</spring>
+    <spring-security>3.2.4.RELEASE</spring-security>
+    <hibernate>4.3.5.Final</hibernate>
     <primefaces>5.0.RC2</primefaces>
     <iozee-common>1.0-SNAPSHOT</iozee-common>
   </properties>
@@ -96,13 +95,6 @@
       <groupId>org.springframework.webflow</groupId>
       <artifactId>spring-faces</artifactId>
       <version>2.3.3.RELEASE</version>
-    </dependency>
-
-    <!-- spring batch -->
-    <dependency>
-      <groupId>org.springframework.batch</groupId>
-      <artifactId>spring-batch-core</artifactId>
-      <version>${spring-batch}</version>
     </dependency>
 
     <dependency>

@@ -1,0 +1,101 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="clientForm" styleClass="editMonitor">
+        <p:dialog widgetVar="clientDialog" id="clientDialog" header="Клиент: #{clientMB.client.name}"
+                  resizable="false" width="1000" height="500" dynamic="true" modal="true" position="center center">
+            <p:tabView prependId="false" id="clientTabView" dynamic="true">
+                <p:tab title="Общая информация" id="clientTab">
+                    <h:panelGrid columns="2" id="clientGrid">
+                        Имя *
+                        <p:inputText value="#{clientMB.client.name}" label="Имя" required="true"
+                                     maxlength="100"/>
+
+                        Телефон (моб.)
+                        <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
+
+                        Телефон
+                        <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
+
+                        Email
+                        <p:inputText label="Email" validatorMessage="Неверный формат электронной почты"
+                                     value="#{clientMB.client.email}">
+                            <f:validateRegex
+                                    pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                        </p:inputText>
+                    </h:panelGrid>
+
+                    <div class="formControls">
+                        <p:commandButton value="Сохранить" action="#{clientMB.updateClient}" id="saveClientBtn"
+                                         styleClass="ui-priority-primary" update=":clientTableForm:clientTable"
+                                         oncomplete="formEdited = false;"/>
+                        <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
+                    </div>
+                </p:tab>
+                <p:tab title="История заказов (#{clientMB.client.ordersCount})" id="clientOrderHistoryTab">
+                    <p:dataTable id="orderTable"
+                                 value="#{orderMB.getOrdersByClient(clientMB.client)}"
+                                 var="order"
+                                 selection="#{orderMB.order}"
+
+                                 rowKey="#{order.id}"
+                                 emptyMessage="Список заказов пуст"
+                                 widgetVar="ordersTable"
+                                 scrollable="#{clientMB.client.ordersCount > 6 ? 'true' : 'false'}"
+                                 scrollHeight="#{clientMB.client.ordersCount > 6 ? '170' : '0'}"
+                                 sortBy="#{order.timeCreated}"
+                                 styleClass="#{clientMB.client.ordersCount eq 0 ? ' hide-columns' : null}"
+                                 style="width: 928px !important;">
+
+                        <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
+                            #{order.itemCount}
+                        </p:column>
+
+                        <p:column headerText="Сумма" sortBy="#{order.cost}">
+                            <h:outputText value="#{order.cost}">
+                                <f:convertNumber type="currency" currencySymbol="р."/>
+                            </h:outputText>
+                        </p:column>
+
+                        <p:column headerText="Дата">
+                            <a href="orders/#{order.id}"
+                               style="display: block; border: 0 !important; text-decoration: none !important;">
+                                <h:outputText value="#{order.dateCreated}">
+                                    <f:convertDateTime pattern="dd.MM.yyyy"/>
+                                </h:outputText>
+                            </a>
+                        </p:column>
+
+                        <p:column headerText="Статус" sortBy="#{order.status}">
+                            #{order.status}
+                        </p:column>
+
+                        <p:column headerText="Готовность" sortBy="#{order.readiness}">
+                            <p:progressBar value="#{order.readiness}" labelTemplate="{value}%" displayOnly="true"/>
+                        </p:column>
+
+                        <p:column styleClass="transparentButton" width="55">
+                            <p:commandButton value="Удалить" oncomplete="PF('confirmOrderDelete').show();"
+                                             process="@this">
+                                <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+
+
+                </p:tab>
+                <p:tab title="Спец. цены на услуги">
+
+                </p:tab>
+            </p:tabView>
+
+        </p:dialog>
+    </h:form>
+
+</ui:composition>

@@ -1,0 +1,69 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="clientTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+        <p:dataTable id="clientTable"
+                     var="client"
+                     value="#{clientMB.lazyDataModel}"
+                     rows="20"
+                     selection="#{clientMB.client}"
+                     selectionMode="single"
+                     rowKey="#{client.id}"
+                     paginator="true"
+                     paginatorPosition="bottom"
+                     paginatorAlwaysVisible="false"
+                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     currentPageReportTemplate="{currentPage} из {totalPages}"
+                     rowsPerPageTemplate="20,50,100"
+                     rowsPerPageLabel="показывать по"
+                     lazy="true"
+                     emptyMessage="Список клиентов пуст">
+            <p:ajax event="rowSelect" update=":clientForm:clientDialog"
+                    oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('clientDialog').show();"/>
+
+            <f:facet name="footer">
+                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
+                                 actionListener="#{clientMB.resetEntity}"
+                                 update=":addClientForm:addClGrid"
+                                 process="@this"/>
+            </f:facet>
+
+            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
+                #{client.name}
+            </p:column>
+
+            <p:column headerText="Телефон (моб.)" sortBy="#{client.mobileFirst}" filterBy="#{client.mobileFirst}"
+                      id="mobileFirst">
+                #{client.mobileFirst}
+            </p:column>
+
+            <p:column headerText="Телефон" sortBy="#{client.phoneFirst}" filterBy="#{client.phoneFirst}"
+                      id="phoneFirst">
+                #{client.phoneFirst}
+            </p:column>
+
+            <p:column headerText="Email" sortBy="#{client.email}" filterBy="#{client.email}" id="email">
+                #{client.email}
+            </p:column>
+
+            <p:column headerText="Количество заказов" sortBy="#{client.ordersCount}"
+                      filterBy="#{client.ordersCount}" id="ordersCount" width="110">
+                #{client.ordersCount}
+            </p:column>
+
+            <p:column styleClass="transparentButton" width="55">
+                <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();" process="@this">
+                    <f:setPropertyActionListener value="#{client}" target="#{clientMB.client}"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+
+</ui:composition>

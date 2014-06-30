@@ -1,0 +1,170 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+        <p:dataTable id="orderTable"
+                     var="order"
+                     value="#{orderMB.lazyDataModel}"
+                     rows="20"
+                     selection="#{orderMB.order}"
+                     selectionMode="single"
+                     rowKey="#{order.id}"
+                     paginator="true"
+                     paginatorPosition="bottom"
+                     paginatorAlwaysVisible="false"
+                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     currentPageReportTemplate="{currentPage} из {totalPages}"
+                     rowsPerPageTemplate="20,50,100"
+                     rowsPerPageLabel="показывать по"
+                     lazy="true"
+                     emptyMessage="Список заказов пуст"
+                     widgetVar="ordersTable">
+            <p:ajax event="rowSelect" update=":orderForm:orderDialog"
+                    oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('orderDialog').show();"/>
+
+            <p:ajax event="rowToggle"/>
+
+            <f:facet name="footer">
+                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addOrderDialog').show();"
+                                 actionListener="#{orderMB.resetOrder}"
+                                 update=":addOrderForm:addOrderWizard"
+                                 process="@this"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="История" onclick="PF('orderHistoryDialog').show();"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="Все" onclick="resetFilterOrderItemsByStatus();"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="Новый" onclick="filterOrderItemsByStatus('Новый');"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="В работе" onclick="filterOrderItemsByStatus('В работе');"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="Выполнен" onclick="filterOrderItemsByStatus('Выполнен');"/>
+                <span class="ui-separator"/>
+            </f:facet>
+
+            <p:column style="width: 16px;">
+                <p:rowToggler rendered="#{order.orderItems.size() > 0}"/>
+            </p:column>
+
+            <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
+                <f:facet name="filter">
+                    <p:selectOneMenu converter="clientConverter" filter="true" filterMatchMode="contains" label="Клиент"
+                                     onchange="PF('ordersTable').filter()">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
+                                       itemValue="#{client}"/>
+                    </p:selectOneMenu>
+                </f:facet>
+                #{order.client}
+            </p:column>
+
+            <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
+                #{order.itemCount}
+            </p:column>
+
+            <p:column headerText="Сумма" sortBy="#{order.cost}">
+                <h:outputText value="#{order.cost}">
+                    <f:convertNumber type="currency" currencySymbol="р."/>
+                </h:outputText>
+            </p:column>
+
+            <p:column headerText="Дата" sortBy="#{order.timeCreated}">
+                <h:outputText value="#{order.timeCreated}">
+                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                </h:outputText>
+            </p:column>
+
+            <p:column headerText="Статус" filterBy="#{order.status}" filterMatchMode="exact">
+                <f:facet name="filter">
+                    <p:selectOneMenu converter="orderStatusConverter" label="Статус"
+                                     onchange="PF('ordersTable').filter()"
+                                     widgetVar="orderStatusMenu" id="orderStatusMenu">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{orderMB.allOrderStatuses}" var="status" itemLabel="#{status.name}"
+                                       itemValue="#{status}"/>
+                    </p:selectOneMenu>
+                </f:facet>
+                #{order.status}
+            </p:column>
+
+            <p:column headerText="Готовность" sortBy="#{order.readiness}">
+                <p:progressBar value="#{order.readiness}" labelTemplate="{value}%" displayOnly="true"/>
+            </p:column>
+
+            <p:column styleClass="transparentButton" width="55">
+                <p:commandButton value="Удалить" oncomplete="PF('confirmOrderDelete').show();" process="@this">
+                    <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
+                </p:commandButton>
+            </p:column>
+
+            <p:rowExpansion>
+                <p:dataTable value="#{order.orderItemList}"
+                             var="item"
+                             emptyMessage="Позиций не добавлено"
+                             selection="#{orderMB.orderItem}"
+                             selectionMode="single"
+                             rowKey="#{item.id}"
+                             scrollable="#{orderMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
+                             scrollHeight="#{orderMB.order.orderItems.size() > 6 ? '170' : '0'}"
+                             sortBy="#{item.order.id}"
+                             widgetVar="orderItems">
+
+                    <p:ajax event="rowSelect" update=":orderItemForm:orderItemGrid"
+                            oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('orderItemDialog').show();"/>
+
+                    <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
+                        #{item.service.name}
+                    </p:column>
+
+                    <p:column headerText="Цена" rendered="#{not empty orderMB.order.orderItems}" width="60">
+                        <h:outputText value="#{item.service.price}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}" width="100">
+                        #{item.amount}
+                    </p:column>
+
+                    <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}" width="80">
+                        <h:outputText value="#{item.cost}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}" width="70">
+                        #{item.status}
+                    </p:column>
+
+                    <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}"
+                              width="70">
+                        <p:commandButton action="#{orderMB.setOrderItemStatus('complete')}" value="Выполнить"
+                                         process="@this"
+                                         update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
+                                         title='Изменить статус заказа на "Выполнен"'
+                                         rendered="#{item.status.code ne 'complete'}">
+                            <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
+                        </p:commandButton>
+                    </p:column>
+
+                    <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}"
+                              width="55">
+                        <p:commandButton value="Удалить" oncomplete="PF('confirmOrderItemDelete').show();"
+                                         process="@this">
+                            <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
+                        </p:commandButton>
+                    </p:column>
+                </p:dataTable>
+            </p:rowExpansion>
+
+        </p:dataTable>
+    </h:form>
+
+</ui:composition>

@@ -1,0 +1,58 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="serviceTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+        <p:dataTable id="serviceTable"
+                     var="service"
+                     value="#{serviceMB.lazyDataModel}"
+                     rows="20"
+                     selection="#{serviceMB.service}"
+                     selectionMode="single"
+                     rowKey="#{service.id}"
+                     paginator="true"
+                     paginatorPosition="bottom"
+                     paginatorAlwaysVisible="false"
+                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     currentPageReportTemplate="{currentPage} из {totalPages}"
+                     rowsPerPageTemplate="20,50,100"
+                     rowsPerPageLabel="показывать по"
+                     lazy="true"
+                     emptyMessage="Список услуг пуст">
+            <p:ajax event="rowSelect" update=":serviceForm:serviceDialog" oncomplete="PF('serviceDialog').show();"/>
+
+            <f:facet name="footer">
+                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addServiceDialog').show();"
+                                 actionListener="#{serviceMB.resetService}"
+                                 update=":addServiceForm:addServiceGrid"
+                                 process="@this"/>
+            </f:facet>
+
+            <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}" id="name">
+                #{service.name}
+            </p:column>
+
+            <p:column headerText="Цена" sortBy="#{service.price}" filterBy="#{service.price}" id="price">
+                #{service.price}
+            </p:column>
+
+            <p:column headerText="Количество заказов" sortBy="#{service.orderCount}" id="orderCount">
+                #{service.orderCount}
+            </p:column>
+
+            <p:column styleClass="transparentButton" width="55">
+                <p:commandButton value="Удалить" oncomplete="PF('confirmServiceDelete').show();"
+                                 process="@this" update=":confirmServiceDeleteForm:confirmServiceDelete">
+                    <f:setPropertyActionListener value="#{service}" target="#{serviceMB.service}"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+
+</ui:composition>

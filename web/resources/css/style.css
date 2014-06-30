@@ -105,7 +105,7 @@ td.transparentButton button:hover span {
 
 .ui-datatable-selectable.ui-state-highlight:hover {
   border: inherit !important;
-  background: #e4f1fb url("/eaprint/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
+  background: #e4f1fb url("/printadmin/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
   color: inherit !important;
 }
 
@@ -157,4 +157,15 @@ span.ui-inplace.ui-hidden-container {
 
 .ui-dialog .ui-datatable {
   width: 972px !important;
+}
+
+.ui-outputpanel-loading {
+  background: url("#{resource['images:ajaxloader/gray.gif']}") center center no-repeat !important;
+  width: 97px !important;
+  height: 11px !important;
+  position: fixed !important;
+  margin-top: -6px;
+  margin-left: -48px;
+  top: 50% !important;
+  left: 50% !important;
 }

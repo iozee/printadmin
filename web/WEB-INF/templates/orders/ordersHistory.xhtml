@@ -1,0 +1,29 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form>
+        <p:dialog header="История заказов" widgetVar="orderHistoryDialog" modal="true" resizable="false"
+                  position="center center" dynamic="true">
+            <pe:timeline id="timeline" value="#{orderMB.allOrdersTimeline}"
+                         width="1000px"
+                         height="400px"
+                         selectable="true"
+                         zoomable="true"
+                         moveable="true"
+                         stackEvents="true"
+                         axisOnTop="true"
+                         eventStyle="box"
+                         showCurrentTime="true"
+                         showNavigation="false"
+                         locale="ru">
+            </pe:timeline>
+        </p:dialog>
+    </h:form>
+
+</ui:composition>

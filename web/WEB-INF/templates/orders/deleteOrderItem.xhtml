@@ -1,0 +1,23 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form>
+        <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderItemDelete">
+            <div class="formControls">
+                <p:commandButton action="#{orderMB.deleteOrderItem}" process="@this"
+                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid" value="Да"
+                                 styleClass="ui-confirmdialog-yes"
+                                 icon="ui-icon-check" oncomplete="PF('confirmOrderItemDelete').hide();"/>
+                <p:commandButton value="Нет" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+                                 onclick="PF('confirmOrderItemDelete').hide();"/>
+            </div>
+        </p:confirmDialog>
+    </h:form>
+
+</ui:composition>

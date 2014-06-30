@@ -1,0 +1,43 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="serviceForm" styleClass="editMonitor">
+        <p:dialog widgetVar="serviceDialog" id="serviceDialog" header="Услуга: #{serviceMB.service.name}"
+                  resizable="false" modal="true" width="1000" height="500" position="center center" dynamic="true">
+            <p:tabView prependId="false" id="serviceTabView" cache="true">
+                <p:tab title="Общая информация" id="serviceTab">
+                    <h:panelGrid columns="2" id="serviceGrid">
+                        Название *
+                        <p:inputText value="#{serviceMB.service.name}" label="Название" required="true"
+                                     maxlength="100"/>
+
+                        Цена, р. *
+                        <pe:inputNumber value="#{serviceMB.service.price}" label="Цена" required="true"
+                                        decimalPlaces="0"/>
+
+                        Единица измерения *
+                        <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+                                         required="true" label="Единица измерения">
+                            <f:selectItem itemLabel="" itemValue=""/>
+                            <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit" itemLabel="#{unit.name}"
+                                           itemValue="#{unit}"/>
+                        </p:selectOneMenu>
+                    </h:panelGrid>
+
+                    <div align="right">
+                        <p:commandButton value="Сохранить" action="#{serviceMB.updateService}" id="saveServiceBtn"
+                                         styleClass="ui-priority-primary" update=":serviceTableForm:serviceTable"
+                                         oncomplete="formEdited = false;"/>
+                        <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
+                    </div>
+                </p:tab>
+            </p:tabView>
+        </p:dialog>
+    </h:form>
+</ui:composition>

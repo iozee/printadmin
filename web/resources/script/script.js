@@ -1,17 +1,9 @@
-var statusDlgTimer = null;
-
 function showStatusDialog() {
-  if (statusDlgTimer === null) {
-    statusDlgTimer = setTimeout("PF('statusDialog').show()", 500);
-  }
+  //PF('statusDialog').show();
 }
 
 function hideStatusDialog() {
-  if (statusDlgTimer !== null) {
-    clearTimeout(statusDlgTimer);
-    PF('statusDialog').hide();
-    statusDlgTimer = null;
-  }
+  //PF('statusDialog').hide();
 }
 
 var formEdited = false;

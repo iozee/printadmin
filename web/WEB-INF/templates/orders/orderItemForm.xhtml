@@ -1,0 +1,44 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="orderItemForm">
+        <p:dialog header="Позиция заказа" widgetVar="orderItemDialog" modal="true" resizable="false"
+                  position="center center" dynamic="true">
+            <h:panelGrid columns="2" id="orderItemGrid">
+                Статус *
+                <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="orderItemStatusConverter"
+                                 required="true"
+                                 label="Статус">
+                    <f:selectItem itemLabel="" itemValue=""/>
+                    <f:selectItems value="#{orderMB.allOrderItemStatuses}" var="status" itemLabel="#{status.name}"
+                                   itemValue="#{status}"/>
+                </p:selectOneMenu>
+
+                <h:outputText value="Количество, м. *"
+                              rendered="#{orderMB.orderItem.service.unit.code eq 'squareMeter'}"/>
+                <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
+                                rendered="#{orderMB.orderItem.service.unit.code eq 'squareMeter'}"/>
+
+                <h:outputText value="Количество, шт. *"
+                              rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}"/>
+                <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
+                                rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}" decimalPlaces="0"/>
+            </h:panelGrid>
+
+            <div class="formControls">
+                <p:commandButton value="Сохранить" action="#{orderMB.updateOrderItem}"
+                                 styleClass="ui-priority-primary"
+                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
+                                 oncomplete="formEdited = false;"/>
+                <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
+            </div>
+        </p:dialog>
+    </h:form>
+
+</ui:composition>
