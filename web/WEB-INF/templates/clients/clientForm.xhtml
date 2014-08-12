@@ -39,11 +39,10 @@
                     </div>
                 </p:tab>
                 <p:tab title="История заказов (#{clientMB.client.ordersCount})" id="clientOrderHistoryTab">
-                    <p:dataTable id="orderTable"
-                                 value="#{orderMB.getOrdersByClient(clientMB.client)}"
+                    <p:dataTable value="#{orderMB.getOrdersByClient(clientMB.client)}"
                                  var="order"
                                  selection="#{orderMB.order}"
-
+                                 selectionMode="single"
                                  rowKey="#{order.id}"
                                  emptyMessage="Список заказов пуст"
                                  widgetVar="ordersTable"
@@ -52,6 +51,8 @@
                                  sortBy="#{order.timeCreated}"
                                  styleClass="#{clientMB.client.ordersCount eq 0 ? ' hide-columns' : null}"
                                  style="width: 928px !important;">
+
+                        <p:ajax event="rowSelect" listener="#{panelManagerMB.showOrderFromClientHistory}"/>
 
                         <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
                             #{order.itemCount}

@@ -1,6 +1,8 @@
 package ru.iozee.easprint.view;
 
+import com.google.common.base.Strings;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -36,6 +38,12 @@ public class PanelManagerMB {
     String SERVICES = "servicesPanel";
   }
 
+  public interface PanelFormCode {
+    interface OrderPanel {
+      String ORDER = "orderForm";
+    }
+  }
+
   private class Panel {
     private Panel(String code) {
       this.code = code;
@@ -59,12 +67,14 @@ public class PanelManagerMB {
       return code;
     }
 
-    private void setRendered(boolean isRendered) {
+    private Panel setRendered(boolean isRendered) {
       this.isRendered = isRendered;
+      return this;
     }
 
-    private void setVisible(boolean isVisible) {
+    private Panel setVisible(boolean isVisible) {
       this.isVisible = isVisible;
+      return this;
     }
   }
 
@@ -84,35 +94,67 @@ public class PanelManagerMB {
     panels.get(code).setVisible(false);
   }
 
-  public void showPanel(String code, String updateIds) {
-    // hide all visible panels except this one
+  public void showPanel(String panelCode, String updateIds) {
+    hideAllButTargetPanel(panelCode);
+    updateAndShowPanel(panelCode, updateIds);
+  }
+
+  /**
+   * hide all visible panels except this one
+   *
+   * @param panelCode panel code
+   */
+  private void hideAllButTargetPanel(String panelCode) {
     StringBuilder execute = new StringBuilder();
     for (Panel panel : panels.values()) {
-      if (panel.isVisible() && !panel.getCode().equals(code)) {
+      if (panel.isVisible() && !panel.getCode().equals(panelCode)) {
         panel.setVisible(false);
         execute.append("document.getElementById('").append(panel.getCode()).append("Inner').setAttribute('style', 'display:none !important');");
       }
     }
     RequestContext.getCurrentInstance().execute(execute.toString());
-    Panel targetPanel = panels.get(code);
+  }
+
+  private void updateAndShowPanel(String panelCode, String updateIds) {
+    Panel targetPanel = panels.get(panelCode);
     boolean wasRendered = targetPanel.isRendered();
     boolean wasVisible = targetPanel.isVisible();
-    targetPanel.setRendered(true);
-    targetPanel.setVisible(true);
+    targetPanel.setRendered(true).setVisible(true);
 
     if (!wasRendered) {
-      // if it's queried for the first time
-      RequestContext.getCurrentInstance().update(code);
-      ViewUtils.showMessage("Rendering " + code);
+      // if it's queried for the first time - render panel
+      RequestContext.getCurrentInstance().update(panelCode);
+      ViewUtils.showMessage("Rendering " + panelCode);
     } else {
       // else just update the content
-      RequestContext.getCurrentInstance().update(updateIds);
-      ViewUtils.showMessage("Updating " + updateIds);
+      if (!Strings.isNullOrEmpty(updateIds)) {
+        RequestContext.getCurrentInstance().update(updateIds);
+        ViewUtils.showMessage("Updating " + updateIds);
+      }
       if (!wasVisible) {
         // and showing it if it was hidden
         RequestContext.getCurrentInstance().execute("document.getElementById('" + targetPanel.getCode() + "Inner').setAttribute('style', 'display:block !important');");
+        RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form.filter(\":hidden\").show();");
         ViewUtils.showMessage("and showing it");
       }
     }
+  }
+
+  private void updateAndShowPanel(String panelCode) {
+    updateAndShowPanel(panelCode, null);
+  }
+
+  public void showOrderFromClientHistory(SelectEvent event) {
+    updateAndShowPanel(PanelCode.ORDERS);
+    RequestContext.getCurrentInstance().execute("jQuery(\"#" + PanelCode.ORDERS + " form:not(#orderForm)\").hide();");
+    //showExternalDialog(PanelCode.ORDERS, ":orderForm:orderDialog");
+    ViewUtils.showMessage("selected");
+  }
+
+  private void showExternalDialog(String panelCode, String dialogId) {
+    RequestContext.getCurrentInstance().update(dialogId);
+    String[] parts = dialogId.split(":");
+    RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form:not(#" + parts[1] + ")\").filter(\":visible\").hide();");
+    RequestContext.getCurrentInstance().execute("PF(\"" + parts[2] + "\").show()");
   }
 }

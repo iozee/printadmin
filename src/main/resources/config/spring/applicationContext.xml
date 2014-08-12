@@ -26,4 +26,8 @@ http://www.springframework.org/schema/aop http://www.springframework.org/schema/
 
   <!--<bean id="fileServiceFSImpl" class="ru.iozee.common.file.FileServiceFSImpl"/>
   <bean id="googleDriveService" class="ru.iozee.common.file.FileServiceGoogleDriveImpl"/>-->
+
+
+  <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor" />
+  <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor" />
 </beans>
