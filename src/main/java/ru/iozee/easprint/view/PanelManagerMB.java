@@ -112,7 +112,9 @@ public class PanelManagerMB {
         execute.append("document.getElementById('").append(panel.getCode()).append("Inner').setAttribute('style', 'display:none !important');");
       }
     }
-    RequestContext.getCurrentInstance().execute(execute.toString());
+    if (!execute.toString().equals("")) {
+      RequestContext.getCurrentInstance().execute(execute.toString());
+    }
   }
 
   private void updateAndShowPanel(String panelCode, String updateIds) {
@@ -134,7 +136,7 @@ public class PanelManagerMB {
       if (!wasVisible) {
         // and showing it if it was hidden
         RequestContext.getCurrentInstance().execute("document.getElementById('" + targetPanel.getCode() + "Inner').setAttribute('style', 'display:block !important');");
-        RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form.filter(\":hidden\").show();");
+        //RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form.filter(\":hidden\").show();");
         ViewUtils.showMessage("and showing it");
       }
     }

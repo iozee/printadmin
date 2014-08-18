@@ -30,4 +30,6 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   Order getFirstOrder();
 
   Order getOrderById(int orderId);
+
+  int getOrdersCountByCode(String code);
 }

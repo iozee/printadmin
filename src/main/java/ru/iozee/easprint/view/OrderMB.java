@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
+import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
@@ -231,7 +232,13 @@ public class OrderMB {
     }
     orderItemService.setStatus(status, orderItem);
     order = orderItem.getOrder();
-    ViewUtils.showMessage("Позиция заказа выполнена");
+    String message;
+    if (status.equals(EAPrintConsts.OrderItemStatusCode.COMPLETE)) {
+      message = "Позиция заказа выполнена";
+    } else {
+      message = "Статус позиции заказа изменен";
+    }
+    ViewUtils.showMessage(message);
   }
 
   public void showOrderDialog() {
@@ -246,5 +253,21 @@ public class OrderMB {
         ViewUtils.showMessage("Заказ не найден по ссылке");
       }
     }
+  }
+
+  public int getAllOrdersCount() {
+    return orderService.getAllCount();
+  }
+
+  public int getNewOrdersCount() {
+    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.NEW);
+  }
+
+  public int getInWorkOrdersCount() {
+    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.IN_WORK);
+  }
+
+  public int getCompleteOrdersCount() {
+    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.COMPLETE);
   }
 }

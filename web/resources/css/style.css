@@ -2,6 +2,16 @@ body {
   padding: 0;
   margin: 0;
   font-size: 12px;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+:-webkit-full-screen {
+  background: white;
+}
+
+:-moz-full-screen {
+  background: white;
 }
 
 .ui-paginator {

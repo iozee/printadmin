@@ -1,11 +1,13 @@
 package ru.iozee.easprint.dao;
 
+import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.dao.CommonDaoImpl;
 import ru.iozee.common.utils.CriteriaUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
+import ru.iozee.easprint.model.OrderStatus;
 
 import java.util.List;
 
@@ -17,5 +19,9 @@ import java.util.List;
 public class OrderDao extends CommonDaoImpl<Order> {
   public List<Order> getOrdersByClient(Client client) {
     return CriteriaUtils.listAndCast(getCriteria().add(Restrictions.eq("client", client)));
+  }
+
+  public int getOrdersCountByStatus(OrderStatus status) {
+    return ((Number) getCriteria().add(Restrictions.eq("status", status)).setProjection(Projections.rowCount()).uniqueResult()).intValue();
   }
 }

@@ -15,10 +15,7 @@
 
   <http use-expressions="true">
     <intercept-url pattern="/login*" access="hasRole('ROLE_ANONYMOUS')"/>
-    <intercept-url pattern="/vaad*" access="hasRole('ROLE_ANONYMOUS')"/>
-    <intercept-url pattern="/VAADIN/**" access="hasRole('ROLE_ANONYMOUS')"/>
-
-    <!-- <intercept-url pattern="/**" access="hasRole('ROLE_USER')"/> -->
+    <intercept-url pattern="/**" access="hasRole('ROLE_USER')"/>
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
     <form-login login-page="/login" default-target-url="/"/>
     <logout logout-success-url="/"/>

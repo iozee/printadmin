@@ -23,11 +23,12 @@
     <pattern value="/orders"/>
     <view-id value="/orders.xhtml"/>
   </url-mapping>
+  <!--
   <url-mapping>
     <pattern value="/orders/#{orderId}"/>
     <view-id value="/orders.xhtml"/>
   </url-mapping>
-
+  -->
   <url-mapping>
     <pattern value="/employees"/>
     <view-id value="/employees.xhtml"/>

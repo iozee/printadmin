@@ -38,15 +38,20 @@
                                  process="@this"/>
                 <span class="ui-separator"/>
                 <p:commandButton type="button" value="История" onclick="PF('orderHistoryDialog').show();"/>
-                <span class="ui-separator"/>
-                <p:commandButton type="button" value="Все" onclick="resetFilterOrderItemsByStatus();"/>
-                <span class="ui-separator"/>
-                <p:commandButton type="button" value="Новый" onclick="filterOrderItemsByStatus('Новый');"/>
-                <span class="ui-separator"/>
-                <p:commandButton type="button" value="В работе" onclick="filterOrderItemsByStatus('В работе');"/>
-                <span class="ui-separator"/>
-                <p:commandButton type="button" value="Выполнен" onclick="filterOrderItemsByStatus('Выполнен');"/>
-                <span class="ui-separator"/>
+
+                <div style="float: right">
+                    <p:commandButton type="button" value="Все: #{orderMB.allOrdersCount}"
+                                     onclick="resetFilterOrderItemsByStatus();"/>
+                    <span class="ui-separator"/>
+                    <p:commandButton type="button" value="Новый: #{orderMB.newOrdersCount}"
+                                     onclick="filterOrderItemsByStatus('Новый');"/>
+                    <span class="ui-separator"/>
+                    <p:commandButton type="button" value="В работе: #{orderMB.inWorkOrdersCount}"
+                                     onclick="filterOrderItemsByStatus('В работе');"/>
+                    <span class="ui-separator"/>
+                    <p:commandButton type="button" value="Выполнен: #{orderMB.completeOrdersCount}"
+                                     onclick="filterOrderItemsByStatus('Выполнен');"/>
+                </div>
             </f:facet>
 
             <p:column style="width: 16px;">

@@ -15,6 +15,10 @@
             <p:menuitem value="Оборудование" url="/machines" icon="ui-icon-print"/>
             <p:menuitem value="Выйти" url="j_spring_security_logout" icon="ui-icon-power"
                         rendered="#{sec:ifAnyGranted('ROLE_USER')}"/>
+            <f:facet name="options">
+                <p:commandButton type="button" icon="ui-icon-circle-zoomin" ajax="false"
+                                 onclick="requestFullScreen(document.body);"/>
+            </f:facet>
         </p:menubar>
     </h:form>
 </ui:composition>

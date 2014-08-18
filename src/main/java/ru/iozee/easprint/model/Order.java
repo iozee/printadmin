@@ -42,6 +42,9 @@ public class Order extends CommonEntity {
   @Column(name = "cost")
   private BigDecimal cost;
 
+  @Column(name = "orderId")
+  private String orderId;
+
   public Client getClient() {
     return client;
   }
@@ -104,6 +107,14 @@ public class Order extends CommonEntity {
 
   public void setCost(BigDecimal cost) {
     this.cost = cost;
+  }
+
+  public String getOrderId() {
+    return orderId;
+  }
+
+  public void setOrderId(String orderId) {
+    this.orderId = orderId;
   }
 
   public List<OrderItem> getOrderItemList() {

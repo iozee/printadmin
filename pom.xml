@@ -16,8 +16,6 @@
     <primefaces>5.0.RC2</primefaces>
     <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <vaadin>7.2.4</vaadin>
-    <vaadin-maven>7.2.4</vaadin-maven>
   </properties>
 
   <repositories>
@@ -32,36 +30,7 @@
       <id>qiiip-repo</id>
       <url>http://qiiip.org/mavenRepo</url>
     </repository>
-
-    <repository>
-      <id>vaadin-addons</id>
-      <url>http://maven.vaadin.com/vaadin-addons</url>
-    </repository>
-
-    <repository>
-      <id>vaadin-snapshots</id>
-      <url>http://oss.sonatype.org/content/repositories/vaadin-snapshots/</url>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
-      </snapshots>
-    </repository>
   </repositories>
-
-  <pluginRepositories>
-    <pluginRepository>
-      <id>vaadin-snapshots</id>
-      <url>http://oss.sonatype.org/content/repositories/vaadin-snapshots/</url>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
-      </snapshots>
-    </pluginRepository>
-  </pluginRepositories>
 
   <build>
     <plugins>
@@ -75,8 +44,6 @@
           <attachClasses>true</attachClasses>
         </configuration>
       </plugin>
-
-
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -86,71 +53,6 @@
           <target>1.6</target>
         </configuration>
       </plugin>
-      <!-- As we are doing "inplace" GWT compilation, ensure the widgetset -->
-      <!-- directory is cleaned properly -->
-      <plugin>
-        <artifactId>maven-clean-plugin</artifactId>
-        <version>2.4.1</version>
-        <configuration>
-          <filesets>
-            <fileset>
-              <directory>src/main/webapp/VAADIN/widgetsets</directory>
-            </fileset>
-          </filesets>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>com.vaadin</groupId>
-        <artifactId>vaadin-maven-plugin</artifactId>
-        <version>${vaadin-maven}</version>
-        <configuration>
-
-          <module></module>
-
-          <extraJvmArgs>-Xmx512M -Xss1024k</extraJvmArgs>
-          <!-- <runTarget>mobilemail</runTarget> -->
-          <!-- We are doing "inplace" but into subdir VAADIN/widgetsets. This
-            way compatible with Vaadin eclipse plugin. -->
-          <webappDirectory>web/VAADIN/widgetsets</webappDirectory>
-          <hostedWebapp>web/VAADIN/widgetsets</hostedWebapp>
-          <!-- Most Vaadin apps don't need this stuff, guide that to target -->
-          <persistentunitcachedir>${project.build.directory}</persistentunitcachedir>
-          <deploy>${project.build.directory}/gwt-deploy</deploy>
-          <!-- Compile report is not typically needed either, saves hunreds of mb disk -->
-          <compileReport>false</compileReport>
-          <noServer>true</noServer>
-          <!-- Remove draftCompile when project is ready -->
-          <draftCompile>false</draftCompile>
-
-          <style>OBF</style>
-          <strict>true</strict>
-          <runTarget>http://localhost:8081/</runTarget>
-        </configuration>
-        <executions>
-          <execution>
-            <configuration>
-              <!-- if you don't specify any modules, the plugin will find them -->
-              <!-- <modules> <module>com.vaadin.demo.mobilemail.gwt.ColorPickerWidgetSet</module>
-                </modules> -->
-            </configuration>
-            <goals>
-              <goal>clean</goal>
-              <goal>resources</goal>
-              <goal>update-theme</goal>
-              <goal>update-widgetset</goal>
-              <goal>compile-theme</goal>
-              <goal>compile</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-      <plugin>
-        <groupId>org.mortbay.jetty</groupId>
-        <artifactId>jetty-maven-plugin</artifactId>
-        <version>8.1.15.v20140411</version>
-      </plugin>
-
-
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>native2ascii-maven-plugin</artifactId>
@@ -370,91 +272,6 @@
       <groupId>ru.iozee</groupId>
       <artifactId>iozee-common</artifactId>
       <version>${iozee-common}</version>
-    </dependency>
-
-    <!-- Vaadin -->
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-server</artifactId>
-      <version>${vaadin}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-client-compiled</artifactId>
-      <version>${vaadin}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-client</artifactId>
-      <version>${vaadin}</version>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-push</artifactId>
-      <version>${vaadin}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.vaadin</groupId>
-      <artifactId>vaadin-themes</artifactId>
-      <version>${vaadin}</version>
-    </dependency>
-    <!--We need servlet API for compiling the classes. Not needed in runtime -->
-    <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
-      <version>3.0.1</version>
-      <scope>provided</scope>
-    </dependency>
-
-    <dependency>
-      <groupId>org.apache.commons</groupId>
-      <artifactId>commons-lang3</artifactId>
-      <version>3.3.2</version>
-    </dependency>
-
-    <!-- jsoup HTML parser library @ http://jsoup.org/ -->
-    <dependency>
-      <groupId>org.jsoup</groupId>
-      <artifactId>jsoup</artifactId>
-      <version>1.7.3</version>
-    </dependency>
-
-    <!-- Vaadin addons -->
-    <dependency>
-      <groupId>ru.xpoft.vaadin</groupId>
-      <artifactId>spring-vaadin-integration</artifactId>
-      <version>3.0.1</version>
-    </dependency>
-    <dependency>
-      <groupId>org.vaadin.addons</groupId>
-      <artifactId>pagedtable</artifactId>
-      <version>0.6.8</version>
-    </dependency>
-    <dependency>
-      <groupId>org.vaadin.addons</groupId>
-      <artifactId>lazy-container</artifactId>
-      <version>0.0.3</version>
-    </dependency>
-    <dependency> <!-- installed to local repo -->
-      <groupId>org.vaadin.alump.fancylayouts</groupId>
-      <artifactId>fancylayouts-addon</artifactId>
-      <version>1.0.2</version>
-    </dependency>
-    <dependency>
-      <groupId>org.vaadin.addons</groupId>
-      <artifactId>borderlayout</artifactId>
-      <version>0.5</version>
-    </dependency>
-    <dependency>
-      <groupId>org.vaadin.alump.gofullscreen</groupId>
-      <artifactId>gofullscreen-addon</artifactId>
-      <version>0.3.0</version>
-    </dependency>
-    <dependency>
-      <groupId>org.vaadin.addons</groupId>
-      <artifactId>csvalidation</artifactId>
-      <version>0.5.1</version>
     </dependency>
   </dependencies>
 </project>

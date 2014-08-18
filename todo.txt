@@ -13,7 +13,3 @@ portaprint
 printoo
 tipobox
 tipogramma
-
-vaadin
-------
-fullscreen

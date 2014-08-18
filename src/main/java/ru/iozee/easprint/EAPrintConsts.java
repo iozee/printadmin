@@ -9,6 +9,7 @@ public interface EAPrintConsts {
     String NEW = "new";
     String COMPLETE = "complete";
     String GIVEN_TO_CLIENT = "givenToClient";
+    String IN_WORK = "inWork";
   }
 
   interface OrderItemStatusCode {
