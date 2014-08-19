@@ -53,7 +53,10 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   public void create(Order order) {
-    order.setOrderId(OrderIdGenerator.getNewOrderId(order));
+    order.setOrderId(getNewOrderId());
+    if (order.getCost() == null) {
+      order.setCost(BigDecimal.ZERO);
+    }
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(EAPrintConsts.OrderStatusCode.NEW);
     order.setStatus(orderStatus);
@@ -155,5 +158,10 @@ public class OrderServiceImpl implements OrderService {
   @Override
   public int getOrdersCountByCode(String code) {
     return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(code));
+  }
+
+  @Override
+  public String getNewOrderId() {
+    return String.valueOf(orderDao.getFirstDESC("id").getId() + 1);
   }
 }

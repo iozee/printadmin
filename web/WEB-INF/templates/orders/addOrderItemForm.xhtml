@@ -20,26 +20,24 @@
                     <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
                 </p:selectOneMenu>
 
+                <h:outputText value="Количество *" rendered="#{orderMB.orderItem.service != null}"/>
                 <pe:switch value="#{orderMB.orderItem.service.unit.code}" id="serviceUnitSwitch">
                     <pe:defaultCase/>
                     <pe:case value="#{null}"/>
 
                     <pe:case value="squareMeter">
-                        Количество, м. *
-                        <td>
-                            <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"/>
-                        </td>
+                        <pe:inputNumber required="true" label="Количество, кв. м."
+                                        value="#{orderMB.orderItem.amount}"/>
                     </pe:case>
 
                     <pe:case value="piece">
-                        Количество, шт. *
-                        <td>
-                            <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
-                                            rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}"
-                                            decimalPlaces="0"/>
-                        </td>
+                        <pe:inputNumber required="true" label="Количество, шт." value="#{orderMB.orderItem.amount}"
+                                        decimalPlaces="0"/>
                     </pe:case>
                 </pe:switch>
+
+                <h:outputText value="Стоимость:" rendered="#{orderMB.orderItem.service != null}"/>
+                <h:outputText value="1" rendered="#{orderMB.orderItem.service != null}"/>
             </h:panelGrid>
 
             <div class="formControlsBottom">
