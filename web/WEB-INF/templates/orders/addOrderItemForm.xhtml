@@ -7,46 +7,70 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="addOrderItemForm">
+    <h:form id="addOrderItemForm" styleClass="editMonitor">
         <p:dialog header="Добавить позицию в заказ" widgetVar="addOrderItemDialog" modal="true" resizable="false"
-                  width="600" height="100" dynamic="true">
-            <h:panelGrid columns="2" id="addOrderItemGrid" columnClasses="firstColumn, secondColumn">
-                Услуга *
-                <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
-                                 filterMatchMode="contains" required="true" label="Услуга">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{serviceMB.allServices}" var="service" itemLabel="#{service.name}"
-                                   itemValue="#{service}"/>
-                    <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
-                </p:selectOneMenu>
+                  width="600" height="250" dynamic="true" onShow="hideError();">
+            <p:panel>
+                <h:panelGrid columns="2" id="addOrderItemGrid" columnClasses="firstColumn,secondColumn">
+                    Услуга *
+                    <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
+                                     filterMatchMode="contains" required="true" label="Услуга">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{serviceMB.allServices}" var="service" itemLabel="#{service.name}"
+                                       itemValue="#{service}"/>
+                        <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
+                    </p:selectOneMenu>
 
-                <h:outputText value="Количество *" rendered="#{orderMB.orderItem.service != null}"/>
-                <pe:switch value="#{orderMB.orderItem.service.unit.code}" id="serviceUnitSwitch">
-                    <pe:defaultCase/>
-                    <pe:case value="#{null}"/>
+                    <h:outputText value="Количество, кв.м. *"
+                                  rendered="#{orderMB.orderItem.service != null and orderMB.orderItem.service.unit.code eq 'squareMeter'}"/>
+                    <h:outputText value="Количество, шт. *"
+                                  rendered="#{orderMB.orderItem.service != null and orderMB.orderItem.service.unit.code eq 'piece'}"/>
 
-                    <pe:case value="squareMeter">
-                        <pe:inputNumber required="true" label="Количество, кв. м."
-                                        value="#{orderMB.orderItem.amount}"/>
-                    </pe:case>
+                    <pe:switch value="#{orderMB.orderItem.service.unit.code}" id="serviceUnitSwitch">
+                        <pe:defaultCase/>
+                        <pe:case value="#{null}"/>
 
-                    <pe:case value="piece">
-                        <pe:inputNumber required="true" label="Количество, шт." value="#{orderMB.orderItem.amount}"
-                                        decimalPlaces="0"/>
-                    </pe:case>
-                </pe:switch>
+                        <pe:case value="squareMeter">
+                            <pe:inputNumber required="true" label="Количество, кв.м."
+                                            value="#{orderMB.orderItem.amount}" minValue="0">
+                                <p:ajax event="keyup" update=":addOrderItemForm:orderItemCost" process="@this"/>
+                            </pe:inputNumber>
+                        </pe:case>
 
-                <h:outputText value="Стоимость:" rendered="#{orderMB.orderItem.service != null}"/>
-                <h:outputText value="1" rendered="#{orderMB.orderItem.service != null}"/>
-            </h:panelGrid>
+                        <pe:case value="piece">
+                            <pe:inputNumber required="true" label="Количество, шт." value="#{orderMB.orderItem.amount}"
+                                            decimalPlaces="0" minValue="0">
+                                <p:ajax event="keyup" update=":addOrderItemForm:orderItemCost" process="@this"/>
+                            </pe:inputNumber>
+                        </pe:case>
+                    </pe:switch>
+                    <p:separator rendered="#{orderMB.orderItem.service != null}"/>
+                    <p:separator rendered="#{orderMB.orderItem.service != null}"/>
+                    <h:outputText
+                            value="Цена: #{orderMB.orderItem.service.price} р./#{orderMB.orderItem.service.unit.name}"
+                            rendered="#{orderMB.orderItem.service != null}"
+                            style="font-weight: bold;"/>
+                    <h:outputText id="orderItemCost"
+                                  value="Стоимость: #{orderMB.getOrderItemPrice(orderMB.orderItem.service.price, orderMB.orderItem.amount)} р."
+                                  rendered="#{orderMB.orderItem.service != null}"
+                                  style="font-weight: bold;"/>
 
-            <div class="formControlsBottom">
-                <p:commandButton value="Добавить" action="#{orderMB.createOrderItem}" id="addOrderItemBtn"
-                                 styleClass="ui-priority-primary"
-                                 update=":orderForm:orderItems :orderTableForm:orderTable :addOrderForm:addOrderWizard"/>
-                <p:commandButton value="Отмена" type="button" onclick="PF('addOrderItemDialog').hide();"/>
-            </div>
+                    <h:outputText value="Установить цену вручную" rendered="#{orderMB.orderItem.service != null}"/>
+                    <p:inplace rendered="#{orderMB.orderItem.service != null}">
+                        <p:inputText value="#{orderMB.orderItem.cost}"
+                                     label="#{orderMB.getOrderItemPrice(orderMB.orderItem.service.price, orderMB.orderItem.amount)}"
+                                     title="Вы можете установить стоимость вне зависимости от расчета"/> р.
+                    </p:inplace>
 
+                </h:panelGrid>
+
+                <div class="formControlsBottom">
+                    <p:commandButton value="Добавить" action="#{orderMB.createOrderItem}" id="addOrderItemBtn"
+                                     styleClass="ui-priority-primary"
+                                     update=":addOrderForm:orderItemsTable"/>
+                    <p:commandButton value="Отмена" type="button" onclick="PF('addOrderItemDialog').hide();"/>
+                </div>
+            </p:panel>
         </p:dialog>
     </h:form>
 

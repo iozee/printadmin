@@ -2,7 +2,6 @@ package ru.iozee.easprint.view;
 
 import com.google.common.base.Strings;
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.FlowEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.primefaces.model.LazyDataModel;
@@ -20,6 +19,8 @@ import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -51,6 +52,8 @@ public class OrderMB {
 
   private Client client;
 
+  private List<OrderItem> orderItemList = new ArrayList<OrderItem>();
+
   public Order getOrder() {
     if (order == null) {
       order = orderService.getFirstOrder();
@@ -62,8 +65,17 @@ public class OrderMB {
     this.order = order;
   }
 
-  public void resetOrder() {
+  public void reset() {
+/*    try {
+      Thread.sleep(1000 * 5);
+    } catch (InterruptedException e) {
+      e.printStackTrace();
+    }*/
     order = new Order();
+    client = null;
+    order.setOrderId(orderService.getNewOrderId());
+    resetOrderItem();
+    orderItemList.clear();
   }
 
   public LazyDataModel<Order> getLazyDataModel() {
@@ -114,9 +126,14 @@ public class OrderMB {
       ViewUtils.showMessage("Произошла ошибка");
       return;
     }
-    orderService.update(order);
+    if (orderItemList.isEmpty()) {
+      ViewUtils.showMessage("Для создания заказа необходимо добавить позиции");
+      return;
+    }
+    orderService.create(order, orderItemList);
+    orderItemList.clear();
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide();");
-    ViewUtils.showMessage("Заказ добавлен");
+    ViewUtils.showMessage("Заказ " + order.getOrderId() + " добавлен");
   }
 
   public Client getClient() {
@@ -133,7 +150,7 @@ public class OrderMB {
 
   public void createOrderItem() {
     orderItem.setOrder(order);
-    orderItemService.create(orderItem);
+    orderItemList.add(orderItem);
     order = orderItem.getOrder();
     resetOrderItem();
     RequestContext.getCurrentInstance().execute("PF('addOrderItemDialog').hide();");
@@ -152,7 +169,7 @@ public class OrderMB {
 
   public OrderItem getOrderItem() {
     if (orderItem == null) {
-      orderItem = new OrderItem();
+      resetOrderItem();
     }
     return orderItem;
   }
@@ -163,17 +180,7 @@ public class OrderMB {
 
   public void resetOrderItem() {
     orderItem = new OrderItem();
-  }
-
-  public String addOrderWizard(FlowEvent event) {
-    if ("orderClient".equals(event.getOldStep())) {
-      if (order == null) {
-        ViewUtils.showMessage("Произошла ошибка");
-        return event.getOldStep();
-      }
-      orderService.create(order);
-    }
-    return event.getNewStep();
+    orderItem.setCost(BigDecimal.ZERO);
   }
 
   public void deleteOrderItem() {
@@ -186,7 +193,7 @@ public class OrderMB {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
       for (Order order : orderService.getAll()) {
-        allOrdersTimeline.add(new TimelineEvent(order.getClient().getName(), order.getTimeCreated()));
+        allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
     return allOrdersTimeline;
@@ -269,5 +276,17 @@ public class OrderMB {
 
   public int getCompleteOrdersCount() {
     return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.COMPLETE);
+  }
+
+  public List<OrderItem> getOrderItemList() {
+    return orderItemList;
+  }
+
+  public void setOrderItemList(List<OrderItem> orderItemList) {
+    this.orderItemList = orderItemList;
+  }
+
+  public BigDecimal getOrderItemPrice(int price, double amount) {
+    return new BigDecimal(amount).multiply(new BigDecimal(price));
   }
 }

@@ -11,7 +11,6 @@ import java.util.List;
  *         Date: 02.06.2014
  */
 public interface OrderItemService extends CrudService<OrderItem> {
-
   OrderItemStatus getStatusByCode(String code);
 
   List<OrderItemStatus> getAllStatuses();

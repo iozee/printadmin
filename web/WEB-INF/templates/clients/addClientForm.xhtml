@@ -8,7 +8,8 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="addClientForm" styleClass="editMonitor">
-        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false" dynamic="true">
+        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false" dynamic="true"
+                  onShow="hideError();">
             <p:panel>
                 <h:panelGrid columns="2" id="addClGrid">
                     Имя *
@@ -26,6 +27,10 @@
                         <f:validateRegex
                                 pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
                     </p:inputText>
+
+                    Скидка, %
+                    <pe:inputNumber value="#{clientMB.client.discount}" label="Скидка, %" decimalPlaces="0" minValue="0"
+                                    maxValue="100"/>
                 </h:panelGrid>
 
                 <div class="formControls">

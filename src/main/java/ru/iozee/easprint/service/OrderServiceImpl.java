@@ -6,15 +6,13 @@ import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderItem;
-import ru.iozee.easprint.model.OrderStatus;
+import ru.iozee.easprint.dao.ServiceDao;
+import ru.iozee.easprint.model.*;
 
 import javax.transaction.Transactional;
 import java.math.BigDecimal;
-import java.util.Date;
-import java.util.List;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 /**
  * @author izerenev
@@ -31,15 +29,13 @@ public class OrderServiceImpl implements OrderService {
   private ClientDao clientDao;
 
   @Autowired
+  private ServiceDao serviceDao;
+
+  @Autowired
   private OrderStatusDao orderStatusDao;
 
-  public OrderDao getOrderDao() {
-    return orderDao;
-  }
-
-  public void setOrderDao(OrderDao orderDao) {
-    this.orderDao = orderDao;
-  }
+  @Autowired
+  private OrderItemService orderItemService;
 
   @Override
   public List<Order> getAll() {
@@ -52,7 +48,7 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  public void create(Order order) {
+  public Order create(Order order) {
     order.setOrderId(getNewOrderId());
     if (order.getCost() == null) {
       order.setCost(BigDecimal.ZERO);
@@ -60,10 +56,12 @@ public class OrderServiceImpl implements OrderService {
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(EAPrintConsts.OrderStatusCode.NEW);
     order.setStatus(orderStatus);
-    orderDao.create(order);
-    Client client = order.getClient();
+    Order newOrder = orderDao.create(order);
+   /*Client client = order.getClient();
     client.setOrdersCount(client.getOrdersCount() + 1);
     clientDao.update(client);
+    order.setClient(client);   */
+    return newOrder;
   }
 
   @Override
@@ -102,50 +100,6 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  public Order setOrderReadiness(Order order) {
-    int readyOrderItems = 0;
-    for (OrderItem orderItem : order.getOrderItems()) {
-      if (EAPrintConsts.OrderItemStatusCode.COMPLETE.equals(orderItem.getStatus().getCode())) {
-        readyOrderItems++;
-      }
-    }
-    order.setReadiness((int) ((double) readyOrderItems / order.getOrderItems().size() * 100));
-    return order;
-  }
-
-  public ClientDao getClientDao() {
-    return clientDao;
-  }
-
-  public void setClientDao(ClientDao clientDao) {
-    this.clientDao = clientDao;
-  }
-
-  public OrderStatusDao getOrderStatusDao() {
-    return orderStatusDao;
-  }
-
-  public void setOrderStatusDao(OrderStatusDao orderStatusDao) {
-    this.orderStatusDao = orderStatusDao;
-  }
-
-  @Override
-  public void changeOrderItemsCount(Order order, boolean isIncremented) {
-    int delta = isIncremented ? 1 : -1;
-    order.setItemCount(order.getItemCount() + delta);
-    orderDao.update(order);
-  }
-
-  @Override
-  public void setOrderCost(Order order) {
-    BigDecimal totalCost = BigDecimal.ZERO;
-    for (OrderItem orderItem : order.getOrderItems()) {
-      totalCost = totalCost.add(orderItem.getCost());
-    }
-    order.setCost(totalCost);
-  }
-
-  @Override
   public Order getFirstOrder() {
     return orderDao.getFirstDESC("id");
   }
@@ -161,7 +115,34 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  public String getNewOrderId() {
-    return String.valueOf(orderDao.getFirstDESC("id").getId() + 1);
+  public synchronized String getNewOrderId() {
+    SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
+    return dateFormat.format(new Date()) + (getFirstOrder().getId() + 1);
+  }
+
+  @Override
+  public void create(Order order, List<OrderItem> orderItems) {
+    Order newOrder = create(order);
+    Set<OrderItem> orderItemSet = new HashSet<OrderItem>(orderItems.size());
+    BigDecimal totalOrderCost = BigDecimal.ZERO;
+    // times the service is used throughout the order
+    Set<Service> serviceTimes = new HashSet<Service>(orderItems.size());
+    for (OrderItem orderItem : orderItems) {
+      orderItem.setOrder(newOrder);
+      orderItemSet.add(orderItemService.create(orderItem));
+      totalOrderCost = totalOrderCost.add(orderItem.getCost());
+
+      Service service = orderItem.getService();
+      service.setOrderCount(service.getOrderCount() + 1);
+      serviceTimes.add(service);
+    }
+    order.setOrderItems(orderItemSet);
+    order.setCost(totalOrderCost);
+    order.setItemCount(orderItems.size());
+    orderDao.update(order);
+
+    for (Service service : serviceTimes) {
+      serviceDao.update(service);
+    }
   }
 }

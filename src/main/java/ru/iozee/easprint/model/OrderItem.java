@@ -26,16 +26,16 @@ public class OrderItem extends CommonEntity {
   private OrderItemStatus status;
 
   @Column(name = "amount")
-  private double amount;
+  private Double amount;
 
   @Column(name = "cost")
   private BigDecimal cost;
 
-  public double getAmount() {
+  public Double getAmount() {
     return amount;
   }
 
-  public void setAmount(double amount) {
+  public void setAmount(Double amount) {
     this.amount = amount;
   }
 

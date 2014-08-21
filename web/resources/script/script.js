@@ -129,3 +129,7 @@ function requestFullScreen(element) {
     }
   }
 }
+
+function hideError() {
+  $('.ui-state-error').removeClass('ui-state-error');
+}

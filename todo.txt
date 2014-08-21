@@ -1,4 +1,3 @@
-http://www.primefaces.org/showcase/ui/data/datatable/columnToggler.xhtml
 http://www.primefaces.org/showcase-ext/sections/timeline/custom.jsf
 
 spring security csrf
@@ -7,9 +6,7 @@ clear 2nd level cache after editing/removing read-only objects i.e. Role
 
 login error
 
-fragment WEB-INF/templates/clients/clientForm.xhtml:35
-
-portaprint
-printoo
-tipobox
-tipogramma
+known issues:
+------------
+after adding order problem incrementing client orders count because of the stale instances
+how to solve it: turn off clients.getAll() query caching

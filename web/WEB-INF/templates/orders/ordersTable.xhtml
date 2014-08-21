@@ -8,6 +8,9 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+        <p:blockUI block="orderTableForm" trigger=":orderTableForm:orderTable:addOrderButton">
+            <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
+        </p:blockUI>
         <p:dataTable id="orderTable"
                      var="order"
                      value="#{orderMB.lazyDataModel}"
@@ -31,10 +34,10 @@
             <p:ajax event="rowToggle"/>
 
             <f:facet name="footer">
-                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                <p:commandButton id="addOrderButton" value="Добавить" icon="ui-icon-circle-plus"
                                  oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addOrderDialog').show();"
-                                 actionListener="#{orderMB.resetOrder}"
-                                 update=":addOrderForm:addOrderWizard"
+                                 actionListener="#{orderMB.reset}"
+                                 update=":addOrderForm:addOrderDialog"
                                  process="@this"/>
 
                 <span class="ui-separator"/>
@@ -71,6 +74,11 @@
                 </f:facet>
                 #{order.client}
             </p:column>
+
+            <p:column headerText="Номер" sortBy="#{order.orderId}" filterBy="#{order.orderId}">
+                #{order.orderId}
+            </p:column>
+
 
             <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
                 #{order.itemCount}

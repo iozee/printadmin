@@ -38,8 +38,8 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  public void create(Client client) {
-    dao.create(client);
+  public Client create(Client client) {
+    return dao.create(client);
   }
 
   @Override

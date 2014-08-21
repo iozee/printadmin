@@ -9,7 +9,8 @@
 
     <h:form id="clientForm" styleClass="editMonitor">
         <p:dialog widgetVar="clientDialog" id="clientDialog" header="Клиент: #{clientMB.client.name}"
-                  resizable="false" width="1000" height="500" dynamic="true" modal="true" position="center center">
+                  resizable="false" width="1000" height="500" dynamic="true" modal="true" position="center center"
+                  onShow="hideError();">
             <p:tabView prependId="false" id="clientTabView" dynamic="true">
                 <p:tab title="Общая информация" id="clientTab">
                     <h:panelGrid columns="2" id="clientGrid">
@@ -38,7 +39,8 @@
                         <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
                     </div>
                 </p:tab>
-                <p:tab title="История заказов (#{clientMB.client.ordersCount})" id="clientOrderHistoryTab">
+                <p:tab title="История заказов (#{clientMB.client.ordersCount}) - see todo.txt"
+                       id="clientOrderHistoryTab">
                     <p:dataTable value="#{orderMB.getOrdersByClient(clientMB.client)}"
                                  var="order"
                                  selection="#{orderMB.order}"

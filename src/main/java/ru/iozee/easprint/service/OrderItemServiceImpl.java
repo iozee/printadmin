@@ -10,6 +10,7 @@ import ru.iozee.easprint.dao.ServiceDao;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
+import ru.iozee.easprint.service.utils.OrderUtils;
 
 import javax.transaction.Transactional;
 import java.math.BigDecimal;
@@ -59,11 +60,16 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  public void create(OrderItem orderItem) {
+  public OrderItem create(OrderItem orderItem) {
+    // set status
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.NEW));
-    orderItemDao.create(orderItem);
-    orderService.changeOrderItemsCount(orderItem.getOrder(), true);
-    changeServiceCount(orderItem, true);
+    // set cost
+    if (orderItem.getCost() == null || orderItem.getCost().equals(BigDecimal.ZERO)) {
+      orderItem.setCost(new BigDecimal(orderItem.getAmount()).multiply(new BigDecimal(orderItem.getService().getPrice())));
+    }
+    // creation
+    OrderItem result = orderItemDao.create(orderItem);
+
     Set<OrderItem> orderItems = orderItem.getOrder().getOrderItems();
     if (orderItems == null) {
       orderItems = new HashSet<OrderItem>();
@@ -71,6 +77,7 @@ public class OrderItemServiceImpl implements OrderItemService {
     }
     orderItems.add(orderItem);
     updateOrderAfterOrderItemUpdate(orderItem.getOrder());
+    return result;
   }
 
   @Override
@@ -83,16 +90,22 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   private void updateOrderAfterOrderItemUpdate(Order order) {
-    orderService.setOrderReadiness(order);
-    orderService.setOrderCost(order);
+    OrderUtils.setOrderReadiness(order);
+    OrderUtils.setOrderCost(order);
     orderService.update(order);
   }
 
   @Override
   public void delete(OrderItem orderItem) {
     orderItemDao.delete(orderItem);
-    orderService.changeOrderItemsCount(orderItem.getOrder(), false);
-    changeServiceCount(orderItem, false);
+
+    // TODO ?
+    Order order = orderItem.getOrder();
+    order.setItemCount(order.getItemCount() - 1);
+    orderService.update(order);
+
+
+    updateServiceCount(orderItem, -1);
     Set<OrderItem> orderItems = orderItem.getOrder().getOrderItems();
     if (orderItems == null) {
       orderItems = new HashSet<OrderItem>();
@@ -102,9 +115,8 @@ public class OrderItemServiceImpl implements OrderItemService {
     updateOrderAfterOrderItemUpdate(orderItem.getOrder());
   }
 
-  private void changeServiceCount(OrderItem orderItem, boolean isIncremented) {
+  private void updateServiceCount(OrderItem orderItem, int delta) {
     ru.iozee.easprint.model.Service service = orderItem.getService();
-    int delta = isIncremented ? 1 : -1;
     service.setOrderCount(service.getOrderCount() + delta);
     serviceDao.update(service);
   }

@@ -8,52 +8,61 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="addOrderForm" styleClass="editMonitor">
-        <p:dialog header="Добавить заказ" widgetVar="addOrderDialog" modal="true" resizable="false" width="1000"
-                  height="500" dynamic="true">
-            <p:wizard widgetVar="addOrderWizard" nextLabel="Далее" backLabel="Назад" id="addOrderWizard"
-                      flowListener="#{orderMB.addOrderWizard}">
-                <p:tab title="Клиент" id="orderClient">
-                    <p:panel>
-                        <h:panelGrid columns="2" id="addOrderGrid" styleClass="alignTop">
-                            Клиент *
-                            <p:selectOneMenu value="#{orderMB.order.client}" converter="clientConverter"
-                                             filter="true"
-                                             filterMatchMode="contains" required="true" label="Клиент">
-                                <f:selectItem itemLabel="" itemValue=""/>
-                                <f:selectItems value="#{clientMB.allClients}" var="client"
-                                               itemLabel="#{client.name}"
-                                               itemValue="#{client}"/>
-                            </p:selectOneMenu>
-                        </h:panelGrid>
-                    </p:panel>
-                </p:tab>
-                <p:tab title="Позиции">
-                    <p:dataTable value="#{orderMB.order.orderItems}" var="item" id="orderItemsWiz"
-                                 emptyMessage="Позиций не добавлено">
-                        <p:column headerText="Позиции заказа">
-                            #{item.service.name}
-                        </p:column>
+        <p:dialog header="Добавить заказ" widgetVar="addOrderDialog" id="addOrderDialog" modal="true" resizable="false"
+                  width="1000" height="500" dynamic="true" onShow="hideError();">
+            <p:panel id="addOrderPanel">
+                <h:panelGrid columns="2" id="addOrderGrid" styleClass="alignTop">
+                    Клиент *
+                    <p:selectOneMenu value="#{orderMB.order.client}" converter="clientConverter"
+                                     filter="true" filterMatchMode="contains" required="true" label="Клиент">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{clientMB.allClients}" var="client"
+                                       itemLabel="#{client.name}"
+                                       itemValue="#{client}"/>
+                        <p:ajax event="change" update=":addOrderForm:addOrderPanel" process="@this"/>
+                    </p:selectOneMenu>
+                </h:panelGrid>
 
-                        <f:facet name="footer">
-                            <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                             update=":addOrderItemForm:addOrderItemGrid"
-                                             process="@this"
-                                             oncomplete="$('.ui-state-error').removeClass('ui-state-error');
-                                               PF('addOrderItemDialog').show();"/>
-                        </f:facet>
-                    </p:dataTable>
-                </p:tab>
-                <p:tab title="Подтверждение">
-                    <div align="right">
-                        <p:commandButton value="Добавить" action="#{orderMB.createOrder}" id="addOrderBtn"
-                                         styleClass="ui-priority-primary"
-                                         update=":orderTableForm:orderTable :addOrderForm:addOrderGrid"
-                                         oncomplete="PF('addOrderWizard').loadStep(PF('addOrderWizard').cfg.steps[0], true);"/>
-                        <p:commandButton value="Отмена" type="button" onclick="PF('addOrderDialog').hide();"/>
-                    </div>
-                </p:tab>
-            </p:wizard>
+                <p:dataTable value="#{orderMB.orderItemList}" var="item" emptyMessage="Позиций не добавлено"
+                             rendered="#{orderMB.order.client != null}" id="orderItemsTable"
+                             style="width: 928px !important;">
+                    <p:column headerText="Услуга">
+                        #{item.service.name}
+                    </p:column>
+
+                    <p:column headerText="Цена" width="60">
+                        <h:outputText value="#{item.service.price}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </p:column>
+
+                    <p:column headerText="Количество" width="100">
+                        #{item.amount}
+                    </p:column>
+
+                    <p:column headerText="Стоимость" width="80">
+                        <h:outputText value="#{item.cost}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </p:column>
+
+                    <f:facet name="footer">
+                        <p:commandButton value="Добавить позицию" icon="ui-icon-circle-plus"
+                                         update=":addOrderItemForm:addOrderItemGrid"
+                                         process="@this"
+                                         oncomplete="PF('addOrderItemDialog').show();"
+                                         actionListener="#{orderMB.resetOrderItem}"/>
+                    </f:facet>
+                </p:dataTable>
+
+                <div class="formControls">
+                    <p:commandButton value="Добавить" action="#{orderMB.createOrder}" id="addOrderBtn"
+                                     styleClass="ui-priority-primary"
+                                     update=":orderTableForm:orderTable :addOrderForm:addOrderGrid"
+                                     oncomplete="formEdited = false;"/>
+                    <p:commandButton value="Отмена" type="button" onclick="PF('addOrderDialog').hide();"/>
+                </div>
+            </p:panel>
         </p:dialog>
     </h:form>
-
 </ui:composition>

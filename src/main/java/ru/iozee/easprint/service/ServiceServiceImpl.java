@@ -43,8 +43,8 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  public void create(Service service) {
-    serviceDao.create(service);
+  public Service create(Service service) {
+    return serviceDao.create(service);
   }
 
   @Override

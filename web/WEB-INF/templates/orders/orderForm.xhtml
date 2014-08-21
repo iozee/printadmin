@@ -8,8 +8,8 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderForm" styleClass="editMonitor" prependId="false">
-        <p:dialog widgetVar="orderDialog" id="orderDialog" header="Заказ" resizable="false" modal="true" width="1000"
-                  height="500" position="center center" dynamic="true">
+        <p:dialog widgetVar="orderDialog" id="orderDialog" header="Заказ #{orderMB.order.orderId}" resizable="false"
+                  modal="true" width="1000" height="500" position="center center" dynamic="true">
             <h:panelGrid columns="2" id="orderGrid" width="50%">
 
                 Клиент *
@@ -27,6 +27,9 @@
                 <h:outputText value="#{orderMB.order.timeCreated}">
                     <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
                 </h:outputText>
+
+                Номер заказа
+                <h:outputText value="#{orderMB.order.orderId}"/>
 
                 Статус *
                 <p:selectOneMenu value="#{orderMB.order.status}" converter="orderStatusConverter" required="true"
@@ -132,7 +135,7 @@
                     <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
                                      update=":addOrderItemForm:addOrderItemGrid"
                                      process="@this"
-                                     oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('addOrderItemDialog').show();"
+                                     oncomplete="PF('addOrderItemDialog').show();"
                                      actionListener="#{orderMB.resetOrderItem}"/>
                 </f:facet>
             </p:dataTable>

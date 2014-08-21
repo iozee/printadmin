@@ -1,22 +1,20 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:f="http://java.sun.com/jsf/core"
-      xmlns:h="http://java.sun.com/jsf/html"
-      xmlns:ui="http://java.sun.com/jsf/facelets"
-      xmlns:p="http://primefaces.org/ui"
-      xmlns:pe="http://primefaces.org/ui/extensions">
-<h:head>
-    <title>PrintAdmin</title>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-    <link rel="shortcut icon" type="image/x-icon" href="#{request.contextPath}/images/favicon.ico"/>
-    <h:outputScript library="script" name="script.js"/>
-    <f:facet name="last">
-        <h:outputStylesheet library="css" name="style.css"/>
-    </f:facet>
-</h:head>
-<h:body>
-    <ui:include src="/WEB-INF/templates/header.xhtml"/>
-    <ui:include src="/WEB-INF/templates/menu.xhtml"/>
-</h:body>
-</html>
+<ui:composition template="/WEB-INF/templates/masterTemplate.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://java.sun.com/jsf/html"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:pe="http://primefaces.org/ui/extensions">
+    <ui:define name="title">PrintAdmin</ui:define>
+    <ui:define name="content">
+        <h:form>
+            <p:panel>
+                Всего заказов: #{orderMB.allOrdersCount} <br/> <br/>
+                новых: #{orderMB.newOrdersCount}         <br/> <br/>
+                в работе: #{orderMB.inWorkOrdersCount}         <br/> <br/>
+                завершенных: #{orderMB.completeOrdersCount}         <br/> <br/>
+                Всего клиентов: #{clientMB.allClients.size()}         <br/>
+            </p:panel>
+        </h:form>
+    </ui:define>
+</ui:composition>

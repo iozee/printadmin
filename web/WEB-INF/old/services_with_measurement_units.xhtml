@@ -29,7 +29,7 @@
 
         <f:facet name="footer">
             <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                             oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addServiceDialog').show();"
+                             oncomplete="PF('addServiceDialog').show();"
                              actionListener="#{serviceMB.resetService}"
                              update=":addServiceForm:addServiceGrid"
                              process="@this"/>
@@ -126,7 +126,7 @@
 </h:form>
 
 <h:form id="addServiceForm" styleClass="editMonitor">
-    <p:dialog header="Добавить услугу" widgetVar="addServiceDialog" modal="true" resizable="false">
+    <p:dialog header="Добавить услугу" widgetVar="addServiceDialog" modal="true" resizable="false" dynamic="true" onShow="hideError();">
         <h:panelGrid columns="2" id="addServiceGrid">
             Название *
             <p:inputText value="#{serviceMB.service.name}" label="Название" required="true" maxlength="100"/>

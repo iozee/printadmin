@@ -25,11 +25,11 @@
                      lazy="true"
                      emptyMessage="Список клиентов пуст">
             <p:ajax event="rowSelect" update=":clientForm:clientDialog"
-                    oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('clientDialog').show();"/>
+                    oncomplete="PF('clientDialog').show();"/>
 
             <f:facet name="footer">
                 <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addClientDialog').show();"
+                                 oncomplete="PF('addClientDialog').show();"
                                  actionListener="#{clientMB.resetEntity}"
                                  update=":addClientForm:addClGrid"
                                  process="@this"/>
@@ -53,9 +53,8 @@
                 #{client.email}
             </p:column>
 
-            <p:column headerText="Количество заказов" sortBy="#{client.ordersCount}"
-                      filterBy="#{client.ordersCount}" id="ordersCount" width="110">
-                #{client.ordersCount}
+            <p:column headerText="Скидка" sortBy="#{client.discount}" filterBy="#{client.discount}" width="110">
+                #{client.discount}
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
