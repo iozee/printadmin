@@ -2,8 +2,7 @@ package ru.iozee.easprint.service;
 
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
-import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.model.ServiceUnit;
+import ru.iozee.easprint.model.*;
 
 import java.util.List;
 
@@ -18,9 +17,27 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   void delete(ServiceUnit serviceUnit);
 
-  void createServiceUnit(ServiceUnit unit);
-
   ServiceUnit getServiceUnitByName(String submittedValue);
 
   void update(ServiceUnit serviceUnit);
+
+  List<ServiceAttributeColor> getAllColors();
+
+  ServiceAttributeColor getColorByCode(String code);
+
+  List<ServiceAttributeFormat> getAllFormats();
+
+  ServiceAttributeFormat getFormatByCode(String code);
+
+  List<ServiceAttributeDensity> getAllDensitites();
+
+  ServiceAttributeDensity getDensityByValue(String value);
+
+  List<ServiceKind> getAllServiceKinds();
+
+  ServiceKind getServiceKindByCode(String code);
+
+  List<Material> getAllMaterials();
+
+  Material getMaterialByCode(String code);
 }

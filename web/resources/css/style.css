@@ -179,3 +179,7 @@ span.ui-inplace.ui-hidden-container {
   top: 50% !important;
   left: 50% !important;
 }
+
+.ui-panel {
+  height: 98% !important;
+}

@@ -30,8 +30,33 @@ public class Service extends NamedCommonEntity {
   private int orderCount;
 
   @ManyToOne
-  @JoinColumn(name = "unit", nullable = false)
+  @JoinColumn(name = "unit")
   private ServiceUnit unit;
+
+  @ManyToOne
+  @JoinColumn(name = "color")
+  private ServiceAttributeColor color;
+
+  @Column(name = "sizeW")
+  private Integer sizeW;
+
+  @Column(name = "sizeH")
+  private Integer sizeH;
+
+  @ManyToOne
+  @JoinColumn(name = "density")
+  private ServiceAttributeDensity density;
+
+  @Column(name = "resolution")
+  private Integer resolution;
+
+  @ManyToOne
+  @JoinColumn(name = "format")
+  private ServiceAttributeFormat format;
+
+  @ManyToOne
+  @JoinColumn(name = "material")
+  private Material material;
 
   public Set<Machine> getMachines() {
     return machines;
@@ -63,5 +88,61 @@ public class Service extends NamedCommonEntity {
 
   public void setUnit(ServiceUnit unit) {
     this.unit = unit;
+  }
+
+  public ServiceAttributeColor getColor() {
+    return color;
+  }
+
+  public void setColor(ServiceAttributeColor color) {
+    this.color = color;
+  }
+
+  public Integer getSizeW() {
+    return sizeW;
+  }
+
+  public void setSizeW(Integer sizeW) {
+    this.sizeW = sizeW;
+  }
+
+  public Integer getSizeH() {
+    return sizeH;
+  }
+
+  public void setSizeH(Integer sizeH) {
+    this.sizeH = sizeH;
+  }
+
+  public ServiceAttributeFormat getFormat() {
+    return format;
+  }
+
+  public void setFormat(ServiceAttributeFormat format) {
+    this.format = format;
+  }
+
+  public ServiceAttributeDensity getDensity() {
+    return density;
+  }
+
+  public void setDensity(ServiceAttributeDensity density) {
+    this.density = density;
+  }
+
+  public Integer getResolution() {
+    return resolution;
+  }
+
+  public void setResolution(Integer resolution) {
+    this.resolution = resolution;
+  }
+
+  public Material getMaterial() {
+    return material;
+  }
+
+  public void setMaterial(Material material) {
+    this.material = material;
   }
 }

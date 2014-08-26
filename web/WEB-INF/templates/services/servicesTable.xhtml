@@ -8,6 +8,7 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="serviceTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+
         <p:dataTable id="serviceTable"
                      var="service"
                      value="#{serviceMB.lazyDataModel}"
@@ -28,9 +29,9 @@
 
             <f:facet name="footer">
                 <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addServiceDialog').show();"
+                                 oncomplete="PF('addServiceDialog').show();"
                                  actionListener="#{serviceMB.resetService}"
-                                 update=":addServiceForm:addServiceGrid"
+                                 update=":addServiceForm:addServiceDialog"
                                  process="@this"/>
             </f:facet>
 

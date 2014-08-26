@@ -15,16 +15,17 @@ jQuery(document).ready(function () {
     }
   });
 
-  jQuery("body").on("mouseup", ".ui-widget-overlay", function () {
-    closeEditDialog();
+  jQuery("body").on("mouseup", "li.ui-selectonemenu-item:not(.ui-state-highlight)", function (event) {
+    formEdited = true;
   });
 
-  jQuery("body").keyup(function (event) {
+  jQuery("body").on("mouseup", ".ui-widget-overlay", function () {
+    closeEditDialog();
+  }).keyup(function (event) {
     // close on escape
     if (event.which == 27) {
       closeEditDialog();
     }
-
   });
 
   jQuery("form").keypress(function (event) {

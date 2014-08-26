@@ -10,3 +10,27 @@ known issues:
 ------------
 after adding order problem incrementing client orders count because of the stale instances
 how to solve it: turn off clients.getAll() query caching
+
+
+виды работ:
+печать - обычная (тиражи) и широкоформатная (диапазоны кв.м.)
+резка
+постпечатная обработка      http://www.nienaprint.ru/digital
+
+
+тиражи - для каждого вида услуги ранжируются цены (!)      http://t-112.ru/production/listovki_i_flaery/
+цветность 4*4, 4*0
+размер
+формат
+плотность, гр/м
+разрешение, dpi
+
+http://t-112.ru/production/listovki_i_flaery/
+http://t-112.ru/production/
+
+
+широкоформат
+------------
+размер
+разрешение
+материал
