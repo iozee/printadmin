@@ -18,6 +18,6 @@ public class ServiceUnitConverter extends AbstractConverter {
       return null;
     }
     ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getServiceUnitByName(submittedValue);
+    return serviceMB.getServiceUnitByCode(submittedValue);
   }
 }

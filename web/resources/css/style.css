@@ -180,6 +180,20 @@ span.ui-inplace.ui-hidden-container {
   left: 50% !important;
 }
 
-.ui-panel {
-  height: 98% !important;
+.imageLink {
+  text-decoration: none;
+  cursor: default;
+}
+
+.mandatory {
+  font-weight: bold;
+  float: left;
+}
+
+.help {
+  width: 16px;
+  height: 16px;
+  background: url("#{resource['primefaces-cupertino:images/ui-icons_72a7cf_256x240.png']}") -16px -144px;
+  float: left;
+  margin-left: 3px;
 }

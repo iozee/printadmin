@@ -7,102 +7,203 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="addServiceForm" styleClass="editMonitor">
+<h:form id="addServiceForm" styleClass="editMonitor">
 
-        <pe:importConstants className="ru.iozee.easprint.view.ServiceAttributeConstants"
-                            var="ServiceAttributeConstants"/>
+    <pe:importConstants className="ru.iozee.easprint.view.ServiceAttributeConstants"
+                        var="ServiceAttributeConstants"/>
 
-        <p:dialog header="Добавить услугу" widgetVar="addServiceDialog" id="addServiceDialog" modal="true"
-                  resizable="false"
-                  dynamic="true"
-                  width="1000" height="500"
-                  onShow="$('.ui-state-error').removeClass('ui-state-error');">
-            <h:panelGrid columns="2">
-                Название *
-                <p:inputText value="#{serviceMB.service.name}" label="Название" required="true" maxlength="150"/>
-            </h:panelGrid>
+    <p:dialog header="Добавить услугу" widgetVar="addServiceDialog" id="addServiceDialog" modal="true"
+              resizable="false"
+              dynamic="true"
+              width="1000" height="500"
+              onShow="$('.ui-state-error').removeClass('ui-state-error');
+                  PF('serviceWizard').loadStep(PF('serviceWizard').cfg.steps[0], true);">
+        <p:wizard showNavBar="false" showStepStatus="false" widgetVar="serviceWizard"
+                  flowListener="#{serviceMB.addServiceWizard}">
+            <p:tab title="Параметры услуги" id="firstTab">
+                <h:panelGrid columns="2">
+                    <span class="mandatory">Название *</span>
+                    <p:inputText value="#{serviceMB.service.name}" label="Название" required="true"
+                                 maxlength="150"/>
 
-            <h:panelGrid columns="2" id="addServiceGrid">
-                Вид услуги *
-                <p:selectOneMenu value="#{serviceMB.serviceKind}" converter="serviceKindConverter"
-                                 filter="true" filterMatchMode="contains" label="Вид услуги" required="true">
-                    <f:selectItem itemLabel="" itemValue="#{null}"/>
-                    <f:selectItems value="#{serviceMB.allServiceKinds}" var="serviceKind"
-                                   itemLabel="#{serviceKind.name}"
-                                   itemValue="#{serviceKind.code}"/>
-                    <p:ajax event="change" update=":addServiceForm:addServiceGrid" process="@this"
-                            oncomplete="$('#addServiceForm\\:colorMenu\\:0').parent().click();
+                    <div title='Укажите Вид услуги для отображения только релевантных параметров. Для отображения всех возможных параметров укажите вид услуги "Другое".'>
+                        <span class="mandatory">Вид услуги *</span>
+                        <span class="help"/>
+                    </div>
+                    <p:selectOneMenu value="#{serviceMB.service.kind}" converter="serviceKindConverter"
+                                     filter="true" filterMatchMode="contains" label="Вид услуги">
+                        <f:selectItem itemLabel="" itemValue="#{null}" noSelectionOption="true"/>
+                        <f:selectItems value="#{serviceMB.allServiceKinds}" var="serviceKind"
+                                       itemLabel="#{serviceKind.name}"
+                                       itemValue="#{serviceKind}"/>
+                        <p:ajax event="change" update=":addServiceForm:addServiceGrid" process="@this"
+                                oncomplete="$('#addServiceForm\\:colorMenu\\:0').parent().click();
                                 $('#addServiceForm\\:formatMenu\\:0').parent().click();"/>
-                </p:selectOneMenu>
+                    </p:selectOneMenu>
+                </h:panelGrid>
 
-                <h:outputText value="Материал"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"/>
-                <p:selectOneMenu value="#{serviceMB.service.material}" converter="serviceMaterialConverter"
-                                 filter="true" filterMatchMode="contains" label="Материал"
-                                 rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}">
-                    <f:selectItem itemLabel="неважно" itemValue="#{null}"/>
-                    <f:selectItems value="#{serviceMB.allMaterials}" var="material"
-                                   itemLabel="#{material.name}"
-                                   itemValue="#{material.name}"/>
-                </p:selectOneMenu>
+                <p:outputPanel id="addServiceGrid">
+                    <p:panel header="Параметры услуги" rendered="#{serviceMB.service.kind != null}"
+                             widgetVar="serviceParamsPanel">
+                        <h:panelGrid columns="2">
 
-                <h:outputText value="Цветность"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"/>
-                <p:selectOneButton value="#{serviceMB.service.color}" converter="serviceColorConverter"
-                                   filter="true" filterMatchMode="contains" label="Цветность" id="colorMenu"
-                                   rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}">
-                    <f:selectItem itemLabel="неважно" itemValue="#{null}" noSelectionOption="true"/>
-                    <f:selectItems value="#{serviceMB.allColors}" var="color"
-                                   itemLabel="#{color.name}"
-                                   itemValue="#{color.name}"/>
-                </p:selectOneButton>
+                            <span class="mandatory">Единица измерения *</span>
+                            <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+                                             label="Единица измерения"
+                                             required="true">
+                                <f:selectItem itemLabel="" itemValue="#{null}"/>
+                                <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit"
+                                               itemLabel="#{unit.name}"
+                                               itemValue="#{unit.code}"/>
+                                <p:ajax event="change"
+                                        update=":addServiceForm:priceListPanel :addServiceForm:controlsPanel"
+                                        process="@this"/>
+                            </p:selectOneMenu>
 
-                <h:outputText value="Размер, мм"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}"/>
-                <p:outputPanel
-                        rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}">
-                    <pe:inputNumber decimalPlaces="0" value="#{serviceMB.service.sizeW}" minValue="0" id="sizeW"/>
-                    <p:watermark for="sizeW" value="ширина"/>
-                    x
-                    <pe:inputNumber decimalPlaces="0" value="#{serviceMB.service.sizeH}" minValue="0" id="sizeH"/>
-                    <p:watermark for="sizeH" value="высота"/>
+                            <h:outputText value="Материал"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"/>
+                            <p:selectOneMenu value="#{serviceMB.service.material}"
+                                             converter="serviceMaterialConverter"
+                                             filter="true" filterMatchMode="contains" label="Материал"
+                                             rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}">
+                                <f:selectItem itemLabel="неважно" itemValue="#{null}"/>
+                                <f:selectItems value="#{serviceMB.allMaterials}" var="material"
+                                               itemLabel="#{material.name}"
+                                               itemValue="#{material.name}"/>
+                            </p:selectOneMenu>
+
+                            <h:outputText value="Цветность"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"/>
+                            <p:selectOneButton value="#{serviceMB.service.color}" converter="serviceColorConverter"
+                                               filter="true" filterMatchMode="contains" label="Цветность"
+                                               id="colorMenu"
+                                               rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}">
+                                <f:selectItem itemLabel="неважно" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{serviceMB.allColors}" var="color"
+                                               itemLabel="#{color.name}"
+                                               itemValue="#{color.name}"/>
+                            </p:selectOneButton>
+
+                            <h:outputText value="Размер, мм"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}"/>
+                            <p:outputPanel
+                                    rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}">
+                                <pe:inputNumber decimalPlaces="0" value="#{serviceMB.service.sizeW}" minValue="0"
+                                                id="sizeW"/>
+                                <p:watermark for="sizeW" value="ширина"/>
+                                x
+                                <pe:inputNumber decimalPlaces="0" value="#{serviceMB.service.sizeH}" minValue="0"
+                                                id="sizeH"/>
+                                <p:watermark for="sizeH" value="высота"/>
+                            </p:outputPanel>
+
+                            <h:outputText value="Формат"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"/>
+                            <p:selectOneButton value="#{serviceMB.service.format}"
+                                               converter="serviceFormatConverter"
+                                               filter="true" filterMatchMode="contains" label="Формат"
+                                               id="formatMenu"
+                                               rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}">
+                                <f:selectItem itemLabel="неважно" itemValue="#{null}" noSelectionOption="true"/>
+                                <f:selectItems value="#{serviceMB.allFormats}" var="format"
+                                               itemLabel="#{format.name}"
+                                               itemValue="#{format.name}"/>
+                            </p:selectOneButton>
+
+                            <h:outputText value="Плотность, г/м"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"/>
+                            <p:selectOneMenu value="#{serviceMB.service.density}"
+                                             converter="serviceDensityConverter"
+                                             filter="true" filterMatchMode="contains" label="Плотность"
+                                             rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}">
+                                <f:selectItem itemLabel="неважно" itemValue="#{null}"/>
+                                <f:selectItems value="#{serviceMB.allDensities}" var="density"
+                                               itemLabel="#{density.density} - #{density.name}"
+                                               itemValue="#{density}"/>
+                            </p:selectOneMenu>
+
+                            <h:outputText value="Разрешение, dpi"
+                                          rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"/>
+                            <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.service.resolution}"
+                                            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"/>
+
+                            Описание
+                            <p:inputTextarea rows="6" cols="80" value="#{serviceMB.service.description}"/>
+                        </h:panelGrid>
+                    </p:panel>
                 </p:outputPanel>
 
-                <h:outputText value="Формат"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"/>
-                <p:selectOneButton value="#{serviceMB.service.format}" converter="serviceFormatConverter"
-                                   filter="true" filterMatchMode="contains" label="Формат" id="formatMenu"
-                                   rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}">
-                    <f:selectItem itemLabel="неважно" itemValue="#{null}" noSelectionOption="true"/>
-                    <f:selectItems value="#{serviceMB.allFormats}" var="format"
-                                   itemLabel="#{format.name}"
-                                   itemValue="#{format.name}"/>
-                </p:selectOneButton>
+                <p:outputPanel id="priceListPanel">
+                    <p:outputPanel rendered="#{serviceMB.service.unit.code == 'oneTime'}">
+                        <br/>
+                        <h:panelGrid columns="2">
+                            <span class="mandatory">Цена, р. *</span>
+                            <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.service.price}"
+                                            required="true" label="Цена, р."/>
+                        </h:panelGrid>
+                    </p:outputPanel>
+                </p:outputPanel>
 
-                <h:outputText value="Плотность, г/м"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"/>
-                <p:selectOneMenu value="#{serviceMB.service.density}" converter="serviceDensityConverter"
-                                 filter="true" filterMatchMode="contains" label="Плотность"
-                                 rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}">
-                    <f:selectItem itemLabel="неважно" itemValue="#{null}"/>
-                    <f:selectItems value="#{serviceMB.allDensities}" var="density"
-                                   itemLabel="#{density.density} - #{density.name}"
-                                   itemValue="#{density}"/>
-                </p:selectOneMenu>
+                <p:outputPanel id="controlsPanel">
+                    <div class="formControlsBottom">
+                        <p:commandButton value="Далее" icon="ui-icon-triangle-1-e" iconPos="right"
+                                         type="button"
+                                         onclick="PF('serviceWizard').next();"
+                                         rendered="#{serviceMB.service.unit.code != 'oneTime'}"/>
 
-                <h:outputText value="Разрешение, dpi"
-                              rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"/>
-                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.service.resolution}"
-                                rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"/>
-            </h:panelGrid>
+                        <p:commandButton value="Создать услугу" icon="ui-icon-circle-plus"
+                                         rendered="#{serviceMB.service.unit.code == 'oneTime'}"
+                                         action="#{serviceMB.createService}"
+                                         update=":serviceTableForm"
+                                         oncomplete="PF('addServiceDialog').hide(); formEdited = false;"/>
 
-            <div class="formControlsBottom">
-                <p:commandButton value="Добавить" action="#{serviceMB.createService}" id="addServiceBtn"
-                                 styleClass="ui-priority-primary"
-                                 update=":serviceTableForm:serviceTable :addServiceForm:addServiceGrid"
-                                 oncomplete="formEdited = false;"/>
-                <p:commandButton value="Отмена" type="button" onclick="PF('addServiceDialog').hide();"/>
-            </div>
-        </p:dialog>
-    </h:form>
+                        <span class="ui-separator"/>
+
+                        <p:commandButton value="Отмена" type="button" icon="ui-icon-close" iconPos="right"
+                                         onclick="PF('addServiceDialog').hide();
+                                         PF('serviceWizard').loadStep(PF('serviceWizard').cfg.steps[0], true);
+                                         formEdited = false;"/>
+                    </div>
+                </p:outputPanel>
+            </p:tab>
+            <p:tab title="Цены" id="pricesTab">
+                Цены
+                <div class="formControlsBottom">
+                    <p:commandButton value="Назад" icon="ui-icon-triangle-1-w" iconPos="left" type="button"
+                                     onclick="PF('serviceWizard').back();"/>
+
+                    <span class="ui-separator"/>
+
+                    <p:commandButton value="Далее" icon="ui-icon-triangle-1-e" iconPos="right" type="button"
+                                     onclick="PF('serviceWizard').next();"/>
+
+                    <span class="ui-separator"/>
+
+                    <p:commandButton value="Отмена" type="button" icon="ui-icon-close" iconPos="right"
+                                     onclick="PF('addServiceDialog').hide();
+                                         PF('serviceWizard').loadStep(PF('serviceWizard').cfg.steps[0], true);
+                                         formEdited = false;"/>
+                </div>
+            </p:tab>
+            <p:tab title="Подтверждение" id="confirmTab">
+                Конец
+                <div class="formControlsBottom">
+                    <p:commandButton value="Назад" icon="ui-icon-triangle-1-w" iconPos="left" type="button"
+                                     onclick="PF('serviceWizard').back();"/>
+
+                    <span class="ui-separator"/>
+
+                    <p:commandButton value="Создать услугу" icon="ui-icon-circle-plus"/>
+
+                    <span class="ui-separator"/>
+
+                    <p:commandButton value="Отмена" type="button" icon="ui-icon-close" iconPos="right"
+                                     onclick="PF('addServiceDialog').hide();
+                                         PF('serviceWizard').loadStep(PF('serviceWizard').cfg.steps[0], true);
+                                         formEdited = false;"/>
+                </div>
+            </p:tab>
+        </p:wizard>
+    </p:dialog>
+</h:form>
 </ui:composition>

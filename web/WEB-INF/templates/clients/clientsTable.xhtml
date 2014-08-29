@@ -53,10 +53,6 @@
                 #{client.email}
             </p:column>
 
-            <p:column headerText="Скидка" sortBy="#{client.discount}" filterBy="#{client.discount}" width="110">
-                #{client.discount}
-            </p:column>
-
             <p:column styleClass="transparentButton" width="55">
                 <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();" process="@this">
                     <f:setPropertyActionListener value="#{client}" target="#{clientMB.client}"/>

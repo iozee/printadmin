@@ -12,7 +12,7 @@ import ru.iozee.easprint.model.ServiceUnit;
  */
 @Repository
 public class ServiceUnitDao extends CommonDaoImpl<ServiceUnit> {
-  public ServiceUnit getUnitByName(String name) {
-    return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("name", name)));
+  public ServiceUnit getUnitByCode(String name) {
+    return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("code", name)));
   }
 }

@@ -99,8 +99,8 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  public ServiceUnit getServiceUnitByName(String submittedValue) {
-    return serviceUnitDao.getUnitByName(submittedValue);
+  public ServiceUnit getServiceUnitByCode(String submittedValue) {
+    return serviceUnitDao.getUnitByCode(submittedValue);
   }
 
   @Override
@@ -144,8 +144,8 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  public ServiceKind getServiceKindByCode(String code) {
-    return serviceKindDao.getServiceKindByCode(code);
+  public ServiceKind getServiceKindByName(String name) {
+    return serviceKindDao.getByName(name);
   }
 
   @Override

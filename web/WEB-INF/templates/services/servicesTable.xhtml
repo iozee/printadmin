@@ -29,7 +29,8 @@
 
             <f:facet name="footer">
                 <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="PF('addServiceDialog').show();"
+                                 oncomplete="PF('addServiceDialog').show();
+                                 $('.ui-state-error').removeClass('ui-state-error');"
                                  actionListener="#{serviceMB.resetService}"
                                  update=":addServiceForm:addServiceDialog"
                                  process="@this"/>

@@ -17,7 +17,7 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   void delete(ServiceUnit serviceUnit);
 
-  ServiceUnit getServiceUnitByName(String submittedValue);
+  ServiceUnit getServiceUnitByCode(String submittedValue);
 
   void update(ServiceUnit serviceUnit);
 
@@ -35,7 +35,7 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   List<ServiceKind> getAllServiceKinds();
 
-  ServiceKind getServiceKindByCode(String code);
+  ServiceKind getServiceKindByName(String name);
 
   List<Material> getAllMaterials();
 

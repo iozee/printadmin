@@ -1,6 +1,7 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.FlowEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
@@ -32,8 +33,6 @@ public class ServiceMB {
 
   private ServiceUnit serviceUnit;
 
-  private ServiceKind serviceKind;
-
   private Map<String, Set<String>> serviceKindAttributes = new HashMap<String, Set<String>>();
 
   {
@@ -64,7 +63,6 @@ public class ServiceMB {
 
   public void resetService() {
     service = new Service();
-    serviceKind = null;
   }
 
   public void resetServiceUnit() {
@@ -112,6 +110,10 @@ public class ServiceMB {
       ViewUtils.showMessage("Произошла ошибка");
       return;
     }
+    if (service.getKind() == null) {
+      ViewUtils.showMessage("Пожалуйста, укажите вид услуги");
+      return;
+    }
     serviceService.create(service);
     resetService();
     RequestContext.getCurrentInstance().execute("PF('addServiceDialog').hide();");
@@ -143,8 +145,8 @@ public class ServiceMB {
     ViewUtils.showMessage("Информация об услуге удалена");
   }
 
-  public ServiceUnit getServiceUnitByName(String submittedValue) {
-    return serviceService.getServiceUnitByName(submittedValue);
+  public ServiceUnit getServiceUnitByCode(String submittedValue) {
+    return serviceService.getServiceUnitByCode(submittedValue);
   }
 
   public ServiceAttributeColor getColorByCode(String code) {
@@ -159,8 +161,8 @@ public class ServiceMB {
     return serviceService.getDensityByValue(value);
   }
 
-  public ServiceKind getServiceKindByCode(String code) {
-    return serviceService.getServiceKindByCode(code);
+  public ServiceKind getServiceKindByName(String value) {
+    return serviceService.getServiceKindByName(value);
   }
 
   private void updateServiceUnit() {
@@ -192,23 +194,29 @@ public class ServiceMB {
     return serviceService.getAllMaterials();
   }
 
-  public ServiceKind getServiceKind() {
-    return serviceKind;
-  }
-
-  public void setServiceKind(ServiceKind serviceKind) {
-    this.serviceKind = serviceKind;
-  }
-
   public boolean isAttributeShown(String attribute) {
-    if (serviceKind == null) {
+    if (service.getKind() == null) {
       return false;
     }
-    Set<String> attrs = serviceKindAttributes.get(serviceKind.getCode());
+    Set<String> attrs = serviceKindAttributes.get(service.getKind().getCode());
     return attrs != null && attrs.contains(attribute);
   }
 
   public Material getMaterialByCode(String code) {
     return serviceService.getMaterialByCode(code);
+  }
+
+  public String addServiceWizard(FlowEvent event) {
+    if (service.getKind() == null && (!event.getNewStep().equals("firstTab") || !event.getOldStep().equals("firstTab"))) {
+      ViewUtils.showMessage("Необходимо заполнить вид услуги");
+      return "firstTab";
+    }
+    if (service.getUnit() != null && "oneTime".equals(service.getUnit().getCode())) {
+      if (event.getOldStep().equals("confirmTab") && event.getNewStep().equals("pricesTab")) {
+        return "firstTab";
+      }
+      return "confirmTab";
+    }
+    return event.getNewStep();
   }
 }

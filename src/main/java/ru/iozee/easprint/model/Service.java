@@ -24,13 +24,13 @@ public class Service extends NamedCommonEntity {
   private Set<Machine> machines;
 
   @Column(name = "price")
-  private int price;
+  private Integer price;
 
   @Column(name = "orderCount")
   private int orderCount;
 
   @ManyToOne
-  @JoinColumn(name = "unit")
+  @JoinColumn(name = "unit", nullable = false)
   private ServiceUnit unit;
 
   @ManyToOne
@@ -58,6 +58,13 @@ public class Service extends NamedCommonEntity {
   @JoinColumn(name = "material")
   private Material material;
 
+  @Column(name = "description")
+  private String description;
+
+  @ManyToOne
+  @JoinColumn(name = "kind")
+  private ServiceKind kind;
+
   public Set<Machine> getMachines() {
     return machines;
   }
@@ -66,11 +73,11 @@ public class Service extends NamedCommonEntity {
     this.machines = machines;
   }
 
-  public int getPrice() {
+  public Integer getPrice() {
     return price;
   }
 
-  public void setPrice(int price) {
+  public void setPrice(Integer price) {
     this.price = price;
   }
 
@@ -144,5 +151,21 @@ public class Service extends NamedCommonEntity {
 
   public void setMaterial(Material material) {
     this.material = material;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  public void setDescription(String description) {
+    this.description = description;
+  }
+
+  public ServiceKind getKind() {
+    return kind;
+  }
+
+  public void setKind(ServiceKind kind) {
+    this.kind = kind;
   }
 }

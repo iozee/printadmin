@@ -18,6 +18,6 @@ public class ServiceKindConverter extends AbstractConverter {
       return null;
     }
     ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getServiceKindByCode(submittedValue);
+    return serviceMB.getServiceKindByName(submittedValue);
   }
 }
