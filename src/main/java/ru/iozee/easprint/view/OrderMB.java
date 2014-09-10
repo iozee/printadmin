@@ -119,6 +119,7 @@ public class OrderMB {
     }
     orderService.update(order);
     ViewUtils.showMessage("Изменения сохранены");
+    RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 
   public void createOrder() {
@@ -132,7 +133,7 @@ public class OrderMB {
     }
     orderService.create(order, orderItemList);
     orderItemList.clear();
-    RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide();");
+    RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     ViewUtils.showMessage("Заказ " + order.getOrderId() + " добавлен");
   }
 
@@ -165,6 +166,7 @@ public class OrderMB {
     orderItemService.update(orderItem);
     order = orderItem.getOrder();
     ViewUtils.showMessage("Изменения сохранены");
+    RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 
   public OrderItem getOrderItem() {

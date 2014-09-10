@@ -8,11 +8,22 @@ import javax.persistence.*;
 
 /**
  * @author izerenev
- *         Date: 22.08.2014
+ *         Date: 03.09.2014
  */
 @Entity
-@Table(name = "material")
+@Table(name = "account")
 @Access(AccessType.FIELD)
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
-public class Material extends NamedCommonEntity {
+public class Account extends NamedCommonEntity {
+
+  @Column(name = "enabled" , nullable = false)
+  private boolean enabled;
+
+  public boolean isEnabled() {
+    return enabled;
+  }
+
+  public void setEnabled(boolean enabled) {
+    this.enabled = enabled;
+  }
 }

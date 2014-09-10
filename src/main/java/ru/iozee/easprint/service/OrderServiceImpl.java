@@ -86,7 +86,7 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   public OrderStatus getStatusByName(String name) {
-    return orderStatusDao.getStatusByName(name);
+    return orderStatusDao.getByName(name);
   }
 
   @Override

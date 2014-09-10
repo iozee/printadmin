@@ -1,0 +1,24 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="serviceAttributeSetTableForm">
+
+        <p:dialog header="Списки параметров" widgetVar="serviceAttributeSetDialog" modal="true" resizable="false"
+                  dynamic="true">
+
+            <p:tree value="#{serviceMB.serviceAttributeTree}" var="node">
+                <p:treeNode>
+                    <h:outputText value="#{node}"/>
+                </p:treeNode>
+            </p:tree>
+
+        </p:dialog>
+
+    </h:form>
+</ui:composition>

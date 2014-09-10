@@ -19,11 +19,9 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   ServiceUnit getServiceUnitByCode(String submittedValue);
 
-  void update(ServiceUnit serviceUnit);
-
   List<ServiceAttributeColor> getAllColors();
 
-  ServiceAttributeColor getColorByCode(String code);
+  ServiceAttributeColor getColorByName(String code);
 
   List<ServiceAttributeFormat> getAllFormats();
 
@@ -33,11 +31,13 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   ServiceAttributeDensity getDensityByValue(String value);
 
-  List<ServiceKind> getAllServiceKinds();
+  List<ServiceAttributeMaterial> getAllMaterials();
 
-  ServiceKind getServiceKindByName(String name);
+  ServiceAttributeMaterial getMaterialByCode(String code);
 
-  List<Material> getAllMaterials();
+  void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices);
 
-  Material getMaterialByCode(String code);
+  List<ServiceAttributeSet> getAllServiceAttributeSets();
+
+  ServiceAttributeSet getAttributeSetByName(String name);
 }

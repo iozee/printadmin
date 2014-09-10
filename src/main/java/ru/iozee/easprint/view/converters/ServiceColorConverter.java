@@ -18,6 +18,6 @@ public class ServiceColorConverter extends AbstractConverter {
       return null;
     }
     ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getColorByCode(submittedValue);
+    return serviceMB.getColorByName(submittedValue);
   }
 }

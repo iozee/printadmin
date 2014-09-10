@@ -1,5 +1,6 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 import ru.iozee.common.model.NamedCommonEntity;
@@ -56,14 +57,21 @@ public class Service extends NamedCommonEntity {
 
   @ManyToOne
   @JoinColumn(name = "material")
-  private Material material;
+  private ServiceAttributeMaterial material;
 
   @Column(name = "description")
   private String description;
 
   @ManyToOne
-  @JoinColumn(name = "kind")
-  private ServiceKind kind;
+  @JoinColumn(name = "attributeSet", nullable = false)
+  private ServiceAttributeSet attributeSet;
+
+  @Column(name = "summaryName", nullable = false)
+  private String summaryName;
+
+  @OneToMany(fetch = FetchType.LAZY, mappedBy = "service")
+  @BatchSize(size = 2)
+  private Set<ServiceAmountPrice> serviceAmountPrices;
 
   public Set<Machine> getMachines() {
     return machines;
@@ -145,11 +153,11 @@ public class Service extends NamedCommonEntity {
     this.resolution = resolution;
   }
 
-  public Material getMaterial() {
+  public ServiceAttributeMaterial getMaterial() {
     return material;
   }
 
-  public void setMaterial(Material material) {
+  public void setMaterial(ServiceAttributeMaterial material) {
     this.material = material;
   }
 
@@ -161,11 +169,27 @@ public class Service extends NamedCommonEntity {
     this.description = description;
   }
 
-  public ServiceKind getKind() {
-    return kind;
+  public Set<ServiceAmountPrice> getServiceAmountPrices() {
+    return serviceAmountPrices;
   }
 
-  public void setKind(ServiceKind kind) {
-    this.kind = kind;
+  public void setServiceAmountPrices(Set<ServiceAmountPrice> serviceAmountPrices) {
+    this.serviceAmountPrices = serviceAmountPrices;
+  }
+
+  public String getSummaryName() {
+    return summaryName;
+  }
+
+  public void setSummaryName(String summaryName) {
+    this.summaryName = summaryName;
+  }
+
+  public ServiceAttributeSet getAttributeSet() {
+    return attributeSet;
+  }
+
+  public void setAttributeSet(ServiceAttributeSet attributeSet) {
+    this.attributeSet = attributeSet;
   }
 }

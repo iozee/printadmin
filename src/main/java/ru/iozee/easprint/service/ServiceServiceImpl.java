@@ -6,6 +6,8 @@ import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
 
 import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 /**
@@ -32,18 +34,13 @@ public class ServiceServiceImpl implements ServiceService {
   private ServiceAttributeDensityDao serviceDensityDao;
 
   @Autowired
-  private ServiceKindDao serviceKindDao;
-
-  @Autowired
   private MaterialDao materialDao;
 
-  public ServiceDao getServiceDao() {
-    return serviceDao;
-  }
+  @Autowired
+  private ServiceAmountPriceDao serviceAmountPriceDao;
 
-  public void setServiceDao(ServiceDao serviceDao) {
-    this.serviceDao = serviceDao;
-  }
+  @Autowired
+  private ServiceAttributeSetDao serviceAttributeSetDao;
 
   @Override
   public List<Service> getAll() {
@@ -57,7 +54,45 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   public Service create(Service service) {
+    setSummaryName(service);
     return serviceDao.create(service);
+  }
+
+  private void setSummaryName(Service service) {
+    List<String> paramsList = new ArrayList<String>();
+    if (service.getColor() != null) {
+      paramsList.add("цвет: " + service.getColor().getName());
+    }
+    if (service.getSizeH() != null && service.getSizeW() != null) {
+      paramsList.add(service.getSizeW() + "x" + service.getSizeH());
+    }
+    if (service.getFormat() != null) {
+      paramsList.add(service.getFormat().getName() + " [" + service.getFormat().getSize() + "]");
+    }
+    if (service.getDensity() != null) {
+      paramsList.add(service.getDensity().getDensity() + " г./м.");
+    }
+    if (service.getResolution() != null) {
+      paramsList.add(service.getResolution() + " dpi");
+    }
+    if (service.getMaterial() != null) {
+      paramsList.add(service.getMaterial().getName().toLowerCase());
+    }
+    if (!paramsList.isEmpty()) {
+      String summaryName = service.getName();
+      summaryName += " (";
+      StringBuilder stringBuilder = new StringBuilder(summaryName);
+      Iterator<String> iterator = paramsList.iterator();
+      while (iterator.hasNext()) {
+        stringBuilder.append(iterator.next());
+        if (iterator.hasNext()) {
+          stringBuilder.append(", ");
+        } else {
+          stringBuilder.append(")");
+        }
+      }
+      service.setSummaryName(stringBuilder.toString());
+    }
   }
 
   @Override
@@ -77,15 +112,7 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   public Service getServiceByName(String name) {
-    return serviceDao.getServiceByName(name);
-  }
-
-  public ServiceUnitDao getServiceUnitDao() {
-    return serviceUnitDao;
-  }
-
-  public void setServiceUnitDao(ServiceUnitDao serviceUnitDao) {
-    this.serviceUnitDao = serviceUnitDao;
+    return serviceDao.getByName(name);
   }
 
   @Override
@@ -104,18 +131,13 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  public void update(ServiceUnit serviceUnit) {
-    serviceUnitDao.update(serviceUnit);
-  }
-
-  @Override
   public List<ServiceAttributeColor> getAllColors() {
     return serviceColorDao.getAll();
   }
 
   @Override
-  public ServiceAttributeColor getColorByCode(String code) {
-    return serviceColorDao.getColorByCode(code);
+  public ServiceAttributeColor getColorByName(String name) {
+    return serviceColorDao.getByName(name);
   }
 
   @Override
@@ -139,22 +161,32 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  public List<ServiceKind> getAllServiceKinds() {
-    return serviceKindDao.getAll();
-  }
-
-  @Override
-  public ServiceKind getServiceKindByName(String name) {
-    return serviceKindDao.getByName(name);
-  }
-
-  @Override
-  public List<Material> getAllMaterials() {
+  public List<ServiceAttributeMaterial> getAllMaterials() {
     return materialDao.getAll();
   }
 
   @Override
-  public Material getMaterialByCode(String name) {
+  public ServiceAttributeMaterial getMaterialByCode(String name) {
     return materialDao.getByName(name);
+  }
+
+  @Override
+  public void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices) {
+    create(service);
+    for (ServiceAmountPrice serviceAmountPrice : serviceAmountPrices) {
+      serviceAmountPrice.setService(service);
+      serviceAmountPriceDao.create(serviceAmountPrice);
+    }
+    serviceDao.refresh(service);
+  }
+
+  @Override
+  public List<ServiceAttributeSet> getAllServiceAttributeSets() {
+    return serviceAttributeSetDao.getAll();
+  }
+
+  @Override
+  public ServiceAttributeSet getAttributeSetByName(String name) {
+    return serviceAttributeSetDao.getByName(name);
   }
 }

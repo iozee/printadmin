@@ -16,8 +16,8 @@
                     <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
                                      filterMatchMode="contains" required="true" label="Услуга">
                         <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{serviceMB.allServices}" var="service" itemLabel="#{service.name}"
-                                       itemValue="#{service}"/>
+                        <f:selectItems value="#{serviceMB.allServices}" var="serviceAttributeSet" itemLabel="#{serviceAttributeSet.name}"
+                                       itemValue="#{serviceAttributeSet}"/>
                         <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
                     </p:selectOneMenu>
 

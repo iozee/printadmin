@@ -59,6 +59,6 @@ public class ClientServiceImpl implements ClientService {
 
   @Override
   public Client getClientByName(String name) {
-    return dao.getClientByName(name);
+    return dao.getByName(name);
   }
 }

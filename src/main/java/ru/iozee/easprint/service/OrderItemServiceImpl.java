@@ -131,8 +131,12 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  public OrderItemStatus getStatusByName(String s) {
-    return orderItemStatusDao.getStatusByName(s);
+  public OrderItemStatus getStatusByName(String name) {
+    OrderItemStatus status = orderItemStatusDao.getByName(name);
+    if (status == null) {
+      throw new IllegalArgumentException("Error getting order item status by name: " + name);
+    }
+    return status;
   }
 
   @Override

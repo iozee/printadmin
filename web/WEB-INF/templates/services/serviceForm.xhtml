@@ -5,39 +5,59 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://www.springframework.org/security/tags"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+        xmlns:pe="http://primefaces.org/ui/extensions" xmlns:H="http://java.sun.com/jsf/html">
 
     <h:form id="serviceForm" styleClass="editMonitor">
         <p:dialog widgetVar="serviceDialog" id="serviceDialog" header="Услуга: #{serviceMB.service.name}"
-                  resizable="false" modal="true" width="1000" height="500" position="center center" dynamic="true">
-            <p:tabView prependId="false" id="serviceTabView" cache="true">
-                <p:tab title="Общая информация" id="serviceTab">
-                    <h:panelGrid columns="2" id="serviceGrid">
-                        Название *
-                        <p:inputText value="#{serviceMB.service.name}" label="Название" required="true"
-                                     maxlength="100"/>
+                  resizable="false" modal="true" width="1000" height="500" dynamic="true">
 
-                        Цена, р. *
-                        <pe:inputNumber value="#{serviceMB.service.price}" label="Цена" required="true"
-                                        decimalPlaces="0"/>
+            <p:outputPanel rendered="#{serviceMB.service.unit.code != 'oneTime'}">
+                <p:tabView>
+                    <p:tab title="Общая информация">
+                        <ui:include src="includes/serviceFormPriceAndWO.xhtml"/>
+                    </p:tab>
+                    <p:tab title="Цены">
 
-                        Единица измерения *
-                        <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
-                                         required="true" label="Единица измерения">
-                            <f:selectItem itemLabel="" itemValue=""/>
-                            <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit" itemLabel="#{unit.name}"
-                                           itemValue="#{unit}"/>
-                        </p:selectOneMenu>
-                    </h:panelGrid>
+                        <p:dataTable var="price" value="#{serviceMB.service.serviceAmountPrices}"
+                                     id="serviceAmountPriceTable"
+                                     emptyMessage="Укажите диапазоны #{serviceMB.service.unit.code == 'piece' ? 'тиражей (штук)' : 'квадратных метров'},
+                                 нажав кнопку &quot;Добавить&quot;."
+                                     style="width: 928px !important;">
 
-                    <div align="right">
-                        <p:commandButton value="Сохранить" action="#{serviceMB.updateService}" id="saveServiceBtn"
-                                         styleClass="ui-priority-primary" update=":serviceTableForm:serviceTable"
-                                         oncomplete="formEdited = false;"/>
-                        <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
-                    </div>
-                </p:tab>
-            </p:tabView>
+                            <f:facet name="footer">
+                                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                                 action="#{serviceMB.resetServiceAmountPrice}"
+                                                 oncomplete="PF('addServiceAmountPriceDialog').show();"
+                                                 update=":addServiceAmountPriceForm"
+                                                 resetValues="true"
+                                                 process="@this"/>
+                            </f:facet>
+
+                            <p:column
+                                    headerText="Количество, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
+                                #{price.amount}
+                            </p:column>
+
+                            <p:column headerText="Цена, р.">
+                                #{price.price}
+                            </p:column>
+
+                            <p:column styleClass="transparentButton" width="55">
+                                <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();"
+                                                 process="@this">
+
+                                </p:commandButton>
+                            </p:column>
+                        </p:dataTable>
+
+                    </p:tab>
+                </p:tabView>
+            </p:outputPanel>
+
+            <p:outputPanel rendered="#{serviceMB.service.unit.code == 'oneTime'}">
+                <ui:include src="includes/serviceFormPriceAndWO.xhtml"/>
+            </p:outputPanel>
+
         </p:dialog>
     </h:form>
 </ui:composition>

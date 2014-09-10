@@ -18,6 +18,6 @@ public class ServiceDensityConverter extends AbstractConverter {
       return null;
     }
     ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getFormatByCode(submittedValue);
+    return serviceMB.getDensityByValue(submittedValue);
   }
 }

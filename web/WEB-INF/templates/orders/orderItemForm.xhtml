@@ -34,8 +34,7 @@
             <div class="formControls">
                 <p:commandButton value="Сохранить" action="#{orderMB.updateOrderItem}"
                                  styleClass="ui-priority-primary"
-                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
-                                 oncomplete="formEdited = false;"/>
+                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
                 <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
             </div>
         </p:dialog>

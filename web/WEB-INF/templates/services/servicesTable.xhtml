@@ -29,22 +29,26 @@
 
             <f:facet name="footer">
                 <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="PF('addServiceDialog').show();
-                                 $('.ui-state-error').removeClass('ui-state-error');"
+                                 oncomplete="PF('addServiceDialog').show();"
                                  actionListener="#{serviceMB.resetService}"
                                  update=":addServiceForm:addServiceDialog"
+                                 resetValues="true"
                                  process="@this"/>
             </f:facet>
 
-            <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}" id="name">
+            <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}">
                 #{service.name}
             </p:column>
 
-            <p:column headerText="Цена" sortBy="#{service.price}" filterBy="#{service.price}" id="price">
-                #{service.price}
+            <p:column headerText="Вид работы" filterBy="#{service.attributeSet.name}">
+                #{service.attributeSet.name}
             </p:column>
 
-            <p:column headerText="Количество заказов" sortBy="#{service.orderCount}" id="orderCount">
+            <p:column headerText="Единица измерения">
+                #{service.unit.name}
+            </p:column>
+
+            <p:column headerText="Количество заказов" sortBy="#{service.orderCount}">
                 #{service.orderCount}
             </p:column>
 
@@ -55,6 +59,6 @@
                 </p:commandButton>
             </p:column>
         </p:dataTable>
-    </h:form>
 
+    </h:form>
 </ui:composition>

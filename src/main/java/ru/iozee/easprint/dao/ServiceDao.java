@@ -1,9 +1,7 @@
 package ru.iozee.easprint.dao;
 
-import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.dao.CommonDaoImpl;
-import ru.iozee.common.utils.CriteriaUtils;
 import ru.iozee.easprint.model.Service;
 
 /**
@@ -12,7 +10,4 @@ import ru.iozee.easprint.model.Service;
  */
 @Repository
 public class ServiceDao extends CommonDaoImpl<Service> {
-  public Service getServiceByName(String name) {
-    return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("name", name)));
-  }
 }

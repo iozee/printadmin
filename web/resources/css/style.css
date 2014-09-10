@@ -185,7 +185,7 @@ span.ui-inplace.ui-hidden-container {
   cursor: default;
 }
 
-.mandatory {
+.required {
   font-weight: bold;
   float: left;
 }
@@ -196,4 +196,8 @@ span.ui-inplace.ui-hidden-container {
   background: url("#{resource['primefaces-cupertino:images/ui-icons_72a7cf_256x240.png']}") -16px -144px;
   float: left;
   margin-left: 3px;
+}
+
+.hideHeader table thead tr {
+  display: none;
 }

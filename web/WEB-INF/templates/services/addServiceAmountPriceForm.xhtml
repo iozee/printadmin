@@ -1,0 +1,37 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <h:form id="addServiceAmountPriceForm">
+        <p:dialog header="Добавить тираж" widgetVar="addServiceAmountPriceDialog" id="addServiceAmountPriceDialog"
+                  modal="true"
+                  resizable="false"
+                  dynamic="true"
+                  height="120">
+            <h:panelGrid columns="2">
+                Тираж *
+                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.amount}"
+                                required="true" label="Тираж"/>
+
+                Цена, р *
+                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.price}"
+                                required="true" label="Цена"/>
+            </h:panelGrid>
+
+            <div class="formControlsBottom">
+                <p:commandButton value="Создать" icon="ui-icon-circle-plus"
+                                 action="#{serviceMB.addServiceAmountPrice}"
+                                 update=":addServiceForm:serviceAmountPriceTable"/>
+
+                <p:commandButton value="Отмена" type="button" icon="ui-icon-close" iconPos="right"
+                                 onclick="PF('addServiceAmountPriceDialog').hide();"/>
+            </div>
+
+        </p:dialog>
+    </h:form>
+</ui:composition>

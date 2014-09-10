@@ -68,6 +68,7 @@ public class ClientMB {
     }
     clientService.update(client);
     ViewUtils.showMessage("Изменения сохранены");
+    RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 
   public void resetEntity() {

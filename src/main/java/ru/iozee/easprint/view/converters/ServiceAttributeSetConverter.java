@@ -11,13 +11,13 @@ import javax.faces.convert.FacesConverter;
  * @author izerenev
  *         Date: 18.03.2014
  */
-@FacesConverter(value = "serviceKindConverter")
-public class ServiceKindConverter extends AbstractConverter {
+@FacesConverter(value = "serviceAttributeSetConverter")
+public class ServiceAttributeSetConverter extends AbstractConverter {
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
     if (submittedValue == null || submittedValue.equals("")) {
       return null;
     }
     ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getServiceKindByName(submittedValue);
+    return serviceMB.getAttributeSetByName(submittedValue);
   }
 }

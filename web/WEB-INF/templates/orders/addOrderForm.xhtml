@@ -58,8 +58,7 @@
                 <div class="formControls">
                     <p:commandButton value="Добавить" action="#{orderMB.createOrder}" id="addOrderBtn"
                                      styleClass="ui-priority-primary"
-                                     update=":orderTableForm:orderTable :addOrderForm:addOrderGrid"
-                                     oncomplete="formEdited = false;"/>
+                                     update=":orderTableForm:orderTable :addOrderForm:addOrderGrid"/>
                     <p:commandButton value="Отмена" type="button" onclick="PF('addOrderDialog').hide();"/>
                 </div>
             </p:panel>
