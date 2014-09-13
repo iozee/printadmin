@@ -34,8 +34,13 @@
                             </f:facet>
 
                             <p:column
-                                    headerText="Количество, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
-                                #{price.amount}
+                                    headerText="Количество, от, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
+                                #{price.amountFrom}
+                            </p:column>
+
+                            <p:column
+                                    headerText="Количество, до, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
+                                #{price.amountTo}
                             </p:column>
 
                             <p:column headerText="Цена, р.">

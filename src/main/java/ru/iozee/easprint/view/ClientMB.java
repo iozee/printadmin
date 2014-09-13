@@ -31,14 +31,6 @@ public class ClientMB {
 
   private LazyDataModel<Client> lazyDataModel;
 
-  public ClientService getClientService() {
-    return clientService;
-  }
-
-  public void setClientService(ClientService clientService) {
-    this.clientService = clientService;
-  }
-
   public void setClient(Client client) {
     this.client = client;
   }
@@ -52,7 +44,7 @@ public class ClientMB {
 
   public void createClient() {
     if (client == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     clientService.create(client);
@@ -63,7 +55,7 @@ public class ClientMB {
 
   public void updateClient() {
     if (client == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     clientService.update(client);
@@ -95,7 +87,7 @@ public class ClientMB {
 
   public void deleteClient() {
     if (client == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     clientService.delete(client);

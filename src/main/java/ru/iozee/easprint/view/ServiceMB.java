@@ -1,17 +1,14 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
-import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.primefaces.model.TreeNode;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.ServiceService;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -42,25 +39,13 @@ public class ServiceMB {
 
   private List<ServiceAmountPrice> serviceAmountPrices = new ArrayList<ServiceAmountPrice>();
 
-  private ServiceAttributeSet serviceAttributeSet;
+  private int maxAmountToPrice;
 
-  private TreeNode serviceAttributeTree;
+  private int lastAmountPriceDelta;
 
-  @PostConstruct
-  public void init() {
-    initTree();
-  }
+  private String attrColor = "0";
 
-  private void initTree() {
-    serviceAttributeTree = new DefaultTreeNode("Root", null);
-    for (ServiceAttributeSet set : getAllServiceAttributeSets()) {
-      TreeNode node = new DefaultTreeNode(set.getName(), serviceAttributeTree);
-      node.setExpanded(true);
-      for (ServiceAttributeSetLink link : set.getAttributeSetLinks()) {
-        new DefaultTreeNode(link.getAttribute().getTitle(), node).setExpanded(true);
-      }
-    }
-  }
+  private ServiceAttributeSet attributeSet;
 
   public Service getService() {
     if (service == null) {
@@ -103,7 +88,7 @@ public class ServiceMB {
 
   public void deleteService() {
     if (service == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     serviceService.delete(service);
@@ -112,7 +97,7 @@ public class ServiceMB {
 
   public void updateService() {
     if (service == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     serviceService.update(service);
@@ -122,7 +107,7 @@ public class ServiceMB {
 
   public void createService() {
     if (service == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     // if service is not a "one time service", we need the prices
@@ -133,7 +118,8 @@ public class ServiceMB {
       } else if (service.getUnit().getCode().equals("squareMeter")) {
         unit = " за кв.м.";
       }
-      ViewUtils.showMessage("Пожалуйста, укажите диапазоны цен" + unit);
+      ViewUtils.showError("Пожалуйста, укажите диапазоны цен" + unit);
+      return;
     }
     serviceService.createServiceWithPrices(service, serviceAmountPrices);
     resetService();
@@ -231,9 +217,21 @@ public class ServiceMB {
 
   public void resetServiceAmountPrice() {
     serviceAmountPrice = new ServiceAmountPrice();
+    if (maxAmountToPrice != 0) {
+      serviceAmountPrice.setAmountFrom(maxAmountToPrice);
+      serviceAmountPrice.setAmountTo(maxAmountToPrice + lastAmountPriceDelta);
+    }
   }
 
   public void addServiceAmountPrice() {
+    if (serviceAmountPrice.getAmountFrom() > serviceAmountPrice.getAmountTo()) {
+      ViewUtils.showError("Количество \"от\" должно быть меньше либо равно количеству \"до\".");
+      return;
+    }
+    if (serviceAmountPrice.getAmountTo() > maxAmountToPrice) {
+      maxAmountToPrice = serviceAmountPrice.getAmountTo();
+    }
+    lastAmountPriceDelta = serviceAmountPrice.getAmountTo() - serviceAmountPrice.getAmountFrom();
     serviceAmountPrices.add(serviceAmountPrice);
     Collections.sort(serviceAmountPrices);
     resetServiceAmountPrice();
@@ -245,15 +243,19 @@ public class ServiceMB {
     return serviceService.getAttributeSetByName(submittedValue);
   }
 
-  public ServiceAttributeSet getServiceAttributeSet() {
-    return serviceAttributeSet;
+  public String getAttrColor() {
+    return attrColor;
   }
 
-  public void setServiceAttributeSet(ServiceAttributeSet serviceAttributeSet) {
-    this.serviceAttributeSet = serviceAttributeSet;
+  public ServiceAttributeSet getAttributeSet() {
+    return attributeSet;
   }
 
-  public TreeNode getServiceAttributeTree() {
-    return serviceAttributeTree;
+  public void setAttributeSet(ServiceAttributeSet attributeSet) {
+    this.attributeSet = attributeSet;
+  }
+
+  public void makeIt() {
+    int f = 0;
   }
 }

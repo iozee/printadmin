@@ -24,7 +24,7 @@
                                      maxlength="150"/>
                         <h:outputText value="&#160;"/>
 
-                        <div title='Для отображения параметров, важных для нужного вида работ, выберите значение из списка.'>
+                        <div title="Для отображения параметров, важных для нужного вида работ, выберите значение из списка.">
                             <span class="required">Вид работы *</span>
                             <span class="help"/>
                         </div>
@@ -122,8 +122,12 @@
                                              process="@this"/>
                         </f:facet>
 
-                        <p:column headerText="Количество, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
-                            #{price.amount}
+                        <p:column headerText="Количество от, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
+                            #{price.amountFrom}
+                        </p:column>
+
+                        <p:column headerText="Количество до, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
+                            #{price.amountTo}
                         </p:column>
 
                         <p:column headerText="Цена, р.">

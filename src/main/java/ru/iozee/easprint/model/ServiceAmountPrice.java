@@ -17,8 +17,11 @@ public class ServiceAmountPrice extends CommonEntity implements Comparable<Servi
   @JoinColumn(name = "service", nullable = false)
   private Service service;
 
-  @Column(name = "amount", nullable = false)
-  private Integer amount;
+  @Column(name = "amountFrom", nullable = false)
+  private int amountFrom;
+
+  @Column(name = "amountTo", nullable = false)
+  private int amountTo;
 
   @Column(name = "price", nullable = false)
   private Integer price;
@@ -31,12 +34,20 @@ public class ServiceAmountPrice extends CommonEntity implements Comparable<Servi
     this.service = service;
   }
 
-  public Integer getAmount() {
-    return amount;
+  public int getAmountFrom() {
+    return amountFrom;
   }
 
-  public void setAmount(Integer amount) {
-    this.amount = amount;
+  public void setAmountFrom(int amount) {
+    this.amountFrom = amount;
+  }
+
+  public int getAmountTo() {
+    return amountTo;
+  }
+
+  public void setAmountTo(int amountTo) {
+    this.amountTo = amountTo;
   }
 
   public Integer getPrice() {
@@ -49,6 +60,12 @@ public class ServiceAmountPrice extends CommonEntity implements Comparable<Servi
 
   @Override
   public int compareTo(ServiceAmountPrice o) {
-    return amount.compareTo(o.amount);
+    if (amountFrom > o.amountFrom) {
+      return 1;
+    }
+    if (amountFrom < o.amountFrom) {
+      return -1;
+    }
+    return 0;
   }
 }

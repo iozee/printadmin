@@ -102,7 +102,7 @@ public class OrderMB {
 
   public void deleteOrder() {
     if (order == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     for (OrderItem orderItem : order.getOrderItems()) {
@@ -114,7 +114,7 @@ public class OrderMB {
 
   public void updateOrder() {
     if (order == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     orderService.update(order);
@@ -124,11 +124,11 @@ public class OrderMB {
 
   public void createOrder() {
     if (order == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     if (orderItemList.isEmpty()) {
-      ViewUtils.showMessage("Для создания заказа необходимо добавить позиции");
+      ViewUtils.showError("Для создания заказа необходимо добавить позиции");
       return;
     }
     orderService.create(order, orderItemList);
@@ -160,7 +160,7 @@ public class OrderMB {
 
   public void updateOrderItem() {
     if (orderItem == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     orderItemService.update(orderItem);
@@ -233,7 +233,7 @@ public class OrderMB {
 
   public void setOrderItemStatus(String status) {
     if (orderItem == null) {
-      ViewUtils.showMessage("Произошла ошибка");
+      ViewUtils.showError();
       return;
     }
     if (orderItem.getStatus().getCode().equals(status)) {

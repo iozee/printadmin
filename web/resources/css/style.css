@@ -201,3 +201,7 @@ span.ui-inplace.ui-hidden-container {
 .hideHeader table thead tr {
   display: none;
 }
+
+.centeredColumn {
+  text-align: center !important;
+}

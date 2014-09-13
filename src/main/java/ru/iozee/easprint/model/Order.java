@@ -2,6 +2,7 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.BatchSize;
 import ru.iozee.common.model.CommonEntity;
+import ru.iozee.easprint.model.comparators.IdComparator;
 
 import javax.persistence.*;
 import java.math.BigDecimal;

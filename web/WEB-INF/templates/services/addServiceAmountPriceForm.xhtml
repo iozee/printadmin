@@ -8,17 +8,32 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="addServiceAmountPriceForm">
-        <p:dialog header="Добавить тираж" widgetVar="addServiceAmountPriceDialog" id="addServiceAmountPriceDialog"
+
+        <p:dialog header="Добавить диапазон" widgetVar="addServiceAmountPriceDialog" id="addServiceAmountPriceDialog"
                   modal="true"
                   resizable="false"
                   dynamic="true"
-                  height="120">
-            <h:panelGrid columns="2">
-                Тираж *
-                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.amount}"
-                                required="true" label="Тираж"/>
+                  height="150">
 
-                Цена, р *
+            <h:panelGrid columns="2">
+                <h:outputText value="От, шт. *" styleClass="required"
+                              rendered="#{serviceMB.service.unit.code eq 'piece'}"/>
+                <h:outputText value="От, кв.м. *" styleClass="required"
+                              rendered="#{serviceMB.service.unit.code eq 'squareMeter'}"/>
+                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.amountFrom}"
+                                required="true"
+                                label="От, #{serviceMB.service.unit.code eq 'piece' ? 'шт.' : 'кв.м.'}"/>
+
+                <h:outputText value="До, шт. *" styleClass="required"
+                              rendered="#{serviceMB.service.unit.code eq 'piece'}"/>
+                <h:outputText value="До, кв.м. *" styleClass="required"
+                              rendered="#{serviceMB.service.unit.code eq 'squareMeter'}"/>
+                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.amountTo}"
+                                required="true"
+                                label="До, #{serviceMB.service.unit.code eq 'piece' ? 'шт.' : 'кв.м.'}"
+                                id="amountTo"/>
+
+                Цена, р. *
                 <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.price}"
                                 required="true" label="Цена"/>
             </h:panelGrid>

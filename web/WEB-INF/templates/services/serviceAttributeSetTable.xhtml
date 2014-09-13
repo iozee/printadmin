@@ -12,11 +12,81 @@
         <p:dialog header="Списки параметров" widgetVar="serviceAttributeSetDialog" modal="true" resizable="false"
                   dynamic="true">
 
-            <p:tree value="#{serviceMB.serviceAttributeTree}" var="node">
-                <p:treeNode>
-                    <h:outputText value="#{node}"/>
-                </p:treeNode>
-            </p:tree>
+            <p:dataTable value="#{serviceMB.allServiceAttributeSets}"
+                         var="set">
+                <f:facet name="footer">
+                    <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                     oncomplete="PF('addServiceDialog').show();"
+                                     actionListener="#{serviceMB.resetService}"
+                                     update=":addServiceForm:addServiceDialog"
+                                     resetValues="true"
+                                     process="@this"
+                                     style="float: left !important;"/>
+
+                <span style="margin-top: 6px; float:left">
+                  <span class="ui-icon ui-icon-cancel" style="float: left; margin-left: 15px;"/>
+                  <span style="float: left">не отображать</span>
+
+                  <span class="ui-icon ui-icon-grip-dotted-vertical" style="float: left"/>
+
+                  <span class="ui-icon ui-icon-check" style="float: left"/>
+                  <span style="float: left">отображать, необязательный</span>
+
+                  <span class="ui-icon ui-icon-grip-dotted-vertical" style="float: left"/>
+
+                  <span class="ui-icon ui-icon-notice" style="float: left"/>
+                  <span style="float: left">отображать, обязательный</span>
+
+                  <span style="clear: both; display: block"/>
+                </span>
+                    <span style="clear: both; display: block"/>
+                </f:facet>
+
+                <p:column headerText="Вид работы">
+                    #{set.name}
+                </p:column>
+                <p:column headerText="Цветность" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column headerText="Формат" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column headerText="Разрешение, dpi" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column headerText="Плотность, г/м" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column headerText="Материал" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column headerText="Размер" styleClass="centeredColumn">
+                    <pe:triStateCheckbox value="#{serviceMB.attrColor}"
+                                         stateOneIcon="ui-icon-cancel"
+                                         stateTwoIcon="ui-icon-check"
+                                         stateThreeIcon="ui-icon-notice"/>
+                </p:column>
+                <p:column width="80">
+                    <p:commandButton value="Удалить" oncomplete="" process="@this">
+                        <f:setPropertyActionListener value="#{set}" target="#{serviceMB.attributeSet}"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
 
         </p:dialog>
 

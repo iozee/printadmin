@@ -1,4 +1,4 @@
-package ru.iozee.easprint.model;
+package ru.iozee.easprint.model.comparators;
 
 import ru.iozee.common.model.CommonEntity;
 
