@@ -24,7 +24,7 @@ public class OrderDataAggregator {
 
   private PreferableMaterial preferableMaterial;
 
-  public class PreferableMaterial implements Comparable<PreferableMaterial> {
+  public class PreferableMaterial {
 
     public PreferableMaterial(Material material, int width, int height, int waste, int itemsCount) {
       this.material = material;
@@ -63,20 +63,9 @@ public class OrderDataAggregator {
     public int getItemsCount() {
       return itemsCount;
     }
-
-    @Override
-    public int compareTo(PreferableMaterial o) {
-      if (waste < o.waste) {
-        return -1;
-      }
-      if (waste > o.waste) {
-        return 1;
-      }
-      return 0;
-    }
   }
 
-  private Set<PreferableMaterial> preferableMaterials;
+  private List<PreferableMaterial> preferableMaterials;
 
   public OrderDataAggregator() {
   }
@@ -173,7 +162,7 @@ public class OrderDataAggregator {
       return;
     }
     List<Material> materialList = orderService.getAllMaterials();
-    preferableMaterials = new TreeSet<PreferableMaterial>();
+    preferableMaterials = new ArrayList<PreferableMaterial>();
     for (Material material : materialList) {
       LOG.warn("========== " + material.getName() + ", " + material.getWidth() + "х" + material.getHeight() + " ============");
       // by item width
@@ -217,5 +206,9 @@ public class OrderDataAggregator {
 
   public PreferableMaterial getPreferableMaterial() {
     return preferableMaterial;
+  }
+
+  public List<PreferableMaterial> getPreferableMaterials() {
+    return preferableMaterials;
   }
 }
