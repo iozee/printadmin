@@ -10,7 +10,7 @@
     <h:form id="serviceTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <p:dataTable id="serviceTable"
-                     var="service"
+                     var="subService"
                      value="#{serviceMB.lazyDataModel}"
                      rows="20"
                      selection="#{serviceMB.service}"
@@ -36,26 +36,26 @@
                                  process="@this"/>
             </f:facet>
 
-            <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}">
-                #{service.name}
+            <p:column headerText="Название" sortBy="#{subService.name}" filterBy="#{subService.name}">
+                #{subService.name}
             </p:column>
 
-            <p:column headerText="Вид работы" filterBy="#{service.attributeSet.name}">
-                #{service.attributeSet.name}
+            <p:column headerText="Вид работы" filterBy="#{subService.attributeSet.name}">
+                #{subService.attributeSet.name}
             </p:column>
 
             <p:column headerText="Единица измерения">
-                #{service.unit.name}
+                #{subService.unit.name}
             </p:column>
 
-            <p:column headerText="Количество заказов" sortBy="#{service.orderCount}">
-                #{service.orderCount}
+            <p:column headerText="Количество заказов" sortBy="#{subService.orderCount}">
+                #{subService.orderCount}
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
                 <p:commandButton value="Удалить" oncomplete="PF('confirmServiceDelete').show();"
                                  process="@this" update=":confirmServiceDeleteForm:confirmServiceDelete">
-                    <f:setPropertyActionListener value="#{service}" target="#{serviceMB.service}"/>
+                    <f:setPropertyActionListener value="#{subService}" target="#{serviceMB.service}"/>
                 </p:commandButton>
             </p:column>
         </p:dataTable>

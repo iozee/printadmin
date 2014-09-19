@@ -3,10 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.EAPrintConsts;
-import ru.iozee.easprint.dao.ClientDao;
-import ru.iozee.easprint.dao.OrderDao;
-import ru.iozee.easprint.dao.OrderStatusDao;
-import ru.iozee.easprint.dao.ServiceDao;
+import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
 
 import javax.transaction.Transactional;
@@ -33,6 +30,9 @@ public class OrderServiceImpl implements OrderService {
 
   @Autowired
   private OrderStatusDao orderStatusDao;
+
+  @Autowired
+  private MaterialDao materialDao;
 
   @Autowired
   private OrderItemService orderItemService;
@@ -133,7 +133,7 @@ public class OrderServiceImpl implements OrderService {
       totalOrderCost = totalOrderCost.add(orderItem.getCost());
 
       Service service = orderItem.getService();
-      service.setOrderCount(service.getOrderCount() + 1);
+      //service.setOrderCount(service.getOrderCount() + 1);
       serviceTimes.add(service);
     }
     order.setOrderItems(orderItemSet);
@@ -144,5 +144,15 @@ public class OrderServiceImpl implements OrderService {
     for (Service service : serviceTimes) {
       serviceDao.update(service);
     }
+  }
+
+  @Override
+  public List<Material> getAllMaterials() {
+    return materialDao.getAll();
+  }
+
+  @Override
+  public Material getMaterialByName(String name) {
+    return materialDao.getByName(name);
   }
 }

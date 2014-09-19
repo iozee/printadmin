@@ -16,14 +16,14 @@ import javax.persistence.*;
 @Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 public class ServiceAttribute extends NamedCommonEntity {
 
-  @Column(name = "title")
-  private String title;
+  @Column(name = "code")
+  private String code;
 
-  public String getTitle() {
-    return title;
+  public String getCode() {
+    return code;
   }
 
-  public void setTitle(String title) {
-    this.title = title;
+  public void setCode(String code) {
+    this.code = code;
   }
 }

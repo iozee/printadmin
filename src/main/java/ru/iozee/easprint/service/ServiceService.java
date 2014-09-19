@@ -31,13 +31,15 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   ServiceAttributeDensity getDensityByValue(String value);
 
-  List<ServiceAttributeMaterial> getAllMaterials();
+  List<Material> getAllMaterials();
 
-  ServiceAttributeMaterial getMaterialByCode(String code);
+  Material getMaterialByCode(String code);
 
   void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices);
 
   List<ServiceAttributeSet> getAllServiceAttributeSets();
 
   ServiceAttributeSet getAttributeSetByName(String name);
+
+  List<Service> getAllServices();
 }

@@ -8,9 +8,11 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+
         <p:blockUI block="orderTableForm" trigger=":orderTableForm:orderTable:addOrderButton">
             <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
         </p:blockUI>
+
         <p:dataTable id="orderTable"
                      var="order"
                      value="#{orderMB.lazyDataModel}"
@@ -35,7 +37,8 @@
 
             <f:facet name="footer">
                 <p:commandButton id="addOrderButton" value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('addOrderDialog').show();"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');
+                                 PF('addOrderDialog').show();"
                                  actionListener="#{orderMB.reset}"
                                  update=":addOrderForm:addOrderDialog"
                                  process="@this"/>
@@ -58,10 +61,6 @@
                                      onclick="filterOrderItemsByStatus('Выполнен');"/>
                 </div>
             </f:facet>
-
-            <p:column style="width: 16px;">
-                <p:rowToggler rendered="#{order.orderItems.size() > 0}"/>
-            </p:column>
 
             <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
                 <f:facet name="filter">
@@ -118,66 +117,6 @@
                     <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
                 </p:commandButton>
             </p:column>
-
-            <p:rowExpansion>
-                <p:dataTable value="#{order.orderItemList}"
-                             var="item"
-                             emptyMessage="Позиций не добавлено"
-                             selection="#{orderMB.orderItem}"
-                             selectionMode="single"
-                             rowKey="#{item.id}"
-                             scrollable="#{orderMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
-                             scrollHeight="#{orderMB.order.orderItems.size() > 6 ? '170' : '0'}"
-                             sortBy="#{item.order.id}"
-                             widgetVar="orderItems">
-
-                    <p:ajax event="rowSelect" update=":orderItemForm:orderItemGrid"
-                            oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('orderItemDialog').show();"/>
-
-                    <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
-                        #{item.service.name}
-                    </p:column>
-
-                    <p:column headerText="Цена" rendered="#{not empty orderMB.order.orderItems}" width="60">
-                        <h:outputText value="#{item.service.price}">
-                            <f:convertNumber type="currency" currencySymbol="р."/>
-                        </h:outputText>
-                    </p:column>
-
-                    <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}" width="100">
-                        #{item.amount}
-                    </p:column>
-
-                    <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}" width="80">
-                        <h:outputText value="#{item.cost}">
-                            <f:convertNumber type="currency" currencySymbol="р."/>
-                        </h:outputText>
-                    </p:column>
-
-                    <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}" width="70">
-                        #{item.status}
-                    </p:column>
-
-                    <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}"
-                              width="70">
-                        <p:commandButton action="#{orderMB.setOrderItemStatus('complete')}" value="Выполнить"
-                                         process="@this"
-                                         update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
-                                         title='Изменить статус заказа на "Выполнен"'
-                                         rendered="#{item.status.code ne 'complete'}">
-                            <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
-                        </p:commandButton>
-                    </p:column>
-
-                    <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}"
-                              width="55">
-                        <p:commandButton value="Удалить" oncomplete="PF('confirmOrderItemDelete').show();"
-                                         process="@this">
-                            <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
-                        </p:commandButton>
-                    </p:column>
-                </p:dataTable>
-            </p:rowExpansion>
 
         </p:dataTable>
     </h:form>

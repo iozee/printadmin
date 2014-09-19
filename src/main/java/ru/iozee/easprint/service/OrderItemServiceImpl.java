@@ -65,7 +65,7 @@ public class OrderItemServiceImpl implements OrderItemService {
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.NEW));
     // set cost
     if (orderItem.getCost() == null || orderItem.getCost().equals(BigDecimal.ZERO)) {
-      orderItem.setCost(new BigDecimal(orderItem.getAmount()).multiply(new BigDecimal(orderItem.getService().getPrice())));
+      //orderItem.setCost(new BigDecimal(orderItem.getAmount()).multiply(new BigDecimal(orderItem.getService().getPrice())));
     }
     // creation
     OrderItem result = orderItemDao.create(orderItem);
@@ -82,11 +82,11 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Override
   public void update(OrderItem orderItem) {
-    double dCost = orderItem.getService().getPrice() * orderItem.getAmount();
+   /* double dCost = orderItem.getService().getPrice() * orderItem.getAmount();
     BigDecimal cost = new BigDecimal(String.valueOf(dCost));
     orderItem.setCost(cost);
     orderItemDao.update(orderItem);
-    updateOrderAfterOrderItemUpdate(orderItem.getOrder());
+    updateOrderAfterOrderItemUpdate(orderItem.getOrder());*/
   }
 
   private void updateOrderAfterOrderItemUpdate(Order order) {
@@ -116,9 +116,9 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   private void updateServiceCount(OrderItem orderItem, int delta) {
-    ru.iozee.easprint.model.Service service = orderItem.getService();
+    /*ru.iozee.easprint.model.Service service = orderItem.getService();
     service.setOrderCount(service.getOrderCount() + delta);
-    serviceDao.update(service);
+    serviceDao.update(service);*/
   }
 
   public OrderItemStatus getStatusByCode(String code) {

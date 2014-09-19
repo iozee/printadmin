@@ -28,6 +28,8 @@ public class ServiceMB {
 
   private Service service;
 
+  private Service subService;
+
   @Resource
   private ServiceService serviceService;
 
@@ -48,9 +50,6 @@ public class ServiceMB {
   private ServiceAttributeSet attributeSet;
 
   public Service getService() {
-    if (service == null) {
-      service = new Service();
-    }
     return service;
   }
 
@@ -110,17 +109,6 @@ public class ServiceMB {
       ViewUtils.showError();
       return;
     }
-    // if service is not a "one time service", we need the prices
-    if (!service.getUnit().getCode().equals("oneTime") && serviceAmountPrices.isEmpty()) {
-      String unit = "";
-      if (service.getUnit().getCode().equals("piece")) {
-        unit = " за шт. (тираж)";
-      } else if (service.getUnit().getCode().equals("squareMeter")) {
-        unit = " за кв.м.";
-      }
-      ViewUtils.showError("Пожалуйста, укажите диапазоны цен" + unit);
-      return;
-    }
     serviceService.createServiceWithPrices(service, serviceAmountPrices);
     resetService();
     RequestContext.getCurrentInstance().execute("PF('addServiceDialog').hide(); formEdited = false;");
@@ -128,7 +116,7 @@ public class ServiceMB {
   }
 
   public List<Service> getAllServices() {
-    return serviceService.getAll();
+    return serviceService.getAllServices();
   }
 
   public Service getServiceByName(String name) {
@@ -179,10 +167,11 @@ public class ServiceMB {
     return serviceService.getAllServiceAttributeSets();
   }
 
-  public List<ServiceAttributeMaterial> getAllMaterials() {
+  public List<Material> getAllMaterials() {
     return serviceService.getAllMaterials();
   }
 
+  /*
   public boolean isAttributeShown(String attribute) {
     ServiceAttributeSet attributeSet = service.getAttributeSet();
     for (ServiceAttributeSetLink attributeSetLink : attributeSet.getAttributeSetLinks()) {
@@ -202,8 +191,9 @@ public class ServiceMB {
     }
     return false;
   }
+  */
 
-  public ServiceAttributeMaterial getMaterialByCode(String code) {
+  public Material getMaterialByCode(String code) {
     return serviceService.getMaterialByCode(code);
   }
 
@@ -255,7 +245,11 @@ public class ServiceMB {
     this.attributeSet = attributeSet;
   }
 
-  public void makeIt() {
-    int f = 0;
+  public Service getSubService() {
+    return subService;
+  }
+
+  public void setSubService(Service subService) {
+    this.subService = subService;
   }
 }

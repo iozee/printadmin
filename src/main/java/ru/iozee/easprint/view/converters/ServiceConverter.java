@@ -1,6 +1,7 @@
-package ru.iozee.easprint.view;
+package ru.iozee.easprint.view.converters;
 
 import ru.iozee.common.view.AbstractConverter;
+import ru.iozee.easprint.view.ServiceMB;
 
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;

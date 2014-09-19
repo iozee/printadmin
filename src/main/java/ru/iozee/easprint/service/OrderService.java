@@ -2,10 +2,7 @@ package ru.iozee.easprint.service;
 
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderItem;
-import ru.iozee.easprint.model.OrderStatus;
+import ru.iozee.easprint.model.*;
 
 import java.util.List;
 
@@ -31,4 +28,8 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   String getNewOrderId();
 
   void create(Order order, List<OrderItem> orderItems);
+
+  List<Material> getAllMaterials();
+
+  Material getMaterialByName(String name);
 }

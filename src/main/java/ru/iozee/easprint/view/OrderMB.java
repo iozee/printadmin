@@ -14,15 +14,14 @@ import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.view.work.OrderDataAggregator;
 
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author izerenev
@@ -54,6 +53,12 @@ public class OrderMB {
 
   private List<OrderItem> orderItemList = new ArrayList<OrderItem>();
 
+  private int orderWizardStep;
+
+  private Service service;
+
+  private OrderDataAggregator orderDataAggregator;
+
   public Order getOrder() {
     if (order == null) {
       order = orderService.getFirstOrder();
@@ -71,6 +76,7 @@ public class OrderMB {
     } catch (InterruptedException e) {
       e.printStackTrace();
     }*/
+    orderWizardStep = 0;
     order = new Order();
     client = null;
     order.setOrderId(orderService.getNewOrderId());
@@ -131,7 +137,7 @@ public class OrderMB {
       ViewUtils.showError("Для создания заказа необходимо добавить позиции");
       return;
     }
-    orderService.create(order, orderItemList);
+    //orderService.create(order, orderItemList);
     orderItemList.clear();
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     ViewUtils.showMessage("Заказ " + order.getOrderId() + " добавлен");
@@ -290,5 +296,46 @@ public class OrderMB {
 
   public BigDecimal getOrderItemPrice(int price, double amount) {
     return new BigDecimal(amount).multiply(new BigDecimal(price));
+  }
+
+  public int getOrderWizardStep() {
+    return orderWizardStep;
+  }
+
+  public void setOrderWizardStep(int orderWizardStep) {
+    this.orderWizardStep = orderWizardStep;
+  }
+
+  public void loadWorksWizardStep() {
+    orderWizardStep++;
+  }
+
+  public void prevWizardStep() {
+    orderWizardStep--;
+  }
+
+  public Service getService() {
+    return service;
+  }
+
+  public void setService(Service service) {
+    this.service = service;
+    orderDataAggregator = new OrderDataAggregator(service, orderService);
+  }
+
+  public OrderDataAggregator getOrderDataAggregator() {
+    return orderDataAggregator;
+  }
+
+  public void setOrderDataAggregator(OrderDataAggregator orderDataAggregator) {
+    this.orderDataAggregator = orderDataAggregator;
+  }
+
+  public List<Material> getAllMaterials() {
+    return orderService.getAllMaterials();
+  }
+
+  public Material getMaterialByName(String name) {
+    return orderService.getMaterialByName(name);
   }
 }
