@@ -13,7 +13,7 @@
     <spring>4.0.5.RELEASE</spring>
     <spring-security>3.2.4.RELEASE</spring-security>
     <hibernate>4.3.5.Final</hibernate>
-    <primefaces>5.0.RC2</primefaces>
+    <primefaces>5.1.RC1</primefaces>
     <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>

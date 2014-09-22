@@ -35,9 +35,9 @@
 
 <!-- STEP 1 -->
 <p:outputPanel rendered="#{orderMB.orderWizardStep == 1}">
-<table style="width: 100%; height: 100%; ">
+<table style="width: 100%; height: 100%;">
 <tr>
-<td>
+<td style="vertical-align: top">
     <p:panel header="Общие параметры">
 
         <h:panelGrid columns="2">
@@ -49,8 +49,8 @@
                             required="true"
                             label="Тираж">
                 <p:ajax event="keyup"
-                        listener="#{orderMB.orderDataAggregator.countOrderCost}"
-                        update=":addOrderForm:orderCost"
+                        listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
+                        update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
                         process="@this"/>
             </pe:inputNumber>
         </h:panelGrid>
@@ -70,6 +70,8 @@
                                     value="#{orderMB.orderDataAggregator.format.width}"
                                     required="true" label="Формат: ширина">
                         <p:ajax event="keyup"
+                                listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
+                                update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
                                 process="@this"/>
                     </pe:inputNumber>
                     X
@@ -77,6 +79,8 @@
                                     value="#{orderMB.orderDataAggregator.format.height}"
                                     required="true" label="Формат: высота">
                         <p:ajax event="keyup"
+                                listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
+                                update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
                                 process="@this"/>
                     </pe:inputNumber>
                 </p:outputPanel>
@@ -198,19 +202,21 @@
         </h2>
     </p:panel>
 
-    <p:panel id="preferableMaterial" header="Материал">
-        <f:facet name="actions">
-            <p:commandButton action="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
-                             update=":addOrderForm:preferableMaterial"
-                             process="@this"
-                             icon="ui-icon-arrowrefresh-1-e"
-                             iconPos="right"/>
-            <p:commandButton id="moreButton" value="подробнее" type="button"
-                             rendered="#{not empty orderMB.orderDataAggregator.preferableMaterials}"/>
-            <p:overlayPanel for="moreButton" style="width: 700px;" dynamic="true">
+    <p:outputPanel>
+        <p:panel header="Материал" style="padding: 0">
+            <f:facet name="actions">
+                <p:commandButton id="moreButton"
+                                 type="button"
+                                 value="подробнее"
+                                 styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default"/>
+            </f:facet>
+
+            <p:overlayPanel for="moreButton">
                 <p:dataTable value="#{orderMB.orderDataAggregator.preferableMaterials}"
                              var="material"
-                             sortBy="#{material.waste}">
+                             sortBy="#{material.totalWaste}"
+                             style="width: 700px;"
+                             id="preferableMaterialOverlay">
 
                     <p:column headerText="Материал">
                         #{material.material.name}
@@ -224,51 +230,53 @@
                         #{material.material.height}
                     </p:column>
 
-                    <p:column headerText="Ширина изделия">
-                        #{material.width}
+                    <p:column headerText="Ориентация">
+                        <h:outputText value="#{material.itemOrientation.name}"/>
                     </p:column>
 
-                    <p:column headerText="Высота изделия">
-                        #{material.height}
+                    <p:column headerText="Количество листов">
+                        #{material.listsToPrintCount}
                     </p:column>
 
-                    <p:column headerText="Количество изделий на лист">
-                        #{material.itemsCount}
+                    <p:column headerText="Изделий на лист">
+                        #{material.itemsPerList}
                     </p:column>
 
-                    <p:column headerText="Отходы, кв.мм." sortBy="#{material.waste}">
-                        #{material.waste}
+                    <p:column headerText="Отходы, %" sortBy="#{material.totalWaste}">
+                        #{material.totalWaste}
                     </p:column>
 
                 </p:dataTable>
             </p:overlayPanel>
-        </f:facet>
 
-        <p:panelGrid columns="2" rendered="#{orderMB.orderDataAggregator.preferableMaterial ne null}">
-            <f:facet name="header">
-                <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.material}"/>
-            </f:facet>
+            <p:panelGrid columns="2" id="preferableMaterial" style="width: 290px;">
+                <f:facet name="header">
+                    <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.material}"/>
+                </f:facet>
 
-            <h:outputText value="Ширина листа"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.material.width}
+                <h:outputText value="Ширина листа"/>
+                #{orderMB.orderDataAggregator.preferableMaterial.material.width}
 
-            <h:outputText value="Высота листа"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.material.height}
+                <h:outputText value="Высота листа"/>
+                #{orderMB.orderDataAggregator.preferableMaterial.material.height}
 
-            <h:outputText value="Ширина изделия"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.width}
+                <h:outputText value="Ориентация"
+                              rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
+                <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name}"
+                              rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
 
-            <h:outputText value="Высота изделия"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.height}
+                <h:outputText value="Количество листов"/>
+                #{orderMB.orderDataAggregator.preferableMaterial.listsToPrintCount}
 
-            <h:outputText value="Количество изделий на лист"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.itemsCount}
+                <h:outputText value="Изделий на лист"/>
+                #{orderMB.orderDataAggregator.preferableMaterial.itemsPerList}
 
-            <h:outputText value="Отходы, кв.мм."/>
-            #{orderMB.orderDataAggregator.preferableMaterial.waste}
-        </p:panelGrid>
+                <h:outputText value="Отходы, %"/>
+                <b>#{orderMB.orderDataAggregator.preferableMaterial.totalWaste}</b>
 
-    </p:panel>
+            </p:panelGrid>
+        </p:panel>
+    </p:outputPanel>
 
 </td>
 

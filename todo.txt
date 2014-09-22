@@ -37,3 +37,7 @@ formEdited - вложенные формы
 установка списка по умолчанию
 
 http://www.youtube.com/watch?v=kgttWUYtlaM
+
+http://www.primefaces.org/showcase/ui/menu/stack.xhtml
+http://www.primefaces.org/showcase/ui/multimedia/photoCam.xhtml
+http://www.primefaces.org/showcase/ui/misc/themeSwitcher.xhtml

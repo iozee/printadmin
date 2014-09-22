@@ -2,7 +2,6 @@ package ru.iozee.easprint.view.work;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderService;
@@ -24,14 +23,41 @@ public class OrderDataAggregator {
 
   private PreferableMaterial preferableMaterial;
 
+  public enum Orientation {
+    NA(), LANDSCAPE("Альбомная"), PORTRAIT("Портретная");
+
+    private String name;
+
+
+    Orientation(String name) {
+      this.name = name;
+    }
+
+    Orientation() {
+    }
+
+    public String getName() {
+      return name;
+    }
+  }
+
   public class PreferableMaterial {
 
     public PreferableMaterial(Material material, int width, int height, int waste, int itemsCount) {
       this.material = material;
       this.width = width;
       this.height = height;
-      this.waste = waste;
-      this.itemsCount = itemsCount;
+      this.wastePerList = waste;
+      this.itemsPerList = itemsCount;
+      if (width > height) {
+        itemOrientation = Orientation.LANDSCAPE;
+      } else if (height > width) {
+        itemOrientation = Orientation.PORTRAIT;
+      } else {
+        itemOrientation = Orientation.NA;
+      }
+      setListsToPrintCount();
+      setTotalWaste();
     }
 
     private Material material;
@@ -40,28 +66,68 @@ public class OrderDataAggregator {
 
     private int height;
 
-    private int waste;
+    private int wastePerList;
 
-    private int itemsCount;
+    private int itemsPerList;
+
+    private Orientation itemOrientation;
+
+    private int totalWaste;
+
+    private int listsToPrintCount;
 
     public Material getMaterial() {
       return material;
     }
 
-    public int getWidth() {
-      return width;
+    public Orientation getItemOrientation() {
+      return itemOrientation;
     }
 
-    public int getHeight() {
-      return height;
+    public int getItemsPerList() {
+      return itemsPerList;
     }
 
-    public int getWaste() {
-      return waste;
+    public int getListsToPrintCount() {
+      return listsToPrintCount;
     }
 
-    public int getItemsCount() {
-      return itemsCount;
+    private void setListsToPrintCount() {
+      double lists = (double) amount / itemsPerList;
+      int intLists = (int) lists;
+      if (intLists != lists) {
+        listsToPrintCount = intLists + 1;
+        return;
+      }
+      listsToPrintCount = intLists;
+    }
+
+    public int getTotalWaste() {
+      return totalWaste;
+    }
+
+    private void setTotalWaste() {
+      int oneListItemsS = itemsPerList * width * height;
+      int overallItemsS = oneListItemsS * getListsToPrintCount();
+      int overallRequestedItemsS = amount * width * height;
+      int notPrintedWaste = overallItemsS - overallRequestedItemsS;
+      int overallWaste = wastePerList * getListsToPrintCount() + notPrintedWaste;
+      int overallListsS = material.getWidth() * material.getHeight() * getListsToPrintCount();
+      totalWaste = overallWaste * 100 / overallListsS;
+    }
+  }
+
+  private class PreferableMaterialComparator implements Comparator<PreferableMaterial> {
+    @Override
+    public int compare(PreferableMaterial o1, PreferableMaterial o2) {
+      if (o1.getTotalWaste() < o2.getTotalWaste()) {
+        return -1;
+      }
+      if (o1.getTotalWaste() > o2.getTotalWaste()) {
+        return 1;
+      }
+      //return o1.material.getPrice().compareTo(o2.material.getPrice());
+      return 0;
     }
   }
 
@@ -158,33 +224,33 @@ public class OrderDataAggregator {
 
   public void updatePreferableMaterial() {
     if (format.getHeight() == null || format.getHeight() == 0 || format.getWidth() == null || format.getWidth() == 0) {
-      ViewUtils.showError("Укажите формат изделия");
       return;
     }
     List<Material> materialList = orderService.getAllMaterials();
     preferableMaterials = new ArrayList<PreferableMaterial>();
     for (Material material : materialList) {
-      LOG.warn("========== " + material.getName() + ", " + material.getWidth() + "х" + material.getHeight() + " ============");
+      //LOG.warn("========== " + material.getName() + ", " + material.getWidth() + "х" + material.getHeight() + " ============");
       // by item width
       getMaterialWaste(material, format.getWidth(), format.getHeight());
       // by item height
       getMaterialWaste(material, format.getHeight(), format.getWidth());
     }
     if (!preferableMaterials.isEmpty()) {
+      Collections.sort(preferableMaterials, new PreferableMaterialComparator());
       preferableMaterial = preferableMaterials.iterator().next();
     }
   }
 
   private void getMaterialWaste(Material material, int oneSide, int otherSide) {
-    LOG.warn("*** " + oneSide + " x " + otherSide);
+    //LOG.warn("*** " + oneSide + " x " + otherSide);
     int mWidth = material.getWidth();
     if (mWidth < oneSide) {
-      LOG.warn("too short");
+      //LOG.warn("too short");
       return;
     }
     int mHeight = material.getHeight();
     if (mHeight < otherSide) {
-      LOG.warn("too short");
+      //LOG.warn("too short");
       return;
     }
 
@@ -200,8 +266,8 @@ public class OrderDataAggregator {
         (wWaste * hWaste);
 
     preferableMaterials.add(new PreferableMaterial(material, oneSide, otherSide, waste, itemsCount));
-    LOG.warn("Items count: " + itemsCount);
-    LOG.warn("Waste: " + waste);
+    //LOG.warn("Items count: " + itemsCount);
+    //LOG.warn("Waste: " + waste);
   }
 
   public PreferableMaterial getPreferableMaterial() {

@@ -9,9 +9,39 @@
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
-        <p:blockUI block="orderTableForm" trigger=":orderTableForm:orderTable:addOrderButton">
+        <p:blockUI block="orderTableForm" trigger=":orderTableForm:addOrderButton">
             <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
         </p:blockUI>
+
+        <p:toolbar id="tb">
+            <f:facet name="left">
+                <p:commandButton id="addOrderButton"
+                                 value="Добавить"
+                                 icon="ui-icon-circle-plus"
+                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');
+                                 PF('addOrderDialog').show();"
+                                 actionListener="#{orderMB.reset}"
+                                 update=":addOrderForm:addOrderDialog"
+                                 process="@this"/>
+
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="История" onclick="PF('orderHistoryDialog').show();"
+                                 icon="ui-icon-script"/>
+            </f:facet>
+            <f:facet name="right">
+                <p:commandButton type="button" value="Все: #{orderMB.allOrdersCount}"
+                                 onclick="resetFilterOrderItemsByStatus();"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="Новый: #{orderMB.newOrdersCount}"
+                                 onclick="filterOrderItemsByStatus('Новый');"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="В работе: #{orderMB.inWorkOrdersCount}"
+                                 onclick="filterOrderItemsByStatus('В работе');"/>
+                <span class="ui-separator"/>
+                <p:commandButton type="button" value="Выполнен: #{orderMB.completeOrdersCount}"
+                                 onclick="filterOrderItemsByStatus('Выполнен');"/>
+            </f:facet>
+        </p:toolbar>
 
         <p:dataTable id="orderTable"
                      var="order"
@@ -34,33 +64,6 @@
                     oncomplete="$('.ui-state-error').removeClass('ui-state-error');PF('orderDialog').show();"/>
 
             <p:ajax event="rowToggle"/>
-
-            <f:facet name="footer">
-                <p:commandButton id="addOrderButton" value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');
-                                 PF('addOrderDialog').show();"
-                                 actionListener="#{orderMB.reset}"
-                                 update=":addOrderForm:addOrderDialog"
-                                 process="@this"/>
-
-                <span class="ui-separator"/>
-
-                <p:commandButton type="button" value="История" onclick="PF('orderHistoryDialog').show();"/>
-
-                <div style="float: right">
-                    <p:commandButton type="button" value="Все: #{orderMB.allOrdersCount}"
-                                     onclick="resetFilterOrderItemsByStatus();"/>
-                    <span class="ui-separator"/>
-                    <p:commandButton type="button" value="Новый: #{orderMB.newOrdersCount}"
-                                     onclick="filterOrderItemsByStatus('Новый');"/>
-                    <span class="ui-separator"/>
-                    <p:commandButton type="button" value="В работе: #{orderMB.inWorkOrdersCount}"
-                                     onclick="filterOrderItemsByStatus('В работе');"/>
-                    <span class="ui-separator"/>
-                    <p:commandButton type="button" value="Выполнен: #{orderMB.completeOrdersCount}"
-                                     onclick="filterOrderItemsByStatus('Выполнен');"/>
-                </div>
-            </f:facet>
 
             <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
                 <f:facet name="filter">
