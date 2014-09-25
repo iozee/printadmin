@@ -5,6 +5,8 @@ import org.slf4j.LoggerFactory;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.view.orders.Format;
+import ru.iozee.easprint.view.orders.PrintWork;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -159,7 +161,7 @@ public class OrderDataAggregator {
   // attributes
   private Format format = new Format();
 
-  private MaterialData materialData = new MaterialData();
+  private Material materialData = new Material();
 
   public Service getService() {
     return service;
@@ -177,11 +179,11 @@ public class OrderDataAggregator {
     return format;
   }
 
-  public MaterialData getMaterialData() {
+  public Material getMaterialData() {
     return materialData;
   }
 
-  public void setMaterialData(MaterialData materialData) {
+  public void setMaterialData(Material materialData) {
     this.materialData = materialData;
   }
 
@@ -211,12 +213,12 @@ public class OrderDataAggregator {
 
   private BigDecimal getOnePiecePrice() {
     BigDecimal result = BigDecimal.ZERO;
-    if (materialData.getMaterial() != null) {
-      result = result.add(BigDecimal.valueOf(materialData.getMaterial().getPrice()));
+    if (materialData != null) {
+      result = result.add(BigDecimal.valueOf(materialData.getPrice()));
     }
     for (OrderDataAggregator dataAggregator : subServiceOrderData.values()) {
-      if (dataAggregator.getMaterialData().getMaterial() != null) {
-        result = result.add(BigDecimal.valueOf(dataAggregator.getMaterialData().getMaterial().getPrice()));
+      if (dataAggregator.getMaterialData() != null) {
+        result = result.add(BigDecimal.valueOf(dataAggregator.getMaterialData().getPrice()));
       }
     }
     return result;

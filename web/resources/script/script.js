@@ -36,13 +36,13 @@ jQuery(document).ready(function () {
 });
 
 
-function resetFilterOrderItemsByStatus() {
+function resetOrdersFilterByStatus() {
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val('');
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append('&nbsp;');
   PF('ordersTable').filter()
 }
 
-function filterOrderItemsByStatus(status) {
+function filterOrdersByStatus(status) {
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val(status);
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append(status);
   PF('ordersTable').filter()

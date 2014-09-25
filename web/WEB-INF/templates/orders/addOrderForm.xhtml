@@ -8,14 +8,41 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
 <h:form id="addOrderForm" styleClass="editMonitor">
-<p:dialog header="Добавить заказ" widgetVar="addOrderDialog" id="addOrderDialog" modal="true"
+<p:dialog header="Добавить заказ"
+          widgetVar="addOrderDialog"
+          id="addOrderDialog"
+          modal="true"
           resizable="false"
-          width="1000" height="500" dynamic="true" onShow="hideError();">
+          width="1000"
+          height="500"
+          dynamic="true"
+          onShow="hideError();">
 
 <p:outputPanel id="addOrderPanel">
 
 <!-- STEP 0 -->
 <p:outputPanel rendered="#{orderMB.orderWizardStep == 0}">
+
+    <h:panelGrid columns="2">
+        <p:outputLabel for="orderClient" value="Клиент"/>
+        <p:selectOneMenu value="#{orderCreationMB.order.client}"
+                         id="orderClient"
+                         converter="clientConverter"
+                         var="cl"
+                         filter="true"
+                         filterMatchMode="contains"
+                         required="true"
+                         label="Клиент">
+            <f:selectItem itemLabel="" itemValue=""/>
+            <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
+                           itemValue="#{client}"/>
+            <p:column>
+                #{cl.name}
+            </p:column>
+        </p:selectOneMenu>
+    </h:panelGrid>
+
+    <br/>
 
     <p:dataGrid value="#{serviceMB.allServices}"
                 var="service"
@@ -23,11 +50,9 @@
                 rows="5">
         <p:panel>
             <p:commandButton value="#{service.name}"
-                             process="@this"
                              actionListener="#{orderMB.loadWorksWizardStep}"
-                             oncomplete="hideError();"
                              update=":addOrderForm:addOrderPanel">
-                <f:setPropertyActionListener value="#{service}" target="#{orderMB.service}"/>
+                <f:setPropertyActionListener value="#{service}" target="#{orderCreationMB.orderItem.service}"/>
             </p:commandButton>
         </p:panel>
     </p:dataGrid>
@@ -35,253 +60,185 @@
 
 <!-- STEP 1 -->
 <p:outputPanel rendered="#{orderMB.orderWizardStep == 1}">
-<table style="width: 100%; height: 100%;">
-<tr>
-<td style="vertical-align: top">
-    <p:panel header="Общие параметры">
+    <table style="width: 100%; height: 100%;">
+        <tr>
+            <td style="vertical-align: top">
+                <p:panel header="Общие параметры">
 
-        <h:panelGrid columns="2">
-                                  <span class="required">
-                                      Тираж, шт. *
-                                  </span>
-            <pe:inputNumber minValue="1" decimalPlaces="0"
-                            value="#{orderMB.orderDataAggregator.amount}"
-                            required="true"
-                            label="Тираж">
-                <p:ajax event="keyup"
-                        listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
-                        update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
-                        process="@this"/>
-            </pe:inputNumber>
-        </h:panelGrid>
+                    <h:panelGrid columns="2">
 
-        <p:dataGrid value="#{orderMB.service.attributes}"
-                    var="attribute"
-                    columns="2">
-            <h:panelGrid columns="2">
+                        <p:outputLabel for="amount" value="Тираж, шт."/>
+                        <p:spinner value="#{orderCreationMB.orderItem.amount}"
+                                   id="amount"
+                                   required="true"
+                                   label="Тираж"
+                                   stepFactor="10"
+                                   min="1">
+                            <p:ajax event="keyup"
+                                    listener="#{orderCreationMB.updateOrderCost}"
+                                    update=":addOrderForm:orderCost"
+                                    process="@this"/>
+                        </p:spinner>
+                    </h:panelGrid>
 
-                <p:outputPanel rendered="#{attribute.code eq 'format'}">
+                    <p:dataGrid value="#{orderCreationMB.orderItem.service.attributes}"
+                                var="attribute"
+                                columns="2">
+                        <h:panelGrid columns="2">
+                            <p:outputPanel rendered="#{attribute.code eq 'format'}">
                                 <span class="required">
                                     Формат, мм. *
                                 </span>
-                </p:outputPanel>
-                <p:outputPanel rendered="#{attribute.code eq 'format'}">
-                    <pe:inputNumber minValue="1" decimalPlaces="0"
-                                    value="#{orderMB.orderDataAggregator.format.width}"
-                                    required="true" label="Формат: ширина">
-                        <p:ajax event="keyup"
-                                listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
-                                update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
-                                process="@this"/>
-                    </pe:inputNumber>
-                    X
-                    <pe:inputNumber minValue="1" decimalPlaces="0"
-                                    value="#{orderMB.orderDataAggregator.format.height}"
-                                    required="true" label="Формат: высота">
-                        <p:ajax event="keyup"
-                                listener="#{orderMB.orderDataAggregator.updatePreferableMaterial}"
-                                update=":addOrderForm:preferableMaterial :addOrderForm:preferableMaterialOverlay"
-                                process="@this"/>
-                    </pe:inputNumber>
-                </p:outputPanel>
+                            </p:outputPanel>
+                            <p:outputPanel rendered="#{attribute.code eq 'format'}" id="format">
+                                <p:spinner min="1"
+                                           value="#{orderCreationMB.format.width}"
+                                           required="true"
+                                           label="Формат: ширина">
+                                </p:spinner>
+                                X
+                                <p:spinner min="1"
+                                           value="#{orderCreationMB.format.height}"
+                                           required="true"
+                                           label="Формат: высота">
+                                </p:spinner>
+                            </p:outputPanel>
 
-            </h:panelGrid>
-        </p:dataGrid>
-    </p:panel>
+                        </h:panelGrid>
+                    </p:dataGrid>
+                </p:panel>
 
-    <br/>
+                <br/>
 
-    <p:tabView value="#{orderMB.service.subServices.toArray()}" var="subService" dynamic="true"
-               id="subServices">
-        <p:tab title="#{subService.name}">
+                <p:tabView value="#{orderCreationMB.orderItem.service.subServices.toArray()}"
+                           var="subService"
+                           dynamic="true"
+                           id="subServices">
+                    <p:tab title="#{subService.name}">
 
-            <p:dataGrid value="#{subService.workSet}"
-                        var="work"
-                        columns="1">
+                        <p:dataGrid value="#{subService.workSet}"
+                                    var="work"
+                                    columns="1">
 
-                <h:panelGrid rendered="#{work.code eq 'print'}">
-                    <h:panelGrid columns="3">
-                        Лицевая сторона
-                        <p:selectOneMenu
-                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.facePrintType}">
-                            <f:selectItems
-                                    value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.printTypes}"/>
-                            <p:ajax event="change"
-                                    update=":addOrderForm:subServices"
-                                    process="@this"/>
-                        </p:selectOneMenu>
+                            <h:panelGrid rendered="#{work.code eq 'print'}">
+                                <h:panelGrid columns="3">
+                                    Лицевая сторона
+                                    <p:selectOneMenu
+                                            value="#{orderCreationMB.orderDataAggregator.subServiceOrderData[subService].printWork.facePrintType}">
+                                        <f:selectItems
+                                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                                        <p:ajax event="change"
+                                                update=":addOrderForm:subServices"
+                                                process="@this"/>
+                                    </p:selectOneMenu>
 
-                        <p:selectManyMenu
-                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.faceColors}"
-                                required="true"
-                                label="Цветность - лицевая сторона"
-                                rendered="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.facePrintType.code eq 'cmyk'}">
-                            <f:selectItem itemLabel="C" itemValue="c"/>
-                            <f:selectItem itemLabel="M" itemValue="m"/>
-                            <f:selectItem itemLabel="Y" itemValue="y"/>
-                            <f:selectItem itemLabel="K" itemValue="k"/>
-                        </p:selectManyMenu>
+                                    <p:selectManyMenu
+                                            value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.faceColors}"
+                                            required="true"
+                                            label="Цветность - лицевая сторона"
+                                            rendered="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.facePrintType.code eq 'cmyk'}">
+                                        <f:selectItem itemLabel="C" itemValue="c"/>
+                                        <f:selectItem itemLabel="M" itemValue="m"/>
+                                        <f:selectItem itemLabel="Y" itemValue="y"/>
+                                        <f:selectItem itemLabel="K" itemValue="k"/>
+                                    </p:selectManyMenu>
 
-                    </h:panelGrid>
+                                </h:panelGrid>
 
-                    <h:panelGrid columns="3">
+                                <h:panelGrid columns="3">
 
-                        Оборотная сторона
-                        <p:selectOneMenu
-                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backPrintType}">
-                            <f:selectItems
-                                    value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.printTypes}"/>
-                            <p:ajax event="change"
-                                    update=":addOrderForm:addOrderPanel"
-                                    process="@this"/>
-                        </p:selectOneMenu>
+                                    Оборотная сторона
+                                    <p:selectOneMenu
+                                            value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backPrintType}">
+                                        <f:selectItems
+                                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                                        <p:ajax event="change"
+                                                update=":addOrderForm:addOrderPanel"
+                                                process="@this"/>
+                                    </p:selectOneMenu>
 
-                        <p:selectManyMenu
-                                value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backColors}"
-                                required="true"
-                                label="Цветность - оборотная сторона"
-                                rendered="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backPrintType.code eq 'cmyk'}">
-                            <f:selectItem itemLabel="C" itemValue="c"/>
-                            <f:selectItem itemLabel="M" itemValue="m"/>
-                            <f:selectItem itemLabel="Y" itemValue="y"/>
-                            <f:selectItem itemLabel="K" itemValue="k"/>
-                        </p:selectManyMenu>
-                    </h:panelGrid>
-                </h:panelGrid>
-            </p:dataGrid>
+                                    <p:selectManyMenu
+                                            value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backColors}"
+                                            required="true"
+                                            label="Цветность - оборотная сторона"
+                                            rendered="#{orderMB.orderDataAggregator.subServiceOrderData[subService].printWork.backPrintType.code eq 'cmyk'}">
+                                        <f:selectItem itemLabel="C" itemValue="c"/>
+                                        <f:selectItem itemLabel="M" itemValue="m"/>
+                                        <f:selectItem itemLabel="Y" itemValue="y"/>
+                                        <f:selectItem itemLabel="K" itemValue="k"/>
+                                    </p:selectManyMenu>
+                                </h:panelGrid>
+                            </h:panelGrid>
+                        </p:dataGrid>
 
-            <p:dataGrid value="#{subService.attributes}"
-                        var="attribute"
-                        columns="1"
-                        rendered="#{not empty subService.attributes}">
+                        <p:dataGrid value="#{subService.attributes}"
+                                    var="attribute"
+                                    columns="1"
+                                    rendered="#{not empty subService.attributes}">
+                            <h:panelGrid columns="2" rendered="#{attribute.code eq 'pageCount'}">
+                                <p:outputLabel for="pageCount" value="Количество страниц"/>
+                                <p:spinner id="pageCount"
+                                           required="#{attribute.required}"
+                                           value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].pageCount}"/>
+                            </h:panelGrid>
 
-                <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
-                    Материал
-                    <p:selectOneMenu
-                            value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].materialData.material}"
-                            converter="materialConverter">
-                        <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{orderMB.allMaterials}"/>
-                        <p:ajax event="change"
-                                listener="#{orderMB.orderDataAggregator.countOrderCost}"
-                                update=":addOrderForm:orderCost"
-                                process="@this"/>
-                    </p:selectOneMenu>
-                </h:panelGrid>
-            </p:dataGrid>
-        </p:tab>
-    </p:tabView>
+                            <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
+                                <p:outputLabel for="material" value="Материал"/>
+                                <p:selectOneMenu
+                                        value="#{orderMB.orderDataAggregator.subServiceOrderData[subService].material}"
+                                        required="#{attribute.required}"
+                                        converter="materialConverter"
+                                        id="material">
+                                    <f:selectItem itemLabel="" itemValue=""/>
+                                    <f:selectItems value="#{orderMB.allMaterials}"/>
+                                    <p:ajax event="change"
+                                            listener="#{orderMB.orderDataAggregator.updateOrderCost}"
+                                            update=":addOrderForm:orderCost"
+                                            process="@this"/>
+                                </p:selectOneMenu>
+                            </h:panelGrid>
+                        </p:dataGrid>
+                    </p:tab>
+                </p:tabView>
 
 
-    <div class="formControlsBottom">
-        <p:commandButton value="Назад"
-                         process="@this"
-                         update=":addOrderForm:addOrderPanel"
-                         action="#{orderMB.prevWizardStep}"
-                         icon="ui-icon-triangle-1-w"/>
+                <div class="formControlsBottom">
+                    <p:commandButton value="Назад"
+                                     process="@this"
+                                     update=":addOrderForm:addOrderPanel"
+                                     action="#{orderMB.prevWizardStep}"
+                                     icon="ui-icon-triangle-1-w"/>
 
-        <p:commandButton value="Оформить заказ"
-                         update=":addOrderForm:addOrderPanel"
-                         action="#{orderMB.createOrder}"
-                         icon="ui-icon-circle-plus"/>
+                    <p:commandButton value="Оформить заказ"
+                                     action="#{orderMB.createOrder}"
+                                     update=":addOrderForm:addOrderPanel"
+                                     icon="ui-icon-circle-plus"/>
 
-        <p:commandButton value="Отмена"
-                         type="button"
-                         icon="ui-icon-close"
-                         onclick="PF('addOrderDialog').hide();"
-                         iconPos="right"/>
-    </div>
-</td>
+                    <p:commandButton value="Добавить позицию"
+                                     action="#{orderMB.addOrderItem}"
+                                     update=":addOrderForm:addOrderPanel"
+                                     icon="ui-icon-plus"/>
 
-<td style="width: 300px; vertical-align: top;">
-    <p:panel header="Сумма заказа" style="text-align: center">
-        <h2>
-            <h:outputText value="#{orderMB.orderDataAggregator.cost}" id="orderCost">
-                <f:convertNumber type="currency" currencySymbol="р."/>
-            </h:outputText>
-        </h2>
-    </p:panel>
+                    <p:commandButton value="Отмена"
+                                     type="button"
+                                     icon="ui-icon-close"
+                                     onclick="PF('addOrderDialog').hide();"
+                                     iconPos="right"/>
+                </div>
+            </td>
 
-    <p:outputPanel>
-        <p:panel header="Материал" style="padding: 0">
-            <f:facet name="actions">
-                <p:commandButton id="moreButton"
-                                 type="button"
-                                 value="подробнее"
-                                 styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default"/>
-            </f:facet>
+            <td style="width: 300px; vertical-align: top;">
+                <p:panel header="Сумма заказа" style="text-align: center">
+                    <h2>
+                        <h:outputText value="#{orderMB.orderDataAggregator.cost}" id="orderCost">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </h2>
+                </p:panel>
+            </td>
 
-            <p:overlayPanel for="moreButton">
-                <p:dataTable value="#{orderMB.orderDataAggregator.preferableMaterials}"
-                             var="material"
-                             sortBy="#{material.totalWaste}"
-                             style="width: 700px;"
-                             id="preferableMaterialOverlay">
-
-                    <p:column headerText="Материал">
-                        #{material.material.name}
-                    </p:column>
-
-                    <p:column headerText="Ширина листа">
-                        #{material.material.width}
-                    </p:column>
-
-                    <p:column headerText="Высота листа">
-                        #{material.material.height}
-                    </p:column>
-
-                    <p:column headerText="Ориентация">
-                        <h:outputText value="#{material.itemOrientation.name}"/>
-                    </p:column>
-
-                    <p:column headerText="Количество листов">
-                        #{material.listsToPrintCount}
-                    </p:column>
-
-                    <p:column headerText="Изделий на лист">
-                        #{material.itemsPerList}
-                    </p:column>
-
-                    <p:column headerText="Отходы, %" sortBy="#{material.totalWaste}">
-                        #{material.totalWaste}
-                    </p:column>
-
-                </p:dataTable>
-            </p:overlayPanel>
-
-            <p:panelGrid columns="2" id="preferableMaterial" style="width: 290px;">
-                <f:facet name="header">
-                    <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.material}"/>
-                </f:facet>
-
-                <h:outputText value="Ширина листа"/>
-                #{orderMB.orderDataAggregator.preferableMaterial.material.width}
-
-                <h:outputText value="Высота листа"/>
-                #{orderMB.orderDataAggregator.preferableMaterial.material.height}
-
-                <h:outputText value="Ориентация"
-                              rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
-                <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name}"
-                              rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
-
-                <h:outputText value="Количество листов"/>
-                #{orderMB.orderDataAggregator.preferableMaterial.listsToPrintCount}
-
-                <h:outputText value="Изделий на лист"/>
-                #{orderMB.orderDataAggregator.preferableMaterial.itemsPerList}
-
-                <h:outputText value="Отходы, %"/>
-                <b>#{orderMB.orderDataAggregator.preferableMaterial.totalWaste}</b>
-
-            </p:panelGrid>
-        </p:panel>
-    </p:outputPanel>
-
-</td>
-
-</tr>
-</table>
+        </tr>
+    </table>
 </p:outputPanel>
 
 </p:outputPanel>

@@ -34,7 +34,7 @@ public class Order extends CommonEntity {
   private Date timeCreated;
 
   @Column(name = "readiness")
-  private int readiness;
+  private byte readiness;
 
   @ManyToOne
   @JoinColumn(name = "status", nullable = false)
@@ -94,11 +94,11 @@ public class Order extends CommonEntity {
     this.timeCreated = timeCreated;
   }
 
-  public int getReadiness() {
+  public byte getReadiness() {
     return readiness;
   }
 
-  public void setReadiness(int readiness) {
+  public void setReadiness(byte readiness) {
     this.readiness = readiness;
   }
 

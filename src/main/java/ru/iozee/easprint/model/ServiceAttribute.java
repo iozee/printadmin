@@ -4,6 +4,7 @@ import org.hibernate.annotations.CacheConcurrencyStrategy;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import org.hibernate.annotations.Cache;
+
 import javax.persistence.*;
 
 /**
@@ -19,11 +20,22 @@ public class ServiceAttribute extends NamedCommonEntity {
   @Column(name = "code")
   private String code;
 
+  @Column(name = "isRequired")
+  private boolean isRequired;
+
   public String getCode() {
     return code;
   }
 
   public void setCode(String code) {
     this.code = code;
+  }
+
+  public boolean isRequired() {
+    return isRequired;
+  }
+
+  public void setRequired(boolean isRequired) {
+    this.isRequired = isRequired;
   }
 }

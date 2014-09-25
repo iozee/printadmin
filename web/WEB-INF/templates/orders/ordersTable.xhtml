@@ -20,8 +20,8 @@
                                  icon="ui-icon-circle-plus"
                                  oncomplete="$('.ui-state-error').removeClass('ui-state-error');
                                  PF('addOrderDialog').show();"
-                                 actionListener="#{orderMB.reset}"
                                  update=":addOrderForm:addOrderDialog"
+                                 actionListener="#{orderMB.reset}"
                                  process="@this"/>
 
                 <span class="ui-separator"/>
@@ -30,16 +30,16 @@
             </f:facet>
             <f:facet name="right">
                 <p:commandButton type="button" value="Все: #{orderMB.allOrdersCount}"
-                                 onclick="resetFilterOrderItemsByStatus();"/>
+                                 onclick="resetOrdersFilterByStatus();"/>
                 <span class="ui-separator"/>
                 <p:commandButton type="button" value="Новый: #{orderMB.newOrdersCount}"
-                                 onclick="filterOrderItemsByStatus('Новый');"/>
+                                 onclick="filterOrdersByStatus('Новый');"/>
                 <span class="ui-separator"/>
                 <p:commandButton type="button" value="В работе: #{orderMB.inWorkOrdersCount}"
-                                 onclick="filterOrderItemsByStatus('В работе');"/>
+                                 onclick="filterOrdersByStatus('В работе');"/>
                 <span class="ui-separator"/>
                 <p:commandButton type="button" value="Выполнен: #{orderMB.completeOrdersCount}"
-                                 onclick="filterOrderItemsByStatus('Выполнен');"/>
+                                 onclick="filterOrdersByStatus('Выполнен');"/>
             </f:facet>
         </p:toolbar>
 

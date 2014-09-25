@@ -1,0 +1,85 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <!-- note: don't forhet to wrap with form -->
+    <p:panel header="Материал" style="padding: 0">
+        <f:facet name="actions">
+            <p:commandButton id="moreButton"
+                             type="button"
+                             value="подробнее"
+                             styleClass="ui-panel-titlebar-icon ui-corner-all ui-state-default"/>
+        </f:facet>
+
+        <p:overlayPanel for="moreButton">
+            <p:dataTable value="#{orderMB.orderDataAggregator.preferableMaterials}"
+                         var="material"
+                         sortBy="#{material.totalWaste}"
+                         style="width: 700px;"
+                         id="preferableMaterialOverlay">
+
+                <p:column headerText="Материал">
+                    #{material.material.name}
+                </p:column>
+
+                <p:column headerText="Ширина листа">
+                    #{material.material.width}
+                </p:column>
+
+                <p:column headerText="Высота листа">
+                    #{material.material.height}
+                </p:column>
+
+                <p:column headerText="Ориентация">
+                    <h:outputText value="#{material.itemOrientation.name}"/>
+                </p:column>
+
+                <p:column headerText="Количество листов">
+                    #{material.listsToPrintCount}
+                </p:column>
+
+                <p:column headerText="Изделий на лист">
+                    #{material.itemsPerList}
+                </p:column>
+
+                <p:column headerText="Отходы, %" sortBy="#{material.totalWaste}">
+                    #{material.totalWaste}
+                </p:column>
+
+            </p:dataTable>
+        </p:overlayPanel>
+
+        <p:panelGrid columns="2" id="preferableMaterial" style="width: 290px;">
+            <f:facet name="header">
+                <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.material}"/>
+            </f:facet>
+
+            <h:outputText value="Ширина листа"/>
+            #{orderMB.orderDataAggregator.preferableMaterial.material.width}
+
+            <h:outputText value="Высота листа"/>
+            #{orderMB.orderDataAggregator.preferableMaterial.material.height}
+
+            <h:outputText value="Ориентация"
+                          rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
+            <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name}"
+                          rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
+
+            <h:outputText value="Количество листов"/>
+            #{orderMB.orderDataAggregator.preferableMaterial.listsToPrintCount}
+
+            <h:outputText value="Изделий на лист"/>
+            #{orderMB.orderDataAggregator.preferableMaterial.itemsPerList}
+
+            <h:outputText value="Отходы, %"/>
+            <b>#{orderMB.orderDataAggregator.preferableMaterial.totalWaste}</b>
+
+        </p:panelGrid>
+    </p:panel>
+
+</ui:composition>

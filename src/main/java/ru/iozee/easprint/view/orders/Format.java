@@ -1,4 +1,4 @@
-package ru.iozee.easprint.view.work;
+package ru.iozee.easprint.view.orders;
 
 /**
  * @author izerenev
