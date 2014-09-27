@@ -10,15 +10,15 @@
             value="Материал#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL) ? ' *' : ''}"
             rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"
             styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL) ? 'required' : ''}"/>
-    <p:selectOneMenu value="#{serviceMB.service.materialData}"
+    <p:selectOneMenu value="#{serviceMB.service.material}"
                      converter="serviceMaterialConverter"
                      filter="true" filterMatchMode="contains" label="Материал"
                      rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"
                      required="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}">
         <f:selectItem itemLabel="неважно" itemValue="#{null}"/>
-        <f:selectItems value="#{serviceMB.allMaterials}" var="materialData"
-                       itemLabel="#{materialData.name}"
-                       itemValue="#{materialData.name}"/>
+        <f:selectItems value="#{serviceMB.allMaterials}" var="material"
+                       itemLabel="#{material.name}"
+                       itemValue="#{material.name}"/>
     </p:selectOneMenu>
 
     <h:outputText value="Цветность#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? ' *' : ''}"

@@ -3,16 +3,16 @@ package ru.iozee.easprint.view;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderFormat;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.view.work.OrderDataAggregator;
 
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import java.math.BigDecimal;
-import java.util.List;
 
 /**
  * @author izerenev
@@ -34,13 +34,28 @@ public class OrderCreationMB {
 
   private OrderItem orderItem;
 
-  private List<OrderItem> orderItemList;
+  private OrderDataAggregator aggregator;
 
-  private OrderFormat format;
+  private Service service;
 
-  private List<OrderFormat> formatList;
+  private BigDecimal orderCost = BigDecimal.ZERO;
 
-  private BigDecimal cost = BigDecimal.ZERO;
+  public void reset() {
+    if (service != null) {
+      aggregator = new OrderDataAggregator(service, orderService);
+    }
+    order = new Order();
+    orderItem = new OrderItem();
+    orderItem.setOrder(order);
+  }
+
+  public void setService(Service service) {
+    this.service = service;
+  }
+
+  public OrderDataAggregator getAggregator() {
+    return aggregator;
+  }
 
   public Order getOrder() {
     return order;
@@ -50,24 +65,11 @@ public class OrderCreationMB {
     return orderItem;
   }
 
-  public List<OrderItem> getOrderItemList() {
-    return orderItemList;
-  }
-
-  public OrderFormat getFormat() {
-    return format;
-  }
-
-  public List<OrderFormat> getFormatList() {
-    return formatList;
-  }
-
   public void updateOrderCost() {
-    cost = getOnePiecePrice().multiply(BigDecimal.valueOf(orderItem.getAmount()));
+    orderCost = getOnePiecePrice().multiply(BigDecimal.valueOf(orderItem.getAmount()));
   }
 
   private BigDecimal getOnePiecePrice() {
-    BigDecimal result = BigDecimal.ZERO;
-    return result;
+    return BigDecimal.ZERO;
   }
 }
