@@ -31,6 +31,9 @@ public class OrderItem extends CommonEntity {
   @Column(name = "cost")
   private BigDecimal cost;
 
+  @Column(name = "comment")
+  private String comment;
+
   public int getAmount() {
     return amount;
   }
@@ -69,5 +72,13 @@ public class OrderItem extends CommonEntity {
 
   public void setCost(BigDecimal cost) {
     this.cost = cost;
+  }
+
+  public String getComment() {
+    return comment;
+  }
+
+  public void setComment(String comment) {
+    this.comment = comment;
   }
 }

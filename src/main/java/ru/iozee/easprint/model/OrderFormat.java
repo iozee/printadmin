@@ -17,11 +17,15 @@ public class OrderFormat extends CommonEntity {
   @JoinColumn(name = "orderItem")
   private OrderItem orderItem;
 
-  @Column(name = "width")
-  private int width;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "service")
+  private Service service;
 
-  @Column(name = "height")
-  private int height;
+  @Column(name = "width", nullable = false)
+  private Integer width;
+
+  @Column(name = "height", nullable = false)
+  private Integer height;
 
   public OrderItem getOrderItem() {
     return orderItem;
@@ -31,19 +35,27 @@ public class OrderFormat extends CommonEntity {
     this.orderItem = orderItem;
   }
 
-  public int getWidth() {
+  public Integer getWidth() {
     return width;
   }
 
-  public void setWidth(int width) {
+  public void setWidth(Integer width) {
     this.width = width;
   }
 
-  public int getHeight() {
+  public Integer getHeight() {
     return height;
   }
 
-  public void setHeight(int height) {
+  public void setHeight(Integer height) {
     this.height = height;
+  }
+
+  public Service getService() {
+    return service;
+  }
+
+  public void setService(Service service) {
+    this.service = service;
   }
 }

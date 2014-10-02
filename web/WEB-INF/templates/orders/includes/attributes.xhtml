@@ -1,0 +1,64 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <p:dataGrid value="#{subService.workSet}"
+                var="work"
+                columns="1">
+
+        <h:panelGrid rendered="#{work.code eq 'print'}">
+            <h:panelGrid columns="3">
+                Лицевая сторона
+                <p:selectOneMenu
+                        value="#{aggregator.printWork.facePrintType}">
+                    <f:selectItems
+                            value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                    <p:ajax event="change"
+                            update=":addOrderForm:subServices"
+                            process="@this"/>
+                </p:selectOneMenu>
+
+                <p:selectManyMenu
+                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.faceColors}"
+                        required="true"
+                        label="Цветность - лицевая сторона"
+                        rendered="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.facePrintType.code eq 'cmyk'}">
+                    <f:selectItem itemLabel="C" itemValue="c"/>
+                    <f:selectItem itemLabel="M" itemValue="m"/>
+                    <f:selectItem itemLabel="Y" itemValue="y"/>
+                    <f:selectItem itemLabel="K" itemValue="k"/>
+                </p:selectManyMenu>
+
+            </h:panelGrid>
+
+            <h:panelGrid columns="3">
+
+                Оборотная сторона
+                <p:selectOneMenu
+                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backPrintType}">
+                    <f:selectItems
+                            value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                    <p:ajax event="change"
+                            update=":addOrderForm:addOrderPanel"
+                            process="@this"/>
+                </p:selectOneMenu>
+
+                <p:selectManyMenu
+                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backColors}"
+                        required="true"
+                        label="Цветность - оборотная сторона"
+                        rendered="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backPrintType.code eq 'cmyk'}">
+                    <f:selectItem itemLabel="C" itemValue="c"/>
+                    <f:selectItem itemLabel="M" itemValue="m"/>
+                    <f:selectItem itemLabel="Y" itemValue="y"/>
+                    <f:selectItem itemLabel="K" itemValue="k"/>
+                </p:selectManyMenu>
+            </h:panelGrid>
+        </h:panelGrid>
+    </p:dataGrid>
+</ui:composition>

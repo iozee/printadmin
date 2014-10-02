@@ -3,8 +3,10 @@ package ru.iozee.easprint.service;
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.view.work.OrderDataAggregator;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author izerenev
@@ -27,9 +29,9 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   String getNewOrderId();
 
-  void create(Order order, List<OrderItem> orderItems);
-
   List<Material> getAllMaterials();
 
   Material getMaterialByName(String name);
+
+  Order create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
 }

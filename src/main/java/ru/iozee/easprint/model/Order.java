@@ -16,6 +16,7 @@ import java.util.*;
 @Table(name = "\"order\"")
 @Access(AccessType.FIELD)
 public class Order extends CommonEntity {
+
   @ManyToOne
   @JoinColumn(name = "clientId", nullable = false)
   private Client client;
@@ -43,7 +44,7 @@ public class Order extends CommonEntity {
   @Column(name = "cost")
   private BigDecimal cost;
 
-  @Column(name = "orderId")
+  @Column(name = "orderId", nullable = false)
   private String orderId;
 
   public Client getClient() {
@@ -118,6 +119,11 @@ public class Order extends CommonEntity {
     this.orderId = orderId;
   }
 
+  /**
+   * Только для отображения списка позиций по порядку.
+   *
+   * @return
+   */
   public List<OrderItem> getOrderItemList() {
     if (orderItems == null) {
       return null;

@@ -5,11 +5,14 @@ import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.view.work.OrderDataAggregator;
 
 import javax.transaction.Transactional;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author izerenev
@@ -49,18 +52,36 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   public Order create(Order order) {
+    throw new UnsupportedOperationException();
+  }
+
+  @Override
+  public Order create(Order order, Map<OrderItem, OrderDataAggregator> aggregatorMap) throws Exception {
     order.setOrderId(getNewOrderId());
-    if (order.getCost() == null) {
-      order.setCost(BigDecimal.ZERO);
+
+    BigDecimal totalOrderCost = BigDecimal.ZERO;
+    for (OrderDataAggregator aggregator : aggregatorMap.values()) {
+      aggregator.updateOrderItemCost();
+      totalOrderCost = totalOrderCost.add(aggregator.getCost());
     }
+    order.setCost(totalOrderCost);
+
     order.setDateCreated(new Date());
+
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(EAPrintConsts.OrderStatusCode.NEW);
     order.setStatus(orderStatus);
+
+    order.setItemCount(order.getOrderItems().size());
+
+    // creating order items
     Order newOrder = orderDao.create(order);
-   /*Client client = order.getClient();
-    client.setOrdersCount(client.getOrdersCount() + 1);
-    clientDao.update(client);
-    order.setClient(client);   */
+    for (OrderItem orderItem : order.getOrderItems()) {
+      OrderDataAggregator orderDataAggregator = aggregatorMap.get(orderItem);
+      if (orderDataAggregator == null) {
+        throw new Exception("OrderDataAggregator asoosiated with orderItem is null");
+      }
+      orderItemService.create(orderItem, orderDataAggregator);
+    }
     return newOrder;
   }
 
@@ -118,32 +139,6 @@ public class OrderServiceImpl implements OrderService {
   public synchronized String getNewOrderId() {
     SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
     return dateFormat.format(new Date()) + (getFirstOrder().getId() + 1);
-  }
-
-  @Override
-  public void create(Order order, List<OrderItem> orderItems) {
-    Order newOrder = create(order);
-    Set<OrderItem> orderItemSet = new HashSet<OrderItem>(orderItems.size());
-    BigDecimal totalOrderCost = BigDecimal.ZERO;
-    // times the service is used throughout the order
-    Set<Service> serviceTimes = new HashSet<Service>(orderItems.size());
-    for (OrderItem orderItem : orderItems) {
-      orderItem.setOrder(newOrder);
-      orderItemSet.add(orderItemService.create(orderItem));
-      totalOrderCost = totalOrderCost.add(orderItem.getCost());
-
-      Service service = orderItem.getService();
-      //service.setOrderCount(service.getOrderCount() + 1);
-      serviceTimes.add(service);
-    }
-    order.setOrderItems(orderItemSet);
-    order.setCost(totalOrderCost);
-    order.setItemCount(orderItems.size());
-    orderDao.update(order);
-
-    for (Service service : serviceTimes) {
-      serviceDao.update(service);
-    }
   }
 
   @Override

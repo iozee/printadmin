@@ -10,9 +10,8 @@ import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.EAPrintConsts;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderStatus;
+import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 
 import javax.annotation.Resource;
@@ -31,8 +30,16 @@ import java.util.Map;
 @Component
 public class OrderMB {
 
+  private Order order;
+
   @Resource
   private OrderService orderService;
+
+  private OrderItem orderItem;
+
+  @org.springframework.beans.factory.annotation.Qualifier("orderItemServiceImpl")
+  @Resource
+  private OrderItemService orderItemService;
 
   private LazyDataModel<Order> lazyDataModel;
 
@@ -40,7 +47,9 @@ public class OrderMB {
 
   private TimelineModel clientOrdersTimeline;
 
-  private int orderWizardStep;
+  public Order getOrder() {
+    return order;
+  }
 
   public LazyDataModel<Order> getLazyDataModel() {
     if (lazyDataModel == null && orderService != null) {
@@ -92,6 +101,33 @@ public class OrderMB {
     return orderService.getStatusByName(s);
   }
 
+  public OrderItemStatus getOrderItemStatusByName(String s) {
+    return orderItemService.getStatusByName(s);
+  }
+
+  public List<OrderItemStatus> getAllOrderItemStatuses() {
+    return orderItemService.getAllStatuses();
+  }
+
+  public void setOrderItemStatus(String status) {
+    if (orderItem == null) {
+      ViewUtils.showError();
+      return;
+    }
+    if (orderItem.getStatus().getCode().equals(status)) {
+      return;
+    }
+    orderItemService.setStatus(status, orderItem);
+    order = orderItem.getOrder();
+    String message;
+    if (status.equals(EAPrintConsts.OrderItemStatusCode.COMPLETE)) {
+      message = "Позиция заказа выполнена";
+    } else {
+      message = "Статус позиции заказа изменен";
+    }
+    ViewUtils.showMessage(message);
+  }
+
   public void showOrderDialog() {
     String orderId = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("orderId");
     if (!Strings.isNullOrEmpty(orderId)) {
@@ -119,21 +155,5 @@ public class OrderMB {
 
   public int getCompleteOrdersCount() {
     return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.COMPLETE);
-  }
-
-  public int getOrderWizardStep() {
-    return orderWizardStep;
-  }
-
-  public void setOrderWizardStep(int orderWizardStep) {
-    this.orderWizardStep = orderWizardStep;
-  }
-
-  public void loadWorksWizardStep() {
-    orderWizardStep++;
-  }
-
-  public void prevWizardStep() {
-    orderWizardStep--;
   }
 }

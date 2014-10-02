@@ -18,7 +18,7 @@ public class OrderUtils {
         readyOrderItems++;
       }
     }
-    order.setReadiness((int) ((double) readyOrderItems / order.getOrderItems().size() * 100));
+    order.setReadiness((byte) ((double) readyOrderItems / order.getOrderItems().size() * 100));
     return order;
   }
 

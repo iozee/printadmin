@@ -1,7 +1,7 @@
 package ru.iozee.easprint.view.converters;
 
 import ru.iozee.common.view.AbstractConverter;
-import ru.iozee.easprint.view.OrderMB;
+import ru.iozee.easprint.view.OrderCreationMB;
 
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
@@ -17,7 +17,7 @@ public class MaterialConverter extends AbstractConverter {
     if (submittedValue == null || submittedValue.equals("")) {
       return null;
     }
-    OrderMB orderMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{orderMB}", OrderMB.class);
-    return orderMB.getMaterialByName(submittedValue);
+    OrderCreationMB orderCreationMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{orderCreationMB}", OrderCreationMB.class);
+    return orderCreationMB.getMaterialByName(submittedValue);
   }
 }

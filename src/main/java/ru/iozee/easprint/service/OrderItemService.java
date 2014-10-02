@@ -3,6 +3,7 @@ package ru.iozee.easprint.service;
 import ru.iozee.common.service.CrudService;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
+import ru.iozee.easprint.view.work.OrderDataAggregator;
 
 import java.util.List;
 
@@ -18,4 +19,6 @@ public interface OrderItemService extends CrudService<OrderItem> {
   OrderItemStatus getStatusByName(String s);
 
   void setStatus(String status, OrderItem orderItem);
+
+  OrderItem create(OrderItem orderItem, OrderDataAggregator orderDataAggregator);
 }

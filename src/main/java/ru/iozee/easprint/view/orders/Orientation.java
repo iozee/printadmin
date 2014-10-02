@@ -1,9 +1,9 @@
 package ru.iozee.easprint.view.orders;
 
 /**
-* @author izerenev
-*         Date: 23.09.2014
-*/
+ * @author izerenev
+ *         Date: 23.09.2014
+ */
 public enum Orientation {
   NA(), LANDSCAPE("Альбомная"), PORTRAIT("Портретная");
 
