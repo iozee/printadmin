@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.SystemConsts;
 import ru.iozee.easprint.dao.UserDao;
@@ -25,7 +26,7 @@ import java.util.Set;
  *         Date: 26.02.14
  */
 @Service
-@Transactional
+@Transactional(propagation = Propagation.MANDATORY)
 public class PrintUserServiceImpl implements UserService {
 
   @Autowired
@@ -58,6 +59,7 @@ public class PrintUserServiceImpl implements UserService {
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public String getEncodedPassword(String password) throws NoSuchAlgorithmException, UnsupportedEncodingException {
     return passwordEncoder.encode(password);
   }

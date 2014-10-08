@@ -3,6 +3,7 @@ package ru.iozee.easprint.view.orders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.easprint.model.Material;
+import ru.iozee.easprint.view.orders.enums.Orientation;
 
 import java.util.ArrayList;
 import java.util.Collections;

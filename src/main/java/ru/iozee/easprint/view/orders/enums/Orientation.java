@@ -1,4 +1,4 @@
-package ru.iozee.easprint.view.orders;
+package ru.iozee.easprint.view.orders.enums;
 
 /**
  * @author izerenev

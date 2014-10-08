@@ -11,7 +11,7 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.view.work.OrderDataAggregator;
+import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.Resource;

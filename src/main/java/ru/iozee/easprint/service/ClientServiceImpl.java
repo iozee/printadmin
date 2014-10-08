@@ -2,11 +2,12 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.model.Client;
 
-import javax.transaction.Transactional;
 import java.util.List;
 
 /**
@@ -14,7 +15,7 @@ import java.util.List;
  *         Date: 08.05.2014
  */
 @Service
-@Transactional
+@Transactional(propagation = Propagation.MANDATORY)
 public class ClientServiceImpl implements ClientService {
   @Autowired
   private ClientDao dao;
@@ -28,11 +29,13 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public List<Client> getAll() {
     return dao.getAll();
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public List<Client> getAllByCriteria(DataGridSortWrapper wrapper) {
     return dao.getAllByCriteria(wrapper);
   }
@@ -43,6 +46,7 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public int getAllCount() {
     return dao.getAllRowCount();
   }
@@ -58,6 +62,7 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public Client getClientByName(String name) {
     return dao.getByName(name);
   }

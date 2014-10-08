@@ -3,26 +3,29 @@ package ru.iozee.easprint.service;
 import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.common.dao.CommonDao;
 import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.dao.*;
-import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.model.Order;
+import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.utils.OrderUtils;
-import ru.iozee.easprint.view.orders.Format;
-import ru.iozee.easprint.view.orders.PrintWork;
-import ru.iozee.easprint.view.orders.Side;
-import ru.iozee.easprint.view.work.OrderDataAggregator;
+import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.view.orders.creators.CommonCreator;
+import ru.iozee.easprint.view.orders.enums.IService;
+import ru.iozee.easprint.view.orders.enums.ServiceEnum;
 
-import javax.transaction.Transactional;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import javax.annotation.PostConstruct;
+import java.util.*;
 
 /**
  * @author izerenev
  *         Date: 05.06.2014
  */
 @Service
-@Transactional
+@Transactional(propagation = Propagation.MANDATORY)
 public class OrderItemServiceImpl implements OrderItemService {
 
   @Autowired
@@ -41,13 +44,21 @@ public class OrderItemServiceImpl implements OrderItemService {
   private OrderMaterialDao orderMaterialDao;
 
   @Autowired
-  private OrderPageCountDao orderPageCountDao;
-
-  @Autowired
   private OrderPrintDao orderPrintDao;
 
   @Autowired
+  private OrderNotebookDao orderNotebookDao;
+
+  @Autowired
   private OrderItemStatusDao orderItemStatusDao;
+
+  private Map<IService, CommonDao> daoMap;
+
+  @PostConstruct
+  public void initDaoMap() {
+    daoMap = new HashMap<IService, CommonDao>();
+    daoMap.put(ServiceEnum.NOTEBOOK, orderNotebookDao);
+  }
 
   @Override
   public List<OrderItem> getAll() {
@@ -60,124 +71,18 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  public OrderItem create(OrderItem orderItem, OrderDataAggregator orderDataAggregator) {
+  public OrderItem create(OrderItem orderItem, OrderDataAggregator aggregator) {
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.NEW));
-    orderItem.setCost(orderDataAggregator.getCost());
-    orderItem.setAmount(orderDataAggregator.getAmount());
-
+    orderItem.setCost(aggregator.getCost());
+    orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
-
-    for (OrderDataAggregator aggregator : orderDataAggregator.getAllAggregators()) {
-      /*
-      ATTRIBUTES
-       */
-      createFormat(orderItem, aggregator);
-      createMaterial(orderItem, aggregator);
-      createPageCount(orderItem, aggregator);
-
-      /*
-      WORKS
-       */
-      createPrintWork(aggregator);
-    }
-
+    new CommonCreator(aggregator, daoMap).create();
     return orderItem;
-  }
-
-  private void createPrintWork(OrderDataAggregator aggregator) {
-    PrintWork printWork = aggregator.getPrintWork();
-    if (printWork != null) {
-      if (printWork.getFacePrintType() != null) {
-        createOrderPrint(aggregator, printWork, Side.FACE);  // FACE
-        createOrderPrint(aggregator, printWork, Side.OTHER_SIDE); // OTHER SIDE
-      }
-    }
-  }
-
-  private void createPageCount(OrderItem orderItem, OrderDataAggregator aggregator) {
-    Integer aggregatorPageCount = aggregator.getPageCount();
-    if (aggregatorPageCount != null) {
-      OrderPageCount pageCount = new OrderPageCount();
-      pageCount.setOrderItem(orderItem);
-      pageCount.setService(aggregator.getService());
-      pageCount.setPageCount(aggregatorPageCount);
-      orderPageCountDao.create(pageCount);
-    }
-  }
-
-  private void createMaterial(OrderItem orderItem, OrderDataAggregator aggregator) {
-    Material aggregatorMaterial = aggregator.getMaterial();
-    if (aggregatorMaterial != null) {
-      OrderMaterial orderMaterial = new OrderMaterial();
-      orderMaterial.setOrderItem(orderItem);
-      orderMaterial.setService(aggregator.getService());
-      orderMaterial.setMaterial(aggregatorMaterial);
-      orderMaterialDao.create(orderMaterial);
-    }
-  }
-
-  private void createFormat(OrderItem orderItem, OrderDataAggregator aggregator) {
-    Format aggregatorFormat = aggregator.getFormat();
-    if (aggregatorFormat != null) {
-      OrderFormat format = new OrderFormat();
-      format.setOrderItem(orderItem);
-      format.setService(aggregator.getService());
-      format.setWidth(aggregatorFormat.getWidth());
-      format.setHeight(aggregatorFormat.getHeight());
-      orderFormatDao.create(format);
-    }
-  }
-
-  private void createOrderPrint(OrderDataAggregator aggregator, PrintWork printWork, Side side) {
-    OrderPrint orderPrint = new OrderPrint();
-    orderPrint.setOrderItem(aggregator.getOrderItem());
-    orderPrint.setService(aggregator.getService());
-    PrintWork.PrintColor printType;
-    switch (side) {
-      case FACE:
-        printType = printWork.getFacePrintType();
-        break;
-      case OTHER_SIDE:
-        printWork.getBackPrintType();
-      default:
-        printType = printWork.getFacePrintType();
-    }
-    switch (printType) {
-      case OFF:
-        orderPrint.setNoPrint(true);
-        break;
-      case B_W:
-        orderPrint.setBw(true);
-        break;
-      case FULL_COLOR:
-        orderPrint.setFullColor(true);
-        break;
-      case CMYK:
-        if (printWork.getFaceColors().contains("c")) {
-          orderPrint.setC(true);
-        }
-        if (printWork.getFaceColors().contains("m")) {
-          orderPrint.setM(true);
-        }
-        if (printWork.getFaceColors().contains("y")) {
-          orderPrint.setY(true);
-        }
-        if (printWork.getFaceColors().contains("k")) {
-          orderPrint.setK(true);
-        }
-        break;
-    }
-    orderPrint.setFaceSide(side == Side.FACE);
-    orderPrintDao.create(orderPrint);
   }
 
   @Override
   public void update(OrderItem orderItem) {
-   /* double dCost = orderItem.getService().getPrice() * orderItem.getAmount();
-    BigDecimal cost = new BigDecimal(String.valueOf(dCost));
-    orderItem.setCost(cost);
-    orderItemDao.update(orderItem);
-    updateOrderAfterOrderItemUpdate(orderItem.getOrder());*/
+    throw new UnsupportedOperationException();
   }
 
   private void updateOrderAfterOrderItemUpdate(Order order) {
@@ -207,21 +112,23 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   private void updateServiceCount(OrderItem orderItem, int delta) {
-    /*ru.iozee.easprint.model.Service service = orderItem.getService();
-    service.setOrderCount(service.getOrderCount() + delta);
-    serviceDao.update(service);*/
+    throw new UnsupportedOperationException();
   }
 
+  @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public OrderItemStatus getStatusByCode(String code) {
     return orderItemStatusDao.getStatusByCode(code);
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public List<OrderItemStatus> getAllStatuses() {
     return orderItemStatusDao.getAll();
   }
 
   @Override
+  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
   public OrderItemStatus getStatusByName(String name) {
     OrderItemStatus status = orderItemStatusDao.getByName(name);
     if (status == null) {
@@ -237,21 +144,5 @@ public class OrderItemServiceImpl implements OrderItemService {
     }
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(status));
     update(orderItem);
-  }
-
-  public OrderItemStatusDao getOrderItemStatusDao() {
-    return orderItemStatusDao;
-  }
-
-  public void setOrderItemStatusDao(OrderItemStatusDao orderItemStatusDao) {
-    this.orderItemStatusDao = orderItemStatusDao;
-  }
-
-  public OrderService getOrderService() {
-    return orderService;
-  }
-
-  public void setOrderService(OrderService orderService) {
-    this.orderService = orderService;
   }
 }

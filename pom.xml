@@ -12,8 +12,12 @@
   <properties>
     <spring>4.0.5.RELEASE</spring>
     <spring-security>3.2.4.RELEASE</spring-security>
-    <hibernate>4.3.5.Final</hibernate>
+    <hibernate>4.3.6.Final</hibernate>
+
     <primefaces>5.1.RC1</primefaces>
+    <primefaces-themes>1.0.10</primefaces-themes>
+    <primefaces-extensions>2.1.0</primefaces-extensions>
+
     <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -140,6 +144,12 @@
       <version>${spring-security}</version>
     </dependency>
 
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jpa</artifactId>
+      <version>1.7.0.RELEASE</version>
+    </dependency>
+
     <!-- hibernate -->
     <dependency>
       <groupId>org.hibernate</groupId>
@@ -185,12 +195,12 @@
     <dependency>
       <groupId>org.primefaces.themes</groupId>
       <artifactId>all-themes</artifactId>
-      <version>1.0.10</version>
+      <version>${primefaces-themes}</version>
     </dependency>
     <dependency>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>primefaces-extensions</artifactId>
-      <version>1.2.1</version>
+      <version>${primefaces-extensions}</version>
     </dependency>
 
     <dependency>

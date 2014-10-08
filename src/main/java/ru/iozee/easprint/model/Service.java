@@ -38,6 +38,12 @@ public class Service extends NamedCommonEntity {
       inverseJoinColumns = {@JoinColumn(name = "attribute")})
   private Set<ServiceAttribute> attributes;
 
+  @Column(name = "type")
+  private String type;
+
+  @Column(name = "code")
+  private String code;
+
   public Service getParent() {
     return parent;
   }
@@ -68,5 +74,21 @@ public class Service extends NamedCommonEntity {
 
   public void setAttributes(Set<ServiceAttribute> attributes) {
     this.attributes = attributes;
+  }
+
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
+  }
+
+  public String getCode() {
+    return code;
+  }
+
+  public void setCode(String code) {
+    this.code = code;
   }
 }

@@ -1,8 +1,7 @@
-package ru.iozee.easprint.view.work;
+package ru.iozee.easprint.view.orders;
 
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.view.orders.Format;
-import ru.iozee.easprint.view.orders.PrintWork;
+import ru.iozee.easprint.view.orders.enums.ItemPart;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -27,17 +26,17 @@ public class OrderDataAggregator {
     this.orderItem = orderItem;
     this.service = service;
     Set<Service> subServicesSet = service.getSubServices();
-    subServiceOrderData = new HashMap<Service, OrderDataAggregator>(subServicesSet.size());
+    subServiceOrderData = new HashMap<ItemPart, OrderDataAggregator>(subServicesSet.size());
     for (Service subService : subServicesSet) {
       OrderDataAggregator orderDataAggregator = new OrderDataAggregator(subService, orderItem);
-      subServiceOrderData.put(subService, orderDataAggregator);
+      subServiceOrderData.put(ItemPart.getByValue(subService.getType()), orderDataAggregator);
     }
     initAttributesAndWorks();
   }
 
   private OrderItem orderItem;
 
-  private Map<Service, OrderDataAggregator> subServiceOrderData;
+  private Map<ItemPart, OrderDataAggregator> subServiceOrderData;
 
   private BigDecimal cost = BigDecimal.ZERO;
 
@@ -99,11 +98,11 @@ public class OrderDataAggregator {
     this.material = material;
   }
 
-  public Map<Service, OrderDataAggregator> getSubServiceOrderData() {
+  public Map<ItemPart, OrderDataAggregator> getSubServiceOrderData() {
     return subServiceOrderData;
   }
 
-  public void setSubServiceOrderData(Map<Service, OrderDataAggregator> subServiceOrderData) {
+  public void setSubServiceOrderData(Map<ItemPart, OrderDataAggregator> subServiceOrderData) {
     this.subServiceOrderData = subServiceOrderData;
   }
 
@@ -153,5 +152,17 @@ public class OrderDataAggregator {
     List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(subServiceOrderData.values());
     result.add(this);
     return result;
+  }
+
+  public OrderDataAggregator getCover() {
+    return subServiceOrderData.get(ItemPart.COVER);
+  }
+
+  public OrderDataAggregator getBlock() {
+    return subServiceOrderData.get(ItemPart.BLOCK);
+  }
+
+  public OrderDataAggregator getCoverBack() {
+    return subServiceOrderData.get(ItemPart.COVER_BACK);
   }
 }
