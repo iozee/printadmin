@@ -42,13 +42,13 @@ public class OrderServiceImpl implements OrderService {
   private OrderItemService orderItemService;
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Order> getAll() {
     return orderDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Order> getAllByCriteria(DataGridSortWrapper wrapper) {
     return orderDao.getAllByCriteria(wrapper);
   }
@@ -89,7 +89,7 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public int getAllCount() {
     return orderDao.getAllRowCount();
   }
@@ -105,62 +105,62 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Order> getOrdersByClient(Client client) {
     return orderDao.getOrdersByClient(client);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public OrderStatus getStatusByName(String name) {
     return orderStatusDao.getByName(name);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public OrderStatus getStatusByCode(String code) {
     return orderStatusDao.getStatusByCode(code);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<OrderStatus> getAllStatuses() {
     return orderStatusDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Order getFirstOrder() {
     return orderDao.getFirstDESC("id");
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Order getOrderById(int orderId) {
     return orderDao.getById(orderId);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public int getOrdersCountByCode(String code) {
     return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(code));
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public synchronized String getNewOrderId() {
     SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
     return dateFormat.format(new Date()) + (getFirstOrder().getId() + 1);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Material> getAllMaterials() {
     return materialDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Material getMaterialByName(String name) {
     return materialDao.getByName(name);
   }

@@ -13,17 +13,19 @@ import javax.persistence.*;
 @Access(AccessType.FIELD)
 public class OrderPrint extends CommonEntity {
 
-  @OneToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "orderItem")
-  private OrderItem orderItem;
-
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "service")
+  @JoinColumn(name = "service", nullable = false)
   private Service service;
 
+  /**
+   * о чем речь: лицевая сторона или оборотная
+   */
   @Column(name = "faceSide")
   private boolean faceSide;
 
+  /**
+   * вообще не печатать
+   */
   @Column(name = "noPrint")
   private boolean noPrint;
 
@@ -44,14 +46,6 @@ public class OrderPrint extends CommonEntity {
 
   @Column(name = "k")
   private boolean k;
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-  }
 
   public Service getService() {
     return service;

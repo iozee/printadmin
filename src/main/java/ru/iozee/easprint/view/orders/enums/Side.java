@@ -6,6 +6,6 @@ package ru.iozee.easprint.view.orders.enums;
  */
 public enum Side {
 
-  FACE, OTHER_SIDE;
+  FACE, BACK;
 
 }

@@ -29,13 +29,13 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Client> getAll() {
     return dao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Client> getAllByCriteria(DataGridSortWrapper wrapper) {
     return dao.getAllByCriteria(wrapper);
   }
@@ -46,7 +46,7 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public int getAllCount() {
     return dao.getAllRowCount();
   }
@@ -62,7 +62,7 @@ public class ClientServiceImpl implements ClientService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Client getClientByName(String name) {
     return dao.getByName(name);
   }

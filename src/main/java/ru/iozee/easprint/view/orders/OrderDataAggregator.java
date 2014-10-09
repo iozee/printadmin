@@ -45,7 +45,9 @@ public class OrderDataAggregator {
   private Service service;
 
   // work types
-  private PrintWork printWork;
+  private PrintWork facePrintWork;
+
+  private PrintWork backPrintWork;
 
   // attributes
   private Format format;
@@ -82,8 +84,12 @@ public class OrderDataAggregator {
     this.service = service;
   }
 
-  public PrintWork getPrintWork() {
-    return printWork;
+  public PrintWork getFacePrintWork() {
+    return facePrintWork;
+  }
+
+  public PrintWork getBackPrintWork() {
+    return backPrintWork;
   }
 
   public Format getFormat() {
@@ -119,7 +125,8 @@ public class OrderDataAggregator {
     }
     for (Work work : service.getWorkSet()) {
       if (work.getCode().equals("print")) {
-        printWork = new PrintWork();
+        facePrintWork = new PrintWork(service);
+        backPrintWork = new PrintWork(service);
       }
     }
   }
@@ -154,14 +161,29 @@ public class OrderDataAggregator {
     return result;
   }
 
+  /**
+   * обложка
+   *
+   * @return
+   */
   public OrderDataAggregator getCover() {
     return subServiceOrderData.get(ItemPart.COVER);
   }
 
+  /**
+   * блок
+   *
+   * @return
+   */
   public OrderDataAggregator getBlock() {
     return subServiceOrderData.get(ItemPart.BLOCK);
   }
 
+  /**
+   * подложка
+   *
+   * @return
+   */
   public OrderDataAggregator getCoverBack() {
     return subServiceOrderData.get(ItemPart.COVER_BACK);
   }

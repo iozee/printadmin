@@ -13,10 +13,6 @@ import javax.persistence.*;
 @Access(AccessType.FIELD)
 public class OrderMaterial extends CommonEntity {
 
-  @OneToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "orderItem")
-  private OrderItem orderItem;
-
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "service")
   private Service service;
@@ -24,14 +20,6 @@ public class OrderMaterial extends CommonEntity {
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "material")
   private Material material;
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-  }
 
   public Service getService() {
     return service;

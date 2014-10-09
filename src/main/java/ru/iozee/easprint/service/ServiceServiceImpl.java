@@ -42,13 +42,13 @@ public class ServiceServiceImpl implements ServiceService {
   private ServiceAttributeSetDao serviceAttributeSetDao;
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Service> getAll() {
     return serviceDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Service> getAllByCriteria(DataGridSortWrapper wrapper) {
     return serviceDao.getAllByCriteria(wrapper);
   }
@@ -59,7 +59,7 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public int getAllCount() {
     return serviceDao.getAllRowCount();
   }
@@ -75,13 +75,13 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Service getServiceByName(String name) {
     return serviceDao.getByName(name);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<ServiceUnit> getAllServiceUnits() {
     return serviceUnitDao.getAll();
   }
@@ -92,55 +92,55 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public ServiceUnit getServiceUnitByCode(String submittedValue) {
     return serviceUnitDao.getUnitByCode(submittedValue);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<ServiceAttributeColor> getAllColors() {
     return serviceColorDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public ServiceAttributeColor getColorByName(String name) {
     return serviceColorDao.getByName(name);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<ServiceAttributeFormat> getAllFormats() {
     return serviceFormatDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public ServiceAttributeFormat getFormatByCode(String code) {
     return serviceFormatDao.getByName(code);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<ServiceAttributeDensity> getAllDensitites() {
     return serviceDensityDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public ServiceAttributeDensity getDensityByValue(String value) {
     return serviceDensityDao.getDensityByValue(value);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Material> getAllMaterials() {
     return materialDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public Material getMaterialByCode(String name) {
     return materialDao.getByName(name);
   }
@@ -156,19 +156,19 @@ public class ServiceServiceImpl implements ServiceService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<ServiceAttributeSet> getAllServiceAttributeSets() {
     return serviceAttributeSetDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public ServiceAttributeSet getAttributeSetByName(String name) {
     return serviceAttributeSetDao.getByName(name);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<Service> getAllServices() {
     return serviceDao.getAllServices();
   }

@@ -59,7 +59,7 @@ public class PrintUserServiceImpl implements UserService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public String getEncodedPassword(String password) throws NoSuchAlgorithmException, UnsupportedEncodingException {
     return passwordEncoder.encode(password);
   }

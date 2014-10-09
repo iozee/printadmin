@@ -7,8 +7,8 @@ import ru.iozee.easprint.view.orders.OrderDataAggregator;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public interface ICreator<Entity extends CommonEntity> {
+public abstract class ICreator<Entity extends CommonEntity> {
 
-  Entity create(OrderDataAggregator aggregator);
+  protected abstract Entity create(OrderDataAggregator aggregator);
 
 }

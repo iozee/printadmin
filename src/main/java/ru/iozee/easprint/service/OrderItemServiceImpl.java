@@ -13,9 +13,10 @@ import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.utils.OrderUtils;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.creators.CommonCreator;
+import ru.iozee.easprint.view.orders.creators.OrderItemCreator;
 import ru.iozee.easprint.view.orders.enums.IService;
 import ru.iozee.easprint.view.orders.enums.ServiceEnum;
+import ru.iozee.easprint.view.orders.enums.ServiceWorkEnum;
 
 import javax.annotation.PostConstruct;
 import java.util.*;
@@ -58,6 +59,7 @@ public class OrderItemServiceImpl implements OrderItemService {
   public void initDaoMap() {
     daoMap = new HashMap<IService, CommonDao>();
     daoMap.put(ServiceEnum.NOTEBOOK, orderNotebookDao);
+    daoMap.put(ServiceWorkEnum.PRINT, orderPrintDao);
   }
 
   @Override
@@ -76,7 +78,7 @@ public class OrderItemServiceImpl implements OrderItemService {
     orderItem.setCost(aggregator.getCost());
     orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
-    new CommonCreator(aggregator, daoMap).create();
+    new OrderItemCreator(aggregator).create();
     return orderItem;
   }
 

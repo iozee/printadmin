@@ -1,10 +1,15 @@
 package ru.iozee.easprint.model.orders;
 
+import org.hibernate.annotations.*;
+import org.hibernate.annotations.CascadeType;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderPrint;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  * @author izerenev
@@ -27,10 +32,12 @@ public class OrderNotebook extends CommonEntity {
 
   @OneToOne
   @JoinColumn(name = "coverFacePrint", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrint coverFacePrint;
 
   @OneToOne
   @JoinColumn(name = "coverBackPrint", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrint coverBackPrint;
 
   @ManyToOne

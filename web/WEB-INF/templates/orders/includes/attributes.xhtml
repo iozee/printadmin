@@ -15,19 +15,19 @@
             <h:panelGrid columns="3">
                 Лицевая сторона
                 <p:selectOneMenu
-                        value="#{aggregator.printWork.facePrintType}">
+                        value="#{aggregator.facePrintWork.printOption}">
                     <f:selectItems
-                            value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                            value="#{aggregator.facePrintWork.printOptions}"/>
                     <p:ajax event="change"
                             update=":addOrderForm:subServices"
                             process="@this"/>
                 </p:selectOneMenu>
 
                 <p:selectManyMenu
-                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.faceColors}"
+                        value="#{aggregator.facePrintWork.colors}"
                         required="true"
                         label="Цветность - лицевая сторона"
-                        rendered="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.facePrintType.code eq 'cmyk'}">
+                        rendered="#{aggregator.facePrintWork.printOption.code eq 'cmyk'}">
                     <f:selectItem itemLabel="C" itemValue="c"/>
                     <f:selectItem itemLabel="M" itemValue="m"/>
                     <f:selectItem itemLabel="Y" itemValue="y"/>
@@ -40,19 +40,19 @@
 
                 Оборотная сторона
                 <p:selectOneMenu
-                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backPrintType}">
+                        value="#{aggregator.backPrintWork.printOption}">
                     <f:selectItems
-                            value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.printTypes}"/>
+                            value="#{aggregator.backPrintWork.printOptions}"/>
                     <p:ajax event="change"
                             update=":addOrderForm:addOrderPanel"
                             process="@this"/>
                 </p:selectOneMenu>
 
                 <p:selectManyMenu
-                        value="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backColors}"
+                        value="#{aggregator.backPrintWork.colors}"
                         required="true"
                         label="Цветность - оборотная сторона"
-                        rendered="#{orderCreationMB.aggregator.subServiceOrderData[subService].printWork.backPrintType.code eq 'cmyk'}">
+                        rendered="#{aggregator.backPrintWork.printOption.code eq 'cmyk'}">
                     <f:selectItem itemLabel="C" itemValue="c"/>
                     <f:selectItem itemLabel="M" itemValue="m"/>
                     <f:selectItem itemLabel="Y" itemValue="y"/>
