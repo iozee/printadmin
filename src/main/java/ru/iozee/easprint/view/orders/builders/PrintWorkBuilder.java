@@ -1,6 +1,6 @@
-package ru.iozee.easprint.view.orders.creators;
+package ru.iozee.easprint.view.orders.builders;
 
-import ru.iozee.easprint.model.OrderPrint;
+import ru.iozee.easprint.model.OrderPrintWork;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 import ru.iozee.easprint.view.orders.PrintWork;
 import ru.iozee.easprint.view.orders.enums.Side;
@@ -14,26 +14,27 @@ import java.util.List;
  * @author izerenev
  *         Date: 08.10.2014
  */
-public class PrintWorkCreator extends ICreator<OrderPrint> {
+public class PrintWorkBuilder extends EntityBuilder<OrderPrintWork> {
 
   private Side side;
 
-  public PrintWorkCreator(Side side) {
+  public PrintWorkBuilder(Side side) {
     this.side = side;
   }
 
   @Override
-  public OrderPrint create(OrderDataAggregator aggregator) {
-    OrderPrint orderPrint = new OrderPrint();
-    orderPrint.setService(aggregator.getService());
+  public OrderPrintWork buildEntity(OrderDataAggregator aggregator) {
+
+    OrderPrintWork orderPrintWork = new OrderPrintWork();
     PrintWork printWork;
+
     switch (side) {
       case FACE:
-        orderPrint.setFaceSide(true);
+        orderPrintWork.setIsFaceSide(true);
         printWork = aggregator.getFacePrintWork();
         break;
       case BACK:
-        orderPrint.setFaceSide(false);
+        orderPrintWork.setIsFaceSide(false);
         printWork = aggregator.getBackPrintWork();
         break;
       default:
@@ -42,34 +43,36 @@ public class PrintWorkCreator extends ICreator<OrderPrint> {
     boolean cmyk = false;
     switch (printWork.getPrintOption()) {
       case NO_PRINT:
-        orderPrint.setNoPrint(true);
-        break;
+        return null;
       case FULL_COLOR:
-        orderPrint.setFullColor(true);
+        orderPrintWork.setFullColor(true);
         break;
       case B_W:
-        orderPrint.setBw(true);
+        orderPrintWork.setBw(true);
         break;
       case CMYK:
         cmyk = true;
     }
+
+    orderPrintWork.setService(aggregator.getService());
+
     List<String> printColors = printWork.getColors();
     if (!printColors.isEmpty()) {
       if (printColors.contains("c")) {
-        orderPrint.setC(true);
+        orderPrintWork.setC(true);
       }
       if (printColors.contains("m")) {
-        orderPrint.setM(true);
+        orderPrintWork.setM(true);
       }
       if (printColors.contains("y")) {
-        orderPrint.setY(true);
+        orderPrintWork.setY(true);
       }
       if (printColors.contains("k")) {
-        orderPrint.setK(true);
+        orderPrintWork.setK(true);
       }
     } else if (cmyk) {
       throw new IllegalStateException("Print type is CMYK but no values are selected");
     }
-    return orderPrint;
+    return orderPrintWork;
   }
 }

@@ -7,58 +7,55 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <p:dataGrid value="#{subService.workSet}"
-                var="work"
-                columns="1">
+    <h:panelGrid columns="2" styleClass="top">
 
-        <h:panelGrid rendered="#{work.code eq 'print'}">
-            <h:panelGrid columns="3">
-                Лицевая сторона
-                <p:selectOneMenu
-                        value="#{aggregator.facePrintWork.printOption}">
-                    <f:selectItems
-                            value="#{aggregator.facePrintWork.printOptions}"/>
-                    <p:ajax event="change"
-                            update=":addOrderForm:subServices"
-                            process="@this"/>
-                </p:selectOneMenu>
+        <p:scrollPanel style="width: 900px; height:240px">
 
-                <p:selectManyMenu
-                        value="#{aggregator.facePrintWork.colors}"
-                        required="true"
-                        label="Цветность - лицевая сторона"
-                        rendered="#{aggregator.facePrintWork.printOption.code eq 'cmyk'}">
-                    <f:selectItem itemLabel="C" itemValue="c"/>
-                    <f:selectItem itemLabel="M" itemValue="m"/>
-                    <f:selectItem itemLabel="Y" itemValue="y"/>
-                    <f:selectItem itemLabel="K" itemValue="k"/>
-                </p:selectManyMenu>
+            <p:dataGrid value="#{subService.workSet}"
+                        var="work"
+                        columns="1">
 
-            </h:panelGrid>
+                <h:panelGrid rendered="#{work.code eq 'print'}">
+                    <ui:include src="works/print_work.xhtml">
+                        <ui:param name="aggregator" value="#{aggregator}"/>
+                    </ui:include>
+                </h:panelGrid>
 
-            <h:panelGrid columns="3">
+                <h:panelGrid rendered="#{work.code eq 'lamination'}">
+                    <ui:include src="works/lamination.xhtml">
+                        <ui:param name="aggregator" value="#{aggregator}"/>
+                    </ui:include>
+                </h:panelGrid>
 
-                Оборотная сторона
-                <p:selectOneMenu
-                        value="#{aggregator.backPrintWork.printOption}">
-                    <f:selectItems
-                            value="#{aggregator.backPrintWork.printOptions}"/>
-                    <p:ajax event="change"
-                            update=":addOrderForm:addOrderPanel"
-                            process="@this"/>
-                </p:selectOneMenu>
+            </p:dataGrid>
 
-                <p:selectManyMenu
-                        value="#{aggregator.backPrintWork.colors}"
-                        required="true"
-                        label="Цветность - оборотная сторона"
-                        rendered="#{aggregator.backPrintWork.printOption.code eq 'cmyk'}">
-                    <f:selectItem itemLabel="C" itemValue="c"/>
-                    <f:selectItem itemLabel="M" itemValue="m"/>
-                    <f:selectItem itemLabel="Y" itemValue="y"/>
-                    <f:selectItem itemLabel="K" itemValue="k"/>
-                </p:selectManyMenu>
-            </h:panelGrid>
-        </h:panelGrid>
-    </p:dataGrid>
+            <p:dataGrid value="#{subService.attributes}"
+                        var="attribute"
+                        columns="1"
+                        rendered="#{not empty subService.attributes}">
+                <h:panelGrid columns="2" rendered="#{attribute.code eq 'pageCount'}">
+                    <p:outputLabel for="pageCount" value="Количество страниц"/>
+                    <p:spinner id="pageCount"
+                               required="#{attribute.required}"
+                               value="#{aggregator.pageCount}"/>
+                </h:panelGrid>
+
+                <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
+                    <p:outputLabel for="material" value="Материал"/>
+                    <p:selectOneMenu
+                            value="#{aggregator.material}"
+                            required="#{attribute.required}"
+                            converter="materialConverter"
+                            id="material">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+                        <p:ajax event="change"
+                                listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
+                                update=":addOrderForm:orderCost"
+                                process="@this"/>
+                    </p:selectOneMenu>
+                </h:panelGrid>
+            </p:dataGrid>
+        </p:scrollPanel>
+    </h:panelGrid>
 </ui:composition>

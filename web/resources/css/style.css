@@ -204,3 +204,7 @@ span.ui-inplace.ui-hidden-container {
 .centeredColumn {
   text-align: center !important;
 }
+
+.top td {
+  vertical-align: top;
+}

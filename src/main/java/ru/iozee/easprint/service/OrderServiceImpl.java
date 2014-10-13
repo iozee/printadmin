@@ -1,7 +1,6 @@
 package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.EAPrintConsts;
@@ -20,7 +19,7 @@ import java.util.Map;
  *         Date: 02.06.2014
  */
 @org.springframework.stereotype.Service
-@Transactional(propagation = Propagation.MANDATORY)
+@Transactional
 public class OrderServiceImpl implements OrderService {
 
   @Autowired
@@ -81,7 +80,7 @@ public class OrderServiceImpl implements OrderService {
     for (OrderItem orderItem : order.getOrderItems()) {
       OrderDataAggregator orderDataAggregator = aggregatorMap.get(orderItem);
       if (orderDataAggregator == null) {
-        throw new Exception("OrderDataAggregator asoosiated with orderItem is null");
+        throw new Exception("OrderDataAggregator associated with orderItem is null");
       }
       orderItemService.create(orderItem, orderDataAggregator);
     }

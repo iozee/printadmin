@@ -9,6 +9,7 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
@@ -123,5 +124,9 @@ public class OrderCreationMB {
 
   public boolean isOrderEmpty() {
     return orderItemList.size() == 1;
+  }
+
+  public OrderDataAggregator getAggregatorBySubService(Service service) {
+    return OrderDataAggregator.getAggregatorBySubService(aggregator, service);
   }
 }

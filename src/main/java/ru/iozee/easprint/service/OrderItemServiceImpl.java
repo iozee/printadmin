@@ -3,9 +3,7 @@ package ru.iozee.easprint.service;
 import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.dao.CommonDao;
 import ru.iozee.easprint.EAPrintConsts;
 import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.Order;
@@ -13,20 +11,18 @@ import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.utils.OrderUtils;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.creators.OrderItemCreator;
-import ru.iozee.easprint.view.orders.enums.IService;
-import ru.iozee.easprint.view.orders.enums.ServiceEnum;
-import ru.iozee.easprint.view.orders.enums.ServiceWorkEnum;
+import ru.iozee.easprint.view.orders.builders.CommonCreator;
 
-import javax.annotation.PostConstruct;
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * @author izerenev
  *         Date: 05.06.2014
  */
 @Service
-@Transactional(propagation = Propagation.MANDATORY)
+@Transactional
 public class OrderItemServiceImpl implements OrderItemService {
 
   @Autowired
@@ -36,31 +32,10 @@ public class OrderItemServiceImpl implements OrderItemService {
   private OrderService orderService;
 
   @Autowired
-  private ServiceDao serviceDao;
-
-  @Autowired
-  private OrderFormatDao orderFormatDao;
-
-  @Autowired
-  private OrderMaterialDao orderMaterialDao;
-
-  @Autowired
-  private OrderPrintDao orderPrintDao;
-
-  @Autowired
-  private OrderNotebookDao orderNotebookDao;
-
-  @Autowired
   private OrderItemStatusDao orderItemStatusDao;
 
-  private Map<IService, CommonDao> daoMap;
-
-  @PostConstruct
-  public void initDaoMap() {
-    daoMap = new HashMap<IService, CommonDao>();
-    daoMap.put(ServiceEnum.NOTEBOOK, orderNotebookDao);
-    daoMap.put(ServiceWorkEnum.PRINT, orderPrintDao);
-  }
+  @Autowired
+  private DaoHolder daoHolder;
 
   @Override
   public List<OrderItem> getAll() {
@@ -78,7 +53,7 @@ public class OrderItemServiceImpl implements OrderItemService {
     orderItem.setCost(aggregator.getCost());
     orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
-    new OrderItemCreator(aggregator).create();
+    new CommonCreator(aggregator, daoHolder).create();
     return orderItem;
   }
 
@@ -118,19 +93,19 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public OrderItemStatus getStatusByCode(String code) {
     return orderItemStatusDao.getStatusByCode(code);
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public List<OrderItemStatus> getAllStatuses() {
     return orderItemStatusDao.getAll();
   }
 
   @Override
-  @Transactional(propagation = Propagation.MANDATORY, readOnly = true)
+  @Transactional(readOnly = true)
   public OrderItemStatus getStatusByName(String name) {
     OrderItemStatus status = orderItemStatusDao.getByName(name);
     if (status == null) {

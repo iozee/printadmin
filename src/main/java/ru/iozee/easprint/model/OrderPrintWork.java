@@ -11,7 +11,11 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_print_work")
 @Access(AccessType.FIELD)
-public class OrderPrint extends CommonEntity {
+public class OrderPrintWork extends CommonEntity {
+
+  @OneToOne
+  @JoinColumn(name = "orderItem", nullable = false)
+  private OrderItem orderItem;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "service", nullable = false)
@@ -20,16 +24,10 @@ public class OrderPrint extends CommonEntity {
   /**
    * о чем речь: лицевая сторона или оборотная
    */
-  @Column(name = "faceSide")
-  private boolean faceSide;
+  @Column(name = "isFaceSide")
+  private boolean isFaceSide;
 
-  /**
-   * вообще не печатать
-   */
-  @Column(name = "noPrint")
-  private boolean noPrint;
-
-  @Column(name = "fullColor")
+  @Column(name = "isFullColor")
   private boolean fullColor;
 
   @Column(name = "bw")
@@ -53,14 +51,6 @@ public class OrderPrint extends CommonEntity {
 
   public void setService(Service service) {
     this.service = service;
-  }
-
-  public boolean isNoPrint() {
-    return noPrint;
-  }
-
-  public void setNoPrint(boolean noPrint) {
-    this.noPrint = noPrint;
   }
 
   public boolean isFullColor() {
@@ -111,11 +101,19 @@ public class OrderPrint extends CommonEntity {
     this.k = k;
   }
 
-  public boolean isFaceSide() {
-    return faceSide;
+  public boolean isIsFaceSide() {
+    return isFaceSide;
   }
 
-  public void setFaceSide(boolean faceSide) {
-    this.faceSide = faceSide;
+  public void setIsFaceSide(boolean faceSide) {
+    this.isFaceSide = faceSide;
+  }
+
+  public OrderItem getOrderItem() {
+    return orderItem;
+  }
+
+  public void setOrderItem(OrderItem orderItem) {
+    this.orderItem = orderItem;
   }
 }

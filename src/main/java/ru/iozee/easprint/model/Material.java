@@ -3,6 +3,7 @@ package ru.iozee.easprint.model;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
+import java.math.BigDecimal;
 
 /**
  * @author izerenev
@@ -14,7 +15,7 @@ import javax.persistence.*;
 public class Material extends NamedCommonEntity {
 
   @Column(name = "price")
-  private Double price;
+  private BigDecimal price;
 
   @Column(name = "width")
   private int width;
@@ -22,11 +23,11 @@ public class Material extends NamedCommonEntity {
   @Column(name = "height")
   private int height;
 
-  public Double getPrice() {
+  public BigDecimal getPrice() {
     return price;
   }
 
-  public void setPrice(Double price) {
+  public void setPrice(BigDecimal price) {
     this.price = price;
   }
 

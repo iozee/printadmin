@@ -1,5 +1,6 @@
 package ru.iozee.easprint.view.orders;
 
+import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.view.orders.enums.ItemPart;
 
@@ -108,10 +109,6 @@ public class OrderDataAggregator {
     return subServiceOrderData;
   }
 
-  public void setSubServiceOrderData(Map<ItemPart, OrderDataAggregator> subServiceOrderData) {
-    this.subServiceOrderData = subServiceOrderData;
-  }
-
   // business logic
 
   /**
@@ -142,11 +139,11 @@ public class OrderDataAggregator {
   private BigDecimal getOnePiecePrice() {
     BigDecimal result = BigDecimal.ZERO;
     if (material != null) {
-      result = result.add(BigDecimal.valueOf(material.getPrice()));
+      result = result.add(material.getPrice());
     }
     for (OrderDataAggregator dataAggregator : subServiceOrderData.values()) {
       if (dataAggregator.getMaterial() != null) {
-        result = result.add(BigDecimal.valueOf(dataAggregator.getMaterial().getPrice()));
+        result = result.add(dataAggregator.getMaterial().getPrice());
       }
     }
     return result;
@@ -186,5 +183,18 @@ public class OrderDataAggregator {
    */
   public OrderDataAggregator getCoverBack() {
     return subServiceOrderData.get(ItemPart.COVER_BACK);
+  }
+
+  public static OrderDataAggregator getAggregatorBySubService(OrderDataAggregator rootAggregator, Service service) {
+    if (service == null) {
+      ViewUtils.showError();
+      throw new IllegalArgumentException();
+    }
+    OrderDataAggregator aggregatorByService = rootAggregator.getSubServiceOrderData().get(ItemPart.getByValue(service.getType()));
+    if (aggregatorByService == null) {
+      ViewUtils.showError();
+      throw new IllegalStateException();
+    }
+    return aggregatorByService;
   }
 }

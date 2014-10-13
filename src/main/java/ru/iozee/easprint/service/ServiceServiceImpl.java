@@ -1,7 +1,6 @@
 package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.view.DataGridSortWrapper;
 import ru.iozee.easprint.dao.*;
@@ -14,7 +13,7 @@ import java.util.List;
  *         Date: 02.06.2014
  */
 @org.springframework.stereotype.Service
-@Transactional(propagation = Propagation.MANDATORY)
+@Transactional
 public class ServiceServiceImpl implements ServiceService {
 
   @Autowired
