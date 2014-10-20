@@ -1,23 +1,31 @@
 package ru.iozee.easprint.view.converters;
 
+import org.springframework.stereotype.Component;
 import ru.iozee.common.view.AbstractConverter;
-import ru.iozee.easprint.view.ServiceMB;
+import ru.iozee.easprint.service.ServiceService;
 
+import javax.annotation.Resource;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
-import javax.faces.convert.FacesConverter;
 
 /**
  * @author izerenev
  *         Date: 18.03.2014
  */
-@FacesConverter(value = "serviceColorConverter")
+@ManagedBean
+@ViewScoped
+@Component
 public class ServiceColorConverter extends AbstractConverter {
+
+   @Resource
+   private ServiceService service;
+
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
     if (submittedValue == null || submittedValue.equals("")) {
       return null;
     }
-    ServiceMB serviceMB = facesContext.getApplication().evaluateExpressionGet(facesContext, "#{serviceMB}", ServiceMB.class);
-    return serviceMB.getColorByName(submittedValue);
+    return service.getColorById(Integer.parseInt(submittedValue));
   }
 }

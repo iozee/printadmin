@@ -11,35 +11,34 @@ import java.util.List;
  *         Date: 02.06.2014
  */
 public interface ServiceService extends CrudService<Service>, LazyViewService<Service> {
-  Service getServiceByName(String name);
 
   List<ServiceUnit> getAllServiceUnits();
 
   void delete(ServiceUnit serviceUnit);
 
-  ServiceUnit getServiceUnitByCode(String submittedValue);
+  ServiceUnit getServiceUnitById(int id);
 
   List<ServiceAttributeColor> getAllColors();
 
-  ServiceAttributeColor getColorByName(String code);
+  ServiceAttributeColor getColorById(int id);
 
   List<ServiceAttributeFormat> getAllFormats();
 
-  ServiceAttributeFormat getFormatByCode(String code);
+  ServiceAttributeFormat getFormatById(int id);
 
   List<ServiceAttributeDensity> getAllDensitites();
 
-  ServiceAttributeDensity getDensityByValue(String value);
+  ServiceAttributeDensity getDensityById(int id);
 
   List<Material> getAllMaterials();
 
-  Material getMaterialByCode(String code);
+  Material getMaterialById(int id);
 
   void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices);
 
   List<ServiceAttributeSet> getAllServiceAttributeSets();
 
-  ServiceAttributeSet getAttributeSetByName(String name);
+  ServiceAttributeSet getAttributeSetById(int id);
 
   List<Service> getAllServices();
 }

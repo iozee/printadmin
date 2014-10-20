@@ -97,8 +97,4 @@ public class ClientMB {
   public List<Client> getAllClients() {
     return clientService.getAll();
   }
-
-  public Client getClientByName(String name) {
-    return clientService.getClientByName(name);
-  }
 }

@@ -30,6 +30,6 @@ http://t-112.ru/production/
 
 formEdited - вложенные формы
 
-http://www.youtube.com/watch?v=kgttWUYtlaM
+http://www.youtube.com/watch?v=kgttWUYtlaM/
 
 http://www.primefaces.org/showcase/ui/multimedia/photoCam.xhtml

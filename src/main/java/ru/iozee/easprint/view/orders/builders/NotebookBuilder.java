@@ -26,7 +26,7 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
     orderNotebook.setCoverMaterial(aggregator.getCover().getMaterial());
     orderNotebook.setCoverFacePrint(new PrintWorkBuilder(Side.FACE).buildEntity(partAggregator));
     orderNotebook.setCoverBackPrint(new PrintWorkBuilder(Side.BACK).buildEntity(partAggregator));
-    orderNotebook.setCoverLamination(new LaminationWorkBuilder().buildEntity(partAggregator));
+    orderNotebook.setCoverLamination(partAggregator.getLamination());
 
     partAggregator = aggregator.getBlock();
     orderNotebook.setBlockMaterial(partAggregator.getMaterial());
@@ -36,7 +36,7 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
     orderNotebook.setCoverBackMaterial(partAggregator.getMaterial());
     orderNotebook.setCoverBackFacePrint(new PrintWorkBuilder(Side.FACE).buildEntity(partAggregator));
     orderNotebook.setCoverBackBackPrint(new PrintWorkBuilder(Side.BACK).buildEntity(partAggregator));
-    orderNotebook.setCoverBackLamination(new LaminationWorkBuilder().buildEntity(partAggregator));
+    orderNotebook.setCoverBackLamination(partAggregator.getLamination());
 
     return orderNotebook;
   }

@@ -7,55 +7,101 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:panelGrid columns="2" styleClass="top">
+    <ui:param name="workSet" value="#{subService.workSet}"/>
 
-        <p:scrollPanel style="width: 900px; height:240px">
+    <p:dataGrid value="#{workSet}"
+                rendered="#{not empty workSet}"
+                var="work"
+                columns="1">
 
-            <p:dataGrid value="#{subService.workSet}"
-                        var="work"
-                        columns="1">
+        <p:outputPanel rendered="#{work.code eq 'print'}">
+            <ui:include src="works/print_work.xhtml">
+                <ui:param name="aggregator" value="#{aggregator}"/>
+            </ui:include>
+        </p:outputPanel>
 
-                <h:panelGrid rendered="#{work.code eq 'print'}">
-                    <ui:include src="works/print_work.xhtml">
-                        <ui:param name="aggregator" value="#{aggregator}"/>
-                    </ui:include>
-                </h:panelGrid>
+        <p:outputPanel rendered="#{work.code eq 'lamination'}">
+            <ui:include src="works/lamination.xhtml">
+                <ui:param name="aggregator" value="#{aggregator}"/>
+            </ui:include>
+        </p:outputPanel>
 
-                <h:panelGrid rendered="#{work.code eq 'lamination'}">
-                    <ui:include src="works/lamination.xhtml">
-                        <ui:param name="aggregator" value="#{aggregator}"/>
-                    </ui:include>
-                </h:panelGrid>
+    </p:dataGrid>
 
-            </p:dataGrid>
+    <ui:param name="attributes" value="#{subService.attributes}"/>
 
-            <p:dataGrid value="#{subService.attributes}"
-                        var="attribute"
-                        columns="1"
-                        rendered="#{not empty subService.attributes}">
-                <h:panelGrid columns="2" rendered="#{attribute.code eq 'pageCount'}">
-                    <p:outputLabel for="pageCount" value="Количество страниц"/>
-                    <p:spinner id="pageCount"
-                               required="#{attribute.required}"
-                               value="#{aggregator.pageCount}"/>
-                </h:panelGrid>
+    <p:dataGrid value="#{attributes}"
+                var="attribute"
+                columns="1"
+                rendered="#{not empty attributes}">
 
-                <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
-                    <p:outputLabel for="material" value="Материал"/>
-                    <p:selectOneMenu
-                            value="#{aggregator.material}"
-                            required="#{attribute.required}"
-                            converter="materialConverter"
-                            id="material">
-                        <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{orderCreationMB.allMaterials}"/>
-                        <p:ajax event="change"
-                                listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
-                                update=":addOrderForm:orderCost"
-                                process="@this"/>
-                    </p:selectOneMenu>
-                </h:panelGrid>
-            </p:dataGrid>
-        </p:scrollPanel>
-    </h:panelGrid>
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'amount'}">
+            <p:outputLabel for="amount" value="Тираж, шт."/>
+            <p:spinner value="#{aggregator.amount}"
+                       id="amount"
+                       required="true"
+                       label="Тираж"
+                       stepFactor="10"
+                       min="1">
+                <p:ajax event="change"
+                        listener="#{aggregator.updateOrderItemCost}"
+                        update=":addOrderForm:orderCost"
+                        process="@this"/>
+            </p:spinner>
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'format'}">
+            Формат, мм. *
+            <p:outputPanel>
+                <table cellpadding="0" cellspacing="0">
+                    <tr>
+                        <td>
+                            <p:spinner min="1"
+                                       value="#{aggregator.format.width}"
+                                       stepFactor="1"
+                                       required="true"
+                                       label="Формат: ширина">
+                            </p:spinner>
+                        </td>
+                        <td style="padding-left: 5px; padding-right: 5px;">
+                            X
+                        </td>
+                        <td>
+                            <p:spinner min="1"
+                                       value="#{aggregator.format.height}"
+                                       stepFactor="1"
+                                       required="true"
+                                       label="Формат: высота">
+                            </p:spinner>
+                        </td>
+                    </tr>
+                </table>
+            </p:outputPanel>
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'pageCount'}">
+            <p:outputLabel for="pageCount" value="Количество страниц"/>
+            <p:spinner id="pageCount"
+                       required="#{attribute.required}"
+                       value="#{aggregator.pageCount}"
+                       min="1"/>
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
+            <p:outputLabel for="material" value="Материал"/>
+            <p:selectOneMenu value="#{aggregator.material}"
+                             required="#{attribute.required}"
+                             converter="#{materialConverter}"
+                             id="material">
+                <f:selectItem itemLabel="" itemValue=""/>
+                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+                <p:ajax event="change"
+                        listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
+                        update=":addOrderForm:orderCost"
+                        process="@this"/>
+            </p:selectOneMenu>
+        </h:panelGrid>
+    </p:dataGrid>
+
+
 </ui:composition>

@@ -15,7 +15,7 @@ import java.util.Map;
 public interface OrderService extends CrudService<Order>, LazyViewService<Order> {
   List<Order> getOrdersByClient(Client client);
 
-  OrderStatus getStatusByName(String name);
+  OrderStatus getStatusById(int id);
 
   OrderStatus getStatusByCode(String code);
 
@@ -31,7 +31,9 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   List<Material> getAllMaterials();
 
-  Material getMaterialByName(String name);
+  Material getMaterialById(int id);
 
   Order create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
+
+  List<Lamination> getAllLaminations();
 }

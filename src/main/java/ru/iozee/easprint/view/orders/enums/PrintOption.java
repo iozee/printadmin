@@ -5,10 +5,10 @@ package ru.iozee.easprint.view.orders.enums;
 *         Date: 09.10.2014
 */
 public enum PrintOption {
-  NO_PRINT("off", "Без печати"),
-  FULL_COLOR("fullColor", "Полноцвет"),
-  B_W("bw", "Черно-белая"),
-  CMYK("cmyk", "Свои настройки");
+  NO_PRINT("off", "без печати"),
+  FULL_COLOR("fullColor", "полноцвет"),
+  B_W("bw", "черно-белая"),
+  CMYK("cmyk", "свои настройки");
 
   private String name;
 

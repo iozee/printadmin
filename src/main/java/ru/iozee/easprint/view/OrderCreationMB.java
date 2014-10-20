@@ -6,13 +6,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.easprint.model.Material;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderItem;
-import ru.iozee.easprint.model.Service;
+import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.view.orders.enums.ItemPart;
 
 import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
@@ -39,7 +37,7 @@ public class OrderCreationMB {
   @Resource
   private OrderItemService orderItemService;
 
-  private int orderWizardStep;
+  private int orderWizardStep = 1;
 
   private Order order;
 
@@ -80,16 +78,20 @@ public class OrderCreationMB {
     return orderService.getAllMaterials();
   }
 
-  public Material getMaterialByName(String name) {
-    return orderService.getMaterialByName(name);
+  public List<Lamination> getAllLaminations() {
+    return orderService.getAllLaminations();
   }
 
   public int getOrderWizardStep() {
     return orderWizardStep;
   }
 
-  public void wizardStep2() {
+  public void wizardStep1() {
     orderWizardStep = 1;
+  }
+
+  public void wizardStep21() {
+    orderWizardStep = 2;
     if (orderItem.getService() == null) {
       ViewUtils.showError();
       LOG.error("Service is null");
@@ -99,8 +101,12 @@ public class OrderCreationMB {
     aggregatorMap.put(orderItem, aggregator);
   }
 
-  public void wizardStep1() {
-    orderWizardStep = 0;
+  public void wizardStep32() {
+    orderWizardStep = 3;
+  }
+
+  public void wizardStep23() {
+    orderWizardStep = 2;
   }
 
   public void createOrder() {
@@ -119,14 +125,40 @@ public class OrderCreationMB {
     orderItem.setOrder(order);
     orderItemList.add(orderItem);
     order.setOrderItems(new HashSet<OrderItem>(orderItemList));
-    orderWizardStep = 0;
+    orderWizardStep = 1;
   }
 
   public boolean isOrderEmpty() {
     return orderItemList.size() == 1;
   }
 
+  public List<OrderDataAggregator> getOrderItems() {
+    List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(aggregatorMap.values().size() - 1);
+    for (OrderDataAggregator aggregator : aggregatorMap.values()) {
+      if (!aggregator.getCost().equals(BigDecimal.ZERO)) {
+        result.add(aggregator);
+      }
+    }
+    return result;
+  }
+
   public OrderDataAggregator getAggregatorBySubService(Service service) {
+    if (service == null) {
+      ViewUtils.showError();
+      return null;
+    }
+    if (ItemPart.ROOT == ItemPart.valueOf(service.getType())) {
+      return aggregator;
+    }
     return OrderDataAggregator.getAggregatorBySubService(aggregator, service);
+  }
+
+  public List<Service> getServicesForTabView() {
+    Service service = orderItem.getService();
+    Set<Service> subServices = service.getSubServices();
+    List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
+    resultList.add(service);
+    resultList.addAll(subServices);
+    return resultList;
   }
 }

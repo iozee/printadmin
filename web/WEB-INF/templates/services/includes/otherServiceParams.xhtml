@@ -11,7 +11,7 @@
             rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"
             styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.material}"
-                     converter="serviceMaterialConverter"
+                     converter="#{serviceMaterialConverter}"
                      filter="true" filterMatchMode="contains" label="Материал"
                      rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}"
                      required="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_MATERIAL)}">
@@ -24,7 +24,7 @@
     <h:outputText value="Цветность#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? ' *' : ''}"
                   rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"
                   styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? 'required' : ''}"/>
-    <p:selectOneMenu value="#{serviceMB.service.color}" converter="serviceColorConverter"
+    <p:selectOneMenu value="#{serviceMB.service.color}" converter="#{serviceColorConverter}"
                      filter="true" filterMatchMode="contains" label="Цветность"
                      id="colorMenu"
                      rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"
@@ -55,7 +55,7 @@
                   rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"
                   styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_FORMAT) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.format}"
-                     converter="serviceFormatConverter"
+                     converter="#{serviceFormatConverter}"
                      filter="true" filterMatchMode="contains" label="Формат"
                      id="formatMenu"
                      rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"
@@ -70,7 +70,7 @@
                   rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"
                   styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.density}"
-                     converter="serviceDensityConverter"
+                     converter="#{serviceDensityConverter}"
                      filter="true" filterMatchMode="contains" label="Плотность"
                      rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"
                      required="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}">

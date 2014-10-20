@@ -30,7 +30,7 @@
                         </div>
                         <div>
                             <p:selectOneMenu value="#{serviceMB.service.attributeSet}"
-                                             converter="serviceAttributeSetConverter"
+                                             converter="#{serviceAttributeSetConverter}"
                                              filter="true" filterMatchMode="contains" label="Вид работы"
                                              required="true">
                                 <f:selectItem itemLabel="" itemValue="#{null}"/>
@@ -57,7 +57,7 @@
                                     <span class="required">Единица измерения *</span>
                                     <span class="help"/>
                                 </div>
-                                <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+                                <p:selectOneMenu value="#{serviceMB.service.unit}" converter="#{serviceUnitConverter}"
                                                  label="Единица измерения"
                                                  required="true">
                                     <f:selectItem itemLabel="" itemValue="#{null}"/>

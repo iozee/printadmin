@@ -41,6 +41,11 @@ public class ServiceServiceImpl implements ServiceService {
   private ServiceAttributeSetDao serviceAttributeSetDao;
 
   @Override
+  public Service getById(int id) {
+    return serviceDao.getById(id);
+  }
+
+  @Override
   @Transactional(readOnly = true)
   public List<Service> getAll() {
     return serviceDao.getAll();
@@ -75,12 +80,6 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public Service getServiceByName(String name) {
-    return serviceDao.getByName(name);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<ServiceUnit> getAllServiceUnits() {
     return serviceUnitDao.getAll();
   }
@@ -92,8 +91,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public ServiceUnit getServiceUnitByCode(String submittedValue) {
-    return serviceUnitDao.getUnitByCode(submittedValue);
+  public ServiceUnit getServiceUnitById(int id) {
+    return serviceUnitDao.getById(id);
   }
 
   @Override
@@ -104,8 +103,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public ServiceAttributeColor getColorByName(String name) {
-    return serviceColorDao.getByName(name);
+  public ServiceAttributeColor getColorById(int id) {
+    return serviceColorDao.getById(id);
   }
 
   @Override
@@ -116,8 +115,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public ServiceAttributeFormat getFormatByCode(String code) {
-    return serviceFormatDao.getByName(code);
+  public ServiceAttributeFormat getFormatById(int id) {
+    return serviceFormatDao.getById(id);
   }
 
   @Override
@@ -128,8 +127,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public ServiceAttributeDensity getDensityByValue(String value) {
-    return serviceDensityDao.getDensityByValue(value);
+  public ServiceAttributeDensity getDensityById(int id) {
+    return serviceDensityDao.getById(id);
   }
 
   @Override
@@ -140,8 +139,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public Material getMaterialByCode(String name) {
-    return materialDao.getByName(name);
+  public Material getMaterialById(int id) {
+    return materialDao.getById(id);
   }
 
   @Override
@@ -162,8 +161,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public ServiceAttributeSet getAttributeSetByName(String name) {
-    return serviceAttributeSetDao.getByName(name);
+  public ServiceAttributeSet getAttributeSetById(int id) {
+    return serviceAttributeSetDao.getById(id);
   }
 
   @Override

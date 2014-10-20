@@ -1,0 +1,119 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
+        <table style="width: 100%; height: 100%;" class="top">
+            <tr>
+                <td>
+                    <!-- услуги с подуслугами -->
+                    <ui:param name="allServices" value="#{orderCreationMB.getServicesForTabView()}"/>
+
+                    <p:tabView rendered="#{fn:length(allServices) > 1}"
+                               value="#{allServices}"
+                               widgetVar="servicesTabView"
+                               var="subService"
+                               dynamic="true"
+                               id="subServices">
+                        <p:tab title="#{subService.type eq 'ROOT' ? 'Общее' : subService.name}">
+                            <ui:include src="../attributes.xhtml">
+                                <ui:param name="subService" value="#{subService}"/>
+                                <ui:param name="aggregator"
+                                          value="#{orderCreationMB.getAggregatorBySubService(subService)}"/>
+                            </ui:include>
+                        </p:tab>
+                    </p:tabView>
+
+                    <p:outputPanel rendered="#{fn:length(allServices) eq 1}">
+                        <ui:include src="../attributes.xhtml">
+                            <ui:param name="subService" value="#{subService}"/>
+                            <ui:param name="aggregator"
+                                      value="#{orderCreationMB.getAggregatorBySubService(subService)}"/>
+                        </ui:include>
+                    </p:outputPanel>
+                </td>
+                <td style="width: 300px;">
+                    <p:panel header="Сумма заказа" style="text-align: center">
+                        <p:inplace editor="true" saveLabel="Сохранить" cancelLabel="Отмена">
+                            <f:facet name="output">
+                                <h2 style="margin: 0; padding-bottom: 5px;">
+                                    <h:outputText value="#{orderCreationMB.aggregator.cost}"
+                                                  id="orderCost">
+                                        <f:convertNumber type="currency" currencySymbol="р."/>
+                                    </h:outputText>
+                                </h2>
+                                <small>кликните, чтобы изменить</small>
+                            </f:facet>
+                            <f:facet name="input">
+                                <pe:inputNumber
+                                        value="#{orderCreationMB.aggregator.cost}"
+                                        minValue="0"
+                                        decimalPlaces="2"
+                                        required="true"/>
+                            </f:facet>
+                        </p:inplace>
+                        <p:outputPanel rendered="#{not orderCreationMB.isOrderEmpty()}">
+                            <br/>
+                            <p:commandButton value="содержимое заказа"
+                                             type="button"
+                                             id="orderContentsButton"/>
+                            <p:overlayPanel id="orderContents"
+                                            dynamic="true"
+                                            for="orderContentsButton"
+                                            hideEffect="fade"
+                                            style="width: 600px">
+                                <p:dataTable value="#{orderCreationMB.getOrderItems()}"
+                                             var="aggregator">
+                                    <p:column headerText="Наименование">
+                                        #{aggregator.service.name}
+                                    </p:column>
+                                    <p:column headerText="Количество">
+                                        #{aggregator.amount}
+                                    </p:column>
+                                    <p:column headerText="Стоимость">
+                                        <h:outputText value="#{aggregator.cost}">
+                                            <f:convertNumber type="currency" currencySymbol="р."/>
+                                        </h:outputText>
+                                    </p:column>
+                                </p:dataTable>
+                            </p:overlayPanel>
+                        </p:outputPanel>
+                    </p:panel>
+                </td>
+
+            </tr>
+        </table>
+
+        <div class="formControlsBottom">
+            <p:commandButton value="Назад"
+                             process="@this"
+                             update=":addOrderForm:addOrderPanel"
+                             action="#{orderCreationMB.wizardStep1}"
+                             icon="ui-icon-triangle-1-w"/>
+
+            <p:commandButton value="Проверить и создать"
+                             action="#{orderCreationMB.wizardStep32}"
+                             update=":addOrderForm:addOrderPanel"
+                             icon="ui-icon-circle-plus"/>
+
+            <p:commandButton value="Добавить позицию"
+                             action="#{orderCreationMB.addOrderItem}"
+                             update=":addOrderForm:addOrderPanel"
+                             icon="ui-icon-plus"/>
+
+            <p:commandButton value="Отмена"
+                             type="button"
+                             icon="ui-icon-close"
+                             onclick="PF('addOrderDialog').hide();
+                                         formEdited = false;
+                                         PF('servicesTabView').select(0);"
+                             iconPos="right"/>
+        </div>
+
+    </p:outputPanel>
+</ui:composition>

@@ -10,28 +10,26 @@
     <h:panelGrid columns="3">
         Лицевая сторона
         <p:selectOneMenu
-                value="#{aggregator.facePrintWork.printOption}">
-            <f:selectItems
-                    value="#{aggregator.facePrintWork.printOptions}"/>
+                value="#{aggregator.facePrintWork.printOption}"
+                id="facePrint">
+            <f:selectItems value="#{aggregator.facePrintWork.printOptions}"/>
             <p:ajax event="change"
                     update=":addOrderForm:subServices"
                     process="@this"/>
         </p:selectOneMenu>
 
-        <p:selectManyMenu
-                value="#{aggregator.facePrintWork.colors}"
-                required="true"
-                label="Цветность - лицевая сторона"
-                rendered="#{aggregator.facePrintWork.printOption.code eq 'cmyk'}">
-            <f:selectItem itemLabel="C" itemValue="c"/>
-            <f:selectItem itemLabel="M" itemValue="m"/>
-            <f:selectItem itemLabel="Y" itemValue="y"/>
-            <f:selectItem itemLabel="K" itemValue="k"/>
-        </p:selectManyMenu>
-
-    </h:panelGrid>
-
-    <h:panelGrid columns="3">
+        <p:outputPanel id="cmyk">
+            <p:selectManyButton
+                    value="#{aggregator.facePrintWork.colors}"
+                    required="true"
+                    label="Цветность - лицевая сторона"
+                    rendered="#{aggregator.facePrintWork.printOption.code eq 'cmyk'}">
+                <f:selectItem itemLabel="C" itemValue="c"/>
+                <f:selectItem itemLabel="M" itemValue="m"/>
+                <f:selectItem itemLabel="Y" itemValue="y"/>
+                <f:selectItem itemLabel="K" itemValue="k"/>
+            </p:selectManyButton>
+        </p:outputPanel>
 
         Оборотная сторона
         <p:selectOneMenu
@@ -42,16 +40,17 @@
                     update=":addOrderForm:addOrderPanel"
                     process="@this"/>
         </p:selectOneMenu>
-
-        <p:selectManyMenu
-                value="#{aggregator.backPrintWork.colors}"
-                required="true"
-                label="Цветность - оборотная сторона"
-                rendered="#{aggregator.backPrintWork.printOption.code eq 'cmyk'}">
-            <f:selectItem itemLabel="C" itemValue="c"/>
-            <f:selectItem itemLabel="M" itemValue="m"/>
-            <f:selectItem itemLabel="Y" itemValue="y"/>
-            <f:selectItem itemLabel="K" itemValue="k"/>
-        </p:selectManyMenu>
+        <p:outputPanel>
+            <p:selectManyButton
+                    value="#{aggregator.backPrintWork.colors}"
+                    required="true"
+                    label="Цветность - оборотная сторона"
+                    rendered="#{aggregator.backPrintWork.printOption.code eq 'cmyk'}">
+                <f:selectItem itemLabel="C" itemValue="c"/>
+                <f:selectItem itemLabel="M" itemValue="m"/>
+                <f:selectItem itemLabel="Y" itemValue="y"/>
+                <f:selectItem itemLabel="K" itemValue="k"/>
+            </p:selectManyButton>
+        </p:outputPanel>
     </h:panelGrid>
 </ui:composition>

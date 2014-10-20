@@ -205,6 +205,14 @@ span.ui-inplace.ui-hidden-container {
   text-align: center !important;
 }
 
-.top td {
+.top > tbody > tr > td {
   vertical-align: top;
+}
+
+#addOrderForm\:subServices table > tbody > tr > td {
+  width: 190px;
+}
+
+.width50pc {
+  width: 50%;
 }

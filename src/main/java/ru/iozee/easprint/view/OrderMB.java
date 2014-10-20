@@ -97,14 +97,6 @@ public class OrderMB {
     return orderService.getAllStatuses();
   }
 
-  public OrderStatus getOrderStatusByName(String s) {
-    return orderService.getStatusByName(s);
-  }
-
-  public OrderItemStatus getOrderItemStatusByName(String s) {
-    return orderItemService.getStatusByName(s);
-  }
-
   public List<OrderItemStatus> getAllOrderItemStatuses() {
     return orderItemService.getAllStatuses();
   }

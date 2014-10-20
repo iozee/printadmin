@@ -13,7 +13,7 @@
             <h:panelGrid columns="2" id="orderGrid" width="50%">
 
                 Клиент *
-                <p:selectOneMenu value="#{orderMB.order.client}" converter="clientConverter" var="cl" filter="true"
+                <p:selectOneMenu value="#{orderMB.order.client}" converter="#{clientConverter}" var="cl" filter="true"
                                  filterMatchMode="contains" required="true" label="Клиент">
                     <f:selectItem itemLabel="" itemValue=""/>
                     <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
@@ -32,7 +32,7 @@
                 <h:outputText value="#{orderMB.order.orderId}"/>
 
                 Статус *
-                <p:selectOneMenu value="#{orderMB.order.status}" converter="orderStatusConverter" required="true"
+                <p:selectOneMenu value="#{orderMB.order.status}" converter="#{orderStatusConverter}" required="true"
                                  label="Статус">
                     <f:selectItem itemLabel="" itemValue=""/>
                     <f:selectItems value="#{orderMB.allOrderStatuses}" var="status" itemLabel="#{status.name}"

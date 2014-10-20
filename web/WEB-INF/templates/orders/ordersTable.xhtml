@@ -67,7 +67,7 @@
 
             <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
                 <f:facet name="filter">
-                    <p:selectOneMenu converter="clientConverter" filter="true" filterMatchMode="contains" label="Клиент"
+                    <p:selectOneMenu converter="#{clientConverter}" filter="true" filterMatchMode="contains" label="Клиент"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
                         <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
@@ -100,9 +100,11 @@
 
             <p:column headerText="Статус" filterBy="#{order.status}" filterMatchMode="exact">
                 <f:facet name="filter">
-                    <p:selectOneMenu converter="orderStatusConverter" label="Статус"
+                    <p:selectOneMenu converter="#{orderStatusConverter}"
+                                     label="Статус"
                                      onchange="PF('ordersTable').filter()"
-                                     widgetVar="orderStatusMenu" id="orderStatusMenu">
+                                     widgetVar="orderStatusMenu"
+                                     id="orderStatusMenu">
                         <f:selectItem itemLabel="" itemValue=""/>
                         <f:selectItems value="#{orderMB.allOrderStatuses}" var="status" itemLabel="#{status.name}"
                                        itemValue="#{status}"/>

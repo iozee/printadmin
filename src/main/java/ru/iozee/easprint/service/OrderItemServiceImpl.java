@@ -38,6 +38,11 @@ public class OrderItemServiceImpl implements OrderItemService {
   private DaoHolder daoHolder;
 
   @Override
+  public OrderItem getById(int id) {
+    return orderItemDao.getById(id);
+  }
+
+  @Override
   public List<OrderItem> getAll() {
     return orderItemDao.getAll();
   }
@@ -106,10 +111,10 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Override
   @Transactional(readOnly = true)
-  public OrderItemStatus getStatusByName(String name) {
-    OrderItemStatus status = orderItemStatusDao.getByName(name);
+  public OrderItemStatus getStatusById(int id) {
+    OrderItemStatus status = orderItemStatusDao.getById(id);
     if (status == null) {
-      throw new IllegalArgumentException("Error getting order item status by name: " + name);
+      throw new IllegalArgumentException("Error getting order item status by id: " + id);
     }
     return status;
   }

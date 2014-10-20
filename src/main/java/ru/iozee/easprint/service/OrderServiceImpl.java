@@ -26,12 +26,6 @@ public class OrderServiceImpl implements OrderService {
   private OrderDao orderDao;
 
   @Autowired
-  private ClientDao clientDao;
-
-  @Autowired
-  private ServiceDao serviceDao;
-
-  @Autowired
   private OrderStatusDao orderStatusDao;
 
   @Autowired
@@ -39,6 +33,14 @@ public class OrderServiceImpl implements OrderService {
 
   @Autowired
   private OrderItemService orderItemService;
+
+  @Autowired
+  private LaminationDao laminationDao;
+
+  @Override
+  public Order getById(int id) {
+    return orderDao.getById(id);
+  }
 
   @Override
   @Transactional(readOnly = true)
@@ -88,6 +90,11 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
+  public List<Lamination> getAllLaminations() {
+    return laminationDao.getAll();
+  }
+
+  @Override
   @Transactional(readOnly = true)
   public int getAllCount() {
     return orderDao.getAllRowCount();
@@ -111,8 +118,8 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   @Transactional(readOnly = true)
-  public OrderStatus getStatusByName(String name) {
-    return orderStatusDao.getByName(name);
+  public OrderStatus getStatusById(int id) {
+    return orderStatusDao.getById(id);
   }
 
   @Override
@@ -160,7 +167,7 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   @Transactional(readOnly = true)
-  public Material getMaterialByName(String name) {
-    return materialDao.getByName(name);
+  public Material getMaterialById(int id) {
+    return materialDao.getById(id);
   }
 }

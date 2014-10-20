@@ -1,6 +1,7 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
         xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
@@ -20,161 +21,19 @@
 
             <p:outputPanel id="addOrderPanel">
 
-                <!-- STEP 0 -->
-                <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 0}">
-
-                    <p:outputPanel rendered="#{orderCreationMB.isOrderEmpty()}">
-                        <h:panelGrid columns="2">
-                            <p:outputLabel for="orderClient" value="Клиент"/>
-                            <p:selectOneMenu value="#{orderCreationMB.order.client}"
-                                             id="orderClient"
-                                             converter="clientConverter"
-                                             var="cl"
-                                             filter="true"
-                                             filterMatchMode="contains"
-                                             required="true"
-                                             label="Клиент">
-                                <f:selectItem itemLabel="" itemValue=""/>
-                                <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
-                                               itemValue="#{client}"/>
-                                <p:column>
-                                    #{cl.name}
-                                </p:column>
-                            </p:selectOneMenu>
-                        </h:panelGrid>
-
-                        <br/>
-                    </p:outputPanel>
-
-                    <p:dataGrid value="#{serviceMB.allServices}"
-                                var="service"
-                                columns="4"
-                                rows="5">
-                        <p:panel>
-                            <p:commandButton value="#{service.name}"
-                                             action="#{orderCreationMB.wizardStep2}"
-                                             update=":addOrderForm:addOrderPanel">
-                                <f:setPropertyActionListener value="#{service}"
-                                                             target="#{orderCreationMB.orderItem.service}"/>
-                            </p:commandButton>
-                        </p:panel>
-                    </p:dataGrid>
-                </p:outputPanel>
-
-                <!-- STEP 1 -->
-                <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 1}">
-                    <table style="width: 100%; height: 100%;">
-                        <tr>
-                            <td style="vertical-align: top">
-                                <p:panel header="Общие параметры">
-
-                                    <h:panelGrid columns="2">
-
-                                        <p:outputLabel for="amount" value="Тираж, шт."/>
-                                        <p:spinner value="#{orderCreationMB.aggregator.amount}"
-                                                   id="amount"
-                                                   required="true"
-                                                   label="Тираж"
-                                                   stepFactor="10"
-                                                   min="1">
-                                            <p:ajax event="change"
-                                                    listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
-                                                    update=":addOrderForm:orderCost"
-                                                    process="@this"/>
-                                        </p:spinner>
-                                    </h:panelGrid>
-
-                                    <p:dataGrid value="#{orderCreationMB.orderItem.service.attributes}"
-                                                var="attribute"
-                                                columns="2">
-                                        <h:panelGrid columns="2">
-                                            <p:outputPanel rendered="#{attribute.code eq 'format'}">
-                                <span class="required">
-                                    Формат, мм. *
-                                </span>
-                                            </p:outputPanel>
-                                            <p:outputPanel rendered="#{attribute.code eq 'format'}" id="format">
-                                                <p:spinner min="1"
-                                                           value="#{orderCreationMB.aggregator.format.width}"
-                                                           stepFactor="1"
-                                                           required="true"
-                                                           label="Формат: ширина">
-                                                </p:spinner>
-                                                X
-                                                <p:spinner min="1"
-                                                           value="#{orderCreationMB.aggregator.format.height}"
-                                                           stepFactor="1"
-                                                           required="true"
-                                                           label="Формат: высота">
-                                                </p:spinner>
-                                            </p:outputPanel>
-
-                                        </h:panelGrid>
-                                    </p:dataGrid>
-                                </p:panel>
-
-                                <div class="formControlsBottom">
-                                    <p:commandButton value="Назад"
-                                                     process="@this"
-                                                     update=":addOrderForm:addOrderPanel"
-                                                     action="#{orderCreationMB.wizardStep1}"
-                                                     icon="ui-icon-triangle-1-w"/>
-
-                                    <p:commandButton value="Оформить заказ"
-                                                     action="#{orderCreationMB.createOrder}"
-                                                     update=":orderTableForm:orderTable"
-                                                     icon="ui-icon-circle-plus"/>
-
-                                    <p:commandButton value="Добавить позицию"
-                                                     action="#{orderCreationMB.addOrderItem}"
-                                                     update=":addOrderForm:addOrderPanel"
-                                                     icon="ui-icon-plus"/>
-
-                                    <p:commandButton value="Отмена"
-                                                     type="button"
-                                                     icon="ui-icon-close"
-                                                     onclick="PF('addOrderDialog').hide();"
-                                                     iconPos="right"/>
-                                </div>
-                            </td>
-
-                            <td style="width: 300px; vertical-align: top;">
-                                <p:panel header="Сумма заказа" style="text-align: center">
-                                    <h2>
-                                        <h:outputText value="#{orderCreationMB.aggregator.cost}" id="orderCost">
-                                            <f:convertNumber type="currency" currencySymbol="р."/>
-                                        </h:outputText>
-                                    </h2>
-                                </p:panel>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td colspan="2">
-                                <p:tabView value="#{orderCreationMB.orderItem.service.subServices.toArray()}"
-                                           var="subService"
-                                           dynamic="true"
-                                           id="subServices">
-                                    <p:tab title="#{subService.name}">
-
-                                        <ui:include src="includes/attributes.xhtml">
-                                            <ui:param name="subService" value="#{subService}"/>
-                                            <ui:param name="aggregator"
-                                                      value="#{orderCreationMB.getAggregatorBySubService(subService)}"/>
-                                        </ui:include>
-
-                                    </p:tab>
-                                </p:tabView>
-                            </td>
-                        </tr>
-                    </table>
-                </p:outputPanel>
+                <!-- wizard steps -->
+                <ui:include src="includes/creationWizard/step1.xhtml"/>
+                <ui:include src="includes/creationWizard/step2.xhtml"/>
+                <ui:include src="includes/creationWizard/step3.xhtml"/>
 
             </p:outputPanel>
 
         </p:dialog>
+        <!--
         <p:dock position="bottom" itemWidth="38" maxWidth="38">
             <p:menuitem value="Home" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
             <p:menuitem value="Music" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
         </p:dock>
+        -->
     </h:form>
 </ui:composition>

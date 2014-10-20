@@ -1,0 +1,50 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 1}">
+
+        <p:outputPanel rendered="#{orderCreationMB.isOrderEmpty()}">
+            <h:panelGrid columns="2">
+                <p:outputLabel for="orderClient" value="Клиент"/>
+                <p:selectOneMenu value="#{orderCreationMB.order.client}"
+                                 id="orderClient"
+                                 converter="#{clientConverter}"
+                                 var="cl"
+                                 filter="true"
+                                 filterMatchMode="contains"
+                                 required="true"
+                                 label="Клиент">
+                    <f:selectItem itemLabel="" itemValue=""/>
+                    <f:selectItems value="#{clientMB.allClients}"/>
+                    <p:column>
+                        #{cl.name}
+                    </p:column>
+                </p:selectOneMenu>
+            </h:panelGrid>
+
+            <br/>
+        </p:outputPanel>
+
+        <p:dataGrid value="#{serviceMB.allServices}"
+                    var="service"
+                    columns="4"
+                    rows="5">
+            <p:panel>
+                <p:commandButton value="#{service.name}"
+                                 action="#{orderCreationMB.wizardStep21}"
+                                 update=":addOrderForm:addOrderPanel"
+                                 oncomplete="PF('servicesTabView').select(0);">
+                    <f:setPropertyActionListener value="#{service}"
+                                                 target="#{orderCreationMB.orderItem.service}"/>
+                </p:commandButton>
+            </p:panel>
+        </p:dataGrid>
+    </p:outputPanel>
+
+</ui:composition>

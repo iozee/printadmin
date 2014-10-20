@@ -7,5 +7,12 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    ламинация
+    <h:panelGrid columns="2">
+        <p:outputLabel for="lamination" value="Ламинация"/>
+        <p:selectOneMenu value="#{aggregator.lamination}"
+                         id="lamination">
+            <f:selectItem itemLabel="нет" itemValue="#{null}"/>
+            <f:selectItems value="#{orderCreationMB.allLaminations}"/>
+        </p:selectOneMenu>
+    </h:panelGrid>
 </ui:composition>

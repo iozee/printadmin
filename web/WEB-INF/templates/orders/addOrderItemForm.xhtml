@@ -13,7 +13,7 @@
             <p:panel>
                 <h:panelGrid columns="2" id="addOrderItemGrid" columnClasses="firstColumn,secondColumn">
                     Услуга *
-                    <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="serviceConverter" filter="true"
+                    <p:selectOneMenu value="#{orderMB.orderItem.service}" converter="#{serviceConverter}" filter="true"
                                      filterMatchMode="contains" required="true" label="Услуга">
                         <f:selectItem itemLabel="" itemValue=""/>
                         <f:selectItems value="#{serviceMB.allServices}" var="serviceAttributeSet" itemLabel="#{serviceAttributeSet.name}"

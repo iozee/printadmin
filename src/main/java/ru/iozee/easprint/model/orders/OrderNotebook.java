@@ -3,10 +3,7 @@ package ru.iozee.easprint.model.orders;
 import org.hibernate.annotations.*;
 import org.hibernate.annotations.CascadeType;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.model.Material;
-import ru.iozee.easprint.model.OrderItem;
-import ru.iozee.easprint.model.OrderLaminationWork;
-import ru.iozee.easprint.model.OrderPrintWork;
+import ru.iozee.easprint.model.*;
 
 import javax.persistence.*;
 import javax.persistence.AccessType;
@@ -37,24 +34,18 @@ public class OrderNotebook extends CommonEntity {
   private Material coverMaterial;
 
   @OneToOne
-  @JoinColumn(name = "coverFacePrint", nullable = false)
+  @JoinColumn(name = "coverFacePrint")
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverFacePrint;
 
   @OneToOne
-  @JoinColumn(name = "coverBackPrint", nullable = false)
+  @JoinColumn(name = "coverBackPrint")
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackPrint;
 
-  @OneToOne
+  @ManyToOne
   @JoinColumn(name = "coverLamination")
-  @Cascade(CascadeType.SAVE_UPDATE)
-  private OrderLaminationWork coverLamination;
-
-  @OneToOne
-  @JoinColumn(name = "coverBackLamination")
-  @Cascade(CascadeType.SAVE_UPDATE)
-  private OrderLaminationWork coverBackLamination;
+  private Lamination coverLamination;
 
   @ManyToOne
   @JoinColumn(name = "blockMaterial", nullable = false)
@@ -68,14 +59,18 @@ public class OrderNotebook extends CommonEntity {
   private Material coverBackMaterial;
 
   @OneToOne
-  @JoinColumn(name = "coverBackFacePrint", nullable = false)
+  @JoinColumn(name = "coverBackFacePrint")
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackFacePrint;
 
   @OneToOne
-  @JoinColumn(name = "coverBackBackPrint", nullable = false)
+  @JoinColumn(name = "coverBackBackPrint")
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackBackPrint;
+
+  @ManyToOne
+  @JoinColumn(name = "coverBackLamination")
+  private Lamination coverBackLamination;
 
   public Integer getRootWidth() {
     return rootWidth;
@@ -165,19 +160,19 @@ public class OrderNotebook extends CommonEntity {
     this.orderItem = orderItem;
   }
 
-  public OrderLaminationWork getCoverLamination() {
+  public Lamination getCoverLamination() {
     return coverLamination;
   }
 
-  public void setCoverLamination(OrderLaminationWork coverLamination) {
+  public void setCoverLamination(Lamination coverLamination) {
     this.coverLamination = coverLamination;
   }
 
-  public OrderLaminationWork getCoverBackLamination() {
+  public Lamination getCoverBackLamination() {
     return coverBackLamination;
   }
 
-  public void setCoverBackLamination(OrderLaminationWork coverBackLamination) {
+  public void setCoverBackLamination(Lamination coverBackLamination) {
     this.coverBackLamination = coverBackLamination;
   }
 }

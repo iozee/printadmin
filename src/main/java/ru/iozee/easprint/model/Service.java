@@ -38,6 +38,9 @@ public class Service extends NamedCommonEntity {
       inverseJoinColumns = {@JoinColumn(name = "attribute")})
   private Set<ServiceAttribute> attributes;
 
+  /**
+   * ROOT, COVER, BLOCK, COVER_BACK
+   */
   @Column(name = "type")
   private String type;
 

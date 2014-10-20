@@ -12,7 +12,7 @@
                   position="center center" dynamic="true">
             <h:panelGrid columns="2" id="orderItemGrid">
                 Статус *
-                <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="orderItemStatusConverter"
+                <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="#{orderItemStatusConverter}"
                                  required="true"
                                  label="Статус">
                     <f:selectItem itemLabel="" itemValue=""/>

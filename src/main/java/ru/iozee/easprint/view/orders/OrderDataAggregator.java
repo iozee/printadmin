@@ -50,8 +50,10 @@ public class OrderDataAggregator {
 
   private PrintWork backPrintWork;
 
+  private Lamination lamination;
+
   // attributes
-  private Format format;
+  private Format format = new Format();
 
   private Material material;
 
@@ -109,27 +111,30 @@ public class OrderDataAggregator {
     return subServiceOrderData;
   }
 
+  public BigDecimal getCost() {
+    return cost;
+  }
+
+  public Lamination getLamination() {
+    return lamination;
+  }
+
+  public void setLamination(Lamination lamination) {
+    this.lamination = lamination;
+  }
+
+  public void setCost(BigDecimal cost) {
+    this.cost = cost;
+  }
+
   // business logic
 
   /**
    * Инициализируем атрибуты и работы, если для данной услуги они определены
    */
   private void initAttributesAndWorks() {
-    for (ServiceAttribute attribute : service.getAttributes()) {
-      if (attribute.getCode().equals("format")) {
-        format = new Format();
-      }
-    }
-    for (Work work : service.getWorkSet()) {
-      if (work.getCode().equals("print")) {
-        facePrintWork = new PrintWork(service);
-        backPrintWork = new PrintWork(service);
-      }
-    }
-  }
-
-  public BigDecimal getCost() {
-    return cost;
+    facePrintWork = new PrintWork(service);
+    backPrintWork = new PrintWork(service);
   }
 
   public void updateOrderItemCost() {
@@ -146,15 +151,6 @@ public class OrderDataAggregator {
         result = result.add(dataAggregator.getMaterial().getPrice());
       }
     }
-    return result;
-  }
-
-  /**
-   * @return полный список агрегаторов, включая подуслуги, по этой позиции заказа
-   */
-  public Collection<OrderDataAggregator> getAllAggregators() {
-    List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(subServiceOrderData.values());
-    result.add(this);
     return result;
   }
 

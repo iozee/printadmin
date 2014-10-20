@@ -119,10 +119,6 @@ public class ServiceMB {
     return serviceService.getAllServices();
   }
 
-  public Service getServiceByName(String name) {
-    return serviceService.getServiceByName(name);
-  }
-
   public List<ServiceUnit> getAllServiceUnits() {
     return serviceService.getAllServiceUnits();
   }
@@ -133,22 +129,6 @@ public class ServiceMB {
 
   public void setServiceUnit(ServiceUnit serviceUnit) {
     this.serviceUnit = serviceUnit;
-  }
-
-  public ServiceUnit getServiceUnitByCode(String submittedValue) {
-    return serviceService.getServiceUnitByCode(submittedValue);
-  }
-
-  public ServiceAttributeColor getColorByName(String name) {
-    return serviceService.getColorByName(name);
-  }
-
-  public ServiceAttributeFormat getFormatByCode(String code) {
-    return serviceService.getFormatByCode(code);
-  }
-
-  public ServiceAttributeDensity getDensityByValue(String value) {
-    return serviceService.getDensityByValue(value);
   }
 
   public List<ServiceAttributeColor> getAllColors() {
@@ -193,10 +173,6 @@ public class ServiceMB {
   }
   */
 
-  public Material getMaterialByCode(String code) {
-    return serviceService.getMaterialByCode(code);
-  }
-
   public List<ServiceAmountPrice> getServiceAmountPrices() {
     return serviceAmountPrices;
   }
@@ -227,10 +203,6 @@ public class ServiceMB {
     resetServiceAmountPrice();
     ViewUtils.showMessage("Цена задана");
     RequestContext.getCurrentInstance().execute("PF('addServiceAmountPriceDialog').hide();");
-  }
-
-  public ServiceAttributeSet getAttributeSetByName(String submittedValue) {
-    return serviceService.getAttributeSetByName(submittedValue);
   }
 
   public String getAttrColor() {

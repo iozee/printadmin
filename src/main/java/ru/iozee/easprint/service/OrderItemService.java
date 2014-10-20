@@ -16,7 +16,7 @@ public interface OrderItemService extends CrudService<OrderItem> {
 
   List<OrderItemStatus> getAllStatuses();
 
-  OrderItemStatus getStatusByName(String s);
+  OrderItemStatus getStatusById(int id);
 
   void setStatus(String status, OrderItem orderItem);
 

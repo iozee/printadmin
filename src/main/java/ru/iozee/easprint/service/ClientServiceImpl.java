@@ -16,6 +16,7 @@ import java.util.List;
 @Service
 @Transactional
 public class ClientServiceImpl implements ClientService {
+
   @Autowired
   private ClientDao dao;
 
@@ -25,6 +26,11 @@ public class ClientServiceImpl implements ClientService {
 
   public void setDao(ClientDao dao) {
     this.dao = dao;
+  }
+
+  @Override
+  public Client getById(int id) {
+    return dao.getById(id);
   }
 
   @Override

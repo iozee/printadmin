@@ -20,6 +20,8 @@
     <primefaces-themes>1.0.10</primefaces-themes>
     <primefaces-extensions>2.1.0</primefaces-extensions>
 
+    <omnifaces>1.8.1</omnifaces>
+
     <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -206,6 +208,12 @@
     </dependency>
 
     <dependency>
+      <groupId>org.omnifaces</groupId>
+      <artifactId>omnifaces</artifactId>
+      <version>${omnifaces}</version>
+    </dependency>
+
+    <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
       <version>5.1.28</version>
@@ -234,18 +242,6 @@
       <groupId>com.jolbox</groupId>
       <artifactId>bonecp</artifactId>
       <version>0.8.0.RELEASE</version>
-    </dependency>
-
-    <!-- getting rid of .xhtml extension -->
-    <dependency>
-      <groupId>org.ocpsoft.rewrite</groupId>
-      <artifactId>rewrite-servlet</artifactId>
-      <version>2.0.12.Final</version>
-    </dependency>
-    <dependency>
-      <groupId>org.ocpsoft.rewrite</groupId>
-      <artifactId>rewrite-config-prettyfaces</artifactId>
-      <version>2.0.12.Final</version>
     </dependency>
 
     <!-- file upload -->

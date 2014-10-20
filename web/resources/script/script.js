@@ -1,11 +1,3 @@
-function showStatusDialog() {
-  //PF('statusDialog').show();
-}
-
-function hideStatusDialog() {
-  //PF('statusDialog').hide();
-}
-
 var formEdited = false;
 
 jQuery(document).ready(function () {

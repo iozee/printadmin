@@ -12,7 +12,7 @@
                      maxlength="150"/>
 
         Единица измерения *
-        <p:selectOneMenu value="#{serviceMB.service.unit}" converter="serviceUnitConverter"
+        <p:selectOneMenu value="#{serviceMB.service.unit}" converter="#{serviceUnitConverter}"
                          required="true" label="Единица измерения">
             <f:selectItem itemLabel="" itemValue=""/>
             <f:selectItems value="#{serviceMB.allServiceUnits}" var="unit" itemLabel="#{unit.name}"
