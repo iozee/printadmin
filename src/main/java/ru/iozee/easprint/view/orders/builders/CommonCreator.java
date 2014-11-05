@@ -3,7 +3,7 @@ package ru.iozee.easprint.view.orders.builders;
 import ru.iozee.common.dao.CommonDao;
 import ru.iozee.easprint.dao.DaoHolder;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.enums.ServiceEnum;
+import ru.iozee.easprint.enums.ServiceEnum;
 
 /**
  * @author izerenev

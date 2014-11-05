@@ -3,8 +3,11 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.view.DataGridSortWrapper;
-import ru.iozee.easprint.EAPrintConsts;
-import ru.iozee.easprint.dao.*;
+import ru.iozee.easprint.dao.LaminationDao;
+import ru.iozee.easprint.dao.MaterialDao;
+import ru.iozee.easprint.dao.OrderDao;
+import ru.iozee.easprint.dao.OrderStatusDao;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
@@ -38,6 +41,7 @@ public class OrderServiceImpl implements OrderService {
   private LaminationDao laminationDao;
 
   @Override
+  @Transactional(readOnly = true)
   public Order getById(int id) {
     return orderDao.getById(id);
   }
@@ -72,7 +76,7 @@ public class OrderServiceImpl implements OrderService {
 
     order.setDateCreated(new Date());
 
-    OrderStatus orderStatus = orderStatusDao.getStatusByCode(EAPrintConsts.OrderStatusCode.NEW);
+    OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.getCode());
     order.setStatus(orderStatus);
 
     order.setItemCount(order.getOrderItems().size());
@@ -90,6 +94,7 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
+  @Transactional(readOnly = true)
   public List<Lamination> getAllLaminations() {
     return laminationDao.getAll();
   }
@@ -124,12 +129,6 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   @Transactional(readOnly = true)
-  public OrderStatus getStatusByCode(String code) {
-    return orderStatusDao.getStatusByCode(code);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<OrderStatus> getAllStatuses() {
     return orderStatusDao.getAll();
   }
@@ -142,14 +141,8 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   @Transactional(readOnly = true)
-  public Order getOrderById(int orderId) {
-    return orderDao.getById(orderId);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getOrdersCountByCode(String code) {
-    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(code));
+  public int getOrdersCountByStatus(OrderStatusEnum status) {
+    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.getCode()));
   }
 
   @Override

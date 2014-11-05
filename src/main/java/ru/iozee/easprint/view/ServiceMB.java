@@ -100,7 +100,7 @@ public class ServiceMB {
       return;
     }
     serviceService.update(service);
-    ViewUtils.showMessage("Изменения сохранены");
+    ViewUtils.changesSavedMessage();
     RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 

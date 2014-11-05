@@ -2,7 +2,7 @@ package ru.iozee.easprint.view.orders;
 
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.view.orders.enums.ItemPart;
+import ru.iozee.easprint.enums.ProductPartEnum;
 
 import java.math.BigDecimal;
 import java.util.*;
@@ -27,17 +27,17 @@ public class OrderDataAggregator {
     this.orderItem = orderItem;
     this.service = service;
     Set<Service> subServicesSet = service.getSubServices();
-    subServiceOrderData = new HashMap<ItemPart, OrderDataAggregator>(subServicesSet.size());
+    subServiceOrderData = new HashMap<ProductPartEnum, OrderDataAggregator>(subServicesSet.size());
     for (Service subService : subServicesSet) {
       OrderDataAggregator orderDataAggregator = new OrderDataAggregator(subService, orderItem);
-      subServiceOrderData.put(ItemPart.getByValue(subService.getType()), orderDataAggregator);
+      subServiceOrderData.put(ProductPartEnum.getByValue(subService.getType()), orderDataAggregator);
     }
     initAttributesAndWorks();
   }
 
   private OrderItem orderItem;
 
-  private Map<ItemPart, OrderDataAggregator> subServiceOrderData;
+  private Map<ProductPartEnum, OrderDataAggregator> subServiceOrderData;
 
   private BigDecimal cost = BigDecimal.ZERO;
 
@@ -107,7 +107,7 @@ public class OrderDataAggregator {
     this.material = material;
   }
 
-  public Map<ItemPart, OrderDataAggregator> getSubServiceOrderData() {
+  public Map<ProductPartEnum, OrderDataAggregator> getSubServiceOrderData() {
     return subServiceOrderData;
   }
 
@@ -160,7 +160,7 @@ public class OrderDataAggregator {
    * @return
    */
   public OrderDataAggregator getCover() {
-    return subServiceOrderData.get(ItemPart.COVER);
+    return subServiceOrderData.get(ProductPartEnum.COVER);
   }
 
   /**
@@ -169,7 +169,7 @@ public class OrderDataAggregator {
    * @return
    */
   public OrderDataAggregator getBlock() {
-    return subServiceOrderData.get(ItemPart.BLOCK);
+    return subServiceOrderData.get(ProductPartEnum.BLOCK);
   }
 
   /**
@@ -178,7 +178,7 @@ public class OrderDataAggregator {
    * @return
    */
   public OrderDataAggregator getCoverBack() {
-    return subServiceOrderData.get(ItemPart.COVER_BACK);
+    return subServiceOrderData.get(ProductPartEnum.COVER_BACK);
   }
 
   public static OrderDataAggregator getAggregatorBySubService(OrderDataAggregator rootAggregator, Service service) {
@@ -186,7 +186,7 @@ public class OrderDataAggregator {
       ViewUtils.showError();
       throw new IllegalArgumentException();
     }
-    OrderDataAggregator aggregatorByService = rootAggregator.getSubServiceOrderData().get(ItemPart.getByValue(service.getType()));
+    OrderDataAggregator aggregatorByService = rootAggregator.getSubServiceOrderData().get(ProductPartEnum.getByValue(service.getType()));
     if (aggregatorByService == null) {
       ViewUtils.showError();
       throw new IllegalStateException();

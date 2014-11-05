@@ -59,7 +59,7 @@ public class ClientMB {
       return;
     }
     clientService.update(client);
-    ViewUtils.showMessage("Изменения сохранены");
+    ViewUtils.changesSavedMessage();
     RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 

@@ -18,7 +18,6 @@
                                value="#{allServices}"
                                widgetVar="servicesTabView"
                                var="subService"
-                               dynamic="true"
                                id="subServices">
                         <p:tab title="#{subService.type eq 'ROOT' ? 'Общее' : subService.name}">
                             <ui:include src="../attributes.xhtml">
@@ -39,11 +38,10 @@
                 </td>
                 <td style="width: 300px;">
                     <p:panel header="Сумма заказа" style="text-align: center">
-                        <p:inplace editor="true" saveLabel="Сохранить" cancelLabel="Отмена">
+                        <p:inplace editor="true" saveLabel="Сохранить" cancelLabel="Отмена" id="orderCost">
                             <f:facet name="output">
                                 <h2 style="margin: 0; padding-bottom: 5px;">
-                                    <h:outputText value="#{orderCreationMB.aggregator.cost}"
-                                                  id="orderCost">
+                                    <h:outputText value="#{orderCreationMB.aggregator.cost}">
                                         <f:convertNumber type="currency" currencySymbol="р."/>
                                     </h:outputText>
                                 </h2>
@@ -67,7 +65,7 @@
                                             for="orderContentsButton"
                                             hideEffect="fade"
                                             style="width: 600px">
-                                <p:dataTable value="#{orderCreationMB.getOrderItems()}"
+                                <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
                                              var="aggregator">
                                     <p:column headerText="Наименование">
                                         #{aggregator.service.name}

@@ -1,19 +1,19 @@
-package ru.iozee.easprint.view.orders.enums;
+package ru.iozee.easprint.enums;
 
 /**
  * @author izerenev
  *         Date: 23.09.2014
  */
-public enum Orientation {
+public enum OrientationEnum {
   NA(), LANDSCAPE("Альбомная"), PORTRAIT("Портретная");
 
   private String name;
 
-  Orientation(String name) {
+  OrientationEnum(String name) {
     this.name = name;
   }
 
-  Orientation() {
+  OrientationEnum() {
   }
 
   public String getName() {

@@ -1,7 +1,5 @@
 package ru.iozee.easprint.view;
 
-import com.google.common.base.Strings;
-import org.primefaces.context.RequestContext;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.primefaces.model.LazyDataModel;
@@ -9,15 +7,16 @@ import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.DataGridSortWrapper;
-import ru.iozee.easprint.EAPrintConsts;
+import ru.iozee.easprint.enums.OrderItemStatusEnum;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.service.utils.OrderUtils;
 
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import javax.faces.context.FacesContext;
 import java.util.List;
 import java.util.Map;
 
@@ -37,7 +36,6 @@ public class OrderMB {
 
   private OrderItem orderItem;
 
-  @org.springframework.beans.factory.annotation.Qualifier("orderItemServiceImpl")
   @Resource
   private OrderItemService orderItemService;
 
@@ -45,10 +43,12 @@ public class OrderMB {
 
   private TimelineModel allOrdersTimeline;
 
-  private TimelineModel clientOrdersTimeline;
-
   public Order getOrder() {
     return order;
+  }
+
+  public void setOrder(Order order) {
+    this.order = order;
   }
 
   public LazyDataModel<Order> getLazyDataModel() {
@@ -79,16 +79,6 @@ public class OrderMB {
     return allOrdersTimeline;
   }
 
-  public TimelineModel getClientOrdersTimeline() {
-    if (clientOrdersTimeline == null) {
-      clientOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAll()) {
-        clientOrdersTimeline.add(new TimelineEvent(order.getClient().getName(), order.getTimeCreated()));
-      }
-    }
-    return clientOrdersTimeline;
-  }
-
   public List<Order> getOrdersByClient(Client client) {
     return orderService.getOrdersByClient(client);
   }
@@ -101,51 +91,60 @@ public class OrderMB {
     return orderItemService.getAllStatuses();
   }
 
-  public void setOrderItemStatus(String status) {
-    if (orderItem == null) {
-      ViewUtils.showError();
-      return;
-    }
-    if (orderItem.getStatus().getCode().equals(status)) {
-      return;
-    }
-    orderItemService.setStatus(status, orderItem);
-    order = orderItem.getOrder();
-    String message;
-    if (status.equals(EAPrintConsts.OrderItemStatusCode.COMPLETE)) {
-      message = "Позиция заказа выполнена";
-    } else {
-      message = "Статус позиции заказа изменен";
-    }
-    ViewUtils.showMessage(message);
-  }
-
-  public void showOrderDialog() {
-    String orderId = FacesContext.getCurrentInstance().getExternalContext().getRequestParameterMap().get("orderId");
-    if (!Strings.isNullOrEmpty(orderId)) {
-      Order linkedOrder = orderService.getOrderById(Integer.valueOf(orderId));
-      if (linkedOrder != null) {
-        RequestContext.getCurrentInstance().update(":orderForm:orderDialog");
-        RequestContext.getCurrentInstance().execute("PF('orderDialog').show();");
-      } else {
-        ViewUtils.showMessage("Заказ не найден по ссылке");
-      }
-    }
-  }
-
   public int getAllOrdersCount() {
     return orderService.getAllCount();
   }
 
   public int getNewOrdersCount() {
-    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.NEW);
+    return orderService.getOrdersCountByStatus(OrderStatusEnum.NEW);
   }
 
   public int getInWorkOrdersCount() {
-    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.IN_WORK);
+    return orderService.getOrdersCountByStatus(OrderStatusEnum.IN_WORK);
   }
 
   public int getCompleteOrdersCount() {
-    return orderService.getOrdersCountByCode(EAPrintConsts.OrderStatusCode.COMPLETE);
+    return orderService.getOrdersCountByStatus(OrderStatusEnum.COMPLETE);
+  }
+
+  public OrderItem getOrderItem() {
+    return orderItem;
+  }
+
+  public void setOrderItem(OrderItem orderItem) {
+    this.orderItem = orderItem;
+  }
+
+  public void setOrderItemStatusNew() {
+    setOrderItemStatus(OrderItemStatusEnum.NEW);
+  }
+
+  public void setOrderItemStatusInWork() {
+    setOrderItemStatus(OrderItemStatusEnum.IN_WORK);
+  }
+
+  public void setOrderItemStatusComplete() {
+    setOrderItemStatus(OrderItemStatusEnum.COMPLETE);
+  }
+
+  private void setOrderItemStatus(OrderItemStatusEnum itemStatus) {
+    if (orderItem == null) {
+      ViewUtils.showError();
+      return;
+    }
+    if (orderItem.getStatus().getCode().equals(itemStatus.getCode())) {
+      ViewUtils.showError("Позиция заказа уже в статусе \"" + itemStatus.getName() + "\"");
+      return;
+    }
+    orderItemService.setStatus(itemStatus, orderItem);
+    ViewUtils.changesSavedMessage();
+  }
+
+  public void deleteOrder() {
+    ViewUtils.changesSavedMessage();
+  }
+
+  public List<OrderItem> getSortedOrderItems() {
+    return OrderUtils.getSortedOrderItemList(order.getOrderItems());
   }
 }

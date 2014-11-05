@@ -2,7 +2,7 @@ package ru.iozee.easprint.view.orders.builders;
 
 import ru.iozee.easprint.model.orders.OrderNotebook;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.enums.Side;
+import ru.iozee.easprint.enums.SideEnum;
 
 /**
  * @author izerenev
@@ -24,8 +24,8 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
 
     OrderDataAggregator partAggregator = aggregator.getCover();
     orderNotebook.setCoverMaterial(aggregator.getCover().getMaterial());
-    orderNotebook.setCoverFacePrint(new PrintWorkBuilder(Side.FACE).buildEntity(partAggregator));
-    orderNotebook.setCoverBackPrint(new PrintWorkBuilder(Side.BACK).buildEntity(partAggregator));
+    orderNotebook.setCoverFacePrint(new PrintWorkBuilder(SideEnum.FACE).buildEntity(partAggregator));
+    orderNotebook.setCoverBackPrint(new PrintWorkBuilder(SideEnum.BACK).buildEntity(partAggregator));
     orderNotebook.setCoverLamination(partAggregator.getLamination());
 
     partAggregator = aggregator.getBlock();
@@ -34,8 +34,8 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
 
     partAggregator = aggregator.getCoverBack();
     orderNotebook.setCoverBackMaterial(partAggregator.getMaterial());
-    orderNotebook.setCoverBackFacePrint(new PrintWorkBuilder(Side.FACE).buildEntity(partAggregator));
-    orderNotebook.setCoverBackBackPrint(new PrintWorkBuilder(Side.BACK).buildEntity(partAggregator));
+    orderNotebook.setCoverBackFacePrint(new PrintWorkBuilder(SideEnum.FACE).buildEntity(partAggregator));
+    orderNotebook.setCoverBackBackPrint(new PrintWorkBuilder(SideEnum.BACK).buildEntity(partAggregator));
     orderNotebook.setCoverBackLamination(partAggregator.getLamination());
 
     return orderNotebook;

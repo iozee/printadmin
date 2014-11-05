@@ -216,3 +216,7 @@ span.ui-inplace.ui-hidden-container {
 .width50pc {
   width: 50%;
 }
+
+#addOrderForm\:subServices label {
+  width: 150px;
+}

@@ -6,13 +6,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
+import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.enums.ItemPart;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -50,12 +49,33 @@ public class OrderCreationMB {
   // здесь хранится инфа по позициям заказа
   private Map<OrderItem, OrderDataAggregator> aggregatorMap;
 
-  @PostConstruct
-  public void reset() {
-    order = new Order();
-    orderItemList = new ArrayList<OrderItem>();
-    addOrderItem();
+  //@PostConstruct
+  public void resetForNewOrder() {
+    init(true);
+  }
+
+  public void resetForAddingItems() {
+    init(false);
+  }
+
+  /**
+   * @param newOrder заказ существует или нет
+   */
+  private void init(boolean newOrder) {
     aggregatorMap = new HashMap<OrderItem, OrderDataAggregator>();
+    if (newOrder) {
+      order = new Order();
+      orderItemList = new ArrayList<OrderItem>();
+    } else {
+      final Set<OrderItem> orderItems = order.getOrderItems();
+      orderItemList = new ArrayList<OrderItem>() {{
+        addAll(orderItems);
+      }};
+      for (OrderItem orderItem : orderItems) {
+        aggregatorMap.put(orderItem, null);
+      }
+    }
+    addOrderItem();
   }
 
   public OrderDataAggregator getAggregator() {
@@ -64,6 +84,10 @@ public class OrderCreationMB {
 
   public Order getOrder() {
     return order;
+  }
+
+  public void setOrder(Order order) {
+    this.order = order;
   }
 
   public OrderItem getOrderItem() {
@@ -132,8 +156,8 @@ public class OrderCreationMB {
     return orderItemList.size() == 1;
   }
 
-  public List<OrderDataAggregator> getOrderItems() {
-    List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(aggregatorMap.values().size() - 1);
+  public List<OrderDataAggregator> getAllOrderItems() {
+    List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(aggregatorMap.values().size());
     for (OrderDataAggregator aggregator : aggregatorMap.values()) {
       if (!aggregator.getCost().equals(BigDecimal.ZERO)) {
         result.add(aggregator);
@@ -147,7 +171,7 @@ public class OrderCreationMB {
       ViewUtils.showError();
       return null;
     }
-    if (ItemPart.ROOT == ItemPart.valueOf(service.getType())) {
+    if (ProductPartEnum.ROOT == ProductPartEnum.valueOf(service.getType())) {
       return aggregator;
     }
     return OrderDataAggregator.getAggregatorBySubService(aggregator, service);

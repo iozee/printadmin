@@ -1,17 +1,18 @@
-package ru.iozee.easprint.view.orders.enums;
+package ru.iozee.easprint.enums;
 
 /**
  * @author izerenev
  *         Date: 06.10.2014
  */
-public enum ItemPart {
+public enum ProductPartEnum {
+
   ROOT,
   COVER,
   BLOCK,
   COVER_BACK;
 
-  public static ItemPart getByValue(String value) {
-    for (ItemPart type : ItemPart.values()) {
+  public static ProductPartEnum getByValue(String value) {
+    for (ProductPartEnum type : ProductPartEnum.values()) {
       if (type.name().equalsIgnoreCase(value)) {
         return type;
       }

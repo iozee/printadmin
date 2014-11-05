@@ -1,6 +1,7 @@
 package ru.iozee.easprint.service;
 
 import ru.iozee.common.service.CrudService;
+import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
@@ -12,13 +13,12 @@ import java.util.List;
  *         Date: 02.06.2014
  */
 public interface OrderItemService extends CrudService<OrderItem> {
-  OrderItemStatus getStatusByCode(String code);
 
   List<OrderItemStatus> getAllStatuses();
 
-  OrderItemStatus getStatusById(int id);
+  OrderItemStatus getItemStatusById(int id);
 
-  void setStatus(String status, OrderItem orderItem);
+  void setStatus(OrderItemStatusEnum status, OrderItem orderItem);
 
   OrderItem create(OrderItem orderItem, OrderDataAggregator orderDataAggregator);
 }

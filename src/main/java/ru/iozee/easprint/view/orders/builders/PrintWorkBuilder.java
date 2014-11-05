@@ -3,7 +3,7 @@ package ru.iozee.easprint.view.orders.builders;
 import ru.iozee.easprint.model.OrderPrintWork;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 import ru.iozee.easprint.view.orders.PrintWork;
-import ru.iozee.easprint.view.orders.enums.Side;
+import ru.iozee.easprint.enums.SideEnum;
 
 import java.util.List;
 
@@ -16,9 +16,9 @@ import java.util.List;
  */
 public class PrintWorkBuilder extends EntityBuilder<OrderPrintWork> {
 
-  private Side side;
+  private SideEnum side;
 
-  public PrintWorkBuilder(Side side) {
+  public PrintWorkBuilder(SideEnum side) {
     this.side = side;
   }
 

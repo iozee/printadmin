@@ -3,7 +3,7 @@ package ru.iozee.easprint.view.orders;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.easprint.model.Material;
-import ru.iozee.easprint.view.orders.enums.Orientation;
+import ru.iozee.easprint.enums.OrientationEnum;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -24,11 +24,11 @@ public class PreferableMaterial {
     this.wastePerList = waste;
     this.itemsPerList = itemsCount;
     if (width > height) {
-      itemOrientation = Orientation.LANDSCAPE;
+      itemOrientation = OrientationEnum.LANDSCAPE;
     } else if (height > width) {
-      itemOrientation = Orientation.PORTRAIT;
+      itemOrientation = OrientationEnum.PORTRAIT;
     } else {
-      itemOrientation = Orientation.NA;
+      itemOrientation = OrientationEnum.NA;
     }
     setListsToPrintCount(amount);
     setTotalWaste(amount);
@@ -44,7 +44,7 @@ public class PreferableMaterial {
 
   private int itemsPerList;
 
-  private Orientation itemOrientation;
+  private OrientationEnum itemOrientation;
 
   private int totalWaste;
 
@@ -54,7 +54,7 @@ public class PreferableMaterial {
     return material;
   }
 
-  public Orientation getItemOrientation() {
+  public OrientationEnum getItemOrientation() {
     return itemOrientation;
   }
 

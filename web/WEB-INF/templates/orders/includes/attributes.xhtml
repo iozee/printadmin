@@ -35,7 +35,7 @@
                 columns="1"
                 rendered="#{not empty attributes}">
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'amount'}">
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'amount'}" width="100%">
             <p:outputLabel for="amount" value="Тираж, шт."/>
             <p:spinner value="#{aggregator.amount}"
                        id="amount"
@@ -50,7 +50,7 @@
             </p:spinner>
         </h:panelGrid>
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'format'}">
+        <h:panelGrid columns="2" rendered="#{attribute.code eq 'format'}" width="100%">
             Формат, мм. *
             <p:outputPanel>
                 <table cellpadding="0" cellspacing="0">

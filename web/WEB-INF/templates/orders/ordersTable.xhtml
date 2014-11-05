@@ -13,7 +13,7 @@
             <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
         </p:blockUI>
 
-        <p:toolbar id="tb">
+        <p:toolbar>
             <f:facet name="left">
                 <p:commandButton id="addOrderButton"
                                  value="Добавить"
@@ -21,7 +21,7 @@
                                  oncomplete="$('.ui-state-error').removeClass('ui-state-error');
                                  PF('addOrderDialog').show();"
                                  update=":addOrderForm:addOrderDialog"
-                                 actionListener="#{orderCreationMB.reset}"
+                                 action="#{orderCreationMB.resetForNewOrder}"
                                  process="@this"/>
 
                 <span class="ui-separator"/>
@@ -48,6 +48,7 @@
                      value="#{orderMB.lazyDataModel}"
                      rows="20"
                      selection="#{orderMB.order}"
+                     skipChildren="true"
                      selectionMode="single"
                      rowKey="#{order.id}"
                      paginator="true"
@@ -67,7 +68,8 @@
 
             <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
                 <f:facet name="filter">
-                    <p:selectOneMenu converter="#{clientConverter}" filter="true" filterMatchMode="contains" label="Клиент"
+                    <p:selectOneMenu converter="#{clientConverter}" filter="true" filterMatchMode="contains"
+                                     label="Клиент"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
                         <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"

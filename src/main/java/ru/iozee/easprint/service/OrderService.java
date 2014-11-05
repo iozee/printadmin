@@ -2,6 +2,7 @@ package ru.iozee.easprint.service;
 
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
@@ -13,19 +14,16 @@ import java.util.Map;
  *         Date: 02.06.2014
  */
 public interface OrderService extends CrudService<Order>, LazyViewService<Order> {
+
   List<Order> getOrdersByClient(Client client);
 
   OrderStatus getStatusById(int id);
-
-  OrderStatus getStatusByCode(String code);
 
   List<OrderStatus> getAllStatuses();
 
   Order getFirstOrder();
 
-  Order getOrderById(int orderId);
-
-  int getOrdersCountByCode(String code);
+  int getOrdersCountByStatus(OrderStatusEnum status);
 
   String getNewOrderId();
 
@@ -36,4 +34,5 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   Order create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
 
   List<Lamination> getAllLaminations();
+
 }

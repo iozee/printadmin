@@ -2,11 +2,11 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.BatchSize;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.model.comparators.IdComparator;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.Date;
+import java.util.Set;
 
 /**
  * @author izerenev
@@ -117,20 +117,5 @@ public class Order extends CommonEntity {
 
   public void setOrderId(String orderId) {
     this.orderId = orderId;
-  }
-
-  /**
-   * Только для отображения списка позиций по порядку.
-   *
-   * @return
-   */
-  public List<OrderItem> getOrderItemList() {
-    if (orderItems == null) {
-      return null;
-    }
-    List<OrderItem> list = new ArrayList<OrderItem>(orderItems);
-    Collections.sort(list, new IdComparator());
-    List<OrderItem> orderItemList = list;
-    return orderItemList;
   }
 }

@@ -26,6 +26,6 @@ public class OrderItemStatusConverter extends AbstractConverter {
     if (submittedValue == null || submittedValue.equals("")) {
       return null;
     }
-    return orderItemService.getStatusById(Integer.parseInt(submittedValue));
+    return orderItemService.getItemStatusById(Integer.parseInt(submittedValue));
   }
 }

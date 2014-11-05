@@ -1,10 +1,10 @@
-package ru.iozee.easprint.view.orders.enums;
+package ru.iozee.easprint.enums;
 
 /**
 * @author izerenev
 *         Date: 09.10.2014
 */
-public enum PrintOption {
+public enum PrintOptionEnum {
   NO_PRINT("off", "без печати"),
   FULL_COLOR("fullColor", "полноцвет"),
   B_W("bw", "черно-белая"),
@@ -14,7 +14,7 @@ public enum PrintOption {
 
   private String code;
 
-  PrintOption(String code, String name) {
+  PrintOptionEnum(String code, String name) {
     this.name = name;
     this.code = code;
   }

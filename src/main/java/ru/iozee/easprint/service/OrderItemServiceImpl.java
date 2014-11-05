@@ -1,11 +1,12 @@
 package ru.iozee.easprint.service;
 
-import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.easprint.EAPrintConsts;
-import ru.iozee.easprint.dao.*;
+import ru.iozee.easprint.dao.DaoHolder;
+import ru.iozee.easprint.dao.OrderItemDao;
+import ru.iozee.easprint.dao.OrderItemStatusDao;
+import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
@@ -38,11 +39,13 @@ public class OrderItemServiceImpl implements OrderItemService {
   private DaoHolder daoHolder;
 
   @Override
+  @Transactional(readOnly = true)
   public OrderItem getById(int id) {
     return orderItemDao.getById(id);
   }
 
   @Override
+  @Transactional(readOnly = true)
   public List<OrderItem> getAll() {
     return orderItemDao.getAll();
   }
@@ -54,7 +57,7 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Override
   public OrderItem create(OrderItem orderItem, OrderDataAggregator aggregator) {
-    orderItem.setStatus(orderItemStatusDao.getStatusByCode(EAPrintConsts.OrderItemStatusCode.NEW));
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
     orderItem.setCost(aggregator.getCost());
     orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
@@ -99,19 +102,13 @@ public class OrderItemServiceImpl implements OrderItemService {
 
   @Override
   @Transactional(readOnly = true)
-  public OrderItemStatus getStatusByCode(String code) {
-    return orderItemStatusDao.getStatusByCode(code);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<OrderItemStatus> getAllStatuses() {
     return orderItemStatusDao.getAll();
   }
 
   @Override
   @Transactional(readOnly = true)
-  public OrderItemStatus getStatusById(int id) {
+  public OrderItemStatus getItemStatusById(int id) {
     OrderItemStatus status = orderItemStatusDao.getById(id);
     if (status == null) {
       throw new IllegalArgumentException("Error getting order item status by id: " + id);
@@ -120,11 +117,8 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  public void setStatus(String status, OrderItem orderItem) {
-    if (Strings.isNullOrEmpty(status)) {
-      throw new IllegalArgumentException("Error updating order item status: value provided is incorrect (" + status + ")");
-    }
-    orderItem.setStatus(orderItemStatusDao.getStatusByCode(status));
+  public void setStatus(OrderItemStatusEnum status, OrderItem orderItem) {
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(status.getCode()));
     update(orderItem);
   }
 }

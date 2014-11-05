@@ -7,21 +7,24 @@
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="orderForm" styleClass="editMonitor" prependId="false">
-        <p:dialog widgetVar="orderDialog" id="orderDialog" header="Заказ #{orderMB.order.orderId}" resizable="false"
-                  modal="true" width="1000" height="500" position="center center" dynamic="true">
+    <h:form id="orderForm"
+            styleClass="editMonitor"
+            prependId="false">
+
+        <p:dialog widgetVar="orderDialog"
+                  id="orderDialog"
+                  header="Заказ #{orderMB.order.orderId}"
+                  resizable="false"
+                  modal="true"
+                  width="1000"
+                  height="500"
+                  position="center center"
+                  dynamic="true">
+
             <h:panelGrid columns="2" id="orderGrid" width="50%">
 
-                Клиент *
-                <p:selectOneMenu value="#{orderMB.order.client}" converter="#{clientConverter}" var="cl" filter="true"
-                                 filterMatchMode="contains" required="true" label="Клиент">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{clientMB.allClients}" var="client" itemLabel="#{client.name}"
-                                   itemValue="#{client}"/>
-                    <p:column>
-                        #{cl.name}
-                    </p:column>
-                </p:selectOneMenu>
+                Клиент
+                <h:outputText value="#{orderMB.order.client}"/>
 
                 Дата заказа
                 <h:outputText value="#{orderMB.order.timeCreated}">
@@ -32,35 +35,42 @@
                 <h:outputText value="#{orderMB.order.orderId}"/>
 
                 Статус *
-                <p:selectOneMenu value="#{orderMB.order.status}" converter="#{orderStatusConverter}" required="true"
-                                 label="Статус">
+                <p:selectOneMenu
+                        value="#{orderMB.order.status}"
+                        converter="#{orderStatusConverter}"
+                        required="true"
+                        label="Статус">
                     <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderMB.allOrderStatuses}" var="status" itemLabel="#{status.name}"
+                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                                   var="status"
+                                   itemLabel="#{status.name}"
                                    itemValue="#{status}"/>
                 </p:selectOneMenu>
 
                 Готовность
-                <p:progressBar value="#{orderMB.order.readiness}" labelTemplate="{value}%" displayOnly="true"
+                <p:progressBar value="#{orderMB.order.readiness}"
+                               labelTemplate="{value}%"
+                               displayOnly="true"
                                id="orderProgress"/>
             </h:panelGrid>
             <br/>
 
             <p:contextMenu for="orderItems">
                 <p:menuitem value="Новый" icon="ui-icon-radio-off" title='Изменить статус на "Новый"'
-                            actionListener="#{orderMB.setOrderItemStatus('new')}"
+                            actionListener="#{orderMB.setOrderItemStatusNew()}"
                             update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
 
                 <p:menuitem value="В работе" icon="ui-icon-print" title='Изменить статус на "В работе"'
-                            actionListener="#{orderMB.setOrderItemStatus('inWork')}"
+                            actionListener="#{orderMB.setOrderItemStatusInWork()}"
                             update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
 
                 <p:menuitem value="Выполнен" icon="ui-icon-check" title='Изменить статус на "Выполнен"'
-                            actionListener="#{orderMB.setOrderItemStatus('complete')}"
+                            actionListener="#{orderMB.setOrderItemStatusComplete()}"
                             update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
             </p:contextMenu>
 
             <p:dataTable id="orderItems"
-                         value="#{orderMB.order.orderItemList}"
+                         value="#{orderMB.getSortedOrderItems()}"
                          var="item"
                          emptyMessage="Позиций не добавлено"
                          selection="#{orderMB.orderItem}"
@@ -75,35 +85,43 @@
                         oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('orderItemDialog').show();"/>
 
                 <f:facet name="header">
-                    Позиции заказа
+                    <p:toolbar>
+                        <f:facet name="left">
+                            <p:commandButton id="addOrderButton"
+                                             value="Добавить"
+                                             icon="ui-icon-circle-plus"
+                                             oncomplete="hideError();
+                                             PF('addOrderDialog').show();"
+                                             update=":addOrderForm:addOrderDialog"
+                                             action="#{orderCreationMB.resetForAddingItems}"
+                                             process="@this">
+                                <f:setPropertyActionListener value="#{orderMB.order}"
+                                                             target="#{orderCreationMB.order}"/>
+                            </p:commandButton>
+                        </f:facet>
+                    </p:toolbar>
                 </f:facet>
 
                 <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.service.name}
                 </p:column>
 
-                <p:column headerText="Цена" rendered="#{not empty orderMB.order.orderItems}" width="60">
-                    <h:outputText value="#{item.service.price}">
-                        <f:convertNumber type="currency" currencySymbol="р."/>
-                    </h:outputText>
-                </p:column>
-
-                <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}" width="100">
+                <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.amount}
                 </p:column>
 
-                <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}" width="80">
+                <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}">
                     <h:outputText value="#{item.cost}">
                         <f:convertNumber type="currency" currencySymbol="р."/>
                     </h:outputText>
                 </p:column>
 
-                <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}" width="70">
+                <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.status}
                 </p:column>
 
-                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}" width="70">
-                    <p:commandButton action="#{orderMB.setOrderItemStatus('complete')}" value="Выполнить"
+                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
+                    <p:commandButton action="#{orderMB.setOrderItemStatusComplete()}" value="Выполнить"
                                      process="@this"
                                      update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
                                      title='Изменить статус заказа на "Выполнен"'
@@ -112,7 +130,7 @@
                     </p:commandButton>
                 </p:column>
 
-                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}" width="55">
+                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
                     <p:commandButton value="Удалить" oncomplete="PF('confirmOrderItemDelete').show();"
                                      process="@this">
                         <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
@@ -120,7 +138,7 @@
                 </p:column>
 
                 <p:summaryRow>
-                    <p:column colspan="3" style="text-align:right">
+                    <p:column colspan="2" style="text-align:right">
                         Итого:
                     </p:column>
                     <p:column>
@@ -131,21 +149,8 @@
                     <p:column colspan="3"/>
                 </p:summaryRow>
 
-                <f:facet name="footer">
-                    <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                     update=":addOrderItemForm:addOrderItemGrid"
-                                     process="@this"
-                                     oncomplete="PF('addOrderItemDialog').show();"
-                                     actionListener="#{orderMB.resetOrderItem}"/>
-                </f:facet>
             </p:dataTable>
 
-            <div class="formControlsBottom">
-                <p:commandButton value="Сохранить" action="#{orderMB.updateOrder}" id="saveOrderBtn"
-                                 styleClass="ui-priority-primary"
-                                 update=":orderTableForm:orderTable"/>
-                <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
-            </div>
         </p:dialog>
     </h:form>
 

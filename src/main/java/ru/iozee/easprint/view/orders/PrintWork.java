@@ -1,7 +1,7 @@
 package ru.iozee.easprint.view.orders;
 
 import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.view.orders.enums.PrintOption;
+import ru.iozee.easprint.enums.PrintOptionEnum;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,14 +20,14 @@ public class PrintWork {
     this.service = service;
   }
 
-  private List<PrintOption> printOptions = new ArrayList<PrintOption>(4) {{
-    add(PrintOption.NO_PRINT);
-    add(PrintOption.FULL_COLOR);
-    add(PrintOption.B_W);
-    add(PrintOption.CMYK);
+  private List<PrintOptionEnum> printOptions = new ArrayList<PrintOptionEnum>(4) {{
+    add(PrintOptionEnum.NO_PRINT);
+    add(PrintOptionEnum.FULL_COLOR);
+    add(PrintOptionEnum.B_W);
+    add(PrintOptionEnum.CMYK);
   }};
 
-  private PrintOption printOption;
+  private PrintOptionEnum printOption;
 
   private List<String> colors = new ArrayList<String>(4);
 
@@ -39,15 +39,15 @@ public class PrintWork {
     this.colors = colors;
   }
 
-  public PrintOption getPrintOption() {
+  public PrintOptionEnum getPrintOption() {
     return printOption;
   }
 
-  public void setPrintOption(PrintOption printOption) {
+  public void setPrintOption(PrintOptionEnum printOption) {
     this.printOption = printOption;
   }
 
-  public List<PrintOption> getPrintOptions() {
+  public List<PrintOptionEnum> getPrintOptions() {
     return printOptions;
   }
 

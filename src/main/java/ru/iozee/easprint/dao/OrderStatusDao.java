@@ -12,7 +12,9 @@ import ru.iozee.easprint.model.OrderStatus;
  */
 @Repository
 public class OrderStatusDao extends CommonDaoImpl<OrderStatus> {
+
   public OrderStatus getStatusByCode(String code) {
     return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("code", code)));
   }
+
 }

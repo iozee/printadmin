@@ -9,7 +9,7 @@
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 3}">
 
-        <p:dataTable value="#{orderCreationMB.getOrderItems()}"
+        <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
                      var="aggregator">
             <p:column headerText="Наименование">
                 #{aggregator.service.name}

@@ -9,12 +9,18 @@
 
     <h:form>
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderDelete">
-            <div align="right">
-                <p:commandButton actionListener="#{orderMB.deleteOrder}" process="@this"
-                                 update=":orderTableForm:orderTable" value="Да"
+            <div class="formControlsBottom">
+                <p:commandButton actionListener="#{orderMB.deleteOrder}"
+                                 process="@this"
+                                 update=":orderTableForm:orderTable"
+                                 value="Да"
                                  styleClass="ui-confirmdialog-yes"
-                                 icon="ui-icon-check" oncomplete="PF('confirmOrderDelete').hide();"/>
-                <p:commandButton value="Нет" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+                                 icon="ui-icon-check"
+                                 oncomplete="PF('confirmOrderDelete').hide();"/>
+                <p:commandButton value="Нет"
+                                 type="button"
+                                 styleClass="ui-confirmdialog-no"
+                                 icon="ui-icon-close"
                                  onclick="PF('confirmOrderDelete').hide();"/>
             </div>
         </p:confirmDialog>
