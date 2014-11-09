@@ -10,11 +10,14 @@
 
         <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
 
-        <p:confirmDialog
-                header="Внимание"
-                message="Имеются несохраненные данные. Вы хотите закрыть страницу?"
-                widgetVar="editMonitorAlert"
-                closeOnEscape="false">
+        <p:dialog header="Внимание"
+                  widgetVar="editMonitorAlert"
+                  closeOnEscape="false"
+                  width="420"
+                  height="80"
+                  resizable="false"
+                  modal="true">
+            Имеются несохраненные данные. Вы хотите закрыть страницу?
             <div class="formControlsBottom">
                 <p:commandButton type="button"
                                  value="Да"
@@ -27,7 +30,7 @@
                                  icon="ui-icon-close"
                                  onclick="PF('editMonitorAlert').hide();"/>
             </div>
-        </p:confirmDialog>
+        </p:dialog>
 
         <pe:tooltip global="true" myPosition="left center" atPosition="right center" showDelay="500"/>
 
