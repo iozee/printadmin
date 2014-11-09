@@ -22,7 +22,8 @@
                                  PF('addOrderDialog').show();"
                                  update=":addOrderForm:addOrderDialog"
                                  action="#{orderCreationMB.resetForNewOrder}"
-                                 process="@this"/>
+                                 process="@this"
+                                 partialSubmit="true"/>
 
                 <span class="ui-separator"/>
                 <p:commandButton type="button" value="История" onclick="PF('orderHistoryDialog').show();"
@@ -120,12 +121,16 @@
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
-                <p:commandButton value="Удалить" oncomplete="PF('confirmOrderDelete').show();" process="@this">
+                <p:commandButton value="Удалить"
+                                 oncomplete="PF('confirmOrderDelete').show();"
+                                 process="@this"
+                                 partialSubmit="true">
                     <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
                 </p:commandButton>
             </p:column>
 
         </p:dataTable>
+
     </h:form>
 
 </ui:composition>

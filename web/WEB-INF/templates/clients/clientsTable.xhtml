@@ -32,7 +32,8 @@
                                  oncomplete="PF('addClientDialog').show();"
                                  actionListener="#{clientMB.resetEntity}"
                                  update=":addClientForm:addClGrid"
-                                 process="@this"/>
+                                 process="@this"
+                                 partialSubmit="true"/>
             </f:facet>
 
             <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
@@ -54,7 +55,10 @@
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
-                <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();" process="@this">
+                <p:commandButton value="Удалить"
+                                 oncomplete="PF('confirmClientDelete').show();"
+                                 process="@this"
+                                 partialSubmit="true">
                     <f:setPropertyActionListener value="#{client}" target="#{clientMB.client}"/>
                 </p:commandButton>
             </p:column>

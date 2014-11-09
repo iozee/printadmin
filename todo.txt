@@ -33,3 +33,6 @@ formEdited - вложенные формы
 http://www.youtube.com/watch?v=kgttWUYtlaM/
 
 http://www.primefaces.org/showcase/ui/multimedia/photoCam.xhtml
+
+после перезапуска попытаться добавить заказ
+process="@this" на p:ajax

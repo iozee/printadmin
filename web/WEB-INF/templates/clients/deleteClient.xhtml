@@ -10,9 +10,14 @@
     <h:form>
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmClientDelete">
             <div class="formControls">
-                <p:commandButton actionListener="#{clientMB.deleteClient}" process="@this"
-                                 update=":clientTableForm:clientTable" value="Да" styleClass="ui-confirmdialog-yes"
-                                 icon="ui-icon-check" oncomplete="PF('confirmClientDelete').hide();"/>
+                <p:commandButton actionListener="#{clientMB.deleteClient}"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 update=":clientTableForm:clientTable"
+                                 value="Да"
+                                 styleClass="ui-confirmdialog-yes"
+                                 icon="ui-icon-check"
+                                 oncomplete="PF('confirmClientDelete').hide();"/>
                 <p:commandButton value="Нет" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
                                  onclick="PF('confirmClientDelete').hide();"/>
             </div>

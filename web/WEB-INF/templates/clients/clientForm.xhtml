@@ -83,8 +83,10 @@
                         </p:column>
 
                         <p:column styleClass="transparentButton" width="55">
-                            <p:commandButton value="Удалить" oncomplete="PF('confirmOrderDelete').show();"
-                                             process="@this">
+                            <p:commandButton value="Удалить"
+                                             oncomplete="PF('confirmOrderDelete').show();"
+                                             process="@this"
+                                             partialSubmit="true">
                                 <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
                             </p:commandButton>
                         </p:column>

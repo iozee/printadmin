@@ -27,6 +27,7 @@
         <div class="formControlsBottom">
             <p:commandButton value="Назад"
                              process="@this"
+                             partialSubmit="true"
                              update=":addOrderForm:addOrderPanel"
                              action="#{orderCreationMB.wizardStep23}"
                              icon="ui-icon-triangle-1-w"/>

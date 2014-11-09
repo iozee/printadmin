@@ -33,7 +33,8 @@
                                  actionListener="#{serviceMB.resetService}"
                                  update=":addServiceForm:addServiceDialog"
                                  resetValues="true"
-                                 process="@this"/>
+                                 process="@this"
+                                 partialSubmit="true"/>
             </f:facet>
 
             <p:column headerText="Название" sortBy="#{subService.name}" filterBy="#{subService.name}">

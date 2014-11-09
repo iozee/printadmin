@@ -12,6 +12,7 @@
             <div class="formControlsBottom">
                 <p:commandButton actionListener="#{orderMB.deleteOrder}"
                                  process="@this"
+                                 partialSubmit="true"
                                  update=":orderTableForm:orderTable"
                                  value="Да"
                                  styleClass="ui-confirmdialog-yes"

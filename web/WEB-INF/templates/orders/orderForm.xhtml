@@ -8,8 +8,7 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderForm"
-            styleClass="editMonitor"
-            prependId="false">
+            styleClass="editMonitor">
 
         <p:dialog widgetVar="orderDialog"
                   id="orderDialog"
@@ -123,6 +122,7 @@
                 <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
                     <p:commandButton action="#{orderMB.setOrderItemStatusComplete()}" value="Выполнить"
                                      process="@this"
+                                     partialSubmit="true"
                                      update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
                                      title='Изменить статус заказа на "Выполнен"'
                                      rendered="#{item.status.code ne 'complete'}">
@@ -131,8 +131,10 @@
                 </p:column>
 
                 <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
-                    <p:commandButton value="Удалить" oncomplete="PF('confirmOrderItemDelete').show();"
-                                     process="@this">
+                    <p:commandButton value="Удалить"
+                                     oncomplete="PF('confirmOrderItemDelete').show();"
+                                     process="@this"
+                                     partialSubmit="true">
                         <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
                     </p:commandButton>
                 </p:column>

@@ -119,7 +119,8 @@
                                              oncomplete="PF('addServiceAmountPriceDialog').show();"
                                              update=":addServiceAmountPriceForm"
                                              resetValues="true"
-                                             process="@this"/>
+                                             process="@this"
+                                             partialSubmit="true"/>
                         </f:facet>
 
                         <p:column headerText="Количество от, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">

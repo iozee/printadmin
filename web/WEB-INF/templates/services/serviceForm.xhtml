@@ -25,12 +25,14 @@
                                      style="width: 928px !important;">
 
                             <f:facet name="footer">
-                                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
+                                <p:commandButton value="Добавить"
+                                                 icon="ui-icon-circle-plus"
                                                  action="#{serviceMB.resetServiceAmountPrice}"
                                                  oncomplete="PF('addServiceAmountPriceDialog').show();"
                                                  update=":addServiceAmountPriceForm"
                                                  resetValues="true"
-                                                 process="@this"/>
+                                                 process="@this"
+                                                 partialSubmit="true"/>
                             </f:facet>
 
                             <p:column
