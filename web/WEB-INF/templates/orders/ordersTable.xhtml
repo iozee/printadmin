@@ -21,7 +21,7 @@
                 <p:commandButton id="addOrderButton"
                                  value="Добавить"
                                  icon="ui-icon-circle-plus"
-                                 oncomplete="$('.ui-state-error').removeClass('ui-state-error');
+                                 oncomplete="hideError();
                                  PF('addOrderDialog').show();"
                                  update=":addOrderForm:addOrderDialog"
                                  action="#{orderCreationMB.resetForNewOrder}"
