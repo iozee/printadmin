@@ -9,7 +9,10 @@
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
-        <p:blockUI block="orderTableForm" trigger=":orderTableForm:addOrderButton :orderTableForm:orderTable">
+        <p:blockUI block="orderTableForm"
+                   trigger=":orderTableForm:addOrderButton
+                   :orderTableForm:orderTable
+                   :orderTableForm:orderSearchButton">
             <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
         </p:blockUI>
 
@@ -29,15 +32,16 @@
 
                 <p:commandButton type="button"
                                  value="История"
+                                 id="orderHistoryButton"
                                  onclick="PF('orderHistoryDialog').show();"
                                  icon="ui-icon-script"/>
 
                 <span class="ui-separator"/>
 
-                <p:commandButton type="button"
-                                 value="Поиск"
-                                 onclick="PF('orderSearchDialog').show();"
+                <p:commandButton value="Поиск"
+                                 oncomplete="PF('orderSearchDialog').show();"
                                  process="@this"
+                                 id="orderSearchButton"
                                  partialSubmit="true"
                                  update=":orderSearchForm:orderSearchDialog"
                                  icon="ui-icon-search"/>
