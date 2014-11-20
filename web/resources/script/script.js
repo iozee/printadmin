@@ -27,7 +27,6 @@ jQuery(document).ready(function () {
   });
 });
 
-
 function resetOrdersFilterByStatus() {
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val('');
   jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append('&nbsp;');
@@ -45,6 +44,7 @@ Array.max = function (array) {
 };
 
 function closeConfirm() {
+  PF('editMonitorAlert').hide();
   formEdited = false;
   closeClosestDialog();
 }
@@ -125,4 +125,9 @@ function requestFullScreen(element) {
 
 function hideError() {
   $('.ui-state-error').removeClass('ui-state-error');
+}
+
+function closeEditable(dialogId) {
+  PF('\'' + orderSearchDialog + '\'').hide();
+  formEdited = false;
 }

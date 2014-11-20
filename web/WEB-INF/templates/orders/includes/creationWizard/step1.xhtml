@@ -45,6 +45,17 @@
                 </p:commandButton>
             </p:panel>
         </p:dataGrid>
+
+        <div class="formControlsBottom">
+            <p:commandButton value="Отмена"
+                             type="button"
+                             icon="ui-icon-close"
+                             onclick="PF('addOrderDialog').hide();
+                                         formEdited = false;
+                                         PF('servicesTabView').select(0);"
+                             iconPos="right"/>
+        </div>
+
     </p:outputPanel>
 
 </ui:composition>

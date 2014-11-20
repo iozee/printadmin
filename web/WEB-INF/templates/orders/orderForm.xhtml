@@ -39,8 +39,8 @@
                         converter="#{orderStatusConverter}"
                         required="true"
                         label="Статус">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                    <f:selectItem itemLabel="#{orderMB.order.status}" itemValue="#{orderMB.order.status}"/>
+                    <f:selectItems value="#{orderMB.order.status.nextStatuses}"
                                    var="status"
                                    itemLabel="#{status.name}"
                                    itemValue="#{status}"/>
@@ -54,20 +54,6 @@
             </h:panelGrid>
             <br/>
 
-            <p:contextMenu for="orderItems">
-                <p:menuitem value="Новый" icon="ui-icon-radio-off" title='Изменить статус на "Новый"'
-                            actionListener="#{orderMB.setOrderItemStatusNew()}"
-                            update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
-
-                <p:menuitem value="В работе" icon="ui-icon-print" title='Изменить статус на "В работе"'
-                            actionListener="#{orderMB.setOrderItemStatusInWork()}"
-                            update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
-
-                <p:menuitem value="Выполнен" icon="ui-icon-check" title='Изменить статус на "Выполнен"'
-                            actionListener="#{orderMB.setOrderItemStatusComplete()}"
-                            update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
-            </p:contextMenu>
-
             <p:dataTable id="orderItems"
                          value="#{orderMB.getSortedOrderItems()}"
                          var="item"
@@ -80,8 +66,9 @@
                          sortBy="#{item.order.timeCreated}"
                          widgetVar="orderItems">
 
-                <p:ajax event="rowSelect" update=":orderItemForm:orderItemGrid"
-                        oncomplete="$('.ui-state-error').removeClass('ui-state-error'); PF('orderItemDialog').show();"/>
+                <p:ajax event="rowSelect"
+                        update=":orderItemForm:orderItemGrid"
+                        oncomplete="hideError(); PF('orderItemDialog').show();"/>
 
                 <f:facet name="header">
                     <p:toolbar>
@@ -152,6 +139,18 @@
                 </p:summaryRow>
 
             </p:dataTable>
+
+            <div class="formControlsBottom">
+                <p:commandButton value="Сохранить"
+                                 action="#{orderMB.updateOrder}"
+                                 update=":orderTableForm:orderTable"
+                                 icon="ui-icon-circle-check"/>
+                <p:commandButton value="Закрыть"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('orderDialog').hide(); formEdited = false;"
+                                 iconPos="right"/>
+            </div>
 
         </p:dialog>
     </h:form>

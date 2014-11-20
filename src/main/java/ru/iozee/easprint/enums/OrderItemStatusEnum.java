@@ -8,9 +8,7 @@ public enum OrderItemStatusEnum {
 
   NEW("new", "Новый"),
 
-  COMPLETE("complete", "Выполнен"),
-
-  IN_WORK("inWork", "В работе");
+  COMPLETE("complete", "Выполнен");
 
   private String code;
 

@@ -5,7 +5,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.DataGridSortWrapper;
+import ru.iozee.common.view.MyCriteria;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.ServiceService;
 
@@ -72,7 +72,7 @@ public class ServiceMB {
       lazyDataModel = new LazyDataModel<Service>() {
         @Override
         public List<Service> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Service> result = serviceService.getAllByCriteria(new DataGridSortWrapper(first, pageSize, sortField, sortOrder, filters, Service.class));
+          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Service.class));
           lazyDataModel.setRowCount(serviceService.getAllCount());
           return result;
         }

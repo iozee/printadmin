@@ -5,7 +5,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.DataGridSortWrapper;
+import ru.iozee.common.view.MyCriteria;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
@@ -60,7 +60,6 @@ public class ClientMB {
     }
     clientService.update(client);
     ViewUtils.changesSavedMessage();
-    RequestContext.getCurrentInstance().execute("formEdited = false;");
   }
 
   public void resetEntity() {
@@ -72,7 +71,7 @@ public class ClientMB {
       lazyDataModel = new LazyDataModel<Client>() {
         @Override
         public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Client> result = clientService.getAllByCriteria(new DataGridSortWrapper(first, pageSize, sortField, sortOrder, filters, Client.class));
+          List<Client> result = clientService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Client.class));
           lazyDataModel.setRowCount(clientService.getAllCount());
           return result;
         }

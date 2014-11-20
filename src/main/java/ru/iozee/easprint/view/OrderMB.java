@@ -6,7 +6,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.DataGridSortWrapper;
+import ru.iozee.common.view.MyCriteria;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
@@ -56,7 +56,7 @@ public class OrderMB {
       lazyDataModel = new LazyDataModel<Order>() {
         @Override
         public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Order> result = orderService.getAllByCriteria(new DataGridSortWrapper(first, pageSize, sortField, sortOrder, filters, Order.class));
+          List<Order> result = orderService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Order.class));
           lazyDataModel.setRowCount(orderService.getAllCount());
           return result;
         }
@@ -99,10 +99,6 @@ public class OrderMB {
     return orderService.getOrdersCountByStatus(OrderStatusEnum.NEW);
   }
 
-  public int getInWorkOrdersCount() {
-    return orderService.getOrdersCountByStatus(OrderStatusEnum.IN_WORK);
-  }
-
   public int getCompleteOrdersCount() {
     return orderService.getOrdersCountByStatus(OrderStatusEnum.COMPLETE);
   }
@@ -113,18 +109,6 @@ public class OrderMB {
 
   public void setOrderItem(OrderItem orderItem) {
     this.orderItem = orderItem;
-  }
-
-  public void setOrderItemStatusNew() {
-    setOrderItemStatus(OrderItemStatusEnum.NEW);
-  }
-
-  public void setOrderItemStatusInWork() {
-    setOrderItemStatus(OrderItemStatusEnum.IN_WORK);
-  }
-
-  public void setOrderItemStatusComplete() {
-    setOrderItemStatus(OrderItemStatusEnum.COMPLETE);
   }
 
   private void setOrderItemStatus(OrderItemStatusEnum itemStatus) {
@@ -146,5 +130,10 @@ public class OrderMB {
 
   public List<OrderItem> getSortedOrderItems() {
     return OrderUtils.getSortedOrderItemList(order.getOrderItems());
+  }
+
+  public void updateOrder() {
+    orderService.update(order);
+    ViewUtils.changesSavedMessage();
   }
 }

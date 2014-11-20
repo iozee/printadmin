@@ -3,7 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.view.DataGridSortWrapper;
+import ru.iozee.common.view.MyCriteria;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.model.Client;
 
@@ -41,7 +41,7 @@ public class ClientServiceImpl implements ClientService {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Client> getAllByCriteria(DataGridSortWrapper wrapper) {
+  public List<Client> getAllByCriteria(MyCriteria wrapper) {
     return dao.getAllByCriteria(wrapper);
   }
 

@@ -10,9 +10,7 @@ public enum OrderStatusEnum {
 
   COMPLETE("complete"),
 
-  GIVEN_TO_CLIENT("givenToClient"),
-
-  IN_WORK("inWork");
+  GIVEN_TO_CLIENT("givenToClient");
 
   private String code;
 
