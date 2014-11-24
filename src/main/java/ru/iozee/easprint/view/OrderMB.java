@@ -2,11 +2,8 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
-import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.MyCriteria;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
@@ -18,7 +15,6 @@ import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author izerenev
@@ -39,8 +35,6 @@ public class OrderMB {
   @Resource
   private OrderItemService orderItemService;
 
-  private LazyDataModel<Order> lazyDataModel;
-
   private TimelineModel allOrdersTimeline;
 
   public Order getOrder() {
@@ -49,24 +43,6 @@ public class OrderMB {
 
   public void setOrder(Order order) {
     this.order = order;
-  }
-
-  public LazyDataModel<Order> getLazyDataModel() {
-    if (lazyDataModel == null && orderService != null) {
-      lazyDataModel = new LazyDataModel<Order>() {
-        @Override
-        public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Order> result = orderService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Order.class));
-          lazyDataModel.setRowCount(orderService.getAllCount());
-          return result;
-        }
-      };
-    }
-    return lazyDataModel;
-  }
-
-  public void setLazyDataModel(LazyDataModel<Order> lazyDataModel) {
-    this.lazyDataModel = lazyDataModel;
   }
 
   public TimelineModel getAllOrdersTimeline() {

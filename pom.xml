@@ -18,7 +18,7 @@
 
     <primefaces>5.1</primefaces>
     <primefaces-themes>1.0.10</primefaces-themes>
-    <primefaces-extensions>2.1.0</primefaces-extensions>
+    <primefaces-extensions>3.0.0</primefaces-extensions>
 
     <omnifaces>1.8.1</omnifaces>
 
@@ -27,6 +27,14 @@
   </properties>
 
   <repositories>
+    <repository>
+      <id>sonatype-oss-public</id>
+      <url>https://oss.sonatype.org/content/groups/public/</url>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+
     <repository>
       <id>prime-repo</id>
       <name>PrimeFaces Maven Repository</name>

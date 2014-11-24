@@ -5,22 +5,24 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://www.springframework.org/security/tags"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:of="http://omnifaces.org/functions">
 
-    <h:form styleClass="editMonitor" id="orderSearchForm">
-        <p:dialog header="Поиск заказа"
+
+    <h:form id="orderSearchForm">
+
+        <p:dialog widgetVar="orderSearchDialog"
                   id="orderSearchDialog"
-                  widgetVar="orderSearchDialog"
+                  header="Поиск"
                   modal="true"
-                  width="1000"
-                  height="500"
                   resizable="false"
-                  position="center center"
-                  dynamic="true">
+                  draggable="true">
 
-            <h:panelGrid columns="2" width="50%">
+            <h:panelGrid columns="2"
+                         width="350"
+                         id="orderSearchTable">
 
-                Номер заказа
+                Номер заказа содержит
                 <p:inputText value="#{orderSearchMB.orderId}"/>
 
                 Клиент
@@ -30,7 +32,6 @@
                                  var="cl"
                                  filter="true"
                                  filterMatchMode="contains"
-                                 required="true"
                                  label="Клиент">
                     <f:selectItem itemLabel="" itemValue=""/>
                     <f:selectItems value="#{clientMB.allClients}"/>
@@ -39,17 +40,56 @@
                     </p:column>
                 </p:selectOneMenu>
 
+                Дата с
+                <p:calendar id="startDate"
+                            value="#{orderSearchMB.startDate}"
+                            maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
+                            pattern="dd-MM-yyyy"
+                            mask="true"
+                            locale="ru">
+                    <p:ajax event="dateSelect" update=":orderSearchForm:endDate"/>
+                </p:calendar>
+
+                Дата по
+                <p:calendar id="endDate"
+                            value="#{orderSearchMB.endDate}"
+                            mindate="#{orderSearchMB.startDate != null ? orderSearchMB.startDate : ''}"
+                            maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
+                            pattern="dd-MM-yyyy"
+                            mask="true"
+                            locale="ru">
+                </p:calendar>
+
             </h:panelGrid>
+
+            <div style="height: 50px"></div>
 
             <div class="formControlsBottom">
                 <p:commandButton value="Поиск"
+                                 id="orderSearchRunButton"
                                  action="#{orderSearchMB.search}"
-                                 update=":orderTableForm:orderTable"
+                                 update=":orderTableForm:orderTable
+                                 :orderTableForm:orderSearchButton"
+                                 oncomplete="PF('orderSearchDialog').hide()"
                                  icon="ui-icon-search"/>
+
+                <span class="ui-separator"/>
+
+                <p:commandButton value="Сброс"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 id="orderSearchResetButton"
+                                 action="#{orderSearchMB.resetSearch}"
+                                 update=":orderTableForm:orderTable :orderSearchForm:orderSearchTable"
+                                 oncomplete="PF('orderSearchDialog').hide()"/>
+
+                <span class="ui-separator"/>
+
                 <p:commandButton value="Закрыть"
-                                 type="button"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 oncomplete="PF('orderSearchDialog').hide()"
                                  icon="ui-icon-close"
-                                 onclick="closeEditable('orderSearchDialog')"
                                  iconPos="right"/>
             </div>
         </p:dialog>

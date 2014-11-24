@@ -5,7 +5,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.MyCriteria;
+import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 

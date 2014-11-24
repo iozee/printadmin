@@ -12,7 +12,8 @@
         <p:blockUI block="orderTableForm"
                    trigger=":orderTableForm:addOrderButton
                    :orderTableForm:orderTable
-                   :orderTableForm:orderSearchButton">
+                   :orderSearchForm:orderSearchRunButton
+                   :orderSearchForm:orderSearchResetButton">
             <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
         </p:blockUI>
 
@@ -39,12 +40,12 @@
                 <span class="ui-separator"/>
 
                 <p:commandButton value="Поиск"
-                                 oncomplete="PF('orderSearchDialog').show();"
                                  process="@this"
-                                 id="orderSearchButton"
                                  partialSubmit="true"
-                                 update=":orderSearchForm:orderSearchDialog"
-                                 icon="ui-icon-search"/>
+                                 oncomplete="PF('orderSearchDialog').show();"
+                                 id="orderSearchButton"
+                                 icon="ui-icon-search"
+                                 update=":orderSearchForm:orderSearchTable"/>
             </f:facet>
 
             <f:facet name="right">
@@ -65,7 +66,7 @@
 
         <p:dataTable id="orderTable"
                      var="order"
-                     value="#{orderMB.lazyDataModel}"
+                     value="#{orderSearchMB.lazyDataModel}"
                      rows="20"
                      selection="#{orderMB.order}"
                      selectionMode="single"

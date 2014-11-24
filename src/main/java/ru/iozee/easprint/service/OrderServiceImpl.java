@@ -2,7 +2,7 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.view.MyCriteria;
+import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.dao.LaminationDao;
 import ru.iozee.easprint.dao.MaterialDao;
 import ru.iozee.easprint.dao.OrderDao;
@@ -54,8 +54,8 @@ public class OrderServiceImpl implements OrderService {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Order> getAllByCriteria(MyCriteria wrapper) {
-    return orderDao.getAllByCriteria(wrapper);
+  public List<Order> getAllByCriteria(MyCriteria criteria) {
+    return orderDao.getAllByCriteria(criteria);
   }
 
   @Override

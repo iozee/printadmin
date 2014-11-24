@@ -1,3 +1,10 @@
+html {
+  padding: 0;
+  margin: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
 body {
   padding: 0;
   margin: 0;
@@ -205,7 +212,7 @@ span.ui-inplace.ui-hidden-container {
   text-align: center !important;
 }
 
-.top > tbody > tr > td {
+.top td {
   vertical-align: top;
 }
 

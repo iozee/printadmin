@@ -2,7 +2,7 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.view.MyCriteria;
+import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
 
@@ -53,8 +53,8 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Service> getAllByCriteria(MyCriteria wrapper) {
-    return serviceDao.getAllByCriteria(wrapper);
+  public List<Service> getAllByCriteria(MyCriteria criteria) {
+    return serviceDao.getAllByCriteria(criteria);
   }
 
   @Override
