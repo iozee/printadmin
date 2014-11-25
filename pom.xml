@@ -20,7 +20,7 @@
     <primefaces-themes>1.0.10</primefaces-themes>
     <primefaces-extensions>3.0.0</primefaces-extensions>
 
-    <omnifaces>1.8.1</omnifaces>
+    <omnifaces>2.0</omnifaces>
 
     <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -266,8 +266,14 @@
 
     <dependency>
       <groupId>javax.servlet</groupId>
-      <artifactId>servlet-api</artifactId>
-      <version>2.5</version>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>3.1.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.jboss.weld.servlet</groupId>
+      <artifactId>weld-servlet</artifactId>
+      <version>2.2.0.Final</version>
     </dependency>
 
     <!-- test -->
@@ -282,12 +288,6 @@
       <artifactId>spring-test</artifactId>
       <version>${spring}</version>
       <scope>test</scope>
-    </dependency>
-
-    <dependency>
-      <groupId>ru.iozee</groupId>
-      <artifactId>iozee-common</artifactId>
-      <version>${iozee-common}</version>
     </dependency>
   </dependencies>
 </project>

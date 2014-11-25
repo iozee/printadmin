@@ -4,6 +4,7 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:o="http://omnifaces.org/ui"
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
@@ -138,7 +139,9 @@
                 <p:progressBar value="#{order.readiness}" labelTemplate="{value}%" displayOnly="true"/>
             </p:column>
 
-            <p:column styleClass="transparentButton" width="55">
+            <p:column styleClass="transparentButton"
+                      width="55"
+                      rendered="#{userMB.hasAnyRole(Roles.ROLE_SA + Roles.ROLE_MANAGER)}">
                 <p:commandButton value="Удалить"
                                  oncomplete="PF('confirmOrderDelete').show();"
                                  process="@this"

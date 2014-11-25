@@ -2,14 +2,14 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.SystemConsts;
+import ru.iozee.common.security.Roles;
+import ru.iozee.common.service.UserService;
 import ru.iozee.easprint.dao.UserDao;
 import ru.iozee.easprint.model.PrintUser;
 
@@ -26,29 +26,13 @@ import java.util.Set;
  */
 @Service
 @Transactional
-public class PrintUserServiceImpl implements UserService {
+public class PrintUserServiceImpl implements UserService<PrintUser> {
 
   @Autowired
   private UserDao dao;
 
   @Autowired
   private PasswordEncoder passwordEncoder;
-
-  public PasswordEncoder getPasswordEncoder() {
-    return passwordEncoder;
-  }
-
-  public void setPasswordEncoder(PasswordEncoder passwordEncoder) {
-    this.passwordEncoder = passwordEncoder;
-  }
-
-  public UserDao getDao() {
-    return dao;
-  }
-
-  public void setDao(UserDao dao) {
-    this.dao = dao;
-  }
 
   @Override
   public void register(PrintUser user) throws UnsupportedEncodingException, NoSuchAlgorithmException {
@@ -74,8 +58,12 @@ public class PrintUserServiceImpl implements UserService {
 
   @Override
   public boolean isLoggedIn() {
-    GrantedAuthority userAuthority = new SimpleGrantedAuthority(SystemConsts.Roles.ROLE_USER);
-    return getAuthorities().contains(userAuthority);
+    for (GrantedAuthority authority : getAuthorities()) {
+      if (Roles.getAuthorizedRoles().contains(authority.getAuthority())) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @Override

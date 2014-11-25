@@ -6,10 +6,9 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:c="http://java.sun.com/jstl/core"
         xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:o="http://omnifaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
-    <p:commandLink styleClass="modal"
-                   rendered="#{sec:ifAnyGranted('ROLE_ANONYMOUS1')}">ROLE_ANONYMOUS</p:commandLink>
-    <sec:authorize ifAnyGranted="ROLE_ANONYMOUS1">
-        ROLE_ANONYMOUS
-    </sec:authorize>
+
+
+
 </ui:composition>

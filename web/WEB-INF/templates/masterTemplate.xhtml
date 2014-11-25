@@ -4,12 +4,18 @@
 <html lang="en"
       xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:o="http://omnifaces.org/ui"
       xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<o:importConstants type="ru.iozee.common.security.Roles" var="Roles"/>
+
 <ui:include src="head.xhtml"/>
+
 <h:body>
     <ui:include src="header.xhtml"/>
     <ui:include src="menu.xhtml"/>
     <ui:insert name="content"/>
     <ui:include src="footer.xhtml"/>
 </h:body>
+
 </html>

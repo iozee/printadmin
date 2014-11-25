@@ -60,6 +60,22 @@
                             locale="ru">
                 </p:calendar>
 
+                Сумма от
+                <pe:inputNumber value="#{orderSearchMB.costFrom}"/>
+
+                Сумма до
+                <pe:inputNumber value="#{orderSearchMB.costTo}"/>
+
+                Статус
+                <p:selectOneMenu value="#{orderSearchMB.status}"
+                                 converter="#{orderStatusConverter}">
+                    <f:selectItem itemLabel="" itemValue=""/>
+                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                                   var="status"
+                                   itemLabel="#{status.name}"
+                                   itemValue="#{status}"/>
+                </p:selectOneMenu>
+
             </h:panelGrid>
 
             <div style="height: 50px"></div>

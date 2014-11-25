@@ -14,9 +14,10 @@
   <http security='none' pattern="/javax.faces.resource/**"/>
 
   <http use-expressions="true" auto-config="false" disable-url-rewriting="true">
-    <intercept-url pattern="/login*" access="hasRole('ROLE_ANONYMOUS')"/>
-    <intercept-url pattern="/**" access="hasRole('ROLE_ANONYMOUS')"/>
-    <!-- <intercept-url pattern="/**" access="hasRole('ROLE_USER')"/> -->
+    <intercept-url pattern="/login*"
+                   access="hasAnyRole('ROLE_ANONYMOUS, ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+    <intercept-url pattern="/**"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
     <form-login login-page="/login" default-target-url="/"/>
     <logout logout-success-url="/"/>

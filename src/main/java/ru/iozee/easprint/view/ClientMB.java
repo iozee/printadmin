@@ -71,7 +71,7 @@ public class ClientMB {
       lazyDataModel = new LazyDataModel<Client>() {
         @Override
         public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Client> result = clientService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Client.class));
+          List<Client> result = clientService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
           lazyDataModel.setRowCount(clientService.getAllCount());
           return result;
         }

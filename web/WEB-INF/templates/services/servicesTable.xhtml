@@ -15,7 +15,7 @@
                      rows="20"
                      selection="#{serviceMB.service}"
                      selectionMode="single"
-                     rowKey="#{service.id}"
+                     rowKey="#{subService.id}"
                      paginator="true"
                      paginatorPosition="bottom"
                      paginatorAlwaysVisible="false"
@@ -54,8 +54,11 @@
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
-                <p:commandButton value="Удалить" oncomplete="PF('confirmServiceDelete').show();"
-                                 process="@this" update=":confirmServiceDeleteForm:confirmServiceDelete">
+                <p:commandButton value="Удалить"
+                                 oncomplete="PF('confirmServiceDelete').show();"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 update=":confirmServiceDeleteForm:confirmServiceDelete">
                     <f:setPropertyActionListener value="#{subService}" target="#{serviceMB.service}"/>
                 </p:commandButton>
             </p:column>

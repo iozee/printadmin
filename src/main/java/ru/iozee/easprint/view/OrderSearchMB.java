@@ -8,11 +8,13 @@ import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.common.criteria.SQLOperator;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
+import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -37,7 +39,13 @@ public class OrderSearchMB {
 
   private Date endDate;
 
+  private BigDecimal costFrom;
+
+  private BigDecimal costTo;
+
   private Client client;
+
+  private OrderStatus status;
 
   public String getOrderId() {
     return orderId;
@@ -71,6 +79,30 @@ public class OrderSearchMB {
     this.endDate = endDate;
   }
 
+  public BigDecimal getCostTo() {
+    return costTo;
+  }
+
+  public void setCostTo(BigDecimal costTo) {
+    this.costTo = costTo;
+  }
+
+  public BigDecimal getCostFrom() {
+    return costFrom;
+  }
+
+  public void setCostFrom(BigDecimal costFrom) {
+    this.costFrom = costFrom;
+  }
+
+  public OrderStatus getStatus() {
+    return status;
+  }
+
+  public void setStatus(OrderStatus status) {
+    this.status = status;
+  }
+
   public LazyDataModel<Order> getLazyDataModel() {
     if (lazyDataModel == null && orderService != null) {
       initDataModel();
@@ -82,7 +114,7 @@ public class OrderSearchMB {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        List<Order> result = orderService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Order.class));
+        List<Order> result = orderService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
         lazyDataModel.setRowCount(orderService.getAllCount());
         return result;
       }
@@ -93,7 +125,7 @@ public class OrderSearchMB {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        MyCriteria criteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters, Order.class);
+        MyCriteria criteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters);
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addCondition("orderId", orderId);
         }
@@ -102,7 +134,24 @@ public class OrderSearchMB {
         }
         if (startDate != null && endDate != null) {
           criteria.addCondition("dateCreated", SQLOperator.BETWEEN, startDate, endDate);
+        } else if (startDate != null) {
+          criteria.addCondition("dateCreated", startDate);
+        } else if (endDate != null) {
+          criteria.addCondition("dateCreated", endDate);
         }
+        /*
+        if (costFrom != null && costTo != null) {
+          criteria.addCondition("cost", SQLOperator.BETWEEN, costFrom, costTo);
+        } else if (costFrom != null) {
+          criteria.addCondition("cost", costFrom);
+        } else if (costTo != null) {
+          criteria.addCondition("cost", costTo);
+        }
+        */
+        if (status != null) {
+          criteria.addCondition("status", status);
+        }
+
         List<Order> result = orderService.getAllByCriteria(criteria);
         lazyDataModel.setRowCount(orderService.getAllCount());
         return result;
@@ -119,6 +168,9 @@ public class OrderSearchMB {
     client = null;
     startDate = null;
     endDate = null;
+    costFrom = null;
+    costTo = null;
+    status = null;
   }
 
   public boolean isSearchOn() {

@@ -72,7 +72,7 @@ public class ServiceMB {
       lazyDataModel = new LazyDataModel<Service>() {
         @Override
         public List<Service> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters, Service.class));
+          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
           lazyDataModel.setRowCount(serviceService.getAllCount());
           return result;
         }
