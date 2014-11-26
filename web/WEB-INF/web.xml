@@ -60,7 +60,7 @@
 
   <context-param>
     <param-name>javax.faces.FACELETS_LIBRARIES</param-name>
-    <param-value>/WEB-INF/springsecurity.taglib.xml</param-value>
+    <param-value>/WEB-INF/myspringsecurity.taglib.xml</param-value>
   </context-param>
 
   <!-- set to Production to cache static resources -->

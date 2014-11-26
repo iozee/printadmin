@@ -21,8 +21,7 @@
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
     <form-login login-page="/login"
                 default-target-url="/"
-                authentication-failure-url="/login"
-                authentication-success-handler-ref="myAuthenticationSuccessHandler"/>
+                authentication-failure-url="/login"/>
     <logout logout-success-url="/login"/>
   </http>
 
@@ -30,9 +29,6 @@
 
   <beans:bean id="springSHAPasswordEncoder"
               class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
-
-  <beans:bean id="myAuthenticationSuccessHandler"
-              class="ru.iozee.common.security.MyAuthenticationSuccessHandler"/>
 
   <authentication-manager>
     <authentication-provider user-service-ref="myUserService">

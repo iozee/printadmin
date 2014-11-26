@@ -4,14 +4,12 @@
       xmlns:sec="http://www.springframework.org/security/tags"
       xmlns:composite="http://java.sun.com/jsf/composite">
 
-<composite:interface>
-    <composite:attribute name="anything"/>
-</composite:interface>
+<composite:interface/>
 
 <composite:implementation>
 
-    <sec:authorize access="hasAnyRole('ROLE_SA,ROLE_MANAGER')">
-
+    <sec:authorize ifAnyGranted="ROLE_SA,ROLE_MANAGER">
+        <composite:insertChildren/>
     </sec:authorize>
 
 </composite:implementation>

@@ -5,7 +5,7 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:o="http://omnifaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tagz"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
@@ -28,7 +28,8 @@
                                  update=":addOrderForm:addOrderDialog"
                                  action="#{orderCreationMB.resetForNewOrder}"
                                  process="@this"
-                                 partialSubmit="true"/>
+                                 partialSubmit="true"
+                                 rendered="#{sec:isManager()}"/>
 
                 <span class="ui-separator"/>
 
@@ -139,20 +140,20 @@
                 <p:progressBar value="#{order.readiness}" labelTemplate="{value}%" displayOnly="true"/>
             </p:column>
 
-            <sec:authorize access="hasAnyRole('ROLE_SA,ROLE_MANAGER')">
-                <p:column styleClass="transparentButton"
-                          width="55">
-                    <p:commandButton value="Удалить"
-                                     oncomplete="PF('confirmOrderDelete').show();"
-                                     process="@this"
-                                     partialSubmit="true">
-                        <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
-                    </p:commandButton>
-                </p:column>
-            </sec:authorize>
+            <p:column styleClass="transparentButton"
+                      width="55"
+                      rendered="#{sec:isManager()}">
+                <p:commandButton value="Удалить"
+                                 oncomplete="PF('confirmOrderDelete').show();"
+                                 process="@this"
+                                 partialSubmit="true">
+                    <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
+                </p:commandButton>
+            </p:column>
 
         </p:dataTable>
 
     </h:form>
+
 
 </ui:composition>

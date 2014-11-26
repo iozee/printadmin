@@ -3,11 +3,27 @@
                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                 xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facelettaglibrary_2_0.xsd"
                 version="2.0">
-  <namespace>http://www.springframework.org/security/tagz</namespace>
+
+  <namespace>http://iozee.ru/spring/security/tags</namespace>
+
+  <function>
+    <function-name>isManager</function-name>
+    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+    <function-signature>boolean isManager()</function-signature>
+  </function>
+
+  <function>
+    <function-name>isSA</function-name>
+    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+    <function-signature>boolean isSA()</function-signature>
+  </function>
+
+  <!--
   <tag>
     <tag-name>authorize</tag-name>
     <handler-class>org.springframework.faces.security.FaceletsAuthorizeTagHandler</handler-class>
   </tag>
+
   <function>
     <function-name>ifAllGranted</function-name>
     <function-class>org.springframework.faces.security.FaceletsAuthorizeTagUtils</function-class>
@@ -28,4 +44,6 @@
     <function-class>org.springframework.faces.security.FaceletsAuthorizeTagUtils</function-class>
     <function-signature>boolean isAllowed(java.lang.String, java.lang.String)</function-signature>
   </function>
+  -->
+
 </facelet-taglib>
