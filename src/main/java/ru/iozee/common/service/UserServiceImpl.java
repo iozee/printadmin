@@ -1,6 +1,7 @@
 package ru.iozee.common.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -14,7 +15,6 @@ import ru.iozee.common.security.Roles;
 
 import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
@@ -27,39 +27,18 @@ import java.util.Set;
 @Transactional
 public class UserServiceImpl implements UserService<User> {
 
+  @Qualifier("userDaoImpl")
   @Autowired
-  private UserDao dao;
+  private UserDao<User> dao;
 
   @Autowired
   private PasswordEncoder passwordEncoder;
 
-  public PasswordEncoder getPasswordEncoder() {
-    return passwordEncoder;
-  }
-
-  public void setPasswordEncoder(PasswordEncoder passwordEncoder) {
-    this.passwordEncoder = passwordEncoder;
-  }
-
-  public UserDao getDao() {
-    return dao;
-  }
-
-  public void setDao(UserDao dao) {
-    this.dao = dao;
-  }
-
   @Override
   public void register(User user) throws UnsupportedEncodingException, NoSuchAlgorithmException {
     user.setEnabled(true);
-    user.setPassword(getEncodedPassword(user.getPassword()));
+    user.setPassword(passwordEncoder.encode(user.getPassword()));
     dao.register(user);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public String getEncodedPassword(String password) throws NoSuchAlgorithmException, UnsupportedEncodingException {
-    return passwordEncoder.encode(password);
   }
 
   @Override
@@ -75,7 +54,7 @@ public class UserServiceImpl implements UserService<User> {
   @Override
   @Transactional(readOnly = true)
   public boolean isLoggedIn() {
-    for (GrantedAuthority authority : getAuthorities()) {
+    for (GrantedAuthority authority : SecurityContextHolder.getContext().getAuthentication().getAuthorities()) {
       if (Roles.getAuthorizedRoles().contains(authority.getAuthority())) {
         return true;
       }
@@ -87,15 +66,9 @@ public class UserServiceImpl implements UserService<User> {
   @Transactional(readOnly = true)
   public Set<String> getRoles() {
     Set<String> roles = new HashSet<String>();
-    for (GrantedAuthority authority : getAuthorities()) {
+    for (GrantedAuthority authority : SecurityContextHolder.getContext().getAuthentication().getAuthorities()) {
       roles.add(authority.getAuthority());
     }
     return !roles.isEmpty() ? roles : Collections.<String>emptySet();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public Collection<? extends GrantedAuthority> getAuthorities() {
-    return SecurityContextHolder.getContext().getAuthentication().getAuthorities();
   }
 }

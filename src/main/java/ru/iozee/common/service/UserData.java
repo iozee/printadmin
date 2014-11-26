@@ -12,6 +12,7 @@ import java.util.Collection;
  *         Date: 28.02.14
  */
 public class UserData extends User {
+
   private ru.iozee.common.model.User user;
 
   public UserData(ru.iozee.common.model.User user, boolean accountNonExpired, boolean credentialsNonExpired, boolean accountNonLocked, Collection<? extends GrantedAuthority> authorities) {

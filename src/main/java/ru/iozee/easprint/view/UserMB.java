@@ -23,18 +23,19 @@ public class UserMB {
   @Resource
   private UserService userService;
 
-  public Set<String> getRoles() {
-    return userService.getRoles();
-  }
-
-  public boolean hasAnyRole(String roles) {
+  public boolean hasAnyRole(String rolesCommaSeparated) {
+    rolesCommaSeparated = rolesCommaSeparated.replace(" ", "");
     Set<String> existingRolesSet = getRoles();
-    Set<String> rolesToFind = Sets.newHashSet(roles);
+    Set<String> rolesToFind = Sets.newHashSet(rolesCommaSeparated.split(","));
     if (existingRolesSet.size() <= rolesToFind.size()) {
       return isSetsIntersect(existingRolesSet, rolesToFind);
     } else {
       return isSetsIntersect(rolesToFind, existingRolesSet);
     }
+  }
+
+  private Set<String> getRoles() {
+    return userService.getRoles();
   }
 
   private boolean isSetsIntersect(Set<String> smallerSet, Set<String> largerSet) {
