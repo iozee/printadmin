@@ -5,6 +5,8 @@ import ru.iozee.common.dao.AbstractUserDaoImpl;
 import ru.iozee.easprint.model.PrintUser;
 
 /**
+ * Class for managing with PrintAdmin user instances in the database.
+ *
  * @author izerenev
  *         Date: 26.02.14
  */

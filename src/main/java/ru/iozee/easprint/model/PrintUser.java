@@ -7,6 +7,8 @@ import ru.iozee.common.model.User;
 import javax.persistence.*;
 
 /**
+ * Class representing a user for PrintAdmin project.
+ *
  * @author izerenev
  *         Date: 03.09.2014
  */

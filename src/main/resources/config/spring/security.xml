@@ -19,14 +19,20 @@
     <intercept-url pattern="/**"
                    access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
-    <form-login login-page="/login" default-target-url="/"/>
-    <logout logout-success-url="/"/>
+    <form-login login-page="/login"
+                default-target-url="/"
+                authentication-failure-url="/login"
+                authentication-success-handler-ref="myAuthenticationSuccessHandler"/>
+    <logout logout-success-url="/login"/>
   </http>
 
   <beans:bean id="myUserService" class="ru.iozee.easprint.service.PrintUserServiceImpl"/>
 
   <beans:bean id="springSHAPasswordEncoder"
               class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+
+  <beans:bean id="myAuthenticationSuccessHandler"
+              class="ru.iozee.common.security.MyAuthenticationSuccessHandler"/>
 
   <authentication-manager>
     <authentication-provider user-service-ref="myUserService">

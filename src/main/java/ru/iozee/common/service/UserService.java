@@ -19,4 +19,8 @@ public interface UserService<UserType extends User> extends UserDetailsService {
 
   Set<String> getRoles();
 
+  boolean hasAnyRole(String... roles);
+
+  boolean hasAllRoles(String... roles);
+
 }

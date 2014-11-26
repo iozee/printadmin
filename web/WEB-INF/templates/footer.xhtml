@@ -5,10 +5,16 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:c="http://java.sun.com/jstl/core"
-        xmlns:sec="http://www.springframework.org/security/tags"
-        xmlns:o="http://omnifaces.org/ui"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+        xmlns:sec="http://www.springframework.org/security/tagz"
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:mysec="http://java.sun.com/jsf/composite/mysec">
 
+    <mysec:manager/>
 
+    <sec:authorize access="hasRole('ROLE_SA')">
+        ROLE_SA
+    </sec:authorize>
+
+    <p:commandLink styleClass="modal" rendered="#{sec:ifAnyGranted('ROLE_SA')}">ROLE_SA</p:commandLink>
 
 </ui:composition>

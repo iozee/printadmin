@@ -8,6 +8,9 @@ import java.util.Date;
 import java.util.Set;
 
 /**
+ * Class representing common user.
+ * Project specific attributes should be added in subclasses.
+ *
  * @author izerenev
  *         Date: 08.12.13
  */

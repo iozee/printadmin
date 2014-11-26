@@ -1,0 +1,19 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sec="http://www.springframework.org/security/tags"
+      xmlns:composite="http://java.sun.com/jsf/composite">
+
+<composite:interface>
+    <composite:attribute name="anything"/>
+</composite:interface>
+
+<composite:implementation>
+
+    <sec:authorize access="hasAnyRole('ROLE_SA,ROLE_MANAGER')">
+
+    </sec:authorize>
+
+</composite:implementation>
+
+</html>
