@@ -70,7 +70,7 @@ function closeClosestDialog() {
   });
   formEdited = false;
 }
-
+/*
 PrimeFaces.locales ['ru'] = {
   closeText: 'Закрыть',
   prevText: 'Назад',
@@ -110,6 +110,7 @@ PrimeFacesExt.locales.Timeline['ru'] = {
   'NEW': "Новый",
   'CREATE_NEW_EVENT': "Создать новоe событиe"
 };
+*/
 
 function requestFullScreen(element) {
   var requestMethod = element.requestFullScreen || element.webkitRequestFullScreen || element.mozRequestFullScreen || element.msRequestFullScreen;

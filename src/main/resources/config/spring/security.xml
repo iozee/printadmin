@@ -14,14 +14,33 @@
   <http security='none' pattern="/javax.faces.resource/**"/>
 
   <http use-expressions="true" auto-config="false" disable-url-rewriting="true">
-    <intercept-url pattern="/login*"
-                   access="hasAnyRole('ROLE_ANONYMOUS, ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
-    <intercept-url pattern="/**"
+
+    <intercept-url pattern="/login*" access="permitAll"/>
+
+    <intercept-url pattern="/"
                    access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/index*"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/clients*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER')"/>
+
+    <intercept-url pattern="/orders*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/services*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/employees*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/machines*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+
+    <intercept-url pattern="/**" access="denyAll"/>
+
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
+
     <form-login login-page="/login"
-                default-target-url="/"
+                login-processing-url="/printAdminLogin"
                 authentication-failure-url="/login"/>
+
     <logout logout-success-url="/login"/>
   </http>
 

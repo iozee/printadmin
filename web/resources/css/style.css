@@ -227,3 +227,11 @@ span.ui-inplace.ui-hidden-container {
 #addOrderForm\:subServices label {
   width: 150px;
 }
+
+label.error {
+  color: #f00;
+}
+
+input.error, select.error, textarea.error {
+  background-color: #fee;
+}

@@ -23,36 +23,45 @@
                         url="/orders"
                         icon="ui-icon-cart"
                         action="#{orderSearchMB.resetSearch}"
-                        rendered="#{sec:isManager()}"/>
+                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Услуги"
                         url="/services"
                         icon="ui-icon-suitcase"
-                        rendered="#{sec:isSA()}"/>
+                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Сотрудники"
                         url="/employees"
                         icon="ui-icon-person"
-                        rendered="#{sec:isSA()}"/>
+                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Оборудование"
                         url="/machines"
                         icon="ui-icon-print"
-                        rendered="#{sec:isSA()}"/>
+                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Настройки"
                         url="/settings"
                         icon="ui-icon-gear"
                         rendered="#{sec:isSA()}"/>
 
-            <p:menuitem value="Выйти"
-                        url="j_spring_security_logout"
-                        icon="ui-icon-power"/>
-
             <p:menuitem value="log"
                         url="/boneCPLog.xhtml"
                         icon="ui-icon-script"
                         rendered="#{sec:isSA()}"/>
+
+
+            <f:facet name="options">
+                <p:menuButton value="#{userMB.currentUser.name}"
+                              id="userButton"
+                              readonly="true"
+                              icon="ui-icon-person"
+                              rendered="#{sec:isAuthorized()}">
+                    <p:menuitem value="Выход"
+                                url="j_spring_security_logout"
+                                icon="ui-icon-power"/>
+                </p:menuButton>
+            </f:facet>
 
         </p:menubar>
 

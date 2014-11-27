@@ -4,10 +4,10 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form>
+    <h:form rendered="#{sec:isManager()}">
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderDelete">
             <div class="formControlsBottom">
                 <p:commandButton actionListener="#{orderMB.deleteOrder}"

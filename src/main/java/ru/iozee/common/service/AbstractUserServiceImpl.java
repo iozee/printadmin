@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -99,5 +100,11 @@ public abstract class AbstractUserServiceImpl<UserType extends User> implements 
       }
     }
     return Collections.emptyList();
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public UserType getCurrentUser() {
+    return (UserType) ((UserData) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUser();
   }
 }

@@ -34,5 +34,10 @@
 
         <pe:tooltip global="true" myPosition="left center" atPosition="right center" showDelay="500"/>
 
+        <p:idleMonitor timeout="50000">
+            <p:ajax event="idle" listener="#{userMB.onUserIdle}"/>
+            <p:ajax event="active" listener="#{userMB.onUserActive}"/>
+        </p:idleMonitor>
+
     </h:form>
 </ui:composition>

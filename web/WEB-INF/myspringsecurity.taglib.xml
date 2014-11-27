@@ -13,9 +13,21 @@
   </function>
 
   <function>
+    <function-name>isPrePress</function-name>
+    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+    <function-signature>boolean isPrePress()</function-signature>
+  </function>
+
+  <function>
     <function-name>isSA</function-name>
     <function-class>ru.iozee.common.security.SecurityUtils</function-class>
     <function-signature>boolean isSA()</function-signature>
+  </function>
+
+  <function>
+    <function-name>isAuthorized</function-name>
+    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+    <function-signature>boolean isAuthorized()</function-signature>
   </function>
 
   <!--

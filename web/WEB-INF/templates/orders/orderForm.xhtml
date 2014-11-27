@@ -4,7 +4,7 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderForm"
@@ -34,11 +34,11 @@
                 <h:outputText value="#{orderMB.order.orderId}"/>
 
                 Статус *
-                <p:selectOneMenu
-                        value="#{orderMB.order.status}"
-                        converter="#{orderStatusConverter}"
-                        required="true"
-                        label="Статус">
+                <p:selectOneMenu value="#{orderMB.order.status}"
+                                 converter="#{orderStatusConverter}"
+                                 editable="#{sec:isManager()}"
+                                 required="true"
+                                 label="Статус">
                     <f:selectItem itemLabel="#{orderMB.order.status}" itemValue="#{orderMB.order.status}"/>
                     <f:selectItems value="#{orderMB.order.status.nextStatuses}"
                                    var="status"
@@ -70,7 +70,7 @@
                         update=":orderItemForm:orderItemGrid"
                         oncomplete="hideError(); PF('orderItemDialog').show();"/>
 
-                <f:facet name="header">
+                <f:facet name="header" rendered="#{sec:isManager()}">
                     <p:toolbar>
                         <f:facet name="left">
                             <p:commandButton id="addOrderButton"
@@ -106,8 +106,10 @@
                     #{item.status}
                 </p:column>
 
-                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
-                    <p:commandButton action="#{orderMB.setOrderItemStatusComplete()}" value="Выполнить"
+                <p:column styleClass="transparentButton"
+                          rendered="#{sec:isManager() and not empty orderMB.order.orderItems}">
+                    <p:commandButton action="#{orderMB.setOrderItemStatusComplete()}"
+                                     value="Выполнить"
                                      process="@this"
                                      partialSubmit="true"
                                      update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
@@ -117,7 +119,8 @@
                     </p:commandButton>
                 </p:column>
 
-                <p:column styleClass="transparentButton" rendered="#{not empty orderMB.order.orderItems}">
+                <p:column styleClass="transparentButton"
+                          rendered="#{sec:isManager() and not empty orderMB.order.orderItems}">
                     <p:commandButton value="Удалить"
                                      oncomplete="PF('confirmOrderItemDelete').show();"
                                      process="@this"
@@ -144,7 +147,8 @@
                 <p:commandButton value="Сохранить"
                                  action="#{orderMB.updateOrder}"
                                  update=":orderTableForm:orderTable"
-                                 icon="ui-icon-circle-check"/>
+                                 icon="ui-icon-circle-check"
+                                 rendered="#{sec:isManager()}"/>
                 <p:commandButton value="Закрыть"
                                  type="button"
                                  icon="ui-icon-close"

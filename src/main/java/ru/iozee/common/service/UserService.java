@@ -13,6 +13,8 @@ import java.util.Set;
  */
 public interface UserService<UserType extends User> extends UserDetailsService {
 
+  UserType getCurrentUser();
+
   void register(UserType user) throws UnsupportedEncodingException, NoSuchAlgorithmException;
 
   boolean isLoggedIn();

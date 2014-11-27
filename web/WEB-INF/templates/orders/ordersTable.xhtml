@@ -6,6 +6,7 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:o="http://omnifaces.org/ui"
         xmlns:sec="http://iozee.ru/spring/security/tags"
+        xmlns:mysec="http://java.sun.com/jsf/composite/mysec"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
@@ -31,7 +32,9 @@
                                  partialSubmit="true"
                                  rendered="#{sec:isManager()}"/>
 
-                <span class="ui-separator"/>
+                <mysec:manager>
+                    <span class="ui-separator"/>
+                </mysec:manager>
 
                 <p:commandButton type="button"
                                  value="История"
@@ -83,14 +86,19 @@
                      lazy="true"
                      emptyMessage="Список заказов пуст"
                      widgetVar="ordersTable">
-            <p:ajax event="rowSelect" update=":orderForm:orderDialog"
+
+            <p:ajax event="rowSelect"
+                    update=":orderForm:orderDialog"
                     oncomplete="hideError(); PF('orderDialog').show();"/>
 
-            <p:ajax event="rowToggle"/>
+            <p:column headerText="Клиент"
+                      filterBy="#{order.client}"
+                      filterMatchMode="exact">
 
-            <p:column headerText="Клиент" filterBy="#{order.client}" filterMatchMode="exact">
                 <f:facet name="filter">
-                    <p:selectOneMenu converter="#{clientConverter}" filter="true" filterMatchMode="contains"
+                    <p:selectOneMenu converter="#{clientConverter}"
+                                     filter="true"
+                                     filterMatchMode="contains"
                                      label="Клиент"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
@@ -98,7 +106,9 @@
                                        itemValue="#{client}"/>
                     </p:selectOneMenu>
                 </f:facet>
+
                 #{order.client}
+
             </p:column>
 
             <p:column headerText="Номер" sortBy="#{order.orderId}" filterBy="#{order.orderId}">

@@ -12,8 +12,22 @@ public class SecurityUtils {
     return isCurrentUserInRole(Roles.ROLE_MANAGER);
   }
 
+  public static boolean isPrePress() {
+    return isCurrentUserInRole(Roles.ROLE_PREPRESS);
+  }
+
   public static boolean isSA() {
     return isCurrentUserInRole(Roles.ROLE_SA);
+  }
+
+  public static boolean isAuthorized() {
+    FaceletsAuthorizeTag authorizeTag = new FaceletsAuthorizeTag();
+    authorizeTag.setIfAnyGranted(Roles.ROLE_SA + "," +
+        Roles.ROLE_MANAGER + "," +
+        Roles.ROLE_PREPRESS + "," +
+        Roles.ROLE_PRESS + "," +
+        Roles.ROLE_POSTPRESS);
+    return authorizeTag.authorizeUsingGrantedAuthorities();
   }
 
   private static boolean isCurrentUserInRole(Roles role) {

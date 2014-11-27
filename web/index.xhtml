@@ -15,5 +15,26 @@
                 Всего клиентов: #{clientMB.allClients.size()}         <br/>
             </p:panel>
         </h:form>
+
+        <h:form>
+
+            <script>
+                window.sync = function (t) {
+                    PF('knob').setValue(t.current);
+                }
+            </script>
+
+            <pe:timer visible="false"
+                      ontimerstep="sync(intervalData)"
+                      timeout="5"
+                      listener="#{userMB.redirectToLoginPage}"/>
+
+            <pe:knob min="0"
+                     max="5"
+                     widgetVar="knob"
+                     disabled="true"
+                     value="5"/>
+
+        </h:form>
     </ui:define>
 </ui:composition>

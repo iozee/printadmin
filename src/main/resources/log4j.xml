@@ -38,13 +38,8 @@
     <appender-ref ref="boneCPFileAppender"/>
   </logger>
 
-  <logger name="org.springframework">
+  <logger name="org.springframework" additivity="false">
     <level value="WARN"/>
-    <appender-ref ref="consoleAppender"/>
-  </logger>
-
-  <logger name="org.springframework.security" additivity="false">
-    <level value="DEBUG"/>
     <appender-ref ref="consoleAppender"/>
   </logger>
 
