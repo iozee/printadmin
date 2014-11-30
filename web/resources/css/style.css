@@ -113,20 +113,20 @@ td.transparentButton button:hover span {
   bottom: 15px !important;
   right: 15px !important;
 }
-
+/*
 .ui-datatable-selectable.ui-state-highlight {
-  border: inherit !important;
-  background: inherit !important;
-  color: inherit !important;
+border: inherit !important;
+background: inherit !important;
+color: inherit !important;
 }
 
 .ui-datatable-selectable.ui-state-highlight:hover {
-  border: inherit !important;
-  background: #e4f1fb url("/printadmin/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
-  color: inherit !important;
+border: inherit !important;
+background: #e4f1fb url("/printadmin/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
+color: inherit !important;
 }
 
-/*
+
 li.ui-state-highlight {
 border: none !important;
 }

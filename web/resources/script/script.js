@@ -97,6 +97,7 @@ PrimeFaces.locales ['ru'] = {
   day: 'День',
   allDayText: 'Весь день'
 };
+ */
 
 PrimeFacesExt.locales.Timeline['ru'] = {
   'MONTHS': ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
@@ -110,7 +111,7 @@ PrimeFacesExt.locales.Timeline['ru'] = {
   'NEW': "Новый",
   'CREATE_NEW_EVENT': "Создать новоe событиe"
 };
-*/
+
 
 function requestFullScreen(element) {
   var requestMethod = element.requestFullScreen || element.webkitRequestFullScreen || element.mozRequestFullScreen || element.msRequestFullScreen;

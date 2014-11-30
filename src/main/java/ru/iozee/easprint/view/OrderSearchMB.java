@@ -125,29 +125,33 @@ public class OrderSearchMB {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+
         MyCriteria criteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters);
+
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addCondition("orderId", orderId);
         }
+
         if (client != null) {
           criteria.addCondition("client", client);
         }
+
         if (startDate != null && endDate != null) {
           criteria.addCondition("dateCreated", SQLOperator.BETWEEN, startDate, endDate);
         } else if (startDate != null) {
-          criteria.addCondition("dateCreated", startDate);
+          criteria.addCondition("dateCreated", SQLOperator.GREATER_EQUAL, startDate);
         } else if (endDate != null) {
-          criteria.addCondition("dateCreated", endDate);
+          criteria.addCondition("dateCreated", SQLOperator.LESS_EQUAL, endDate);
         }
-        /*
+
         if (costFrom != null && costTo != null) {
           criteria.addCondition("cost", SQLOperator.BETWEEN, costFrom, costTo);
         } else if (costFrom != null) {
-          criteria.addCondition("cost", costFrom);
+          criteria.addCondition("cost", SQLOperator.GREATER_EQUAL, costFrom);
         } else if (costTo != null) {
-          criteria.addCondition("cost", costTo);
+          criteria.addCondition("cost", SQLOperator.LESS_EQUAL, costTo);
         }
-        */
+
         if (status != null) {
           criteria.addCondition("status", status);
         }

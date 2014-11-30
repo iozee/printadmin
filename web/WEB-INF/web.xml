@@ -63,6 +63,11 @@
     <param-value>/WEB-INF/myspringsecurity.taglib.xml</param-value>
   </context-param>
 
+  <context-param>
+    <param-name>javax.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
+    <param-value>true</param-value>
+  </context-param>
+
   <!-- set to Production to cache static resources -->
   <context-param>
     <param-name>javax.faces.PROJECT_STAGE</param-name>
@@ -102,6 +107,9 @@
   </listener>
   <listener>
     <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+  </listener>
+  <listener>
+    <listener-class>ru.iozee.common.Config</listener-class>
   </listener>
 
   <resource-env-ref>

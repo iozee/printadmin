@@ -6,6 +6,7 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
+
     <h:form prependId="false">
 
         <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
@@ -34,10 +35,45 @@
 
         <pe:tooltip global="true" myPosition="left center" atPosition="right center" showDelay="500"/>
 
-        <p:idleMonitor timeout="50000">
-            <p:ajax event="idle" listener="#{userMB.onUserIdle}"/>
-            <p:ajax event="active" listener="#{userMB.onUserActive}"/>
-        </p:idleMonitor>
+        <p:idleMonitor timeout="#{userMB.idleTimeout}"
+                       onidle="PF('idleTimerKnob').setValue(#{userMB.countdown});
+                       PF('idleTimerDialog').show();
+                       PF('idleTimer').start();"
+                       onactive="PF('idleTimerKnob').setValue(#{userMB.countdown});
+                       PF('idleTimerDialog').hide();
+                       PF('idleTimer').stop(true);"/>
+    </h:form>
+
+    <h:form>
+
+        <script>
+            window.syncKnob = function (t) {
+                PF('idleTimerKnob').setValue(t.current);
+            }
+        </script>
+
+        <pe:timer visible="false"
+                  widgetVar="idleTimer"
+                  ontimerstep="syncKnob(intervalData)"
+                  timeout="#{userMB.countdown}"
+                  autoStart="false"
+                  singleRun="true"
+                  listener="#{userMB.redirectToLoginPage}"
+                  process="@this"
+                  partialSubmit="true"/>
+
+        <p:dialog visible="false"
+                  widgetVar="idleTimerDialog"
+                  resizable="false"
+                  modal="true">
+            <pe:knob min="0"
+                     max="#{userMB.countdown}"
+                     width="60"
+                     widgetVar="idleTimerKnob"
+                     disabled="true"
+                     value="#{userMB.countdown}"/>
+        </p:dialog>
 
     </h:form>
+
 </ui:composition>

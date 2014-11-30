@@ -26,16 +26,20 @@ public class UserMB {
   @Resource
   private UserService<PrintUser> userService;
 
+  private int idleTimeout = 3600 * 10;
+
+  private int countdown = 120;
+
   public PrintUser getCurrentUser() {
     return userService.getCurrentUser();
   }
 
-  public void onUserIdle() {
-    ViewUtils.showMessage("Hey man! Are you there?");
+  public int getIdleTimeout() {
+    return idleTimeout;
   }
 
-  public void onUserActive() {
-    ViewUtils.showMessage("Oh, hi!");
+  public int getCountdown() {
+    return countdown;
   }
 
   public void redirectToLoginPage() {

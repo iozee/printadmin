@@ -30,6 +30,10 @@ public class MyCondition {
         return criteria.add(Restrictions.eq(attribute, values.get(0)));
       case BETWEEN:
         return criteria.add(Restrictions.between(attribute, values.get(0), values.get(1)));
+      case GREATER_EQUAL:
+        return criteria.add(Restrictions.ge(attribute, values.get(0)));
+      case LESS_EQUAL:
+        return criteria.add(Restrictions.le(attribute, values.get(0)));
     }
     throw new UnsupportedOperationException();
   }
