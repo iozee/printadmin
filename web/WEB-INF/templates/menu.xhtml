@@ -6,7 +6,7 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://iozee.ru/spring/security/tags">
 
-    <h:form id="mainMenu">
+    <h:form id="mainMenu" rendered="#{sec:isAuthorized()}">
 
         <p:menubar>
 

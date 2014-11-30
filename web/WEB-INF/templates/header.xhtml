@@ -4,10 +4,10 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form prependId="false">
+    <h:form prependId="false" rendered="#{sec:isAuthorized()}">
 
         <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
 
@@ -44,7 +44,7 @@
                        PF('idleTimer').stop(true);"/>
     </h:form>
 
-    <h:form>
+    <h:form rendered="#{sec:isAuthorized()}">
 
         <script>
             window.syncKnob = function (t) {
@@ -65,13 +65,20 @@
         <p:dialog visible="false"
                   widgetVar="idleTimerDialog"
                   resizable="false"
+                  showHeader="false"
+                  closable="false"
                   modal="true">
-            <pe:knob min="0"
-                     max="#{userMB.countdown}"
-                     width="60"
-                     widgetVar="idleTimerKnob"
-                     disabled="true"
-                     value="#{userMB.countdown}"/>
+            <h:panelGrid columns="3">
+                <h:outputText value="Сессия завершится через"/>
+                <pe:knob min="0"
+                         max="#{userMB.countdown}"
+                         width="60"
+                         height="60"
+                         widgetVar="idleTimerKnob"
+                         disabled="true"
+                         value="#{userMB.countdown}"/>
+                сек.
+            </h:panelGrid>
         </p:dialog>
 
     </h:form>

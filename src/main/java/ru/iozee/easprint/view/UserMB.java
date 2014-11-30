@@ -26,7 +26,7 @@ public class UserMB {
   @Resource
   private UserService<PrintUser> userService;
 
-  private int idleTimeout = 3600 * 10;
+  private int idleTimeout = 1000 * 60 * 1;
 
   private int countdown = 120;
 
