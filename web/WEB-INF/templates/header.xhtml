@@ -35,13 +35,10 @@
 
         <pe:tooltip global="true" myPosition="left center" atPosition="right center" showDelay="500"/>
 
-        <p:idleMonitor timeout="#{userMB.idleTimeout}"
-                       onidle="PF('idleTimerKnob').setValue(#{userMB.countdown});
-                       PF('idleTimerDialog').show();
-                       PF('idleTimer').start();"
-                       onactive="PF('idleTimerKnob').setValue(#{userMB.countdown});
-                       PF('idleTimerDialog').hide();
-                       PF('idleTimer').stop(true);"/>
+        <p:idleMonitor timeout="#{userMB.idleTimeout}">
+            <p:ajax event="idle" listener="#{userMB.onIdle}"/>
+            <p:ajax event="active" listener="#{userMB.onActive}"/>
+        </p:idleMonitor>
     </h:form>
 
     <h:form rendered="#{sec:isAuthorized()}">
@@ -58,7 +55,7 @@
                   timeout="#{userMB.countdown}"
                   autoStart="false"
                   singleRun="true"
-                  listener="#{userMB.redirectToLoginPage}"
+                  listener="#{userMB.logout}"
                   process="@this"
                   partialSubmit="true"/>
 

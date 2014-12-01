@@ -94,6 +94,10 @@
   <filter-mapping>
     <filter-name>springSecurityFilterChain</filter-name>
     <url-pattern>/*</url-pattern>
+    <dispatcher>FORWARD</dispatcher>
+    <dispatcher>INCLUDE</dispatcher>
+    <dispatcher>REQUEST</dispatcher>
+    <!-- <dispatcher>ERROR</dispatcher> -->
   </filter-mapping>
 
   <listener>
@@ -119,18 +123,14 @@
 
   <error-page>
     <error-code>404</error-code>
-    <location>/error.xhtml</location>
+    <location>/clients.xhtml</location>
   </error-page>
   <error-page>
     <!-- Missing login -->
     <error-code>401</error-code>
     <location>/error.xhtml</location>
   </error-page>
-  <error-page>
-    <!-- Forbidden directory listing -->
-    <error-code>403</error-code>
-    <location>/error.xhtml</location>
-  </error-page>
+  <!-- 403 is processed in security config -->
   <error-page>
     <!-- Uncaught exception -->
     <error-code>500</error-code>

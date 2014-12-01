@@ -1,6 +1,10 @@
 package ru.iozee.easprint.view;
 
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.service.UserService;
@@ -26,9 +30,16 @@ public class UserMB {
   @Resource
   private UserService<PrintUser> userService;
 
-  private int idleTimeout = 1000 * 60 * 1;
+  @Resource
+  private AuthenticationManager authenticationManager;
 
-  private int countdown = 120;
+  private String username;
+
+  private String password;
+
+  private int idleTimeout = 1000 * 30;
+
+  private int countdown = 10;
 
   public PrintUser getCurrentUser() {
     return userService.getCurrentUser();
@@ -42,12 +53,53 @@ public class UserMB {
     return countdown;
   }
 
-  public void redirectToLoginPage() {
+  public String getUsername() {
+    return username;
+  }
+
+  public String getPassword() {
+    return password;
+  }
+
+  public void setUsername(String username) {
+    this.username = username;
+  }
+
+  public void setPassword(String password) {
+    this.password = password;
+  }
+
+  public String login() {
+    try {
+      Authentication request = new UsernamePasswordAuthenticationToken(username, password);
+      Authentication result = authenticationManager.authenticate(request);
+      SecurityContextHolder.getContext().setAuthentication(result);
+    } catch (AuthenticationException e) {
+      return "login?faces-redirect=true";
+    }
+    return "index?faces-redirect=true";
+  }
+
+  public void logout() {
     SecurityContextHolder.clearContext();
     try {
       FacesContext.getCurrentInstance().getExternalContext().redirect("login");
     } catch (IOException e) {
       ViewUtils.showError();
     }
+  }
+
+  public void onIdle() {
+    String script = "PF('idleTimerKnob').setValue(" + countdown + ");" +
+        "PF('idleTimerDialog').show();" +
+        "PF('idleTimer').start();";
+    ViewUtils.executeJavaScript(script);
+  }
+
+  public void onActive() {
+    String script = "PF('idleTimerKnob').setValue(" + countdown + ");" +
+        "PF('idleTimerDialog').hide();" +
+        "PF('idleTimer').stop(true);";
+    ViewUtils.executeJavaScript(script);
   }
 }

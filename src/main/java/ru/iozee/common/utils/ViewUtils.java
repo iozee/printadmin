@@ -26,4 +26,8 @@ public class ViewUtils {
   public static void showError() {
     showError("Произошла ошибка");
   }
+
+  public static void executeJavaScript(String script) {
+    RequestContext.getCurrentInstance().execute(script);
+  }
 }

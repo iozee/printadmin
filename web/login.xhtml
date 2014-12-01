@@ -12,31 +12,37 @@
             <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
         </h:form>
 
-        <h:form id="loginForm" prependId="false">
+        <h:form id="loginForm">
 
-            <p:dialog header="Войти" widgetVar="dlg"
+            <p:dialog header="Войти в систему"
                       resizable="false"
                       dynamic="true"
                       visible="true"
                       modal="true"
                       closable="false"
+                      height="120"
                       draggable="false">
 
                 <h:panelGrid columns="2" cellpadding="5">
-                    <h:outputLabel for="j_username" value="логин"/>
-                    <p:inputText name="j_username"
-                                 id="j_username"
+                    <h:outputLabel for="username" value="логин"/>
+                    <p:inputText name="username"
+                                 value="#{userMB.username}"
+                                 id="username"
                                  label="Логин"
                                  required="true"/>
-                    <h:outputLabel for="j_password" value="пароль"/>
-                    <p:password name="j_password"
-                                id="j_password"
+                    <h:outputLabel for="password" value="пароль"/>
+                    <p:password name="password"
+                                value="#{userMB.password}"
+                                id="password"
                                 label="Пароль"
                                 required="true"/>
                 </h:panelGrid>
 
                 <div class="formControlsBottom">
-                    <p:commandButton action="printAdminLogin" value="Вход1"/>
+                    <p:commandButton action="#{userMB.login}"
+                                     value="Вход"
+                                     icon="ui-icon-play"
+                                     iconPos="right"/>
                 </div>
 
             </p:dialog>

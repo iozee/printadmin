@@ -18,11 +18,9 @@
 
   </application>
 
-
   <factory>
-    <!--  This exception handler will addValue every exception as a global FATAL faces message.  -->
     <exception-handler-factory>
-      org.omnifaces.exceptionhandler.FacesMessageExceptionHandlerFactory
+      org.omnifaces.exceptionhandler.FullAjaxExceptionHandlerFactory
     </exception-handler-factory>
   </factory>
 

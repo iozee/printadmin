@@ -1,5 +1,6 @@
 package ru.iozee.easprint.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -21,6 +22,7 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   OrderStatus getStatusByCode(String code);
 
+  @PreAuthorize("hasRole('ROLE_SICK_MAN')")
   List<OrderStatus> getAllStatuses();
 
   Order getFirstOrder();

@@ -17,6 +17,8 @@
 
     <intercept-url pattern="/login*" access="permitAll"/>
 
+    <intercept-url pattern="/error*" access="permitAll"/>
+
     <intercept-url pattern="/"
                    access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
@@ -25,13 +27,17 @@
 
     <intercept-url pattern="/clients*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER')"/>
 
-    <intercept-url pattern="/orders*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+    <intercept-url pattern="/orders*"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/services*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+    <intercept-url pattern="/services*"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/employees*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+    <intercept-url pattern="/employees*"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/machines*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+    <intercept-url pattern="/machines*"
+                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
     <intercept-url pattern="/**" access="denyAll"/>
 
@@ -39,9 +45,13 @@
 
     <form-login login-page="/login"
                 login-processing-url="/printAdminLogin"
+                username-parameter="username"
+                password-parameter="password"
                 authentication-failure-url="/login"/>
 
     <logout logout-success-url="/login"/>
+
+    <access-denied-handler error-page="/error"/>
   </http>
 
   <beans:bean id="myUserService" class="ru.iozee.easprint.service.PrintUserServiceImpl"/>
@@ -49,7 +59,9 @@
   <beans:bean id="springSHAPasswordEncoder"
               class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
 
-  <authentication-manager>
+  <global-method-security pre-post-annotations="enabled"/>
+
+  <authentication-manager alias="authenticationManager">
     <authentication-provider user-service-ref="myUserService">
       <password-encoder ref="springSHAPasswordEncoder"/>
     </authentication-provider>
