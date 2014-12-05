@@ -1,5 +1,7 @@
 package ru.iozee.easprint.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+import ru.iozee.common.security.SPELSecurityExpressions;
 import ru.iozee.common.service.CrudService;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItem;
@@ -12,6 +14,7 @@ import java.util.List;
  * @author izerenev
  *         Date: 02.06.2014
  */
+@PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface OrderItemService extends CrudService<OrderItem> {
 
   List<OrderItemStatus> getAllStatuses();
@@ -20,5 +23,6 @@ public interface OrderItemService extends CrudService<OrderItem> {
 
   void setStatus(OrderItemStatusEnum status, OrderItem orderItem);
 
-  OrderItem create(OrderItem orderItem, OrderDataAggregator orderDataAggregator);
+  void create(OrderItem orderItem, OrderDataAggregator orderDataAggregator);
+
 }

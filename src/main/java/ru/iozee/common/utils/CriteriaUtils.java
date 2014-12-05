@@ -10,15 +10,17 @@ import java.util.List;
  *         Date: 28.05.2014
  */
 public class CriteriaUtils {
+
+  @SuppressWarnings("unchecked")
   public static <T> T getAndCast(Criteria criteria) {
-    @SuppressWarnings("unchecked")
     Object result = criteria.uniqueResult();
     return result == null ? null : (T) result;
   }
 
+  @SuppressWarnings("unchecked")
   public static <T> List<T> listAndCast(Criteria criteria) {
-    @SuppressWarnings("unchecked")
     List list = criteria.list();
     return list == null || list.isEmpty() ? Collections.emptyList() : list;
   }
+
 }

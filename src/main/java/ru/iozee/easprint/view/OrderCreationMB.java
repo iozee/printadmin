@@ -3,12 +3,10 @@ package ru.iozee.easprint.view;
 import org.primefaces.context.RequestContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
@@ -31,10 +29,6 @@ public class OrderCreationMB {
 
   @Resource
   private OrderService orderService;
-
-  @Qualifier("orderItemServiceImpl")
-  @Resource
-  private OrderItemService orderItemService;
 
   private int orderWizardStep = 1;
 
@@ -94,10 +88,6 @@ public class OrderCreationMB {
     return orderItem;
   }
 
-  private BigDecimal getOnePiecePrice() {
-    return BigDecimal.ZERO;
-  }
-
   public List<Material> getAllMaterials() {
     return orderService.getAllMaterials();
   }
@@ -108,10 +98,6 @@ public class OrderCreationMB {
 
   public int getOrderWizardStep() {
     return orderWizardStep;
-  }
-
-  public void wizardStep1() {
-    orderWizardStep = 1;
   }
 
   public void wizardStep21() {
@@ -144,7 +130,7 @@ public class OrderCreationMB {
     }
   }
 
-  public void addOrderItem() {
+  void addOrderItem() {
     orderItem = new OrderItem();
     orderItem.setOrder(order);
     orderItemList.add(orderItem);

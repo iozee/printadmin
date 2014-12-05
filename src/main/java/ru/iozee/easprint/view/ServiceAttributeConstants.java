@@ -1,7 +1,5 @@
 package ru.iozee.easprint.view;
 
-import org.springframework.stereotype.Component;
-
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 
@@ -11,7 +9,6 @@ import javax.faces.bean.ViewScoped;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class ServiceAttributeConstants {
   public static final String SERVICE_ATTR_SIZE = "size";
   public static final String SERVICE_ATTR_COLOR = "color";

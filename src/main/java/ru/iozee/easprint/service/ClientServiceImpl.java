@@ -20,14 +20,6 @@ public class ClientServiceImpl implements ClientService {
   @Autowired
   private ClientDao dao;
 
-  public ClientDao getDao() {
-    return dao;
-  }
-
-  public void setDao(ClientDao dao) {
-    this.dao = dao;
-  }
-
   @Override
   public Client getById(int id) {
     return dao.getById(id);
@@ -66,9 +58,4 @@ public class ClientServiceImpl implements ClientService {
     dao.delete(client);
   }
 
-  @Override
-  @Transactional(readOnly = true)
-  public Client getClientByName(String name) {
-    return dao.getByName(name);
-  }
 }

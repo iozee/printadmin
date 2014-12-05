@@ -1,5 +1,6 @@
 package ru.iozee.easprint.view;
 
+import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -16,6 +17,7 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import java.io.IOException;
+import java.util.Map;
 
 /**
  * @author izerenev
@@ -25,6 +27,8 @@ import java.io.IOException;
 @ViewScoped
 @Component
 public class UserMB {
+
+  public static final String MANAGER = "";
 
   @Qualifier("printUserServiceImpl")
   @Resource
@@ -37,9 +41,9 @@ public class UserMB {
 
   private String password;
 
-  private int idleTimeout = 1000 * 30;
+  private static final int idleTimeout = 1000 * 60 * 30; // 30 min
 
-  private int countdown = 10;
+  private final int countdown = 120;  // 120 sec
 
   public PrintUser getCurrentUser() {
     return userService.getCurrentUser();
@@ -101,5 +105,15 @@ public class UserMB {
         "PF('idleTimerDialog').hide();" +
         "PF('idleTimer').stop(true);";
     ViewUtils.executeJavaScript(script);
+  }
+
+  public String getErrorCode() {
+    FacesContext context = FacesContext.getCurrentInstance();
+    Map<String, Object> requestMap = context.getExternalContext().getRequestMap();
+    Object errorCode = requestMap.get("javax.servlet.error.status_code");
+    if (errorCode != null && !Strings.isNullOrEmpty(errorCode.toString())) {
+      return errorCode.toString();
+    }
+    return null;
   }
 }

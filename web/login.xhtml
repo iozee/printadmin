@@ -40,12 +40,15 @@
 
                 <div class="formControlsBottom">
                     <p:commandButton action="#{userMB.login}"
+                                     id="loginButton"
                                      value="Вход"
                                      icon="ui-icon-play"
                                      iconPos="right"/>
                 </div>
 
             </p:dialog>
+
+            <p:defaultCommand target=":loginForm:loginButton"/>
 
         </h:form>
 

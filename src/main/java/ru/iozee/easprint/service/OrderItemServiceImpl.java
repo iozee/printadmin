@@ -56,13 +56,12 @@ public class OrderItemServiceImpl implements OrderItemService {
   }
 
   @Override
-  public OrderItem create(OrderItem orderItem, OrderDataAggregator aggregator) {
+  public void create(OrderItem orderItem, OrderDataAggregator aggregator) {
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
     orderItem.setCost(aggregator.getCost());
     orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
     new CommonCreator(aggregator, daoHolder).create();
-    return orderItem;
   }
 
   @Override

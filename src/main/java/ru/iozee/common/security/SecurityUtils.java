@@ -6,6 +6,7 @@ import org.springframework.faces.security.FaceletsAuthorizeTag;
  * @author izerenev
  *         Date: 27.11.2014
  */
+@SuppressWarnings("WeakerAccess")
 public class SecurityUtils {
 
   public static boolean isManager() {

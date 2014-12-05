@@ -29,32 +29,6 @@ body {
   z-index: 999999 !important;
 }
 
-/************************/
-/* datatable highlight */
-
-.old {
-  background: #EBEBF5 none !important;
-  color: #000000 !important;
-}
-
-.old.ui-state-hover {
-  background: #E4E4F7 none !important;
-  color: #000000 !important;
-}
-
-.old.ui-state-highlight {
-  background: #ffef8f none !important;
-  color: #000000 !important;
-}
-
-.orderStatusComplete {
-  background: #E6F7E8 none !important;
-  color: #000000 !important;
-}
-
-/* datatable highlight */
-/************************/
-
 th.transparentButton {
   text-align: center !important;
 }

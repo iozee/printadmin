@@ -16,7 +16,7 @@ import java.util.List;
  */
 public class PrintWorkBuilder extends EntityBuilder<OrderPrintWork> {
 
-  private SideEnum side;
+  private final SideEnum side;
 
   public PrintWorkBuilder(SideEnum side) {
     this.side = side;

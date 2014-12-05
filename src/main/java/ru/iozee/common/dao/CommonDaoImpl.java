@@ -27,6 +27,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   private final Class<Entity> entityClass;
 
+  @SuppressWarnings("unchecked")
   protected CommonDaoImpl() {
     // hack to get the generic class
     entityClass = (Class<Entity>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
@@ -86,6 +87,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return CriteriaUtils.listAndCast(getCriteria().addOrder(Order.desc(attribute)).setCacheable(true));
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public final Entity getFirstASC(String attribute) {
     return (Entity) getCriteria().addOrder(Order.asc(attribute)).setMaxResults(1).uniqueResult();
@@ -93,10 +95,11 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final Entity getFirstDESC(String attribute) {
+    //noinspection unchecked
     return (Entity) getCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
   }
 
-  protected final Session getSession() {
+  private Session getSession() {
     return sessionFactory.getCurrentSession();
   }
 
@@ -104,15 +107,12 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return getSession().createCriteria(entityClass);
   }
 
-  protected final Criteria getCriteria(Class<? extends CommonEntity> clazz) {
-    return getSession().createCriteria(clazz);
-  }
-
   @Override
   public final Entity getById(int id) {
     if (id < 1) {
       throw new IllegalArgumentException("Error getting object of class " + entityClass.getName() + ". Incorrect id value: " + id + ".");
     }
+    //noinspection unchecked
     return (Entity) getSession().get(entityClass, id);
   }
 

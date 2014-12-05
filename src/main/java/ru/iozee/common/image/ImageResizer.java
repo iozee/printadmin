@@ -13,6 +13,7 @@ import java.io.*;
  *         Date: 22.03.2014
  */
 public class ImageResizer {
+
   public InputStream resize(InputStream image, String thumbRelativePath, int width, int height) throws IOException {
     BufferedImage originalImage = getBufferedImage(image);
     BufferedImage thumbImage = getCompatibleImage(width, height);

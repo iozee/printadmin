@@ -35,9 +35,9 @@ public class OrderDataAggregator {
     initAttributesAndWorks();
   }
 
-  private OrderItem orderItem;
+  private final OrderItem orderItem;
 
-  private Map<ProductPartEnum, OrderDataAggregator> subServiceOrderData;
+  private final Map<ProductPartEnum, OrderDataAggregator> subServiceOrderData;
 
   private BigDecimal cost = BigDecimal.ZERO;
 
@@ -53,7 +53,7 @@ public class OrderDataAggregator {
   private Lamination lamination;
 
   // attributes
-  private Format format = new Format();
+  private final Format format = new Format();
 
   private Material material;
 
@@ -107,7 +107,7 @@ public class OrderDataAggregator {
     this.material = material;
   }
 
-  public Map<ProductPartEnum, OrderDataAggregator> getSubServiceOrderData() {
+  Map<ProductPartEnum, OrderDataAggregator> getSubServiceOrderData() {
     return subServiceOrderData;
   }
 
@@ -157,7 +157,6 @@ public class OrderDataAggregator {
   /**
    * обложка
    *
-   * @return
    */
   public OrderDataAggregator getCover() {
     return subServiceOrderData.get(ProductPartEnum.COVER);
@@ -166,7 +165,6 @@ public class OrderDataAggregator {
   /**
    * блок
    *
-   * @return
    */
   public OrderDataAggregator getBlock() {
     return subServiceOrderData.get(ProductPartEnum.BLOCK);
@@ -175,7 +173,6 @@ public class OrderDataAggregator {
   /**
    * подложка
    *
-   * @return
    */
   public OrderDataAggregator getCoverBack() {
     return subServiceOrderData.get(ProductPartEnum.COVER_BACK);

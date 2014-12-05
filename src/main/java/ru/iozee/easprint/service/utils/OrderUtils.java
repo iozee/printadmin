@@ -20,7 +20,7 @@ public final class OrderUtils {
   private OrderUtils() {
   }
 
-  public static Order setOrderReadiness(Order order) {
+  public static void setOrderReadiness(Order order) {
     int readyOrderItems = 0;
     for (OrderItem orderItem : order.getOrderItems()) {
       if (OrderItemStatusEnum.COMPLETE.getCode().equals(orderItem.getStatus().getCode())) {
@@ -28,7 +28,6 @@ public final class OrderUtils {
       }
     }
     order.setReadiness((byte) ((double) readyOrderItems / order.getOrderItems().size() * 100));
-    return order;
   }
 
   public static void setOrderCost(Order order) {
@@ -42,7 +41,6 @@ public final class OrderUtils {
   /**
    * Только для отображения списка позиций по порядку.
    *
-   * @return
    */
   public static List<OrderItem> getSortedOrderItemList(Set<OrderItem> orderItems) {
     List<OrderItem> list = new ArrayList<OrderItem>(orderItems);

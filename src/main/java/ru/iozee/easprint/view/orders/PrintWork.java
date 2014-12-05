@@ -14,13 +14,13 @@ import java.util.List;
  */
 public class PrintWork {
 
-  private Service service;
+  private final Service service;
 
   public PrintWork(Service service) {
     this.service = service;
   }
 
-  private List<PrintOptionEnum> printOptions = new ArrayList<PrintOptionEnum>(4) {{
+  private final List<PrintOptionEnum> printOptions = new ArrayList<PrintOptionEnum>(4) {{
     add(PrintOptionEnum.NO_PRINT);
     add(PrintOptionEnum.FULL_COLOR);
     add(PrintOptionEnum.B_W);

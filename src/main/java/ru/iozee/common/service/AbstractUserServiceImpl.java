@@ -105,6 +105,7 @@ public abstract class AbstractUserServiceImpl<UserType extends User> implements 
   @Override
   @Transactional(readOnly = true)
   public UserType getCurrentUser() {
+    // noinspection unchecked
     return (UserType) ((UserData) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUser();
   }
 }

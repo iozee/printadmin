@@ -29,6 +29,7 @@
   </context-param>
 
   <session-config>
+    <session-timeout>1</session-timeout>
     <!-- Disables URL-based sessions (no more 'jsessionid' in the URL using Tomcat) -->
     <tracking-mode>COOKIE</tracking-mode>
   </session-config>
@@ -115,6 +116,9 @@
   <listener>
     <listener-class>ru.iozee.common.Config</listener-class>
   </listener>
+  <listener>
+    <listener-class>org.springframework.security.web.session.HttpSessionEventPublisher</listener-class>
+  </listener>
 
   <resource-env-ref>
     <resource-env-ref-name>BeanManager</resource-env-ref-name>
@@ -123,14 +127,18 @@
 
   <error-page>
     <error-code>404</error-code>
-    <location>/clients.xhtml</location>
+    <location>/error.xhtml</location>
   </error-page>
   <error-page>
     <!-- Missing login -->
     <error-code>401</error-code>
     <location>/error.xhtml</location>
   </error-page>
-  <!-- 403 is processed in security config -->
+  <error-page>
+    <!-- Forbidden directory listing -->
+    <error-code>403</error-code>
+    <location>/error.xhtml</location>
+  </error-page>
   <error-page>
     <!-- Uncaught exception -->
     <error-code>500</error-code>

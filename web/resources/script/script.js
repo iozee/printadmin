@@ -7,11 +7,13 @@ jQuery(document).ready(function () {
     }
   });
 
-  jQuery("body").on("mouseup", "li.ui-selectonemenu-item:not(.ui-state-highlight)", function (event) {
+  var bodyElement = jQuery("body");
+
+  bodyElement.on("mouseup", "li.ui-selectonemenu-item:not(.ui-state-highlight)", function (event) {
     formEdited = true;
   });
 
-  jQuery("body").on("mouseup", ".ui-widget-overlay", function () {
+  bodyElement.on("mouseup", ".ui-widget-overlay", function () {
     closeEditDialog();
   }).keyup(function (event) {
     // close on escape
@@ -71,32 +73,32 @@ function closeClosestDialog() {
   formEdited = false;
 }
 /*
-PrimeFaces.locales ['ru'] = {
-  closeText: 'Закрыть',
-  prevText: 'Назад',
-  nextText: 'Вперёд',
-  monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
-  monthNamesShort: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
-  dayNames: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Субота'],
-  dayNamesShort: ['Воск', 'Пон', 'Вт', 'Ср', 'Четв', 'Пят', 'Суб'],
-  dayNamesMin: ['В', 'П', 'Вт', 'С ', 'Ч', 'П ', 'Сб'],
-  weekHeader: 'Неделя',
-  firstDay: 1,
-  isRTL: false,
-  showMonthAfterYear: false,
-  yearSuffix: '',
-  timeOnlyTitle: 'Только время',
-  timeText: 'Время',
-  hourText: 'Час',
-  minuteText: 'Минута',
-  secondText: 'Секунда',
-  currentText: 'Сегодня',
-  ampm: false,
-  month: 'Месяц',
-  week: 'неделя',
-  day: 'День',
-  allDayText: 'Весь день'
-};
+ PrimeFaces.locales ['ru'] = {
+ closeText: 'Закрыть',
+ prevText: 'Назад',
+ nextText: 'Вперёд',
+ monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+ monthNamesShort: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+ dayNames: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Субота'],
+ dayNamesShort: ['Воск', 'Пон', 'Вт', 'Ср', 'Четв', 'Пят', 'Суб'],
+ dayNamesMin: ['В', 'П', 'Вт', 'С ', 'Ч', 'П ', 'Сб'],
+ weekHeader: 'Неделя',
+ firstDay: 1,
+ isRTL: false,
+ showMonthAfterYear: false,
+ yearSuffix: '',
+ timeOnlyTitle: 'Только время',
+ timeText: 'Время',
+ hourText: 'Час',
+ minuteText: 'Минута',
+ secondText: 'Секунда',
+ currentText: 'Сегодня',
+ ampm: false,
+ month: 'Месяц',
+ week: 'неделя',
+ day: 'День',
+ allDayText: 'Весь день'
+ };
  */
 
 PrimeFacesExt.locales.Timeline['ru'] = {

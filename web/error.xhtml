@@ -11,7 +11,13 @@
         <h:form>
 
             <p:panel>
-                error!
+                Ошибка <h:outputText value="#{userMB.getErrorCode()}" rendered="#{userMB.getErrorCode() != null}"/>
+                <br/>
+                <br/>
+                <p:commandButton value="На главную"
+                                 action="index?faces-redirect=true"
+                                 icon="ui-icon-home"
+                                 ajax="false"/>
             </p:panel>
 
         </h:form>

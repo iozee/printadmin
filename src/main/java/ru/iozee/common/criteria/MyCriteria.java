@@ -14,15 +14,15 @@ import java.util.Map;
  */
 public class MyCriteria {
 
-  private int firstItemIndex;
+  private final int firstItemIndex;
 
-  private int itemsPerPage;
+  private final int itemsPerPage;
 
-  private String sortField;
+  private final String sortField;
 
-  private IozeeSortOrder sortOrder;
+  private final IozeeSortOrder sortOrder;
 
-  private List<MyCondition> conditions;
+  private final List<MyCondition> conditions;
 
   public MyCriteria(int firstItemIndex, int itemsPerPage, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
     this.firstItemIndex = firstItemIndex;

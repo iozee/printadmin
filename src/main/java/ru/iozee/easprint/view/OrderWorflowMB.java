@@ -8,7 +8,6 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
-import javax.annotation.PostConstruct;
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
@@ -30,14 +29,18 @@ public class OrderWorflowMB {
 
   private TreeNode selectedNode;
 
+/*
   @PostConstruct
   public void init() {
-    OrderStatus newStatus = orderService.getStatusByCode("new");
+
+    OrderStatus newStatus = orderService.getStatusByCode(OrderStatusEnum.NEW.getCode());
     root = new DefaultTreeNode(newStatus.getName(), null);
     root.setExpanded(true);
     root.setRowKey(newStatus.getCode());
     populate(root, newStatus);
+
   }
+*/
 
   private void populate(TreeNode parent, OrderStatus status) {
     Set<OrderStatus> nextStatuses = status.getNextStatuses();

@@ -12,7 +12,7 @@ public enum OrderStatusEnum {
 
   GIVEN_TO_CLIENT("givenToClient");
 
-  private String code;
+  private final String code;
 
   OrderStatusEnum(String code) {
     this.code = code;

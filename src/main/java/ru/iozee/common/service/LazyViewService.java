@@ -10,7 +10,9 @@ import java.util.List;
  *         Date: 02.06.2014
  */
 public interface LazyViewService<Entity extends CommonEntity> {
+
   List<Entity> getAllByCriteria(MyCriteria criteria);
 
   int getAllCount();
+
 }

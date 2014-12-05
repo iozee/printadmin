@@ -39,13 +39,13 @@ public class ServiceMB {
 
   private ServiceAmountPrice serviceAmountPrice;
 
-  private List<ServiceAmountPrice> serviceAmountPrices = new ArrayList<ServiceAmountPrice>();
+  private final List<ServiceAmountPrice> serviceAmountPrices = new ArrayList<ServiceAmountPrice>();
 
   private int maxAmountToPrice;
 
   private int lastAmountPriceDelta;
 
-  private String attrColor = "0";
+  private final String attrColor = "0";
 
   private ServiceAttributeSet attributeSet;
 
@@ -57,7 +57,7 @@ public class ServiceMB {
     this.service = service;
   }
 
-  public void resetService() {
+  void resetService() {
     service = new Service();
     RequestContext.getCurrentInstance().update(":addServiceForm:addServiceDialog");
     serviceAmountPrices.clear();
@@ -181,7 +181,7 @@ public class ServiceMB {
     return serviceAmountPrice;
   }
 
-  public void resetServiceAmountPrice() {
+  void resetServiceAmountPrice() {
     serviceAmountPrice = new ServiceAmountPrice();
     if (maxAmountToPrice != 0) {
       serviceAmountPrice.setAmountFrom(maxAmountToPrice);

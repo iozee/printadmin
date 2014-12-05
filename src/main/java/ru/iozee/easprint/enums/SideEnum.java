@@ -6,6 +6,6 @@ package ru.iozee.easprint.enums;
  */
 public enum SideEnum {
 
-  FACE, BACK;
+  FACE, BACK
 
 }

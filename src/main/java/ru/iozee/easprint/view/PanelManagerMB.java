@@ -3,8 +3,6 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 
@@ -21,8 +19,6 @@ import java.util.Map;
 @ViewScoped
 @Component
 public class PanelManagerMB {
-
-  private static final Logger LOG = LoggerFactory.getLogger(PanelManagerMB.class);
 
   private PanelManagerMB() {
     panels.put(PanelCode.ORDERS, new Panel(PanelCode.ORDERS));
@@ -49,7 +45,7 @@ public class PanelManagerMB {
       this.code = code;
     }
 
-    private String code;
+    private final String code;
 
     private boolean isRendered;
 
@@ -72,9 +68,8 @@ public class PanelManagerMB {
       return this;
     }
 
-    private Panel setVisible(boolean isVisible) {
+    private void setVisible(boolean isVisible) {
       this.isVisible = isVisible;
-      return this;
     }
   }
 

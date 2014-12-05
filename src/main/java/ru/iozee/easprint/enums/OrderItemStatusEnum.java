@@ -10,9 +10,9 @@ public enum OrderItemStatusEnum {
 
   COMPLETE("complete", "Выполнен");
 
-  private String code;
+  private final String code;
 
-  private String name;
+  private final String name;
 
   OrderItemStatusEnum(String code, String name) {
     this.code = code;
@@ -27,12 +27,4 @@ public enum OrderItemStatusEnum {
     return name;
   }
 
-  public static OrderItemStatusEnum getByCode(String code) {
-    for (OrderItemStatusEnum type : OrderItemStatusEnum.values()) {
-      if (type.code.equals(code)) {
-        return type;
-      }
-    }
-    throw new IllegalArgumentException("Order item status not found by code " + code);
-  }
 }

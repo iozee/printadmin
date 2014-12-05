@@ -12,11 +12,11 @@ import java.util.List;
  */
 public class MyCondition {
 
-  private SQLOperator sqlOperator;
+  private final SQLOperator sqlOperator;
 
-  private String attribute;
+  private final String attribute;
 
-  private List<Object> values;
+  private final List<Object> values;
 
   public MyCondition(String attribute, SQLOperator sqlOperator, Object... values) {
     this.sqlOperator = sqlOperator;
@@ -24,16 +24,20 @@ public class MyCondition {
     this.values = Arrays.asList(values);
   }
 
-  public Criteria addToHibernateCriteria(Criteria criteria) {
+  public void addToHibernateCriteria(Criteria criteria) {
     switch (sqlOperator) {
       case EQUAL:
-        return criteria.add(Restrictions.eq(attribute, values.get(0)));
+        criteria.add(Restrictions.eq(attribute, values.get(0)));
+        return;
       case BETWEEN:
-        return criteria.add(Restrictions.between(attribute, values.get(0), values.get(1)));
+        criteria.add(Restrictions.between(attribute, values.get(0), values.get(1)));
+        return;
       case GREATER_EQUAL:
-        return criteria.add(Restrictions.ge(attribute, values.get(0)));
+        criteria.add(Restrictions.ge(attribute, values.get(0)));
+        return;
       case LESS_EQUAL:
-        return criteria.add(Restrictions.le(attribute, values.get(0)));
+        criteria.add(Restrictions.le(attribute, values.get(0)));
+        return;
     }
     throw new UnsupportedOperationException();
   }

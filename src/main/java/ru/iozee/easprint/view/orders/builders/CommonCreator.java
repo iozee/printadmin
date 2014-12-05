@@ -13,7 +13,7 @@ public class CommonCreator {
 
   private EntityBuilder entityBuilder;
 
-  private OrderDataAggregator aggregator;
+  private final OrderDataAggregator aggregator;
 
   private CommonDao dao;
 
@@ -33,6 +33,7 @@ public class CommonCreator {
     }
   }
 
+  @SuppressWarnings("unchecked")
   public void create() {
     dao.create(entityBuilder.buildEntity(aggregator));
   }

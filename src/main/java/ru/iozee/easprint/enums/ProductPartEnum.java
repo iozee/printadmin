@@ -7,8 +7,11 @@ package ru.iozee.easprint.enums;
 public enum ProductPartEnum {
 
   ROOT,
+
   COVER,
+
   BLOCK,
+
   COVER_BACK;
 
   public static ProductPartEnum getByValue(String value) {

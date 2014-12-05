@@ -9,7 +9,9 @@ import java.io.InputStream;
  *         Date: 24.03.2014
  */
 public interface FileService {
+
   File getFileById(String id);
 
   String uploadFile(InputStream inputStream, String path) throws IOException;
+
 }

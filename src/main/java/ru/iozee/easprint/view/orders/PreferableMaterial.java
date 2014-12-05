@@ -34,17 +34,17 @@ public class PreferableMaterial {
     setTotalWaste(amount);
   }
 
-  private Material material;
+  private final Material material;
 
-  private int width;
+  private final int width;
 
-  private int height;
+  private final int height;
 
-  private int wastePerList;
+  private final int wastePerList;
 
-  private int itemsPerList;
+  private final int itemsPerList;
 
-  private OrientationEnum itemOrientation;
+  private final OrientationEnum itemOrientation;
 
   private int totalWaste;
 
@@ -62,7 +62,7 @@ public class PreferableMaterial {
     return itemsPerList;
   }
 
-  public int getListsToPrintCount() {
+  int getListsToPrintCount() {
     return listsToPrintCount;
   }
 

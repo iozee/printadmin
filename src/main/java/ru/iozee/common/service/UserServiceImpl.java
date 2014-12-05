@@ -9,9 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.dao.UserDao;
 import ru.iozee.common.model.User;
 
-import java.io.UnsupportedEncodingException;
-import java.security.NoSuchAlgorithmException;
-
 /**
  * @author izerenev
  *         Date: 26.02.14
@@ -25,7 +22,7 @@ public class UserServiceImpl extends AbstractUserServiceImpl<User> {
   private UserDao<User> dao;
 
   @Override
-  public void register(User user) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+  public void register(User user) {
     setUserPassword(user);
     dao.register(user);
   }

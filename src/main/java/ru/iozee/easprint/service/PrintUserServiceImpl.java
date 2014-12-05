@@ -10,9 +10,6 @@ import ru.iozee.common.dao.UserDao;
 import ru.iozee.common.service.AbstractUserServiceImpl;
 import ru.iozee.easprint.model.PrintUser;
 
-import java.io.UnsupportedEncodingException;
-import java.security.NoSuchAlgorithmException;
-
 /**
  * @author izerenev
  *         Date: 26.02.14
@@ -26,7 +23,7 @@ public class PrintUserServiceImpl extends AbstractUserServiceImpl<PrintUser> {
   private UserDao<PrintUser> dao;
 
   @Override
-  public void register(PrintUser user) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+  public void register(PrintUser user) {
     setUserPassword(user);
     dao.register(user);
   }

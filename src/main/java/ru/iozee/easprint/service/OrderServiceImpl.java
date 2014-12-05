@@ -64,7 +64,7 @@ public class OrderServiceImpl implements OrderService {
   }
 
   @Override
-  public Order create(Order order, Map<OrderItem, OrderDataAggregator> aggregatorMap) throws Exception {
+  public void create(Order order, Map<OrderItem, OrderDataAggregator> aggregatorMap) throws Exception {
     order.setOrderId(getNewOrderId());
 
     BigDecimal totalOrderCost = BigDecimal.ZERO;
@@ -82,7 +82,7 @@ public class OrderServiceImpl implements OrderService {
     order.setItemCount(order.getOrderItems().size());
 
     // creating order items
-    Order newOrder = orderDao.create(order);
+    orderDao.create(order);
     for (OrderItem orderItem : order.getOrderItems()) {
       OrderDataAggregator orderDataAggregator = aggregatorMap.get(orderItem);
       if (orderDataAggregator == null) {
@@ -90,7 +90,6 @@ public class OrderServiceImpl implements OrderService {
       }
       orderItemService.create(orderItem, orderDataAggregator);
     }
-    return newOrder;
   }
 
   @Override
