@@ -29,7 +29,7 @@
   </context-param>
 
   <session-config>
-    <session-timeout>1</session-timeout>
+    <session-timeout>30</session-timeout>
     <!-- Disables URL-based sessions (no more 'jsessionid' in the URL using Tomcat) -->
     <tracking-mode>COOKIE</tracking-mode>
   </session-config>

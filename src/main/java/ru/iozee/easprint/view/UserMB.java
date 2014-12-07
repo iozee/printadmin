@@ -79,7 +79,7 @@ public class UserMB {
       Authentication result = authenticationManager.authenticate(request);
       SecurityContextHolder.getContext().setAuthentication(result);
     } catch (AuthenticationException e) {
-      return "login?faces-redirect=true";
+      return "error?faces-redirect=true&reason=unauthorized";
     }
     return "index?faces-redirect=true";
   }

@@ -6,18 +6,16 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:o="http://omnifaces.org/ui"
         xmlns:sec="http://iozee.ru/spring/security/tags"
-        xmlns:mysec="http://java.sun.com/jsf/composite/mysec"
+        xmlns:mysec="http://java.sun.com/jsf/composite/iozee/mysec"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
-        <p:blockUI block="orderTableForm"
-                   trigger=":orderTableForm:addOrderButton
+        <io:blockUI target=":orderTableForm" trigger=":orderTableForm:addOrderButton
                    :orderTableForm:orderTable
                    :orderSearchForm:orderSearchRunButton
-                   :orderSearchForm:orderSearchResetButton">
-            <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
-        </p:blockUI>
+                   :orderSearchForm:orderSearchResetButton"/>
 
         <p:toolbar>
             <f:facet name="left">

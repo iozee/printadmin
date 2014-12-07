@@ -1,16 +1,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://java.sun.com/jsf/html"
       xmlns:f="http://java.sun.com/jsf/core"
-      xmlns:sec="http://www.springframework.org/security/tags"
+      xmlns:mysec="http://iozee.ru/spring/security/tags"
+      xmlns:p="http://primefaces.org/ui"
       xmlns:composite="http://java.sun.com/jsf/composite">
 
 <composite:interface/>
 
 <composite:implementation>
 
-    <sec:authorize ifAnyGranted="ROLE_SA,ROLE_MANAGER">
+    <p:outputPanel rendered="#{mysec:isManager()}" style="display: inline; padding: 0; margin: 0">
         <composite:insertChildren/>
-    </sec:authorize>
+    </p:outputPanel>
 
 </composite:implementation>
 

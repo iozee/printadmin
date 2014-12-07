@@ -4,10 +4,27 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="clientTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+
+        <io:blockUI trigger=":clientTableForm:addOrderButton" target=":clientTableForm"/>
+
+        <p:toolbar>
+            <f:facet name="left">
+                <p:commandButton value="Добавить"
+                                 icon="ui-icon-circle-plus"
+                                 id="addOrderButton"
+                                 oncomplete="PF('addClientDialog').show();"
+                                 action="#{clientMB.resetEntity}"
+                                 update=":addClientForm:addClGrid"
+                                 process="@this"
+                                 partialSubmit="true"/>
+            </f:facet>
+        </p:toolbar>
+
         <p:dataTable id="clientTable"
                      var="client"
                      value="#{clientMB.lazyDataModel}"
@@ -24,17 +41,9 @@
                      rowsPerPageLabel="показывать по"
                      lazy="true"
                      emptyMessage="Список клиентов пуст">
+
             <p:ajax event="rowSelect" update=":clientForm:clientDialog"
                     oncomplete="PF('clientDialog').show();"/>
-
-            <f:facet name="footer">
-                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="PF('addClientDialog').show();"
-                                 actionListener="#{clientMB.resetEntity}"
-                                 update=":addClientForm:addClGrid"
-                                 process="@this"
-                                 partialSubmit="true"/>
-            </f:facet>
 
             <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
                 #{client.name}

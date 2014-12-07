@@ -6,6 +6,8 @@ import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.model.Client;
 
+import java.util.List;
+
 /**
  * @author izerenev
  *         Date: 13.05.2014
@@ -28,5 +30,9 @@ public interface ClientService extends CrudService<Client>, LazyViewService<Clie
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   Client getById(int id);
+
+  @Override
+  @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
+  List<Client> getAll();
 
 }

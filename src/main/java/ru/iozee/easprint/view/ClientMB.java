@@ -62,7 +62,7 @@ public class ClientMB {
     ViewUtils.changesSavedMessage();
   }
 
-  void resetEntity() {
+  public void resetEntity() {
     client = new Client();
   }
 
