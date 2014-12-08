@@ -17,22 +17,22 @@
                     <p:tabView rendered="#{fn:length(allServices) > 1}"
                                value="#{allServices}"
                                widgetVar="servicesTabView"
-                               var="subService"
+                               var="service"
                                id="subServices">
-                        <p:tab title="#{subService.type eq 'ROOT' ? 'Общее' : subService.name}">
+                        <p:tab title="#{service.type eq 'ROOT' ? 'Общее' : service.name}">
                             <ui:include src="../attributes.xhtml">
-                                <ui:param name="subService" value="#{subService}"/>
+                                <ui:param name="subService" value="#{service}"/>
                                 <ui:param name="aggregator"
-                                          value="#{orderCreationMB.getAggregatorBySubService(subService)}"/>
+                                          value="#{orderCreationMB.getAggregatorBySubService(service)}"/>
                             </ui:include>
                         </p:tab>
                     </p:tabView>
 
                     <p:outputPanel rendered="#{fn:length(allServices) eq 1}">
                         <ui:include src="../attributes.xhtml">
-                            <ui:param name="subService" value="#{subService}"/>
+                            <ui:param name="subService" value="#{service}"/>
                             <ui:param name="aggregator"
-                                      value="#{orderCreationMB.getAggregatorBySubService(subService)}"/>
+                                      value="#{orderCreationMB.getAggregatorBySubService(service)}"/>
                         </ui:include>
                     </p:outputPanel>
                 </td>

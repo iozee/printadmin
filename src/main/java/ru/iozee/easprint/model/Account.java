@@ -16,7 +16,7 @@ import javax.persistence.*;
 @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Account extends NamedCommonEntity {
 
-  @Column(name = "enabled" , nullable = false)
+  @Column(name = "enabled", nullable = false)
   private boolean enabled;
 
   public boolean isEnabled() {

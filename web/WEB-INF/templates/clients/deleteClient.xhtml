@@ -10,7 +10,7 @@
     <h:form>
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmClientDelete">
             <div class="formControls">
-                <p:commandButton actionListener="#{clientMB.deleteClient}"
+                <p:commandButton action="#{clientMB.deleteClient}"
                                  process="@this"
                                  partialSubmit="true"
                                  update=":clientTableForm:clientTable"

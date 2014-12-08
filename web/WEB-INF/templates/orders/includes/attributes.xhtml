@@ -35,9 +35,10 @@
                 columns="1"
                 rendered="#{not empty attributes}">
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'amount'}" width="100%">
-            <p:outputLabel for="amount" value="Тираж, шт."/>
+        <h:panelGrid columns="2" width="100%" columnClasses="addOrderFormColumn">
+            <h:outputText value="Тираж, шт. *" rendered="#{attribute.code eq 'amount'}"/>
             <p:spinner value="#{aggregator.amount}"
+                       rendered="#{attribute.code eq 'amount'}"
                        id="amount"
                        required="true"
                        label="Тираж"
@@ -48,11 +49,9 @@
                         update=":addOrderForm:orderCost"
                         process="@this"/>
             </p:spinner>
-        </h:panelGrid>
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'format'}" width="100%">
-            Формат, мм. *
-            <p:outputPanel>
+            <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
+            <p:outputPanel rendered="#{attribute.code eq 'format'}">
                 <table cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="text-align: right">
@@ -77,20 +76,18 @@
                     </tr>
                 </table>
             </p:outputPanel>
-        </h:panelGrid>
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'pageCount'}">
-            <p:outputLabel for="pageCount" value="Количество страниц"/>
+            <p:outputLabel for="pageCount" value="Количество страниц" rendered="#{attribute.code eq 'pageCount'}"/>
             <p:spinner id="pageCount"
                        required="#{attribute.required}"
+                       rendered="#{attribute.code eq 'pageCount'}"
                        value="#{aggregator.pageCount}"
                        min="1"/>
-        </h:panelGrid>
 
-        <h:panelGrid columns="2" rendered="#{attribute.code eq 'material'}">
-            <p:outputLabel for="material" value="Материал"/>
+            <p:outputLabel for="material" value="Материал" rendered="#{attribute.code eq 'material'}"/>
             <p:selectOneMenu value="#{aggregator.material}"
                              required="#{attribute.required}"
+                             rendered="#{attribute.code eq 'material'}"
                              converter="#{materialConverter}"
                              id="material">
                 <f:selectItem itemLabel="" itemValue=""/>

@@ -10,7 +10,8 @@
 
     <h:form id="clientTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
-        <io:blockUI trigger=":clientTableForm:addOrderButton" target=":clientTableForm"/>
+        <io:blockUI target=":clientTableForm" trigger=":clientTableForm:addOrderButton
+                                                        :clientTableForm:clientTable"/>
 
         <p:toolbar>
             <f:facet name="left">

@@ -4,6 +4,7 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import org.springframework.stereotype.Component;
+import ru.iozee.common.criteria.SQLOperator;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.model.*;
@@ -12,10 +13,7 @@ import ru.iozee.easprint.service.ServiceService;
 import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @author izerenev
@@ -35,8 +33,6 @@ public class ServiceMB {
 
   private LazyDataModel<Service> lazyDataModel;
 
-  private ServiceUnit serviceUnit;
-
   private ServiceAmountPrice serviceAmountPrice;
 
   private final List<ServiceAmountPrice> serviceAmountPrices = new ArrayList<ServiceAmountPrice>();
@@ -47,8 +43,6 @@ public class ServiceMB {
 
   private final String attrColor = "0";
 
-  private ServiceAttributeSet attributeSet;
-
   public Service getService() {
     return service;
   }
@@ -57,14 +51,10 @@ public class ServiceMB {
     this.service = service;
   }
 
-  void resetService() {
+  public void resetService() {
     service = new Service();
     RequestContext.getCurrentInstance().update(":addServiceForm:addServiceDialog");
     serviceAmountPrices.clear();
-  }
-
-  public void resetServiceUnit() {
-    serviceUnit = new ServiceUnit();
   }
 
   public LazyDataModel<Service> getLazyDataModel() {
@@ -72,7 +62,8 @@ public class ServiceMB {
       lazyDataModel = new LazyDataModel<Service>() {
         @Override
         public List<Service> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
+          // all root services
+          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters).addCondition("parent", SQLOperator.IS_NULL));
           lazyDataModel.setRowCount(serviceService.getAllCount());
           return result;
         }
@@ -119,18 +110,6 @@ public class ServiceMB {
     return serviceService.getAllServices();
   }
 
-  public List<ServiceUnit> getAllServiceUnits() {
-    return serviceService.getAllServiceUnits();
-  }
-
-  public ServiceUnit getServiceUnit() {
-    return serviceUnit;
-  }
-
-  public void setServiceUnit(ServiceUnit serviceUnit) {
-    this.serviceUnit = serviceUnit;
-  }
-
   public List<ServiceAttributeColor> getAllColors() {
     return serviceService.getAllColors();
   }
@@ -141,10 +120,6 @@ public class ServiceMB {
 
   public List<ServiceAttributeDensity> getAllDensities() {
     return serviceService.getAllDensitites();
-  }
-
-  public List<ServiceAttributeSet> getAllServiceAttributeSets() {
-    return serviceService.getAllServiceAttributeSets();
   }
 
   public List<Material> getAllMaterials() {
@@ -207,14 +182,6 @@ public class ServiceMB {
 
   public String getAttrColor() {
     return attrColor;
-  }
-
-  public ServiceAttributeSet getAttributeSet() {
-    return attributeSet;
-  }
-
-  public void setAttributeSet(ServiceAttributeSet attributeSet) {
-    this.attributeSet = attributeSet;
   }
 
   public Service getSubService() {

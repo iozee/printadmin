@@ -87,6 +87,7 @@ td.transparentButton button:hover span {
   bottom: 15px !important;
   right: 15px !important;
 }
+
 /*
 .ui-datatable-selectable.ui-state-highlight {
 border: inherit !important;
@@ -190,16 +191,8 @@ span.ui-inplace.ui-hidden-container {
   vertical-align: top;
 }
 
-#addOrderForm\:subServices table > tbody > tr > td {
-  width: 190px;
-}
-
 .width50pc {
   width: 50%;
-}
-
-#addOrderForm\:subServices label {
-  width: 150px;
 }
 
 label.error {
@@ -208,4 +201,8 @@ label.error {
 
 input.error, select.error, textarea.error {
   background-color: #fee;
+}
+
+.addOrderFormColumn {
+  width: 200px !important;
 }

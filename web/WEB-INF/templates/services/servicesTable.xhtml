@@ -10,12 +10,12 @@
     <h:form id="serviceTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <p:dataTable id="serviceTable"
-                     var="subService"
+                     var="service"
                      value="#{serviceMB.lazyDataModel}"
                      rows="20"
                      selection="#{serviceMB.service}"
                      selectionMode="single"
-                     rowKey="#{subService.id}"
+                     rowKey="#{service.id}"
                      paginator="true"
                      paginatorPosition="bottom"
                      paginatorAlwaysVisible="false"
@@ -25,32 +25,11 @@
                      rowsPerPageLabel="показывать по"
                      lazy="true"
                      emptyMessage="Список услуг пуст">
+
             <p:ajax event="rowSelect" update=":serviceForm:serviceDialog" oncomplete="PF('serviceDialog').show();"/>
 
-            <f:facet name="footer">
-                <p:commandButton value="Добавить" icon="ui-icon-circle-plus"
-                                 oncomplete="PF('addServiceDialog').show();"
-                                 actionListener="#{serviceMB.resetService}"
-                                 update=":addServiceForm:addServiceDialog"
-                                 resetValues="true"
-                                 process="@this"
-                                 partialSubmit="true"/>
-            </f:facet>
-
-            <p:column headerText="Название" sortBy="#{subService.name}" filterBy="#{subService.name}">
-                #{subService.name}
-            </p:column>
-
-            <p:column headerText="Вид работы" filterBy="#{subService.attributeSet.name}">
-                #{subService.attributeSet.name}
-            </p:column>
-
-            <p:column headerText="Единица измерения">
-                #{subService.unit.name}
-            </p:column>
-
-            <p:column headerText="Количество заказов" sortBy="#{subService.orderCount}">
-                #{subService.orderCount}
+            <p:column headerText="Название" sortBy="#{service.name}" filterBy="#{service.name}">
+                #{service.name}
             </p:column>
 
             <p:column styleClass="transparentButton" width="55">
@@ -59,7 +38,7 @@
                                  process="@this"
                                  partialSubmit="true"
                                  update=":confirmServiceDeleteForm:confirmServiceDelete">
-                    <f:setPropertyActionListener value="#{subService}" target="#{serviceMB.service}"/>
+                    <f:setPropertyActionListener value="#{service}" target="#{serviceMB.service}"/>
                 </p:commandButton>
             </p:column>
         </p:dataTable>

@@ -55,11 +55,18 @@ public class MyCriteria {
     return conditions;
   }
 
-  public void addCondition(String attribute, Object value) {
+  public MyCriteria addCondition(String attribute, Object value) {
     conditions.add(new MyCondition(attribute, SQLOperator.EQUAL, value));
+    return this;
   }
 
-  public void addCondition(String attribute, SQLOperator sqlOperator, Object... values) {
+  public MyCriteria addCondition(String attribute, SQLOperator sqlOperator, Object... values) {
     conditions.add(new MyCondition(attribute, sqlOperator, values));
+    return this;
+  }
+
+  public MyCriteria addCondition(String attribute, SQLOperator sqlOperator) {
+    conditions.add(new MyCondition(attribute, sqlOperator));
+    return this;
   }
 }

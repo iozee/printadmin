@@ -10,7 +10,7 @@
     <h:form rendered="#{sec:isManager()}">
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderDelete">
             <div class="formControlsBottom">
-                <p:commandButton actionListener="#{orderMB.deleteOrder}"
+                <p:commandButton action="#{orderMB.deleteOrder}"
                                  process="@this"
                                  partialSubmit="true"
                                  update=":orderTableForm:orderTable"

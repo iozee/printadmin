@@ -3,9 +3,9 @@ package ru.iozee.easprint.view.orders;
 import java.util.Comparator;
 
 /**
-* @author izerenev
-*         Date: 23.09.2014
-*/
+ * @author izerenev
+ *         Date: 23.09.2014
+ */
 public class PreferableMaterialComparator implements Comparator<PreferableMaterial> {
   @Override
   public int compare(PreferableMaterial o1, PreferableMaterial o2) {

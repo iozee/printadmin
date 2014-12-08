@@ -22,6 +22,7 @@
                       resizable="false"
                       dynamic="true"
                       visible="true"
+                      widgetVar="loginDialog"
                       modal="true"
                       closable="false"
                       width="250"
@@ -33,13 +34,13 @@
                     <p:inputText name="username"
                                  value="#{userMB.username}"
                                  id="username"
-                                 label="Логин"
+                                 label="логин"
                                  required="true"/>
                     <h:outputLabel for="password" value="пароль"/>
                     <p:password name="password"
                                 value="#{userMB.password}"
                                 id="password"
-                                label="Пароль"
+                                label="пароль"
                                 required="true"/>
                 </h:panelGrid>
 

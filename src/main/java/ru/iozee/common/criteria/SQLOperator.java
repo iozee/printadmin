@@ -12,6 +12,8 @@ public enum SQLOperator {
 
   GREATER_EQUAL,
 
-  LESS_EQUAL
+  LESS_EQUAL,
+
+  IS_NULL
 
 }

@@ -19,8 +19,8 @@ import javax.faces.context.FacesContext;
 @Component
 public class ServiceColorConverter extends AbstractConverter {
 
-   @Resource
-   private ServiceService service;
+  @Resource
+  private ServiceService service;
 
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
     if (submittedValue == null || submittedValue.equals("")) {

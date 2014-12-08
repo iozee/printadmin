@@ -21,9 +21,10 @@
                        itemValue="#{material.name}"/>
     </p:selectOneMenu>
 
-    <h:outputText value="Цветность#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? ' *' : ''}"
-                  rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"
-                  styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? 'required' : ''}"/>
+    <h:outputText
+            value="Цветность#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? ' *' : ''}"
+            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_COLOR)}"
+            styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_COLOR) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.color}" converter="#{serviceColorConverter}"
                      filter="true" filterMatchMode="contains" label="Цветность"
                      id="colorMenu"
@@ -35,9 +36,10 @@
                        itemValue="#{color.name}"/>
     </p:selectOneMenu>
 
-    <h:outputText value="Размер, мм#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_SIZE) ? ' *' : ''}"
-                  rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}"
-                  styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_SIZE) ? 'required' : ''}"/>
+    <h:outputText
+            value="Размер, мм#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_SIZE) ? ' *' : ''}"
+            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}"
+            styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_SIZE) ? 'required' : ''}"/>
     <p:outputPanel
             rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_SIZE)}">
         <pe:inputNumber decimalPlaces="0" value="#{serviceMB.service.sizeW}" minValue="0"
@@ -51,9 +53,10 @@
         <p:watermark for="sizeH" value="высота"/>
     </p:outputPanel>
 
-    <h:outputText value="Формат#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_FORMAT) ? ' *' : ''}"
-                  rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"
-                  styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_FORMAT) ? 'required' : ''}"/>
+    <h:outputText
+            value="Формат#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_FORMAT) ? ' *' : ''}"
+            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_FORMAT)}"
+            styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_FORMAT) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.format}"
                      converter="#{serviceFormatConverter}"
                      filter="true" filterMatchMode="contains" label="Формат"
@@ -66,9 +69,10 @@
                        itemValue="#{format.name}"/>
     </p:selectOneMenu>
 
-    <h:outputText value="Плотность, г/м#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY) ? ' *' : ''}"
-                  rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"
-                  styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY) ? 'required' : ''}"/>
+    <h:outputText
+            value="Плотность, г/м#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY) ? ' *' : ''}"
+            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_DENSITY)}"
+            styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_DENSITY) ? 'required' : ''}"/>
     <p:selectOneMenu value="#{serviceMB.service.density}"
                      converter="#{serviceDensityConverter}"
                      filter="true" filterMatchMode="contains" label="Плотность"
@@ -80,9 +84,10 @@
                        itemValue="#{density}"/>
     </p:selectOneMenu>
 
-    <h:outputText value="Разрешение, dpi#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION) ? ' *' : ''}"
-                  rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"
-                  styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION) ? 'required' : ''}"/>
+    <h:outputText
+            value="Разрешение, dpi#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION) ? ' *' : ''}"
+            rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"
+            styleClass="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION) ? 'required' : ''}"/>
     <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.service.resolution}"
                     rendered="#{serviceMB.isAttributeShown(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"
                     required="#{serviceMB.isAttributeRequired(ServiceAttributeConstants.SERVICE_ATTR_RESOLUTION)}"/>

@@ -20,9 +20,6 @@ public class ServiceServiceImpl implements ServiceService {
   private ServiceDao serviceDao;
 
   @Autowired
-  private ServiceUnitDao serviceUnitDao;
-
-  @Autowired
   private ServiceAttributeColorDao serviceColorDao;
 
   @Autowired
@@ -36,9 +33,6 @@ public class ServiceServiceImpl implements ServiceService {
 
   @Autowired
   private ServiceAmountPriceDao serviceAmountPriceDao;
-
-  @Autowired
-  private ServiceAttributeSetDao serviceAttributeSetDao;
 
   @Override
   public Service getById(int id) {
@@ -76,23 +70,6 @@ public class ServiceServiceImpl implements ServiceService {
   @Override
   public void delete(Service service) {
     serviceDao.delete(service);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<ServiceUnit> getAllServiceUnits() {
-    return serviceUnitDao.getAll();
-  }
-
-  @Override
-  public void delete(ServiceUnit serviceUnit) {
-    serviceUnitDao.delete(serviceUnit);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public ServiceUnit getServiceUnitById(int id) {
-    return serviceUnitDao.getById(id);
   }
 
   @Override
@@ -151,18 +128,6 @@ public class ServiceServiceImpl implements ServiceService {
       serviceAmountPriceDao.create(serviceAmountPrice);
     }
     serviceDao.refresh(service);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<ServiceAttributeSet> getAllServiceAttributeSets() {
-    return serviceAttributeSetDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public ServiceAttributeSet getAttributeSetById(int id) {
-    return serviceAttributeSetDao.getById(id);
   }
 
   @Override

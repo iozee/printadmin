@@ -40,7 +40,6 @@ public final class OrderUtils {
 
   /**
    * Только для отображения списка позиций по порядку.
-   *
    */
   public static List<OrderItem> getSortedOrderItemList(Set<OrderItem> orderItems) {
     List<OrderItem> list = new ArrayList<OrderItem>(orderItems);

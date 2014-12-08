@@ -14,16 +14,16 @@
                         url="/"
                         icon="ui-icon-home"/>
 
-            <p:menuitem value="Клиенты"
-                        url="/clients"
-                        icon="ui-icon-person"
-                        rendered="#{sec:isManager()}"/>
-
             <p:menuitem value="Заказы"
                         url="/orders"
                         icon="ui-icon-cart"
                         action="#{orderSearchMB.resetSearch}"
                         rendered="#{sec:isManager() or sec:isPrePress()}"/>
+
+            <p:menuitem value="Клиенты"
+                        url="/clients"
+                        icon="ui-icon-person"
+                        rendered="#{sec:isManager()}"/>
 
             <p:menuitem value="Услуги"
                         url="/services"

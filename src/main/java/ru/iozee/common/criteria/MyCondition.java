@@ -38,6 +38,9 @@ public class MyCondition {
       case LESS_EQUAL:
         criteria.add(Restrictions.le(attribute, values.get(0)));
         return;
+      case IS_NULL:
+        criteria.add(Restrictions.isNull(attribute));
+        return;
     }
     throw new UnsupportedOperationException();
   }

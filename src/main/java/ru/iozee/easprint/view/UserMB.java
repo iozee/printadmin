@@ -3,9 +3,9 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import ru.iozee.common.service.UserService;
@@ -27,8 +27,6 @@ import java.util.Map;
 @ViewScoped
 @Component
 public class UserMB {
-
-  public static final String MANAGER = "";
 
   @Qualifier("printUserServiceImpl")
   @Resource
@@ -78,8 +76,9 @@ public class UserMB {
       Authentication request = new UsernamePasswordAuthenticationToken(username, password);
       Authentication result = authenticationManager.authenticate(request);
       SecurityContextHolder.getContext().setAuthentication(result);
-    } catch (AuthenticationException e) {
-      return "error?faces-redirect=true&reason=unauthorized";
+    } catch (BadCredentialsException e) {
+      ViewUtils.showError("Неверно указан логин или пароль");
+      return null;
     }
     return "index?faces-redirect=true";
   }

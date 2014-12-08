@@ -12,7 +12,7 @@
                          message="Удаление услуги затронет все связанные с ней заказы. Вы уверены?"
                          widgetVar="confirmServiceDelete" id="confirmServiceDelete">
             <div align="right">
-                <p:commandButton actionListener="#{serviceMB.deleteService}"
+                <p:commandButton action="#{serviceMB.deleteService}"
                                  process="@this"
                                  partialSubmit="true"
                                  update=":serviceTableForm:serviceTable"

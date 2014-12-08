@@ -21,12 +21,12 @@ jQuery(document).ready(function () {
       closeEditDialog();
     }
   });
-
-  jQuery("form").keypress(function (event) {
-    if (event.which == 13) {
-      event.preventDefault();
-    }
-  });
+  /*
+   jQuery("form").keypress(function (event) {
+   if (event.which == 13) {
+   event.preventDefault();
+   }
+   }); */
 });
 
 function resetOrdersFilterByStatus() {

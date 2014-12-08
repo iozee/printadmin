@@ -25,10 +25,14 @@
             <p:outputPanel id="logPanel">
                 <p:panel>
                     <f:facet name="header">
-                        <p:commandButton value="refresh" icon="ui-icon-arrowrefresh-1-e"
-                                         actionListener="#{logMB.updateLog}" update="logPanel"/>
-                        <p:commandButton value="clear" icon="ui-icon-trash"
-                                         actionListener="#{logMB.clearLog}" update="logPanel"/>
+                        <p:commandButton value="refresh"
+                                         icon="ui-icon-arrowrefresh-1-e"
+                                         action="#{logMB.updateLog}"
+                                         update="logPanel"/>
+                        <p:commandButton value="clear"
+                                         icon="ui-icon-trash"
+                                         action="#{logMB.clearLog}"
+                                         update="logPanel"/>
 
                         new log entries: #{logMB.newEntryCount}
                     </f:facet>

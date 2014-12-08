@@ -9,7 +9,7 @@ import java.util.*;
 
 /**
  * Здесь собираем данные по позиции заказа.
- * <p/>
+ * <p>
  * Почему не замапить на сущности сразу - у услуг (и подуслуг) есть разные виды работ.
  * Пришлось бы ввести transient-поля в класс услуги для каждого вида работ и потом всё равно отдельно создавать записи
  * для работ. Потому никакого нормального маппинга не получится.
@@ -156,7 +156,6 @@ public class OrderDataAggregator {
 
   /**
    * обложка
-   *
    */
   public OrderDataAggregator getCover() {
     return subServiceOrderData.get(ProductPartEnum.COVER);
@@ -164,7 +163,6 @@ public class OrderDataAggregator {
 
   /**
    * блок
-   *
    */
   public OrderDataAggregator getBlock() {
     return subServiceOrderData.get(ProductPartEnum.BLOCK);
@@ -172,7 +170,6 @@ public class OrderDataAggregator {
 
   /**
    * подложка
-   *
    */
   public OrderDataAggregator getCoverBack() {
     return subServiceOrderData.get(ProductPartEnum.COVER_BACK);

@@ -8,62 +8,15 @@
         xmlns:pe="http://primefaces.org/ui/extensions" xmlns:H="http://java.sun.com/jsf/html">
 
     <h:form id="serviceForm" styleClass="editMonitor">
-        <p:dialog widgetVar="serviceDialog" id="serviceDialog" header="Услуга: #{serviceMB.service.name}"
-                  resizable="false" modal="true" width="1000" height="500" dynamic="true">
+        <p:dialog widgetVar="serviceDialog"
+                  id="serviceDialog"
+                  header="Услуга: #{serviceMB.service.name}"
+                  resizable="false"
+                  modal="true"
+                  idth="1000"
+                  height="500"
+                  dynamic="true">
 
-            <p:outputPanel rendered="#{serviceMB.service.unit.code != 'oneTime'}">
-                <p:tabView>
-                    <p:tab title="Общая информация">
-                        <ui:include src="includes/serviceFormPriceAndWO.xhtml"/>
-                    </p:tab>
-                    <p:tab title="Цены">
-
-                        <p:dataTable var="price" value="#{serviceMB.service.serviceAmountPrices}"
-                                     id="serviceAmountPriceTable"
-                                     emptyMessage="Укажите диапазоны #{serviceMB.service.unit.code == 'piece' ? 'тиражей (штук)' : 'квадратных метров'},
-                                 нажав кнопку &quot;Добавить&quot;."
-                                     style="width: 928px !important;">
-
-                            <f:facet name="footer">
-                                <p:commandButton value="Добавить"
-                                                 icon="ui-icon-circle-plus"
-                                                 action="#{serviceMB.resetServiceAmountPrice}"
-                                                 oncomplete="PF('addServiceAmountPriceDialog').show();"
-                                                 update=":addServiceAmountPriceForm"
-                                                 resetValues="true"
-                                                 process="@this"
-                                                 partialSubmit="true"/>
-                            </f:facet>
-
-                            <p:column
-                                    headerText="Количество, от, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
-                                #{price.amountFrom}
-                            </p:column>
-
-                            <p:column
-                                    headerText="Количество, до, #{serviceMB.service.unit.code == 'piece' ? 'шт.' : 'кв.м.'}">
-                                #{price.amountTo}
-                            </p:column>
-
-                            <p:column headerText="Цена, р.">
-                                #{price.price}
-                            </p:column>
-
-                            <p:column styleClass="transparentButton" width="55">
-                                <p:commandButton value="Удалить" oncomplete="PF('confirmClientDelete').show();"
-                                                 process="@this">
-
-                                </p:commandButton>
-                            </p:column>
-                        </p:dataTable>
-
-                    </p:tab>
-                </p:tabView>
-            </p:outputPanel>
-
-            <p:outputPanel rendered="#{serviceMB.service.unit.code == 'oneTime'}">
-                <ui:include src="includes/serviceFormPriceAndWO.xhtml"/>
-            </p:outputPanel>
 
         </p:dialog>
     </h:form>

@@ -15,12 +15,6 @@ import java.util.List;
 @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface ServiceService extends CrudService<Service>, LazyViewService<Service> {
 
-  List<ServiceUnit> getAllServiceUnits();
-
-  void delete(ServiceUnit serviceUnit);
-
-  ServiceUnit getServiceUnitById(int id);
-
   List<ServiceAttributeColor> getAllColors();
 
   ServiceAttributeColor getColorById(int id);
@@ -39,9 +33,6 @@ public interface ServiceService extends CrudService<Service>, LazyViewService<Se
 
   void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices);
 
-  List<ServiceAttributeSet> getAllServiceAttributeSets();
-
-  ServiceAttributeSet getAttributeSetById(int id);
-
   List<Service> getAllServices();
+
 }
