@@ -34,7 +34,7 @@ public class ClientServiceImpl implements ClientService {
   @Override
   @Transactional(readOnly = true)
   public List<Client> getAllByCriteria(MyCriteria criteria) {
-    return dao.getAllByCriteria(criteria);
+    return dao.getAll(criteria);
   }
 
   @Override
@@ -44,8 +44,8 @@ public class ClientServiceImpl implements ClientService {
 
   @Override
   @Transactional(readOnly = true)
-  public int getAllCount() {
-    return dao.getAllRowCount();
+  public int getObjectsCount(MyCriteria сriteria) {
+    return dao.getAllCount(сriteria);
   }
 
   @Override

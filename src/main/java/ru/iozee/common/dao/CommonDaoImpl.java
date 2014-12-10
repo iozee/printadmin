@@ -46,17 +46,21 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final List<Entity> getAll() {
-    return CriteriaUtils.listAndCast(getCriteria().setCacheable(true).addOrder(Order.asc("id")));
+    return CriteriaUtils.listAndCast(createCriteria().setCacheable(true).addOrder(Order.asc("id")));
   }
 
-  public final List<Entity> getAllByCriteria(MyCriteria myCriteria) {
-    Criteria criteria = getCriteria().setFirstResult(myCriteria.getFirstItemIndex()).setMaxResults(myCriteria.getItemsPerPage());
+  public final List<Entity> getAll(MyCriteria myCriteria) {
+    Criteria criteria = createCriteria()
+        .setFirstResult(myCriteria.getFirstItemIndex()) // offset
+        .setMaxResults(myCriteria.getLimit());          // limit
+    //  order
     if (myCriteria.getSortOrder() != null && !Strings.isNullOrEmpty(myCriteria.getSortField()) && myCriteria.getSortOrder().getHibernateOrder(myCriteria.getSortField()) != null) {
       criteria.addOrder(myCriteria.getSortOrder().getHibernateOrder(myCriteria.getSortField()));
     } else {
       // if no order specified - order by id DESC
       criteria.addOrder(Order.desc("id"));
     }
+    // conditions
     if (myCriteria.getConditions() != null && !myCriteria.getConditions().isEmpty()) {
       for (MyCondition condition : myCriteria.getConditions()) {
         condition.addToHibernateCriteria(criteria);
@@ -68,8 +72,17 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return CriteriaUtils.listAndCast(criteria);
   }
 
-  public final int getAllRowCount() {
-    return ((Number) getCriteria().setProjection(Projections.rowCount()).setCacheable(true).uniqueResult()).intValue();
+  public final int getAllCount(MyCriteria myCriteria) {
+    Criteria criteria = createCriteria();
+    if (myCriteria.getConditions() != null && !myCriteria.getConditions().isEmpty()) {
+      for (MyCondition condition : myCriteria.getConditions()) {
+        condition.addToHibernateCriteria(criteria);
+      }
+    } else {
+      // cache results if no filters are applied
+      criteria.setCacheable(true);
+    }
+    return ((Number) criteria.setProjection(Projections.rowCount()).uniqueResult()).intValue();
   }
 
   @Override
@@ -79,31 +92,31 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final List<Entity> getAllASC(String attribute) {
-    return CriteriaUtils.listAndCast(getCriteria().addOrder(Order.asc(attribute)).setCacheable(true));
+    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc(attribute)).setCacheable(true));
   }
 
   @Override
   public final List<Entity> getAllDESC(String attribute) {
-    return CriteriaUtils.listAndCast(getCriteria().addOrder(Order.desc(attribute)).setCacheable(true));
+    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.desc(attribute)).setCacheable(true));
   }
 
   @SuppressWarnings("unchecked")
   @Override
   public final Entity getFirstASC(String attribute) {
-    return (Entity) getCriteria().addOrder(Order.asc(attribute)).setMaxResults(1).uniqueResult();
+    return (Entity) createCriteria().addOrder(Order.asc(attribute)).setMaxResults(1).uniqueResult();
   }
 
   @Override
   public final Entity getFirstDESC(String attribute) {
     //noinspection unchecked
-    return (Entity) getCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
+    return (Entity) createCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
   }
 
   private Session getSession() {
     return sessionFactory.getCurrentSession();
   }
 
-  protected final Criteria getCriteria() {
+  protected final Criteria createCriteria() {
     return getSession().createCriteria(entityClass);
   }
 
@@ -118,7 +131,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final Entity getByName(String name) {
-    return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("name", name)));
+    return CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("name", name)));
   }
 
   @Override

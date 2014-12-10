@@ -12,13 +12,13 @@ import java.util.List;
  */
 public class MyCondition {
 
-  private final SQLOperator sqlOperator;
+  private final SQLEnum sqlOperator;
 
   private final String attribute;
 
   private final List<Object> values;
 
-  public MyCondition(String attribute, SQLOperator sqlOperator, Object... values) {
+  public MyCondition(String attribute, SQLEnum sqlOperator, Object... values) {
     this.sqlOperator = sqlOperator;
     this.attribute = attribute;
     this.values = Arrays.asList(values);

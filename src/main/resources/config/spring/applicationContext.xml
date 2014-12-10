@@ -12,21 +12,22 @@ http://www.springframework.org/schema/aop http://www.springframework.org/schema/
   <bean id="applicationContext" class="ru.iozee.common.IozeeApplication"/>
 
   <context:annotation-config/>
+
   <!-- for development mode -->
   <context:component-scan base-package="ru.iozee"/>
 
+  <!-- To enable @Autowired -->
+  <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
+  <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor"/>
+
   <aop:config proxy-target-class="true"/>
 
-  <context:property-placeholder
-      location="classpath:/config/database/db.properties"/>
+  <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
   <import resource="dataSource.xml"/>
   <import resource="hibernateSessionFactory.xml"/>
-
-  <!--<bean id="fileServiceFSImpl" class="ru.iozee.common.file.FileServiceFSImpl"/>
-  <bean id="googleDriveService" class="ru.iozee.common.file.FileServiceGoogleDriveImpl"/>-->
+  <import resource="services.xml"/>
 
 
-  <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
-  <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor"/>
+
 </beans>

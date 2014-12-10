@@ -1,19 +1,17 @@
 package ru.iozee.easprint.view;
 
 import com.google.common.base.Strings;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.stereotype.Component;
+import ru.iozee.common.model.User;
 import ru.iozee.common.service.UserService;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.easprint.model.PrintUser;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import java.io.IOException;
@@ -25,14 +23,12 @@ import java.util.Map;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class UserMB {
 
-  @Qualifier("printUserServiceImpl")
-  @Resource
-  private UserService<PrintUser> userService;
+  @ManagedProperty(value = "#{userService}")
+  private UserService userService;
 
-  @Resource
+  @ManagedProperty(value = "#{authenticationManager}")
   private AuthenticationManager authenticationManager;
 
   private String username;
@@ -43,7 +39,7 @@ public class UserMB {
 
   private final int countdown = 120;  // 120 sec
 
-  public PrintUser getCurrentUser() {
+  public User getCurrentUser() {
     return userService.getCurrentUser();
   }
 
@@ -69,6 +65,22 @@ public class UserMB {
 
   public void setPassword(String password) {
     this.password = password;
+  }
+
+  public UserService getUserService() {
+    return userService;
+  }
+
+  public void setUserService(UserService userService) {
+    this.userService = userService;
+  }
+
+  public AuthenticationManager getAuthenticationManager() {
+    return authenticationManager;
+  }
+
+  public void setAuthenticationManager(AuthenticationManager authenticationManager) {
+    this.authenticationManager = authenticationManager;
   }
 
   public String login() {

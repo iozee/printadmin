@@ -3,17 +3,19 @@ package ru.iozee.easprint.view;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.springframework.stereotype.Component;
-import ru.iozee.common.criteria.SQLOperator;
-import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.SQLEnum;
+import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.ServiceService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 /**
  * @author izerenev
@@ -21,14 +23,13 @@ import java.util.*;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class ServiceMB {
 
   private Service service;
 
   private Service subService;
 
-  @Resource
+  @ManagedProperty(value = "#{serviceService}")
   private ServiceService serviceService;
 
   private LazyDataModel<Service> lazyDataModel;
@@ -47,6 +48,14 @@ public class ServiceMB {
     return service;
   }
 
+  public ServiceService getServiceService() {
+    return serviceService;
+  }
+
+  public void setServiceService(ServiceService serviceService) {
+    this.serviceService = serviceService;
+  }
+
   public void setService(Service service) {
     this.service = service;
   }
@@ -63,8 +72,8 @@ public class ServiceMB {
         @Override
         public List<Service> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
           // all root services
-          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters).addCondition("parent", SQLOperator.IS_NULL));
-          lazyDataModel.setRowCount(serviceService.getAllCount());
+          List<Service> result = serviceService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters).addCondition("parent", SQLEnum.IS_NULL));
+          lazyDataModel.setRowCount(result.size());
           return result;
         }
       };

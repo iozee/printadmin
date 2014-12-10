@@ -1,5 +1,6 @@
 package ru.iozee.common.criteria;
 
+import net.sf.ehcache.search.aggregator.Aggregator;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.dao.IozeeSortOrder;
 import ru.iozee.common.view.PFSortOrderConverter;
@@ -16,7 +17,7 @@ public class MyCriteria {
 
   private final int firstItemIndex;
 
-  private final int itemsPerPage;
+  private final int limit;
 
   private final String sortField;
 
@@ -24,14 +25,16 @@ public class MyCriteria {
 
   private final List<MyCondition> conditions;
 
-  public MyCriteria(int firstItemIndex, int itemsPerPage, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
+  private Aggregator aggregator;
+
+  public MyCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
     this.firstItemIndex = firstItemIndex;
-    this.itemsPerPage = itemsPerPage;
+    this.limit = limit;
     this.sortField = sortField;
     this.sortOrder = PFSortOrderConverter.getSortOrder(sortOrder);
     this.conditions = new ArrayList<MyCondition>(conditions.size());
     for (Map.Entry<String, Object> entry : conditions.entrySet()) {
-      this.conditions.add(new MyCondition(entry.getKey(), SQLOperator.EQUAL, entry.getValue()));
+      this.conditions.add(new MyCondition(entry.getKey(), SQLEnum.EQUAL, entry.getValue()));
     }
   }
 
@@ -39,8 +42,8 @@ public class MyCriteria {
     return firstItemIndex;
   }
 
-  public int getItemsPerPage() {
-    return itemsPerPage;
+  public int getLimit() {
+    return limit;
   }
 
   public String getSortField() {
@@ -56,17 +59,25 @@ public class MyCriteria {
   }
 
   public MyCriteria addCondition(String attribute, Object value) {
-    conditions.add(new MyCondition(attribute, SQLOperator.EQUAL, value));
+    conditions.add(new MyCondition(attribute, SQLEnum.EQUAL, value));
     return this;
   }
 
-  public MyCriteria addCondition(String attribute, SQLOperator sqlOperator, Object... values) {
+  public MyCriteria addCondition(String attribute, SQLEnum sqlOperator, Object... values) {
     conditions.add(new MyCondition(attribute, sqlOperator, values));
     return this;
   }
 
-  public MyCriteria addCondition(String attribute, SQLOperator sqlOperator) {
+  public MyCriteria addCondition(String attribute, SQLEnum sqlOperator) {
     conditions.add(new MyCondition(attribute, sqlOperator));
     return this;
+  }
+
+  public Aggregator getAggregator() {
+    return aggregator;
+  }
+
+  public void setAggregator(Aggregator aggregator) {
+    this.aggregator = aggregator;
   }
 }

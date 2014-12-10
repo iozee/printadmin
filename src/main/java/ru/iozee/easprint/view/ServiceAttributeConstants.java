@@ -1,14 +1,13 @@
 package ru.iozee.easprint.view;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
-
 /**
  * @author izerenev
  *         Date: 26.08.2014
  */
+/*
 @ManagedBean
 @ViewScoped
+*/
 public class ServiceAttributeConstants {
   public static final String SERVICE_ATTR_SIZE = "size";
   public static final String SERVICE_ATTR_COLOR = "color";

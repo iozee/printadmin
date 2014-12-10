@@ -13,6 +13,6 @@ public interface LazyViewService<Entity extends CommonEntity> {
 
   List<Entity> getAllByCriteria(MyCriteria criteria);
 
-  int getAllCount();
+  int getObjectsCount(MyCriteria criteria);
 
 }

@@ -3,15 +3,14 @@ package ru.iozee.easprint.view;
 import org.primefaces.context.RequestContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import java.math.BigDecimal;
 import java.util.*;
@@ -22,12 +21,11 @@ import java.util.*;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class OrderCreationMB {
 
   private static final Logger LOG = LoggerFactory.getLogger(OrderCreationMB.class);
 
-  @Resource
+  @ManagedProperty(value = "#{orderService}")
   private OrderService orderService;
 
   private int orderWizardStep = 1;
@@ -42,6 +40,14 @@ public class OrderCreationMB {
 
   // здесь хранится инфа по позициям заказа
   private Map<OrderItem, OrderDataAggregator> aggregatorMap;
+
+  public OrderService getOrderService() {
+    return orderService;
+  }
+
+  public void setOrderService(OrderService orderService) {
+    this.orderService = orderService;
+  }
 
   //@PostConstruct
   public void resetForNewOrder() {

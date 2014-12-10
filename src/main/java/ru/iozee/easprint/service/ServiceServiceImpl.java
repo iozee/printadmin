@@ -48,18 +48,18 @@ public class ServiceServiceImpl implements ServiceService {
   @Override
   @Transactional(readOnly = true)
   public List<Service> getAllByCriteria(MyCriteria criteria) {
-    return serviceDao.getAllByCriteria(criteria);
+    return serviceDao.getAll(criteria);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public int getObjectsCount(MyCriteria criteria) {
+    return serviceDao.getAllCount(criteria);
   }
 
   @Override
   public Service create(Service service) {
     return serviceDao.create(service);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getAllCount() {
-    return serviceDao.getAllRowCount();
   }
 
   @Override

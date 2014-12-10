@@ -36,7 +36,7 @@
                 Статус *
                 <p:selectOneMenu value="#{orderMB.order.status}"
                                  converter="#{orderStatusConverter}"
-                                 editable="#{sec:isManager()}"
+                                 editable="#{not sec:isManager()}"
                                  required="true"
                                  label="Статус">
                     <f:selectItem itemLabel="#{orderMB.order.status}" itemValue="#{orderMB.order.status}"/>

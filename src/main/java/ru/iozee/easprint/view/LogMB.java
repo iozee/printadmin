@@ -2,12 +2,11 @@ package ru.iozee.easprint.view;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.IozeeApplication;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.RequestScoped;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,8 +17,7 @@ import java.util.List;
  *         Date: 04.09.2014
  */
 @ManagedBean
-@Scope(value = "request")
-@Component
+@RequestScoped
 public class LogMB {
 
   private static final Logger LOG = LoggerFactory.getLogger(LogMB.class);

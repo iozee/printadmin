@@ -3,14 +3,13 @@ package ru.iozee.easprint.view;
 import org.primefaces.context.RequestContext;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.springframework.stereotype.Component;
-import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import java.util.List;
 import java.util.Map;
@@ -21,18 +20,25 @@ import java.util.Map;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class ClientMB {
 
   private Client client;
 
-  @Resource
+  @ManagedProperty(value = "#{clientService}")
   private ClientService clientService;
 
   private LazyDataModel<Client> lazyDataModel;
 
   public void setClient(Client client) {
     this.client = client;
+  }
+
+  public ClientService getClientService() {
+    return clientService;
+  }
+
+  public void setClientService(ClientService clientService) {
+    this.clientService = clientService;
   }
 
   public Client getClient() {
@@ -72,7 +78,7 @@ public class ClientMB {
         @Override
         public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
           List<Client> result = clientService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
-          lazyDataModel.setRowCount(clientService.getAllCount());
+          lazyDataModel.setRowCount(result.size());
           return result;
         }
       };

@@ -3,16 +3,15 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.criteria.MyCriteria;
-import ru.iozee.common.criteria.SQLOperator;
+import ru.iozee.common.criteria.SQLEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -25,10 +24,9 @@ import java.util.Map;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class OrderSearchMB {
 
-  @Resource
+  @ManagedProperty(value = "#{orderService}")
   private OrderService orderService;
 
   private LazyDataModel<Order> lazyDataModel;
@@ -46,6 +44,14 @@ public class OrderSearchMB {
   private Client client;
 
   private OrderStatus status;
+
+  public OrderService getOrderService() {
+    return orderService;
+  }
+
+  public void setOrderService(OrderService orderService) {
+    this.orderService = orderService;
+  }
 
   public String getOrderId() {
     return orderId;
@@ -104,7 +110,7 @@ public class OrderSearchMB {
   }
 
   public LazyDataModel<Order> getLazyDataModel() {
-    if (lazyDataModel == null && orderService != null) {
+    if (lazyDataModel == null) {
       initDataModel();
     }
     return lazyDataModel;
@@ -114,8 +120,9 @@ public class OrderSearchMB {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        List<Order> result = orderService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
-        lazyDataModel.setRowCount(orderService.getAllCount());
+        MyCriteria myCriteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters);
+        List<Order> result = orderService.getAllByCriteria(myCriteria);
+        lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
         return result;
       }
     };
@@ -137,19 +144,19 @@ public class OrderSearchMB {
         }
 
         if (startDate != null && endDate != null) {
-          criteria.addCondition("dateCreated", SQLOperator.BETWEEN, startDate, endDate);
+          criteria.addCondition("dateCreated", SQLEnum.BETWEEN, startDate, endDate);
         } else if (startDate != null) {
-          criteria.addCondition("dateCreated", SQLOperator.GREATER_EQUAL, startDate);
+          criteria.addCondition("dateCreated", SQLEnum.GREATER_EQUAL, startDate);
         } else if (endDate != null) {
-          criteria.addCondition("dateCreated", SQLOperator.LESS_EQUAL, endDate);
+          criteria.addCondition("dateCreated", SQLEnum.LESS_EQUAL, endDate);
         }
 
         if (costFrom != null && costTo != null) {
-          criteria.addCondition("cost", SQLOperator.BETWEEN, costFrom, costTo);
+          criteria.addCondition("cost", SQLEnum.BETWEEN, costFrom, costTo);
         } else if (costFrom != null) {
-          criteria.addCondition("cost", SQLOperator.GREATER_EQUAL, costFrom);
+          criteria.addCondition("cost", SQLEnum.GREATER_EQUAL, costFrom);
         } else if (costTo != null) {
-          criteria.addCondition("cost", SQLOperator.LESS_EQUAL, costTo);
+          criteria.addCondition("cost", SQLEnum.LESS_EQUAL, costTo);
         }
 
         if (status != null) {
@@ -157,7 +164,7 @@ public class OrderSearchMB {
         }
 
         List<Order> result = orderService.getAllByCriteria(criteria);
-        lazyDataModel.setRowCount(orderService.getAllCount());
+        lazyDataModel.setRowCount(orderService.getObjectsCount(criteria));
         return result;
       }
     };
@@ -167,17 +174,20 @@ public class OrderSearchMB {
    * Reset search criteria
    */
   public void resetSearch() {
-    initDataModel();
-    orderId = null;
-    client = null;
-    startDate = null;
-    endDate = null;
-    costFrom = null;
-    costTo = null;
-    status = null;
+    if (isSearchOn()) {
+      initDataModel();
+      orderId = null;
+      client = null;
+      startDate = null;
+      endDate = null;
+      costFrom = null;
+      costTo = null;
+      status = null;
+    }
   }
 
-  public boolean isSearchOn() {
-    return !Strings.isNullOrEmpty(orderId) || client != null;
+  private boolean isSearchOn() {
+    return !Strings.isNullOrEmpty(orderId) || startDate != null || endDate != null
+        || costFrom != null || costTo != null || client != null || status != null;
   }
 }

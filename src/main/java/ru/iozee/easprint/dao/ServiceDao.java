@@ -15,6 +15,6 @@ import java.util.List;
 @Repository
 public class ServiceDao extends CommonDaoImpl<Service> {
   public List<Service> getAllServices() {
-    return CriteriaUtils.listAndCast(getCriteria().add(Restrictions.isNull("parent")));
+    return CriteriaUtils.listAndCast(createCriteria().add(Restrictions.isNull("parent")));
   }
 }

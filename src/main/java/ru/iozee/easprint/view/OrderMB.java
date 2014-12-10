@@ -2,7 +2,6 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -11,8 +10,8 @@ import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.utils.OrderUtils;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import java.util.List;
 
@@ -22,18 +21,17 @@ import java.util.List;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class OrderMB {
+
+  @ManagedProperty(value = "#{orderService}")
+  private OrderService orderService;
+
+  @ManagedProperty(value = "#{orderItemService}")
+  private OrderItemService orderItemService;
 
   private Order order;
 
-  @Resource
-  private OrderService orderService;
-
   private OrderItem orderItem;
-
-  @Resource
-  private OrderItemService orderItemService;
 
   private TimelineModel allOrdersTimeline;
 
@@ -43,6 +41,22 @@ public class OrderMB {
 
   public void setOrder(Order order) {
     this.order = order;
+  }
+
+  public OrderService getOrderService() {
+    return orderService;
+  }
+
+  public void setOrderService(OrderService orderService) {
+    this.orderService = orderService;
+  }
+
+  public OrderItemService getOrderItemService() {
+    return orderItemService;
+  }
+
+  public void setOrderItemService(OrderItemService orderItemService) {
+    this.orderItemService = orderItemService;
   }
 
   public TimelineModel getAllOrdersTimeline() {

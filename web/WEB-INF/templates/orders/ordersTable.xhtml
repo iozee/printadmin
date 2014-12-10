@@ -10,7 +10,8 @@
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="orderTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+    <h:form id="orderTableForm"
+            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <io:blockUI target=":orderTableForm" trigger=":orderTableForm:addOrderButton
                                                        :orderTableForm:orderTable
@@ -57,12 +58,13 @@
 
                 <span class="ui-separator"/>
 
-                <p:commandButton type="button" value="Новый: #{orderMB.newOrdersCount}"
+                <p:commandButton type="button" value="Новые: #{orderMB.newOrdersCount}"
                                  onclick="filterOrdersByStatus('Новый');"/>
 
                 <span class="ui-separator"/>
 
-                <p:commandButton type="button" value="Выполнен: #{orderMB.completeOrdersCount}"
+                <p:commandButton type="button"
+                                 value="Выполненные: #{orderMB.completeOrdersCount}"
                                  onclick="filterOrdersByStatus('Выполнен');"/>
             </f:facet>
         </p:toolbar>
@@ -129,15 +131,21 @@
                 </h:outputText>
             </p:column>
 
-            <p:column headerText="Статус" filterBy="#{order.status}" filterMatchMode="exact">
+            <p:column headerText="Статус"
+                      filterBy="#{order.status}"
+                      filterMatchMode="exact">
                 <f:facet name="filter">
                     <p:selectOneMenu converter="#{orderStatusConverter}"
+                                     filter="true"
+                                     filterMatchMode="contains"
                                      label="Статус"
                                      onchange="PF('ordersTable').filter()"
                                      widgetVar="orderStatusMenu"
                                      id="orderStatusMenu">
                         <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{orderMB.allOrderStatuses}" var="status" itemLabel="#{status.name}"
+                        <f:selectItems value="#{orderMB.allOrderStatuses}"
+                                       var="status"
+                                       itemLabel="#{status.name}"
                                        itemValue="#{status}"/>
                     </p:selectOneMenu>
                 </f:facet>

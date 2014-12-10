@@ -1,11 +1,10 @@
 package ru.iozee.easprint.view.converters;
 
-import org.springframework.stereotype.Component;
 import ru.iozee.common.view.AbstractConverter;
 import ru.iozee.easprint.service.OrderItemService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
@@ -16,10 +15,9 @@ import javax.faces.context.FacesContext;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class OrderItemStatusConverter extends AbstractConverter {
 
-  @Resource
+  @ManagedProperty(value = "#{orderItemService}")
   private OrderItemService orderItemService;
 
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
@@ -27,5 +25,13 @@ public class OrderItemStatusConverter extends AbstractConverter {
       return null;
     }
     return orderItemService.getItemStatusById(Integer.parseInt(submittedValue));
+  }
+
+  public OrderItemService getOrderItemService() {
+    return orderItemService;
+  }
+
+  public void setOrderItemService(OrderItemService orderItemService) {
+    this.orderItemService = orderItemService;
   }
 }

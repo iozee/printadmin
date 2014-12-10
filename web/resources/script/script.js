@@ -72,34 +72,34 @@ function closeClosestDialog() {
   });
   formEdited = false;
 }
-/*
- PrimeFaces.locales ['ru'] = {
- closeText: 'Закрыть',
- prevText: 'Назад',
- nextText: 'Вперёд',
- monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
- monthNamesShort: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
- dayNames: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Субота'],
- dayNamesShort: ['Воск', 'Пон', 'Вт', 'Ср', 'Четв', 'Пят', 'Суб'],
- dayNamesMin: ['В', 'П', 'Вт', 'С ', 'Ч', 'П ', 'Сб'],
- weekHeader: 'Неделя',
- firstDay: 1,
- isRTL: false,
- showMonthAfterYear: false,
- yearSuffix: '',
- timeOnlyTitle: 'Только время',
- timeText: 'Время',
- hourText: 'Час',
- minuteText: 'Минута',
- secondText: 'Секунда',
- currentText: 'Сегодня',
- ampm: false,
- month: 'Месяц',
- week: 'неделя',
- day: 'День',
- allDayText: 'Весь день'
- };
- */
+
+PrimeFaces.locales ['ru'] = {
+  closeText: 'Закрыть',
+  prevText: 'Назад',
+  nextText: 'Вперёд',
+  monthNames: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+  monthNamesShort: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'],
+  dayNames: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Субота'],
+  dayNamesShort: ['Воск', 'Пон', 'Вт', 'Ср', 'Четв', 'Пят', 'Суб'],
+  dayNamesMin: ['В', 'П', 'Вт', 'С ', 'Ч', 'П ', 'Сб'],
+  weekHeader: 'Неделя',
+  firstDay: 1,
+  isRTL: false,
+  showMonthAfterYear: false,
+  yearSuffix: '',
+  timeOnlyTitle: 'Только время',
+  timeText: 'Время',
+  hourText: 'Час',
+  minuteText: 'Минута',
+  secondText: 'Секунда',
+  currentText: 'Сегодня',
+  ampm: false,
+  month: 'Месяц',
+  week: 'неделя',
+  day: 'День',
+  allDayText: 'Весь день'
+};
+
 
 PrimeFacesExt.locales.Timeline['ru'] = {
   'MONTHS': ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
@@ -113,19 +113,6 @@ PrimeFacesExt.locales.Timeline['ru'] = {
   'NEW': "Новый",
   'CREATE_NEW_EVENT': "Создать новоe событиe"
 };
-
-
-function requestFullScreen(element) {
-  var requestMethod = element.requestFullScreen || element.webkitRequestFullScreen || element.mozRequestFullScreen || element.msRequestFullScreen;
-  if (requestMethod) {
-    requestMethod.call(element);
-  } else if (typeof window.ActiveXObject !== "undefined") { // Older IE.
-    var wscript = new ActiveXObject("WScript.Shell");
-    if (wscript !== null) {
-      wscript.SendKeys("{F11}");
-    }
-  }
-}
 
 function hideError() {
   $('.ui-state-error').removeClass('ui-state-error');

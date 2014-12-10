@@ -13,7 +13,7 @@ import ru.iozee.easprint.model.OrderItemStatus;
 @Repository
 public class OrderItemStatusDao extends CommonDaoImpl<OrderItemStatus> {
   public OrderItemStatus getStatusByCode(String code) {
-    OrderItemStatus status = CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("code", code)));
+    OrderItemStatus status = CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("code", code)));
     if (status == null) {
       throw new IllegalArgumentException("Error getting order item status by code: " + code);
     }

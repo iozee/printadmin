@@ -36,6 +36,8 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   Material getMaterialById(int id);
 
+  int getAllCount();
+
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
 

@@ -3,7 +3,6 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 
 import javax.faces.bean.ManagedBean;
@@ -17,7 +16,6 @@ import java.util.Map;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class PanelManagerMB {
 
   private PanelManagerMB() {

@@ -55,7 +55,13 @@ public class OrderServiceImpl implements OrderService {
   @Override
   @Transactional(readOnly = true)
   public List<Order> getAllByCriteria(MyCriteria criteria) {
-    return orderDao.getAllByCriteria(criteria);
+    return orderDao.getAll(criteria);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public int getObjectsCount(MyCriteria criteria) {
+    return orderDao.getAllCount(criteria);
   }
 
   @Override
@@ -96,12 +102,6 @@ public class OrderServiceImpl implements OrderService {
   @Transactional(readOnly = true)
   public List<Lamination> getAllLaminations() {
     return laminationDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getAllCount() {
-    return orderDao.getAllRowCount();
   }
 
   @Override
@@ -167,5 +167,10 @@ public class OrderServiceImpl implements OrderService {
   @Transactional(readOnly = true)
   public Material getMaterialById(int id) {
     return materialDao.getById(id);
+  }
+
+  @Override
+  public int getAllCount() {
+    return orderDao.getAllCount();
   }
 }

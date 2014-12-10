@@ -13,6 +13,6 @@ import ru.iozee.easprint.model.ServiceAttributeDensity;
 @Repository
 public class ServiceAttributeDensityDao extends CommonDaoImpl<ServiceAttributeDensity> {
   public ServiceAttributeDensity getDensityByValue(String density) {
-    return CriteriaUtils.getAndCast(getCriteria().add(Restrictions.eq("density", Integer.valueOf(density))));
+    return CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("density", Integer.valueOf(density))));
   }
 }

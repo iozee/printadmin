@@ -1,11 +1,10 @@
 package ru.iozee.easprint.view.converters;
 
-import org.springframework.stereotype.Component;
 import ru.iozee.common.view.AbstractConverter;
 import ru.iozee.easprint.service.ServiceService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
@@ -16,10 +15,9 @@ import javax.faces.context.FacesContext;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class ServiceColorConverter extends AbstractConverter {
 
-  @Resource
+  @ManagedProperty(value = "#{serviceService}")
   private ServiceService service;
 
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
@@ -27,5 +25,13 @@ public class ServiceColorConverter extends AbstractConverter {
       return null;
     }
     return service.getColorById(Integer.parseInt(submittedValue));
+  }
+
+  public ServiceService getService() {
+    return service;
+  }
+
+  public void setService(ServiceService service) {
+    this.service = service;
   }
 }

@@ -3,13 +3,12 @@ package ru.iozee.easprint.view;
 import org.primefaces.event.NodeSelectEvent;
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.TreeNode;
-import org.springframework.stereotype.Component;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
-import javax.annotation.Resource;
 import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
 import java.util.Set;
 
@@ -19,17 +18,24 @@ import java.util.Set;
  */
 @ManagedBean
 @ViewScoped
-@Component
 public class OrderWorflowMB {
 
-  @Resource
+  @ManagedProperty(value = "#{orderService}")
   private OrderService orderService;
 
   private TreeNode root;
 
   private TreeNode selectedNode;
 
-/*
+  public OrderService getOrderService() {
+    return orderService;
+  }
+
+  public void setOrderService(OrderService orderService) {
+    this.orderService = orderService;
+  }
+
+  /*
   @PostConstruct
   public void init() {
 
