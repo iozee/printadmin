@@ -49,11 +49,7 @@ public class OrderCreationMB {
     this.orderService = orderService;
   }
 
-  //@PostConstruct
   public void resetForNewOrder() {
-    if (true) {
-      throw new RuntimeException();
-    }
     init(true);
   }
 
