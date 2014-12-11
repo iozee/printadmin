@@ -11,6 +11,7 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.view.orders.OrderDataAggregator;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -23,7 +24,7 @@ import java.util.Map;
  */
 @org.springframework.stereotype.Service
 @Transactional
-public class OrderServiceImpl implements OrderService {
+public class OrderServiceImpl implements OrderService, Serializable {
 
   @Autowired
   private OrderDao orderDao;

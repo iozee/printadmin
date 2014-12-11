@@ -7,6 +7,7 @@ import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.model.Client;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -15,7 +16,7 @@ import java.util.List;
  */
 @Service
 @Transactional
-public class ClientServiceImpl implements ClientService {
+public class ClientServiceImpl implements ClientService, Serializable {
 
   @Autowired
   private ClientDao dao;

@@ -8,9 +8,10 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
-import javax.faces.bean.ViewScoped;
+import javax.faces.view.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
@@ -18,27 +19,19 @@ import java.util.Map;
  * @author izerenev
  *         Date: 08.05.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
-public class ClientMB {
+public class ClientMB implements Serializable {
 
   private Client client;
 
-  @ManagedProperty(value = "#{clientService}")
+  @Inject
   private ClientService clientService;
 
   private LazyDataModel<Client> lazyDataModel;
 
   public void setClient(Client client) {
     this.client = client;
-  }
-
-  public ClientService getClientService() {
-    return clientService;
-  }
-
-  public void setClientService(ClientService clientService) {
-    this.clientService = clientService;
   }
 
   public Client getClient() {

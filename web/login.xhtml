@@ -13,7 +13,7 @@
             <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
         </h:form>
 
-        <h:form id="loginForm">
+        <h:form id="loginForm" prependId="false">
 
             <io:blockUI target=":loginForm:loginDialog" trigger=":loginForm:loginButton"/>
 
@@ -30,16 +30,16 @@
                       draggable="false">
 
                 <h:panelGrid columns="2" cellpadding="5">
-                    <h:outputLabel for="username" value="логин"/>
-                    <p:inputText name="username"
+                    <h:outputLabel for="j_username" value="логин"/>
+                    <p:inputText name="j_username"
                                  value="#{userMB.username}"
-                                 id="username"
+                                 id="j_username"
                                  label="логин"
                                  required="true"/>
-                    <h:outputLabel for="password" value="пароль"/>
-                    <p:password name="password"
+                    <h:outputLabel for="j_password" value="пароль"/>
+                    <p:password name="j_password"
                                 value="#{userMB.password}"
-                                id="password"
+                                id="j_password"
                                 label="пароль"
                                 required="true"/>
                 </h:panelGrid>

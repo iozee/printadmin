@@ -10,23 +10,24 @@ import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.utils.OrderUtils;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
-import javax.faces.bean.ViewScoped;
+import javax.faces.view.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.io.Serializable;
 import java.util.List;
 
 /**
  * @author izerenev
  *         Date: 02.06.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
-public class OrderMB {
+public class OrderMB implements Serializable {
 
-  @ManagedProperty(value = "#{orderService}")
+  @Inject
   private OrderService orderService;
 
-  @ManagedProperty(value = "#{orderItemService}")
+  @Inject
   private OrderItemService orderItemService;
 
   private Order order;
@@ -41,22 +42,6 @@ public class OrderMB {
 
   public void setOrder(Order order) {
     this.order = order;
-  }
-
-  public OrderService getOrderService() {
-    return orderService;
-  }
-
-  public void setOrderService(OrderService orderService) {
-    this.orderService = orderService;
-  }
-
-  public OrderItemService getOrderItemService() {
-    return orderItemService;
-  }
-
-  public void setOrderItemService(OrderItemService orderItemService) {
-    this.orderItemService = orderItemService;
   }
 
   public TimelineModel getAllOrdersTimeline() {

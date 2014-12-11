@@ -9,11 +9,11 @@ import java.util.Set;
  * @author izerenev
  *         Date: 12.05.2014
  */
-public interface UserService<UserType extends User> extends UserDetailsService {
+public interface UserService extends UserDetailsService {
 
-  UserType getCurrentUser();
+  User getCurrentUser();
 
-  void register(UserType user);
+  void register(User user);
 
   boolean isLoggedIn();
 

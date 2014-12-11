@@ -49,8 +49,7 @@
 
     <form-login login-page="/login"
                 login-processing-url="/printAdminLogin"
-                username-parameter="username"
-                password-parameter="password"
+                default-target-url="/index"
                 authentication-failure-url="/login"/>
 
     <logout logout-success-url="/login"/>
@@ -63,7 +62,7 @@
 
   </http>
 
-  <beans:bean id="myUserService" class="ru.iozee.easprint.service.PrintUserServiceImpl"/>
+  <beans:bean id="myUserService" class="ru.iozee.common.service.UserServiceImpl"/>
 
   <beans:bean id="springSHAPasswordEncoder"
               class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>

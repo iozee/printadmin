@@ -9,12 +9,12 @@ import java.util.Set;
  * @author izerenev
  *         Date: 12.05.2014
  */
-public interface UserDao<UserType extends User> extends CommonDao<UserType> {
+public interface UserDao extends CommonDao<User> {
 
-  void register(UserType user);
+  void register(User user);
 
-  UserType getUserByName(String name);
+  User getUserByName(String name);
 
-  Set<GrantedAuthority> getUserAuthorities(UserType user);
+  Set<GrantedAuthority> getUserAuthorities(User user);
 
 }

@@ -1,20 +1,22 @@
 package ru.iozee.easprint.view;
 
 import com.google.common.base.Strings;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import ru.iozee.common.model.User;
 import ru.iozee.common.service.UserService;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.easprint.model.PrintUser;
 
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
+import javax.servlet.RequestDispatcher;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
 import java.io.IOException;
+import java.io.Serializable;
 import java.util.Map;
 
 /**
@@ -23,13 +25,10 @@ import java.util.Map;
  */
 @ManagedBean
 @ViewScoped
-public class UserMB {
+public class UserMB implements Serializable {
 
   @ManagedProperty(value = "#{userService}")
-  private UserService<PrintUser> userService;
-
-  @ManagedProperty(value = "#{authenticationManager}")
-  private AuthenticationManager authenticationManager;
+  private UserService userService;
 
   private String username;
 
@@ -39,7 +38,7 @@ public class UserMB {
 
   private final int countdown = 120;  // 120 sec
 
-  public PrintUser getCurrentUser() {
+  public User getCurrentUser() {
     return userService.getCurrentUser();
   }
 
@@ -67,32 +66,20 @@ public class UserMB {
     this.password = password;
   }
 
-  public UserService<PrintUser> getUserService() {
+  public UserService getUserService() {
     return userService;
   }
 
-  public void setUserService(UserService<PrintUser> userService) {
+  public void setUserService(UserService userService) {
     this.userService = userService;
   }
 
-  public AuthenticationManager getAuthenticationManager() {
-    return authenticationManager;
-  }
-
-  public void setAuthenticationManager(AuthenticationManager authenticationManager) {
-    this.authenticationManager = authenticationManager;
-  }
-
-  public String login() {
-    try {
-      Authentication request = new UsernamePasswordAuthenticationToken(username, password);
-      Authentication result = authenticationManager.authenticate(request);
-      SecurityContextHolder.getContext().setAuthentication(result);
-    } catch (BadCredentialsException e) {
-      ViewUtils.showError("Неверно указан логин или пароль");
-      return null;
-    }
-    return "index?faces-redirect=true";
+  public String login() throws ServletException, IOException {
+    ExternalContext context = FacesContext.getCurrentInstance().getExternalContext();
+    RequestDispatcher dispatcher = ((ServletRequest) context.getRequest()).getRequestDispatcher("/printAdminLogin");
+    dispatcher.forward((ServletRequest) context.getRequest(), (ServletResponse) context.getResponse());
+    FacesContext.getCurrentInstance().responseComplete();
+    return null;
   }
 
   public void logout() {

@@ -6,6 +6,7 @@ import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
 
+import java.io.Serializable;
 import java.util.List;
 
 /**
@@ -14,7 +15,7 @@ import java.util.List;
  */
 @org.springframework.stereotype.Service
 @Transactional
-public class ServiceServiceImpl implements ServiceService {
+public class ServiceServiceImpl implements ServiceService, Serializable {
 
   @Autowired
   private ServiceDao serviceDao;
