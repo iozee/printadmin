@@ -13,7 +13,10 @@ import java.io.IOException;
  *         Date: 27.11.2014
  */
 public class MyAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
+
   @Override
-  public void onAuthenticationSuccess(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, Authentication authentication) throws IOException, ServletException {
+  public void onAuthenticationSuccess(HttpServletRequest req, HttpServletResponse res, Authentication auth) throws IOException, ServletException {
+    res.sendRedirect(req.getContextPath() + "/index");
   }
+
 }

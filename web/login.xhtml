@@ -13,9 +13,19 @@
             <p:growl id="growl" showDetail="true" showSummary="false" life="3800" autoUpdate="true"/>
         </h:form>
 
+        <h:outputScript target="head">
+            window.onpageshow = function (event) {
+            if (event.persisted) {
+            PF('blockUI').hide();
+            }
+            };
+        </h:outputScript>
+
         <h:form id="loginForm" prependId="false">
 
-            <io:blockUI target=":loginForm:loginDialog" trigger=":loginForm:loginButton"/>
+            <p:blockUI block=":loginForm:loginDialog" widgetVar="blockUI">
+                <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
+            </p:blockUI>
 
             <p:dialog header="Войти в систему"
                       id="loginDialog"
@@ -30,31 +40,30 @@
                       draggable="false">
 
                 <h:panelGrid columns="2" cellpadding="5">
-                    <h:outputLabel for="j_username" value="логин"/>
-                    <p:inputText name="j_username"
-                                 value="#{userMB.username}"
-                                 id="j_username"
-                                 label="логин"
-                                 required="true"/>
-                    <h:outputLabel for="j_password" value="пароль"/>
-                    <p:password name="j_password"
-                                value="#{userMB.password}"
-                                id="j_password"
-                                label="пароль"
-                                required="true"/>
+                    <h:outputLabel for="j_username" value="логин:"/>
+                    <p:inputText name="j_username" id="j_username" required="true" label="username"/>
+                    <h:outputLabel for="j_password" value="пароль:"/>
+                    <p:password name="j_password" id="j_password" required="true" label="password"/>
                 </h:panelGrid>
 
                 <div class="formControlsBottom">
-                    <p:commandButton action="#{userMB.login}"
-                                     id="loginButton"
-                                     value="Вход"
-                                     icon="ui-icon-play"
-                                     iconPos="right"/>
+
+                    <button type="submit"
+                            id="submitButton"
+                            onclick="PF('blockUI').show();
+                                     document.getElementById('loginForm').action='printAdminLogin';
+                                     document.getElementById('loginForm').submit();"
+                            class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-only"
+                            role="button"
+                            aria-disabled="false">
+                        <span class="ui-button-text ui-c">
+                            Вход
+                        </span>
+                    </button>
+
                 </div>
 
             </p:dialog>
-
-            <p:defaultCommand target=":loginForm:loginButton"/>
 
         </h:form>
 

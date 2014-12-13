@@ -50,7 +50,7 @@
     <form-login login-page="/login"
                 login-processing-url="/printAdminLogin"
                 default-target-url="/index"
-                authentication-failure-url="/login"/>
+                authentication-failure-url="/error"/>
 
     <logout logout-success-url="/login"/>
 

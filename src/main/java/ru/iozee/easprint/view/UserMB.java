@@ -6,15 +6,10 @@ import ru.iozee.common.model.User;
 import ru.iozee.common.service.UserService;
 import ru.iozee.common.utils.ViewUtils;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
-import javax.faces.bean.ViewScoped;
-import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
+import javax.faces.view.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Map;
@@ -23,11 +18,11 @@ import java.util.Map;
  * @author izerenev
  *         Date: 25.11.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
 public class UserMB implements Serializable {
 
-  @ManagedProperty(value = "#{userService}")
+  @Inject
   private UserService userService;
 
   private String username;
@@ -64,22 +59,6 @@ public class UserMB implements Serializable {
 
   public void setPassword(String password) {
     this.password = password;
-  }
-
-  public UserService getUserService() {
-    return userService;
-  }
-
-  public void setUserService(UserService userService) {
-    this.userService = userService;
-  }
-
-  public String login() throws ServletException, IOException {
-    ExternalContext context = FacesContext.getCurrentInstance().getExternalContext();
-    RequestDispatcher dispatcher = ((ServletRequest) context.getRequest()).getRequestDispatcher("/printAdminLogin");
-    dispatcher.forward((ServletRequest) context.getRequest(), (ServletResponse) context.getResponse());
-    FacesContext.getCurrentInstance().responseComplete();
-    return null;
   }
 
   public void logout() {
