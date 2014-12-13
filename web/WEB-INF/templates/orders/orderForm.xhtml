@@ -5,7 +5,10 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://iozee.ru/spring/security/tags"
+        xmlns:o="http://omnifaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
 
     <h:form id="orderForm"
             styleClass="editMonitor">
@@ -54,6 +57,22 @@
             </h:panelGrid>
             <br/>
 
+            <p:toolbar rendered="#{orderMB.order.status.code eq OrderStatusEnum.NEW.code and sec:isManager()}">
+                <f:facet name="left">
+                    <p:commandButton id="addOrderButton"
+                                     value="Добавить"
+                                     icon="ui-icon-circle-plus"
+                                     oncomplete="hideError();
+                                             PF('addOrderDialog').show();"
+                                     update=":addOrderForm:addOrderDialog"
+                                     action="#{orderCreationMB.resetForAddingItems}"
+                                     process="@this">
+                        <f:setPropertyActionListener value="#{orderMB.order}"
+                                                     target="#{orderCreationMB.order}"/>
+                    </p:commandButton>
+                </f:facet>
+            </p:toolbar>
+
             <p:dataTable id="orderItems"
                          value="#{orderMB.getSortedOrderItems()}"
                          var="item"
@@ -70,23 +89,6 @@
                         update=":orderItemForm:orderItemGrid"
                         oncomplete="hideError(); PF('orderItemDialog').show();"/>
 
-                <f:facet name="header" rendered="#{sec:isManager()}">
-                    <p:toolbar>
-                        <f:facet name="left">
-                            <p:commandButton id="addOrderButton"
-                                             value="Добавить"
-                                             icon="ui-icon-circle-plus"
-                                             oncomplete="hideError();
-                                             PF('addOrderDialog').show();"
-                                             update=":addOrderForm:addOrderDialog"
-                                             action="#{orderCreationMB.resetForAddingItems}"
-                                             process="@this">
-                                <f:setPropertyActionListener value="#{orderMB.order}"
-                                                             target="#{orderCreationMB.order}"/>
-                            </p:commandButton>
-                        </f:facet>
-                    </p:toolbar>
-                </f:facet>
 
                 <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.service.name}
@@ -96,27 +98,14 @@
                     #{item.amount}
                 </p:column>
 
-                <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}">
-                    <h:outputText value="#{item.cost}">
-                        <f:convertNumber type="currency" currencySymbol="р."/>
-                    </h:outputText>
-                </p:column>
-
                 <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.status}
                 </p:column>
 
-                <p:column styleClass="transparentButton"
-                          rendered="#{sec:isManager() and not empty orderMB.order.orderItems}">
-                    <p:commandButton action="#{orderMB.setOrderItemStatusComplete()}"
-                                     value="Выполнить"
-                                     process="@this"
-                                     partialSubmit="true"
-                                     update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
-                                     title='Изменить статус заказа на "Выполнен"'
-                                     rendered="#{item.status.code ne 'complete'}">
-                        <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
-                    </p:commandButton>
+                <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}">
+                    <h:outputText value="#{item.cost}">
+                        <f:convertNumber type="currency" currencySymbol="р."/>
+                    </h:outputText>
                 </p:column>
 
                 <p:column styleClass="transparentButton"
@@ -129,8 +118,8 @@
                     </p:commandButton>
                 </p:column>
 
-                <p:summaryRow>
-                    <p:column colspan="2" style="text-align:right">
+                <p:summaryRow rendered="#{orderMB.order.orderItems.size() > 1}">
+                    <p:column colspan="3" style="text-align:right">
                         Итого:
                     </p:column>
                     <p:column>
@@ -138,7 +127,7 @@
                             <f:convertNumber type="currency" currencySymbol="р."/>
                         </h:outputText>
                     </p:column>
-                    <p:column colspan="3"/>
+                    <p:column/>
                 </p:summaryRow>
 
             </p:dataTable>
@@ -148,7 +137,7 @@
                                  action="#{orderMB.updateOrder}"
                                  update=":orderTableForm:orderTable"
                                  icon="ui-icon-circle-check"
-                                 rendered="#{sec:isManager()}"/>
+                                 rendered="#{false and sec:isManager()}"/>
                 <p:commandButton value="Закрыть"
                                  type="button"
                                  icon="ui-icon-close"

@@ -88,28 +88,6 @@ td.transparentButton button:hover span {
   right: 15px !important;
 }
 
-/*
-.ui-datatable-selectable.ui-state-highlight {
-border: inherit !important;
-background: inherit !important;
-color: inherit !important;
-}
-
-.ui-datatable-selectable.ui-state-highlight:hover {
-border: inherit !important;
-background: #e4f1fb url("/printadmin/images/ui-bg_glass_100_e4f1fb_1x400.png") 50% 50% repeat-x !important;
-color: inherit !important;
-}
-
-
-li.ui-state-highlight {
-border: none !important;
-}
-
-.ui-state-highlight a {
-color: #362b36 !important;
-} */
-
 .ui-datatable-header, .ui-datatable-summaryrow {
   color: #2779AA !important;
 }
@@ -206,3 +184,10 @@ input.error, select.error, textarea.error {
 .addOrderFormColumn {
   width: 200px !important;
 }
+
+/*
+.ui-state-highlight {
+  background: #F9F9F9 !important;
+  border-color: inherit !important;
+}
+*/
