@@ -1,7 +1,6 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.event.NodeSelectEvent;
-import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.TreeNode;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.OrderStatus;
@@ -10,7 +9,6 @@ import ru.iozee.easprint.service.OrderService;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
-import java.util.Set;
 
 /**
  * @author izerenev
@@ -49,13 +47,13 @@ public class OrderWorflowMB {
 */
 
   private void populate(TreeNode parent, OrderStatus status) {
-    Set<OrderStatus> nextStatuses = status.getNextStatuses();
+    /*Set<OrderStatus> nextStatuses = status.getNextStatuses();
     for (OrderStatus nextStatus : nextStatuses) {
       TreeNode node = new DefaultTreeNode(nextStatus.getName(), parent);
       node.setExpanded(true);
       node.setRowKey(nextStatus.getCode());
       populate(node, nextStatus);
-    }
+    } */
   }
 
   public TreeNode getRoot() {

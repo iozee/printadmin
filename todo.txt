@@ -14,13 +14,6 @@ spring security csrf
 
 clear 2nd level cache after editing/removing read-only objects i.e. Role
 
-login error
-
-known issues:
-------------
-after adding order problem incrementing client orders count because of the stale instances
-how to solve it: turn off clients.getAll() query caching
-
 http://www.nienaprint.ru/digital
 
 http://t-112.ru/production/listovki_i_flaery/

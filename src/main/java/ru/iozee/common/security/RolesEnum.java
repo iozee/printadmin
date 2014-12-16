@@ -1,13 +1,14 @@
 package ru.iozee.common.security;
 
-import java.util.ArrayList;
-import java.util.List;
+import ru.iozee.common.model.Role;
+
+import java.util.*;
 
 /**
  * @author izerenev
  *         Date: 21.03.2014
  */
-public enum Roles {
+public enum RolesEnum {
 
   ROLE_ANONYMOUS,
 
@@ -37,18 +38,26 @@ public enum Roles {
 
   public static final String POSTPRESS = "POSTPRESS";
 
-  public static List<String> getAuthorizedRoles() {
-    return new ArrayList<String>(5) {{
-      add(ROLE_SA.toString());
-      add(ROLE_MANAGER.toString());
-      add(ROLE_PREPRESS.toString());
-      add(ROLE_PRESS.toString());
-      add(ROLE_POSTPRESS.toString());
-    }};
+  public static Collection<RolesEnum> getAuthorizedRoles() {
+    return Collections.unmodifiableCollection(new ArrayList<RolesEnum>(5) {{
+      add(ROLE_SA);
+      add(ROLE_MANAGER);
+      add(ROLE_PREPRESS);
+      add(ROLE_PRESS);
+      add(ROLE_POSTPRESS);
+    }});
   }
 
   @Override
   public String toString() {
     return name();
+  }
+
+  public static Set<RolesEnum> toRoleSet(Collection<Role> roles) {
+    Set<RolesEnum> result = new HashSet<RolesEnum>(roles.size());
+    for (Role role : roles) {
+      result.add(RolesEnum.valueOf(role.getName()));
+    }
+    return Collections.unmodifiableSet(result);
   }
 }

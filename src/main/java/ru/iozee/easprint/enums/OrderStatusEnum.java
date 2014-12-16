@@ -6,28 +6,10 @@ package ru.iozee.easprint.enums;
  */
 public enum OrderStatusEnum {
 
-  NEW("new"),
+  NEW,
 
-  COMPLETE("complete"),
+  IN_WORK,
 
-  GIVEN_TO_CLIENT("givenToClient");
+  COMPLETE;
 
-  private final String code;
-
-  OrderStatusEnum(String code) {
-    this.code = code;
-  }
-
-  public String getCode() {
-    return code;
-  }
-
-  public static OrderStatusEnum getByCode(String code) {
-    for (OrderStatusEnum type : OrderStatusEnum.values()) {
-      if (type.code.equals(code)) {
-        return type;
-      }
-    }
-    throw new IllegalArgumentException("Order status not found by code " + code);
-  }
 }

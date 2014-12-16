@@ -1,6 +1,9 @@
 var formEdited = false;
 
 jQuery(document).ready(function () {
+
+  jQuery(".ui-state-highlight").removeClass("ui-state-highlight");
+
   jQuery("form.editMonitor").on("keyup", "input", function (event) {
     if (event.which != 13 && event.which != 27) {
       formEdited = true;

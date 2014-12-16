@@ -1,47 +1,108 @@
 package ru.iozee.common.security;
 
 import org.springframework.faces.security.FaceletsAuthorizeTag;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
+import ru.iozee.common.model.User;
+import ru.iozee.common.service.UserData;
+
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * @author izerenev
  *         Date: 27.11.2014
  */
-@SuppressWarnings("WeakerAccess")
 public class SecurityUtils {
 
+  public static User getCurrentUser() {
+    return ((UserData) SecurityContextHolder.getContext().getAuthentication().getPrincipal()).getUser();
+  }
+
+  /*
+   * Used in custom security taglib
+   */
   public static boolean isManager() {
-    return isCurrentUserInRole(Roles.ROLE_MANAGER);
+    return isCurrentUserInRole(RolesEnum.ROLE_MANAGER);
   }
 
+  /*
+   * Used in custom security taglib
+   */
   public static boolean isPrePress() {
-    return isCurrentUserInRole(Roles.ROLE_PREPRESS);
+    return isCurrentUserInRole(RolesEnum.ROLE_PREPRESS);
   }
 
+  /*
+   * Used in custom security taglib
+   */
   public static boolean isSA() {
-    return isCurrentUserInRole(Roles.ROLE_SA);
+    return isCurrentUserInRole(RolesEnum.ROLE_SA);
   }
 
-  public static boolean isAuthorized() {
-    FaceletsAuthorizeTag authorizeTag = new FaceletsAuthorizeTag();
-    authorizeTag.setIfAnyGranted(Roles.ROLE_SA + "," +
-        Roles.ROLE_MANAGER + "," +
-        Roles.ROLE_PREPRESS + "," +
-        Roles.ROLE_PRESS + "," +
-        Roles.ROLE_POSTPRESS);
-    return authorizeTag.authorizeUsingGrantedAuthorities();
+  /*
+   * Used in custom security taglib
+   */
+  public static boolean isLoggedIn() {
+    return isRolesIntersect(getUserRoles(), RolesEnum.getAuthorizedRoles());
   }
 
-  private static boolean isCurrentUserInRole(Roles role) {
+  public static boolean hasAnyRole(Collection<RolesEnum> roles) {
+    return isRolesIntersect(roles, getUserRoles());
+  }
+
+  private static Set<RolesEnum> getUserRoles() {
+    SecurityContext context = SecurityContextHolder.getContext();
+    if (context == null) {
+      return Collections.emptySet();
+    }
+    Authentication authentication = context.getAuthentication();
+    if (authentication == null) {
+      return Collections.emptySet();
+    }
+    Collection<? extends GrantedAuthority> authorities = authentication.getAuthorities();
+    if (authorities == null || authorities.isEmpty()) {
+      return Collections.emptySet();
+    }
+    Set<RolesEnum> roles = new HashSet<RolesEnum>(authorities.size());
+    for (GrantedAuthority authority : authorities) {
+      roles.add(RolesEnum.valueOf(authority.getAuthority()));
+    }
+    return Collections.unmodifiableSet(roles);
+  }
+
+  private static boolean isCurrentUserInRole(RolesEnum role) {
     FaceletsAuthorizeTag authorizeTag = new FaceletsAuthorizeTag();
     authorizeTag.setIfAnyGranted(applyRole(role));
     return authorizeTag.authorizeUsingGrantedAuthorities();
   }
 
-  private static String applyRole(Roles role) {
-    if (role == Roles.ROLE_SA) {
-      return Roles.ROLE_SA.toString();
+  private static String applyRole(RolesEnum role) {
+    if (role == RolesEnum.ROLE_SA) {
+      return RolesEnum.ROLE_SA.toString();
     }
-    return Roles.ROLE_SA + "," + role;
+    return RolesEnum.ROLE_SA + "," + role;
   }
 
+  private static boolean isRolesIntersect(Collection<RolesEnum> firstSet, Collection<RolesEnum> secondSet) {
+    Collection<RolesEnum> smallerSet;
+    Collection<RolesEnum> largerSet;
+    if (firstSet.size() <= secondSet.size()) {
+      smallerSet = firstSet;
+      largerSet = secondSet;
+    } else {
+      smallerSet = secondSet;
+      largerSet = firstSet;
+    }
+    for (RolesEnum value : largerSet) {
+      if (smallerSet.contains(value)) {
+        return true;
+      }
+    }
+    return false;
+  }
 }

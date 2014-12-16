@@ -27,7 +27,7 @@
   <function>
     <function-name>isAuthorized</function-name>
     <function-class>ru.iozee.common.security.SecurityUtils</function-class>
-    <function-signature>boolean isAuthorized()</function-signature>
+    <function-signature>boolean isLoggedIn()</function-signature>
   </function>
 
 </facelet-taglib>

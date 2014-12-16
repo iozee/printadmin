@@ -3,12 +3,11 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.springframework.security.core.context.SecurityContextHolder;
 import ru.iozee.common.model.User;
-import ru.iozee.common.service.UserService;
+import ru.iozee.common.security.SecurityUtils;
 import ru.iozee.common.utils.ViewUtils;
 
 import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.IOException;
 import java.io.Serializable;
@@ -22,9 +21,6 @@ import java.util.Map;
 @ViewScoped
 public class UserMB implements Serializable {
 
-  @Inject
-  private UserService userService;
-
   private String username;
 
   private String password;
@@ -34,7 +30,7 @@ public class UserMB implements Serializable {
   private final int countdown = 120;  // 120 sec
 
   public User getCurrentUser() {
-    return userService.getCurrentUser();
+    return SecurityUtils.getCurrentUser();
   }
 
   public int getIdleTimeout() {

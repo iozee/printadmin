@@ -83,7 +83,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
     order.setDateCreated(new Date());
 
-    OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.getCode());
+    OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
 
     order.setItemCount(order.getOrderItems().size());
@@ -148,7 +148,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public int getOrdersCountByStatus(OrderStatusEnum status) {
-    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.getCode()));
+    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.toString()));
   }
 
   @Override

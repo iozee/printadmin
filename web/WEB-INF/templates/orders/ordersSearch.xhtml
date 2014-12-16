@@ -71,9 +71,9 @@
                                  converter="#{orderStatusConverter}">
                     <f:selectItem itemLabel="" itemValue=""/>
                     <f:selectItems value="#{orderMB.allOrderStatuses}"
-                                   var="status"
-                                   itemLabel="#{status.name}"
-                                   itemValue="#{status}"/>
+                                   var="statusTransition"
+                                   itemLabel="#{statusTransition.name}"
+                                   itemValue="#{statusTransition}"/>
                 </p:selectOneMenu>
 
             </h:panelGrid>

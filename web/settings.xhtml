@@ -10,7 +10,7 @@
     <ui:define name="content">
         <h:form id="settingsForm">
 
-            <o:importConstants type="ru.iozee.common.security.Roles" var="Roles"/>
+            <o:importConstants type="ru.iozee.common.security.RolesEnum" var="Roles"/>
 
             <p:commandLink rendered="#{sec:ifAnyGranted(Roles.ANONYMOUS)}">ROLE_ANONYMOUS</p:commandLink>
 

@@ -16,8 +16,8 @@
                                  required="true"
                                  label="Статус">
                     <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderMB.allOrderItemStatuses}" var="status" itemLabel="#{status.name}"
-                                   itemValue="#{status}"/>
+                    <f:selectItems value="#{orderMB.allOrderItemStatuses}" var="statusTransition" itemLabel="#{statusTransition.name}"
+                                   itemValue="#{statusTransition}"/>
                 </p:selectOneMenu>
 
                 <h:outputText value="Количество, м. *"

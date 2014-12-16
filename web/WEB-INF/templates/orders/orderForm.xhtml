@@ -39,14 +39,15 @@
                 Статус *
                 <p:selectOneMenu value="#{orderMB.order.status}"
                                  converter="#{orderStatusConverter}"
-                                 editable="#{not sec:isManager()}"
                                  required="true"
                                  label="Статус">
                     <f:selectItem itemLabel="#{orderMB.order.status}" itemValue="#{orderMB.order.status}"/>
-                    <f:selectItems value="#{orderMB.order.status.nextStatuses}"
-                                   var="status"
-                                   itemLabel="#{status.name}"
-                                   itemValue="#{status}"/>
+                    <f:selectItems value="#{orderMB.order.status.orderItemStatusLinks}"
+                                   var="statusTransition"
+                                   itemLabel="#{statusTransition.nextStatus}"
+                                   itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                   itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
+                                   itemValue="#{statusTransition.nextStatus}"/>
                 </p:selectOneMenu>
 
                 Готовность
