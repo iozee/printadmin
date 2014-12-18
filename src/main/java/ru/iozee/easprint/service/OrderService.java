@@ -1,6 +1,7 @@
 package ru.iozee.easprint.service;
 
 import org.springframework.security.access.prepost.PreAuthorize;
+import ru.iozee.common.model.CommonEntity;
 import ru.iozee.common.security.SPELSecurityExpressions;
 import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
@@ -34,14 +35,14 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   List<Material> getAllMaterials();
 
-  Material getMaterialById(int id);
+  <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls);
 
   int getAllCount();
 
+  List<Lamination> getAllLaminations();
+
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
-
-  List<Lamination> getAllLaminations();
 
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)

@@ -3,8 +3,8 @@
         xmlns:f="http://java.sun.com/jsf/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
@@ -14,9 +14,11 @@
                     <!-- услуги с подуслугами -->
                     <ui:param name="allServices" value="#{orderCreationMB.getServicesForTabView()}"/>
 
+                    <!-- This is fucking important! SelectOneMeny doesn't calculate its width if tabView is not dynamic-->
                     <p:tabView rendered="#{fn:length(allServices) > 1}"
                                value="#{allServices}"
                                widgetVar="servicesTabView"
+                               dynamic="true"
                                var="service"
                                id="subServices">
                         <p:tab title="#{service.type eq 'ROOT' ? 'Общее' : service.name}">
@@ -99,11 +101,6 @@
                              action="#{orderCreationMB.wizardStep32}"
                              update=":addOrderForm:addOrderPanel"
                              icon="ui-icon-circle-plus"/>
-
-            <p:commandButton value="Добавить позицию"
-                             action="#{orderCreationMB.addOrderItem}"
-                             update=":addOrderForm:addOrderPanel"
-                             icon="ui-icon-plus"/>
 
             <p:commandButton value="Отмена"
                              type="button"

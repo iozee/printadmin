@@ -10,6 +10,6 @@ public enum OrderStatusEnum {
 
   IN_WORK,
 
-  COMPLETE;
+  COMPLETE
 
 }

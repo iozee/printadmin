@@ -6,6 +6,6 @@ package ru.iozee.common.criteria;
  */
 public enum SQLEnum {
 
-  BETWEEN, GREATER_EQUAL, LESS_EQUAL, IS_NULL, EQUAL;
+  BETWEEN, GREATER_EQUAL, LESS_EQUAL, IS_NULL, EQUAL
 
 }

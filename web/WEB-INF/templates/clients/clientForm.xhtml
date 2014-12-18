@@ -4,7 +4,6 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="clientForm" styleClass="editMonitor">
@@ -53,7 +52,11 @@
                                  styleClass="#{clientMB.client.ordersCount eq 0 ? ' hide-columns' : null}"
                                  style="width: 928px !important;">
 
-                        <p:ajax event="rowSelect" listener="#{panelManagerMB.showOrderFromClientHistory}"/>
+                        <p:ajax
+                                event="rowSelect"
+                                listener="#{panelManagerMB.showOrderFromClientHistory}"
+                                process="@this"
+                                partialSubmit="true"/>
 
                         <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
                             #{order.itemCount}

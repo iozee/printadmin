@@ -4,7 +4,6 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:of="http://omnifaces.org/functions">
 
@@ -47,7 +46,10 @@
                             pattern="dd-MM-yyyy"
                             mask="true"
                             locale="ru">
-                    <p:ajax event="dateSelect" update=":orderSearchForm:endDate"/>
+                    <p:ajax event="dateSelect"
+                            update=":orderSearchForm:endDate"
+                            process="@this"
+                            partialSubmit="true"/>
                 </p:calendar>
 
                 Дата по

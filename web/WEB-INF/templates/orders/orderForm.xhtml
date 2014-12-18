@@ -88,8 +88,9 @@
 
                 <p:ajax event="rowSelect"
                         update=":orderItemForm:orderItemGrid"
-                        oncomplete="hideError(); PF('orderItemDialog').show();"/>
-
+                        oncomplete="hideError(); PF('orderItemDialog').show();"
+                        process="@this"
+                        partialSubmit="true"/>
 
                 <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
                     #{item.service.name}

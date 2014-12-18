@@ -13,6 +13,7 @@ import java.math.BigDecimal;
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
 public class OrderItem extends CommonEntity {
+
   @ManyToOne
   @JoinColumn(name = "orderId")
   private Order order;

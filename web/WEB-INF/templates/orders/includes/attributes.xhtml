@@ -4,15 +4,11 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <ui:param name="workSet" value="#{subService.workSet}"/>
 
-    <p:dataGrid value="#{workSet}"
-                rendered="#{not empty workSet}"
-                var="work"
-                columns="1">
+    <ui:repeat value="#{workSet.toArray()}" var="work">
 
         <p:outputPanel rendered="#{work.code eq 'print'}">
             <ui:include src="works/print_work.xhtml">
@@ -26,14 +22,11 @@
             </ui:include>
         </p:outputPanel>
 
-    </p:dataGrid>
+    </ui:repeat>
 
     <ui:param name="attributes" value="#{subService.attributes}"/>
 
-    <p:dataGrid value="#{attributes}"
-                var="attribute"
-                columns="1"
-                rendered="#{not empty attributes}">
+    <ui:repeat value="#{attributes.toArray()}" var="attribute">
 
         <h:panelGrid columns="2" width="100%" columnClasses="addOrderFormColumn">
             <h:outputText value="Тираж, шт. *" rendered="#{attribute.code eq 'amount'}"/>
@@ -47,7 +40,8 @@
                 <p:ajax event="change"
                         listener="#{aggregator.updateOrderItemCost}"
                         update=":addOrderForm:orderCost"
-                        process="@this"/>
+                        process="@this"
+                        partialSubmit="true"/>
             </p:spinner>
 
             <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
@@ -95,10 +89,11 @@
                 <p:ajax event="change"
                         listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
                         update=":addOrderForm:orderCost"
-                        process="@this"/>
+                        process="@this"
+                        partialSubmit="true"/>
             </p:selectOneMenu>
         </h:panelGrid>
-    </p:dataGrid>
+    </ui:repeat>
 
 
 </ui:composition>

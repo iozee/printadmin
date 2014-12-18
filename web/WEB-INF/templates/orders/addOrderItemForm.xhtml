@@ -4,7 +4,6 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="addOrderItemForm" styleClass="editMonitor">
@@ -19,7 +18,9 @@
                         <f:selectItems value="#{serviceMB.allServices}" var="serviceAttributeSet"
                                        itemLabel="#{serviceAttributeSet.name}"
                                        itemValue="#{serviceAttributeSet}"/>
-                        <p:ajax update=":addOrderItemForm:addOrderItemGrid" process="@this"/>
+                        <p:ajax update=":addOrderItemForm:addOrderItemGrid"
+                                process="@this"
+                                partialSubmit="true"/>
                     </p:selectOneMenu>
 
                     <h:outputText value="Количество, кв.м. *"
@@ -34,14 +35,20 @@
                         <pe:case value="squareMeter">
                             <pe:inputNumber required="true" label="Количество, кв.м."
                                             value="#{orderMB.orderItem.amount}" minValue="0">
-                                <p:ajax event="keyup" update=":addOrderItemForm:orderItemCost" process="@this"/>
+                                <p:ajax event="keyup"
+                                        update=":addOrderItemForm:orderItemCost"
+                                        process="@this"
+                                        partialSubmit="true"/>
                             </pe:inputNumber>
                         </pe:case>
 
                         <pe:case value="piece">
                             <pe:inputNumber required="true" label="Количество, шт." value="#{orderMB.orderItem.amount}"
                                             decimalPlaces="0" minValue="0">
-                                <p:ajax event="keyup" update=":addOrderItemForm:orderItemCost" process="@this"/>
+                                <p:ajax event="keyup"
+                                        update=":addOrderItemForm:orderItemCost"
+                                        process="@this"
+                                        partialSubmit="true"/>
                             </pe:inputNumber>
                         </pe:case>
                     </pe:switch>

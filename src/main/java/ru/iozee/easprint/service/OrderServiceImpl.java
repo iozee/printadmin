@@ -3,6 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.dao.LaminationDao;
 import ru.iozee.easprint.dao.MaterialDao;
 import ru.iozee.easprint.dao.OrderDao;
@@ -164,11 +165,19 @@ public class OrderServiceImpl implements OrderService, Serializable {
     return materialDao.getAll();
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   @Transactional(readOnly = true)
-  public Material getMaterialById(int id) {
-    return materialDao.getById(id);
+  public <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls) {
+    if (cls == Material.class) {
+      return (Entity) materialDao.getById(id);
+    }
+    if (cls == Lamination.class) {
+      return (Entity) laminationDao.getById(id);
+    }
+    throw new IllegalArgumentException();
   }
+
 
   @Override
   public int getAllCount() {

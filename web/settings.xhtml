@@ -3,7 +3,7 @@
                 xmlns:f="http://java.sun.com/jsf/core"
                 xmlns:h="http://java.sun.com/jsf/html"
                 xmlns:ui="http://java.sun.com/jsf/facelets"
-                xmlns:sec="http://www.springframework.org/security/tags"
+                xmlns:sec="http://iozee.ru/spring/security/tags"
                 xmlns:o="http://omnifaces.org/ui"
                 xmlns:p="http://primefaces.org/ui">
     <ui:define name="title">Настройки</ui:define>
@@ -12,11 +12,6 @@
 
             <o:importConstants type="ru.iozee.common.security.RolesEnum" var="Roles"/>
 
-            <p:commandLink rendered="#{sec:ifAnyGranted(Roles.ANONYMOUS)}">ROLE_ANONYMOUS</p:commandLink>
-
-            <sec:authorize ifAnyGranted="#{Roles.ANONYMOUS}">
-                ROLE_ANONYMOUS
-            </sec:authorize>
 
             <h:panelGrid columns="2" style="vertical-align: top" width="100%">
                 <p:menu>
@@ -30,6 +25,8 @@
                             selection="#{orderWorflowMB.selectedNode}">
                         <p:ajax event="select"
                                 listener="#{orderWorflowMB.onNodeSelect}"
+                                process="@this"
+                                partialSubmit="true"
                                 update=":settingsForm:statusPanel"/>
                         <p:treeNode>
                             <h:outputText value="#{node}"/>

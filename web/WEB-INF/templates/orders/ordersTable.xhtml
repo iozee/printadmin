@@ -89,7 +89,9 @@
 
             <p:ajax event="rowSelect"
                     update=":orderForm:orderDialog"
-                    oncomplete="hideError(); PF('orderDialog').show();"/>
+                    oncomplete="hideError(); PF('orderDialog').show();"
+                    process="@this"
+                    partialSubmit="true"/>
 
             <p:column headerText="Клиент"
                       filterBy="#{order.client}"

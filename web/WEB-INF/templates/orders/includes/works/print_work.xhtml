@@ -4,10 +4,9 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://www.springframework.org/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:panelGrid columns="3">
+    <h:panelGrid columns="3" columnClasses="addOrderFormColumn">
         Лицевая сторона
         <p:selectOneMenu
                 value="#{aggregator.facePrintWork.printOption}"
@@ -15,7 +14,8 @@
             <f:selectItems value="#{aggregator.facePrintWork.printOptions}"/>
             <p:ajax event="change"
                     update=":addOrderForm:subServices"
-                    process="@this"/>
+                    process="@this"
+                    partialSubmit="true"/>
         </p:selectOneMenu>
 
         <p:outputPanel id="cmyk">
@@ -38,7 +38,8 @@
                     value="#{aggregator.backPrintWork.printOptions}"/>
             <p:ajax event="change"
                     update=":addOrderForm:addOrderPanel"
-                    process="@this"/>
+                    process="@this"
+                    partialSubmit="true"/>
         </p:selectOneMenu>
         <p:outputPanel>
             <p:selectManyButton

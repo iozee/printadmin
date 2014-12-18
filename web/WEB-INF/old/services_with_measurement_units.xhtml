@@ -25,7 +25,12 @@
                          rowsPerPageLabel="показывать по"
                          lazy="true"
                          emptyMessage="Список услуг пуст">
-                <p:ajax event="rowSelect" update=":serviceForm:serviceDialog" oncomplete="PF('serviceDialog').show();"/>
+
+                <p:ajax event="rowSelect"
+                        update=":serviceForm:serviceDialog"
+                        oncomplete="PF('serviceDialog').show();"
+                        process="@this"
+                        partialSubmit="true"/>
 
                 <f:facet name="footer">
                     <p:commandButton value="Добавить"
