@@ -8,7 +8,7 @@
 
     <ui:param name="workSet" value="#{subService.workSet}"/>
 
-    <ui:repeat value="#{workSet.toArray()}" var="work">
+    <ui:repeat value="#{workSet.toArray()}" var="work" varStatus="status">
 
         <p:outputPanel rendered="#{work.code eq 'print'}">
             <ui:include src="works/print_work.xhtml">
