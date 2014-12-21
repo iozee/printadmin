@@ -14,6 +14,12 @@
                     <!-- услуги с подуслугами -->
                     <ui:param name="allServices" value="#{orderCreationMB.getServicesForTabView()}"/>
 
+
+                    <p:outputPanel rendered="#{fn:length(allServices) > 1}">
+
+                    </p:outputPanel>
+
+
                     <!-- This is fucking important! SelectOneMeny doesn't calculate its width if tabView is not dynamic-->
                     <p:tabView rendered="#{fn:length(allServices) > 1}"
                                value="#{allServices}"

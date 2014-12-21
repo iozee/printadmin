@@ -8,7 +8,12 @@
 
     <ui:param name="workSet" value="#{subService.workSet}"/>
 
-    <ui:repeat value="#{workSet.toArray()}" var="work" varStatus="status">
+    <p:dataGrid value="#{workSet}"
+                rendered="#{not empty workSet}"
+                id="workSet"
+                var="work"
+                columns="1"
+                rowIndexVar="rowIndex">
 
         <p:outputPanel rendered="#{work.code eq 'print'}">
             <ui:include src="works/print_work.xhtml">
@@ -22,7 +27,7 @@
             </ui:include>
         </p:outputPanel>
 
-    </ui:repeat>
+    </p:dataGrid>
 
     <ui:param name="attributes" value="#{subService.attributes}"/>
 
@@ -37,11 +42,6 @@
                        label="Тираж"
                        stepFactor="10"
                        min="1">
-                <p:ajax event="change"
-                        listener="#{aggregator.updateOrderItemCost}"
-                        update=":addOrderForm:orderCost"
-                        process="@this"
-                        partialSubmit="true"/>
             </p:spinner>
 
             <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
@@ -86,11 +86,6 @@
                              id="material">
                 <f:selectItem itemLabel="" itemValue=""/>
                 <f:selectItems value="#{orderCreationMB.allMaterials}"/>
-                <p:ajax event="change"
-                        listener="#{orderCreationMB.aggregator.updateOrderItemCost}"
-                        update=":addOrderForm:orderCost"
-                        process="@this"
-                        partialSubmit="true"/>
             </p:selectOneMenu>
         </h:panelGrid>
     </ui:repeat>

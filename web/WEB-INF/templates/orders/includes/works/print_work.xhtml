@@ -6,19 +6,18 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:panelGrid columns="3" columnClasses="addOrderFormColumn" id="addOrderPrintWork">
+    <h:panelGrid columns="3" columnClasses="addOrderFormColumn">
         Лицевая сторона
-        <p:selectOneMenu
-                value="#{aggregator.facePrintWork.printOption}"
-                id="facePrint">
+        <p:selectOneMenu value="#{aggregator.facePrintWork.printOption}"
+                         id="facePrint">
             <f:selectItems value="#{aggregator.facePrintWork.printOptions}"/>
             <p:ajax event="change"
-
+                    listener="#{myTabView.facePrintOptionChange}"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
 
-        <p:outputPanel id="cmyk">
+        <p:outputPanel id="faceCmyk">
             <p:selectManyButton
                     value="#{aggregator.facePrintWork.colors}"
                     required="true"
@@ -32,16 +31,16 @@
         </p:outputPanel>
 
         Оборотная сторона
-        <p:selectOneMenu
-                value="#{aggregator.backPrintWork.printOption}">
-            <f:selectItems
-                    value="#{aggregator.backPrintWork.printOptions}"/>
+        <p:selectOneMenu value="#{aggregator.backPrintWork.printOption}"
+                         id="backPrint">
+            <f:selectItems value="#{aggregator.backPrintWork.printOptions}"/>
             <p:ajax event="change"
-                    update=":addOrderForm:addOrderPanel"
+                    listener="#{myTabView.backPrintOptionChange}"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
-        <p:outputPanel>
+
+        <p:outputPanel id="backCmyk">
             <p:selectManyButton
                     value="#{aggregator.backPrintWork.colors}"
                     required="true"

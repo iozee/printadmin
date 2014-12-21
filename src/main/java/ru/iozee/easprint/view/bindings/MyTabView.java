@@ -1,8 +1,9 @@
 package ru.iozee.easprint.view.bindings;
 
-import org.primefaces.component.tabview.TabView;
+import org.primefaces.component.selectonemenu.SelectOneMenu;
+import org.primefaces.context.RequestContext;
 
-import javax.annotation.PostConstruct;
+import javax.faces.event.AjaxBehaviorEvent;
 import javax.inject.Named;
 import java.io.Serializable;
 
@@ -13,19 +14,17 @@ import java.io.Serializable;
 @Named
 public class MyTabView implements Serializable {
 
-  private TabView tabView;
-
-  @PostConstruct
-  public void init() {
-    tabView = new TabView();
+  public void facePrintOptionChange(AjaxBehaviorEvent event) {
+    change(event, "face");
   }
 
-  public TabView getTabView() {
-    return tabView;
+
+  public void backPrintOptionChange(AjaxBehaviorEvent event) {
+    change(event, "back");
   }
 
-  public void setTabView(TabView tabView) {
-    this.tabView = tabView;
+  private void change(AjaxBehaviorEvent event, String prefix) {
+    RequestContext.getCurrentInstance().update(((SelectOneMenu) event.getSource()).getClientId().replace(prefix + "Print", prefix + "Cmyk"));
   }
 
 }
