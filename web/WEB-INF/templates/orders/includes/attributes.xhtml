@@ -8,12 +8,7 @@
 
     <ui:param name="workSet" value="#{subService.workSet}"/>
 
-    <p:dataGrid value="#{workSet}"
-                rendered="#{not empty workSet}"
-                id="workSet"
-                var="work"
-                columns="1"
-                rowIndexVar="rowIndex">
+    <ui:repeat value="#{workSet.toArray()}" var="work">
 
         <p:outputPanel rendered="#{work.code eq 'print'}">
             <ui:include src="works/print_work.xhtml">
@@ -27,7 +22,7 @@
             </ui:include>
         </p:outputPanel>
 
-    </p:dataGrid>
+    </ui:repeat>
 
     <ui:param name="attributes" value="#{subService.attributes}"/>
 
@@ -40,8 +35,7 @@
                        id="amount"
                        required="true"
                        label="Тираж"
-                       stepFactor="10"
-                       min="1">
+                       stepFactor="10">
             </p:spinner>
 
             <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
@@ -49,8 +43,7 @@
                 <table cellpadding="0" cellspacing="0">
                     <tr>
                         <td style="text-align: right">
-                            <p:spinner min="1"
-                                       value="#{aggregator.format.width}"
+                            <p:spinner value="#{aggregator.format.width}"
                                        stepFactor="1"
                                        required="true"
                                        label="Формат: ширина">
@@ -60,8 +53,7 @@
                             X
                         </td>
                         <td>
-                            <p:spinner min="1"
-                                       value="#{aggregator.format.height}"
+                            <p:spinner value="#{aggregator.format.height}"
                                        stepFactor="1"
                                        required="true"
                                        label="Формат: высота">
@@ -76,7 +68,7 @@
                        required="#{attribute.required}"
                        rendered="#{attribute.code eq 'pageCount'}"
                        value="#{aggregator.pageCount}"
-                       min="1"/>
+                       stepFactor="10"/>
 
             <p:outputLabel for="material" value="Материал" rendered="#{attribute.code eq 'material'}"/>
             <p:selectOneMenu value="#{aggregator.material}"

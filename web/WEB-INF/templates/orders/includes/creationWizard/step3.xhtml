@@ -27,7 +27,7 @@
             <p:commandButton value="Назад"
                              process="@this"
                              partialSubmit="true"
-                             update=":addOrderForm:addOrderPanel"
+                             update=":addOrderPanel"
                              action="#{orderCreationMB.wizardStep23}"
                              icon="ui-icon-triangle-1-w"/>
 
@@ -38,15 +38,14 @@
 
             <p:commandButton value="Добавить позицию"
                              action="#{orderCreationMB.addOrderItem}"
-                             update=":addOrderForm:addOrderPanel"
+                             update=":addOrderPanel"
                              icon="ui-icon-plus"/>
 
             <p:commandButton value="Отмена"
                              type="button"
                              icon="ui-icon-close"
                              onclick="PF('addOrderDialog').hide();
-                                         formEdited = false;
-                                         PF('servicesTabView').select(0);"
+                                         formEdited = false;"
                              iconPos="right"/>
         </div>
     </p:outputPanel>

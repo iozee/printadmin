@@ -8,52 +8,53 @@
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 1}">
 
-        <p:outputPanel rendered="#{orderCreationMB.isOrderEmpty()}">
-            <h:panelGrid columns="2">
-                <p:outputLabel for="orderClient" value="Клиент"/>
-                <p:selectOneMenu value="#{orderCreationMB.order.client}"
-                                 id="orderClient"
-                                 converter="#{clientConverter}"
-                                 var="cl"
-                                 filter="true"
-                                 filterMatchMode="contains"
-                                 required="true"
-                                 label="Клиент">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{clientMB.allClients}"/>
-                    <p:column>
-                        #{cl.name}
-                    </p:column>
-                </p:selectOneMenu>
-            </h:panelGrid>
+        <h:form id="addOrderStep1">
 
-            <br/>
-        </p:outputPanel>
+            <p:outputPanel rendered="#{orderCreationMB.isOrderEmpty()}">
+                <h:panelGrid columns="2">
+                    <p:outputLabel for="orderClient" value="Клиент"/>
+                    <p:selectOneMenu value="#{orderCreationMB.order.client}"
+                                     id="orderClient"
+                                     converter="#{clientConverter}"
+                                     var="cl"
+                                     filter="true"
+                                     filterMatchMode="contains"
+                                     required="true"
+                                     label="Клиент">
+                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItems value="#{clientMB.allClients}"/>
+                        <p:column>
+                            #{cl.name}
+                        </p:column>
+                    </p:selectOneMenu>
+                </h:panelGrid>
+                <br/>
+            </p:outputPanel>
 
-        <p:dataGrid value="#{serviceMB.allServices}"
-                    var="service"
-                    columns="4"
-                    rows="5">
-            <p:panel>
-                <p:commandButton value="#{service.name}"
-                                 action="#{orderCreationMB.wizardStep21}"
-                                 update=":addOrderForm:addOrderPanel"
-                                 oncomplete="PF('servicesTabView').select(0);">
-                    <f:setPropertyActionListener value="#{service}"
-                                                 target="#{orderCreationMB.orderItem.service}"/>
-                </p:commandButton>
-            </p:panel>
-        </p:dataGrid>
+            <p:dataGrid value="#{serviceMB.allServices}"
+                        var="service"
+                        columns="4"
+                        rows="5">
+                <p:panel>
+                    <p:commandButton value="#{service.name}"
+                                     action="#{orderCreationMB.wizardStep21}"
+                                     update=":addOrderPanel">
+                        <f:setPropertyActionListener value="#{service}"
+                                                     target="#{orderCreationMB.orderItem.service}"/>
+                    </p:commandButton>
+                </p:panel>
+            </p:dataGrid>
 
-        <div class="formControlsBottom">
-            <p:commandButton value="Отмена"
-                             type="button"
-                             icon="ui-icon-close"
-                             onclick="PF('addOrderDialog').hide();
-                                         formEdited = false;
-                                         PF('servicesTabView').select(0);"
-                             iconPos="right"/>
-        </div>
+            <div class="formControlsBottom">
+                <p:commandButton value="Отмена"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('addOrderDialog').hide();
+                                         formEdited = false;"
+                                 iconPos="right"/>
+            </div>
+
+        </h:form>
 
     </p:outputPanel>
 

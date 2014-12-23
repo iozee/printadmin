@@ -6,33 +6,30 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="addOrderForm"
-            styleClass="editMonitor">
-        <p:dialog header="Добавить заказ"
-                  widgetVar="addOrderDialog"
-                  id="addOrderDialog"
-                  modal="true"
-                  resizable="false"
-                  width="1000"
-                  height="500"
-                  dynamic="true"
-                  onShow="hideError();">
+    <p:dialog header="Добавить заказ"
+              widgetVar="addOrderDialog"
+              id="addOrderDialog"
+              modal="true"
+              resizable="false"
+              width="1000"
+              height="500"
+              dynamic="true"
+              onShow="hideError();">
 
-            <p:outputPanel id="addOrderPanel">
+        <p:outputPanel id="addOrderPanel">
 
-                <!-- wizard steps -->
-                <ui:include src="includes/creationWizard/step1.xhtml"/>
-                <ui:include src="includes/creationWizard/step2.xhtml"/>
-                <ui:include src="includes/creationWizard/step3.xhtml"/>
+            <!-- wizard steps -->
+            <ui:include src="includes/creationWizard/step1.xhtml"/>
+            <ui:include src="includes/creationWizard/step2.xhtml"/>
+            <ui:include src="includes/creationWizard/step3.xhtml"/>
 
-            </p:outputPanel>
+        </p:outputPanel>
 
-        </p:dialog>
-        <!--
-        <p:dock position="bottom" itemWidth="38" maxWidth="38">
-            <p:menuitem value="Home" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
-            <p:menuitem value="Music" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
-        </p:dock>
-        -->
-    </h:form>
+    </p:dialog>
+    <!--
+    <p:dock position="bottom" itemWidth="38" maxWidth="38">
+        <p:menuitem value="Home" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
+        <p:menuitem value="Music" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>
+    </p:dock>
+    -->
 </ui:composition>

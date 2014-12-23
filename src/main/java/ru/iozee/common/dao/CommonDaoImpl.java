@@ -106,9 +106,9 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return (Entity) createCriteria().addOrder(Order.asc(attribute)).setMaxResults(1).uniqueResult();
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public final Entity getFirstDESC(String attribute) {
-    //noinspection unchecked
     return (Entity) createCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
   }
 
@@ -120,12 +120,12 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return getSession().createCriteria(entityClass);
   }
 
+  @SuppressWarnings("unchecked")
   @Override
   public final Entity getById(int id) {
     if (id < 1) {
       throw new IllegalArgumentException("Error getting object of class " + entityClass.getName() + ". Incorrect id value: " + id + ".");
     }
-    //noinspection unchecked
     return (Entity) getSession().get(entityClass, id);
   }
 

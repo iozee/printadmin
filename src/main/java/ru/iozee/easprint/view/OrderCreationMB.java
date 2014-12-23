@@ -57,6 +57,11 @@ public class OrderCreationMB {
     init(false);
   }
 
+  // active subservice tab
+  public Service activeSubService;
+
+  private List<Service> servicesForTabView;
+
   /**
    * @param newOrder заказ существует или нет
    */
@@ -168,12 +173,64 @@ public class OrderCreationMB {
     return OrderDataAggregator.getAggregatorBySubService(aggregator, service);
   }
 
-  public List<Service> getServicesForTabView() {
+  private List<Service> getServicesForTabView() {
+    if (servicesForTabView != null) {
+      return servicesForTabView;
+    }
     Service service = orderItem.getService();
     Set<Service> subServices = service.getSubServices();
     List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
     resultList.add(service);
     resultList.addAll(subServices);
+    servicesForTabView = resultList;
     return resultList;
+  }
+
+  public Service getActiveSubService() {
+    if (activeSubService == null) {
+      activeSubService = getServicesForTabView().get(0);
+    }
+    return activeSubService;
+  }
+
+  public Service getNextSubService() {
+    int activeSubServiceIndex = getServicesForTabView().indexOf(activeSubService);
+    int lastindex = getServicesForTabView().size() - 1;
+    if (activeSubServiceIndex < lastindex) {
+      return getServicesForTabView().get(activeSubServiceIndex + 1);
+    }
+    throw new IllegalStateException();
+  }
+
+  public Service getPreviousSubService() {
+    int activeSubServiceIndex = getServicesForTabView().indexOf(activeSubService);
+    if (activeSubServiceIndex > 0) {
+      return getServicesForTabView().get(activeSubServiceIndex - 1);
+    }
+    throw new IllegalStateException();
+  }
+
+  public boolean isSubServiveFirst() {
+    return activeSubService == getServicesForTabView().get(0);
+  }
+
+  public boolean isSubServiveLast() {
+    return activeSubService == getServicesForTabView().get(getServicesForTabView().size() - 1);
+  }
+
+  public void goToPreviousTab() {
+    if (!isSubServiveFirst()) {
+      activeSubService = getPreviousSubService();
+    } else {
+      throw new IllegalStateException("Error going to previous subservice: subservice " + activeSubService + " is already first.");
+    }
+  }
+
+  public void goToNextTab() {
+    if (!isSubServiveLast()) {
+      activeSubService = getNextSubService();
+    } else {
+      throw new IllegalStateException("Error going to next subservice: subservice " + activeSubService + " is already last.");
+    }
   }
 }

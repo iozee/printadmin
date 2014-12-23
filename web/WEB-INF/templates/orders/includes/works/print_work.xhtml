@@ -7,7 +7,7 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:panelGrid columns="3" columnClasses="addOrderFormColumn">
-        Лицевая сторона
+        Печать - лицевая сторона
         <p:selectOneMenu value="#{aggregator.facePrintWork.printOption}"
                          id="facePrint">
             <f:selectItems value="#{aggregator.facePrintWork.printOptions}"/>
@@ -30,7 +30,7 @@
             </p:selectManyButton>
         </p:outputPanel>
 
-        Оборотная сторона
+        Печать - оборотная сторона
         <p:selectOneMenu value="#{aggregator.backPrintWork.printOption}"
                          id="backPrint">
             <f:selectItems value="#{aggregator.backPrintWork.printOptions}"/>

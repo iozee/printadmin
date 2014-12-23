@@ -8,42 +8,52 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
+
+
         <table style="width: 100%; height: 100%;" class="top">
             <tr>
                 <td>
-                    <!-- услуги с подуслугами -->
-                    <ui:param name="allServices" value="#{orderCreationMB.getServicesForTabView()}"/>
 
-
-                    <p:outputPanel rendered="#{fn:length(allServices) > 1}">
-
-                    </p:outputPanel>
-
-
-                    <!-- This is fucking important! SelectOneMeny doesn't calculate its width if tabView is not dynamic-->
-                    <p:tabView rendered="#{fn:length(allServices) > 1}"
-                               value="#{allServices}"
-                               widgetVar="servicesTabView"
-                               dynamic="true"
-                               var="service"
-                               id="subServices">
-                        <p:tab title="#{service.type eq 'ROOT' ? 'Общее' : service.name}">
+                    <h:form>
+                        <p:panel header="#{orderCreationMB.activeSubService.type eq 'ROOT'
+                        ? orderCreationMB.activeSubService.name.concat(' - общее')
+                        : orderCreationMB.activeSubService.parent.name.concat(' - ').concat(orderCreationMB.activeSubService.name)}">
                             <ui:include src="../attributes.xhtml">
-                                <ui:param name="subService" value="#{service}"/>
+                                <ui:param name="subService" value="#{orderCreationMB.activeSubService}"/>
                                 <ui:param name="aggregator"
-                                          value="#{orderCreationMB.getAggregatorBySubService(service)}"/>
+                                          value="#{orderCreationMB.getAggregatorBySubService(orderCreationMB.activeSubService)}"/>
                             </ui:include>
-                        </p:tab>
-                    </p:tabView>
+                            <table style="width: 100%">
+                                <tr>
+                                    <td align="left">
+                                        <p:commandButton value="Назад - #{orderCreationMB.getPreviousSubService().name}"
+                                                         rendered="#{not orderCreationMB.isSubServiveFirst()}"
+                                                         icon="ui-icon-carat-1-w"
+                                                         action="#{orderCreationMB.goToPreviousTab}"
+                                                         update="@form"
+                                                         immediate="true"/>
+                                    </td>
+                                    <td align="right">
+                                        <p:commandButton value="Далее - #{orderCreationMB.getNextSubService().name}"
+                                                         rendered="#{not orderCreationMB.isSubServiveLast()}"
+                                                         icon="ui-icon-carat-1-e"
+                                                         iconPos="right"
+                                                         action="#{orderCreationMB.goToNextTab}"
+                                                         update="@form"/>
 
-                    <p:outputPanel rendered="#{fn:length(allServices) eq 1}">
-                        <ui:include src="../attributes.xhtml">
-                            <ui:param name="subService" value="#{service}"/>
-                            <ui:param name="aggregator"
-                                      value="#{orderCreationMB.getAggregatorBySubService(service)}"/>
-                        </ui:include>
-                    </p:outputPanel>
+                                        <p:commandButton value="Создать заказ"
+                                                         rendered="#{orderCreationMB.isSubServiveLast()}"
+                                                         icon="ui-icon-check"
+                                                         update=":addOrderPanel"
+                                                         action="#{orderCreationMB.wizardStep32}"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </p:panel>
+                    </h:form>
+
                 </td>
+
                 <td style="width: 300px;">
                     <p:panel header="Сумма заказа" style="text-align: center">
                         <p:inplace editor="true" saveLabel="Сохранить" cancelLabel="Отмена" id="orderCost">
@@ -99,21 +109,15 @@
             <p:commandButton value="Назад"
                              process="@this"
                              partialSubmit="true"
-                             update=":addOrderForm:addOrderPanel"
+                             update=":addOrderPanel"
                              action="#{orderCreationMB.resetForAddingItems}"
                              icon="ui-icon-triangle-1-w"/>
-
-            <p:commandButton value="Проверить и создать"
-                             action="#{orderCreationMB.wizardStep32}"
-                             update=":addOrderForm:addOrderPanel"
-                             icon="ui-icon-circle-plus"/>
 
             <p:commandButton value="Отмена"
                              type="button"
                              icon="ui-icon-close"
                              onclick="PF('addOrderDialog').hide();
-                                         formEdited = false;
-                                         PF('servicesTabView').select(0);"
+                                         formEdited = false;"
                              iconPos="right"/>
         </div>
 
