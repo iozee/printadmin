@@ -7,25 +7,25 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
-import javax.faces.bean.ViewScoped;
-import java.math.BigDecimal;
+import javax.faces.view.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.io.Serializable;
 import java.util.*;
 
 /**
  * @author izerenev
  *         Date: 02.06.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
-public class OrderCreationMB {
+public class OrderCreationMB implements Serializable {
 
   private static final Logger LOG = LoggerFactory.getLogger(OrderCreationMB.class);
 
-  @ManagedProperty(value = "#{orderService}")
+  @Inject
   private OrderService orderService;
 
   private int orderWizardStep = 1;
@@ -41,14 +41,6 @@ public class OrderCreationMB {
   // здесь хранится инфа по позициям заказа
   private Map<OrderItem, OrderDataAggregator> aggregatorMap;
 
-  public OrderService getOrderService() {
-    return orderService;
-  }
-
-  public void setOrderService(OrderService orderService) {
-    this.orderService = orderService;
-  }
-
   public void resetForNewOrder() {
     init(true);
   }
@@ -58,9 +50,19 @@ public class OrderCreationMB {
   }
 
   // active subservice tab
-  public Service activeSubService;
+  private Service activeSubService;
 
   private List<Service> servicesForTabView;
+
+  private OrderDataAggregator aggregatorToDelete;
+
+  public OrderDataAggregator getAggregatorToDelete() {
+    return aggregatorToDelete;
+  }
+
+  public void setAggregatorToDelete(OrderDataAggregator aggregatorToDelete) {
+    this.aggregatorToDelete = aggregatorToDelete;
+  }
 
   /**
    * @param newOrder заказ существует или нет
@@ -110,6 +112,9 @@ public class OrderCreationMB {
     return orderWizardStep;
   }
 
+  /**
+   * transition to step 2 from step 1
+   */
   public void wizardStep21() {
     orderWizardStep = 2;
     if (orderItem.getService() == null) {
@@ -119,14 +124,28 @@ public class OrderCreationMB {
     }
     aggregator = new OrderDataAggregator(orderItem);
     aggregatorMap.put(orderItem, aggregator);
+    // need to re-init subservices tabs when adding item
+    initServicesForTabView();
   }
 
-  public void wizardStep32() {
+  /**
+   * transition to step 3
+   */
+  public void wizardStep3() {
     orderWizardStep = 3;
   }
 
-  public void wizardStep23() {
+  public void cancelItemAddition() {
+    aggregatorMap.remove(orderItem);
+    wizardStep3();
+  }
+
+  /**
+   * transition to step 2
+   */
+  public void wizardStep2() {
     orderWizardStep = 2;
+    activeSubService = getServicesForTabView().get(0);
   }
 
   public void createOrder() {
@@ -140,7 +159,7 @@ public class OrderCreationMB {
     }
   }
 
-  void addOrderItem() {
+  public void addOrderItem() {
     orderItem = new OrderItem();
     orderItem.setOrder(order);
     orderItemList.add(orderItem);
@@ -152,14 +171,8 @@ public class OrderCreationMB {
     return orderItemList.size() == 1;
   }
 
-  public List<OrderDataAggregator> getAllOrderItems() {
-    List<OrderDataAggregator> result = new ArrayList<OrderDataAggregator>(aggregatorMap.values().size());
-    for (OrderDataAggregator aggregator : aggregatorMap.values()) {
-      if (!aggregator.getCost().equals(BigDecimal.ZERO)) {
-        result.add(aggregator);
-      }
-    }
-    return result;
+  public Collection<OrderDataAggregator> getAllOrderItems() {
+    return aggregatorMap.values();
   }
 
   public OrderDataAggregator getAggregatorBySubService(Service service) {
@@ -173,23 +186,28 @@ public class OrderCreationMB {
     return OrderDataAggregator.getAggregatorBySubService(aggregator, service);
   }
 
-  private List<Service> getServicesForTabView() {
+  public List<Service> getServicesForTabView() {
     if (servicesForTabView != null) {
       return servicesForTabView;
     }
+    initServicesForTabView();
+    return servicesForTabView;
+  }
+
+  /**
+   * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
+   */
+  private void initServicesForTabView() {
     Service service = orderItem.getService();
     Set<Service> subServices = service.getSubServices();
     List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
     resultList.add(service);
     resultList.addAll(subServices);
     servicesForTabView = resultList;
-    return resultList;
+    activeSubService = servicesForTabView.get(0);
   }
 
   public Service getActiveSubService() {
-    if (activeSubService == null) {
-      activeSubService = getServicesForTabView().get(0);
-    }
     return activeSubService;
   }
 
@@ -232,5 +250,10 @@ public class OrderCreationMB {
     } else {
       throw new IllegalStateException("Error going to next subservice: subservice " + activeSubService + " is already last.");
     }
+  }
+
+  public void deleteOrderItem() {
+    aggregatorMap.remove(aggregatorToDelete.getOrderItem());
+    ViewUtils.showMessage("Позиция удалена из заказа");
   }
 }

@@ -1,4 +1,4 @@
-package ru.iozee.easprint.view.orders;
+package ru.iozee.easprint.service.orders.helpers;
 
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.*;
@@ -39,9 +39,9 @@ public class OrderDataAggregator {
 
   private final Map<ProductPartEnum, OrderDataAggregator> subServiceOrderData;
 
-  private BigDecimal cost = BigDecimal.ZERO;
+  private BigDecimal cost = null;
 
-  private int amount = 50;
+  private Integer amount;
 
   private Service service;
 
@@ -59,7 +59,7 @@ public class OrderDataAggregator {
 
   private Integer pageCount;
 
-  public int getAmount() {
+  public Integer getAmount() {
     return amount;
   }
 
@@ -67,7 +67,7 @@ public class OrderDataAggregator {
     return orderItem;
   }
 
-  public void setAmount(int amount) {
+  public void setAmount(Integer amount) {
     this.amount = amount;
   }
 

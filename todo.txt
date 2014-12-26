@@ -34,8 +34,6 @@ process="@this" на p:ajax
 
 --------------------------------------
 
-безопасность
-
 заказ
 клиент
 
@@ -45,4 +43,11 @@ process="@this" на p:ajax
 
 -----------
 
-статус заказа и позиции заказа - разные вещи
+service attrs in db
+++++++++++
+required
+hide/show attrs
+
+service attrs in class
+++++++++++
+наглядность

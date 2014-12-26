@@ -11,8 +11,8 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.utils.OrderUtils;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.builders.CommonCreator;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.builders.CommonCreator;
 
 import java.io.Serializable;
 import java.util.HashSet;

@@ -6,81 +6,87 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <ui:param name="workSet" value="#{subService.workSet}"/>
-
-    <ui:repeat value="#{workSet.toArray()}" var="work">
-
-        <p:outputPanel rendered="#{work.code eq 'print'}">
-            <ui:include src="works/print_work.xhtml">
-                <ui:param name="aggregator" value="#{aggregator}"/>
-            </ui:include>
-        </p:outputPanel>
-
-        <p:outputPanel rendered="#{work.code eq 'lamination'}">
-            <ui:include src="works/lamination.xhtml">
-                <ui:param name="aggregator" value="#{aggregator}"/>
-            </ui:include>
-        </p:outputPanel>
-
-    </ui:repeat>
-
     <ui:param name="attributes" value="#{subService.attributes}"/>
 
-    <ui:repeat value="#{attributes.toArray()}" var="attribute">
+    <ui:param name="works" value="#{subService.workSet}"/>
 
-        <h:panelGrid columns="2" width="100%" columnClasses="addOrderFormColumn">
-            <h:outputText value="Тираж, шт. *" rendered="#{attribute.code eq 'amount'}"/>
-            <p:spinner value="#{aggregator.amount}"
-                       rendered="#{attribute.code eq 'amount'}"
-                       id="amount"
-                       required="true"
-                       label="Тираж"
-                       stepFactor="10">
-            </p:spinner>
+    <p:fieldset legend="Параметры" rendered="#{not empty attributes}">
 
-            <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
-            <p:outputPanel rendered="#{attribute.code eq 'format'}">
-                <table cellpadding="0" cellspacing="0">
-                    <tr>
-                        <td style="text-align: right">
-                            <p:spinner value="#{aggregator.format.width}"
-                                       stepFactor="1"
-                                       required="true"
-                                       label="Формат: ширина">
-                            </p:spinner>
-                        </td>
-                        <td style=" width:20px; text-align: center">
-                            X
-                        </td>
-                        <td>
-                            <p:spinner value="#{aggregator.format.height}"
-                                       stepFactor="1"
-                                       required="true"
-                                       label="Формат: высота">
-                            </p:spinner>
-                        </td>
-                    </tr>
-                </table>
+        <ui:repeat value="#{attributes.toArray()}" var="attribute">
+
+            <h:panelGrid columns="2" width="100%" columnClasses="myColumn">
+                <h:outputText value="Тираж, шт. *" rendered="#{attribute.code eq 'amount'}"/>
+                <pe:inputNumber value="#{aggregator.amount}"
+                                rendered="#{attribute.code eq 'amount'}"
+                                id="amount"
+                                decimalPlaces="0"
+                                required="true"
+                                label="Тираж"/>
+
+                <h:outputText value="Формат, мм. *" rendered="#{attribute.code eq 'format'}"/>
+                <p:outputPanel rendered="#{attribute.code eq 'format'}">
+                    <table cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td style="text-align: right">
+                                <pe:inputNumber value="#{aggregator.format.width}"
+                                                required="true"
+                                                decimalPlaces="0"
+                                                label="Формат: ширина"/>
+                            </td>
+                            <td style=" width:20px; text-align: center">
+                                X
+                            </td>
+                            <td>
+                                <pe:inputNumber value="#{aggregator.format.height}"
+                                                required="true"
+                                                decimalPlaces="0"
+                                                label="Формат: высота"/>
+                            </td>
+                        </tr>
+                    </table>
+                </p:outputPanel>
+
+                <p:outputLabel for="pageCount" value="Количество страниц"
+                               rendered="#{attribute.code eq 'pageCount'}"/>
+                <pe:inputNumber id="pageCount"
+                                decimalPlaces="0"
+                                required="#{attribute.required}"
+                                rendered="#{attribute.code eq 'pageCount'}"
+                                value="#{aggregator.pageCount}"/>
+
+                <p:outputLabel for="material" value="Материал" rendered="#{attribute.code eq 'material'}"/>
+                <p:selectOneMenu value="#{aggregator.material}"
+                                 required="#{attribute.required}"
+                                 rendered="#{attribute.code eq 'material'}"
+                                 converter="#{materialConverter}"
+                                 id="material">
+                    <f:selectItem itemLabel="" itemValue=""/>
+                    <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+                </p:selectOneMenu>
+            </h:panelGrid>
+
+        </ui:repeat>
+
+    </p:fieldset>
+
+    <p:fieldset legend="Работы" rendered="#{not empty works}" style="margin-top: 10px;">
+
+        <ui:repeat value="#{works.toArray()}" var="work">
+
+            <p:outputPanel rendered="#{work.code eq 'print'}">
+                <ui:include src="works/print_work.xhtml">
+                    <ui:param name="aggregator" value="#{aggregator}"/>
+                </ui:include>
             </p:outputPanel>
 
-            <p:outputLabel for="pageCount" value="Количество страниц" rendered="#{attribute.code eq 'pageCount'}"/>
-            <p:spinner id="pageCount"
-                       required="#{attribute.required}"
-                       rendered="#{attribute.code eq 'pageCount'}"
-                       value="#{aggregator.pageCount}"
-                       stepFactor="10"/>
+            <p:outputPanel rendered="#{work.code eq 'lamination'}">
+                <ui:include src="works/lamination.xhtml">
+                    <ui:param name="aggregator" value="#{aggregator}"/>
+                </ui:include>
+            </p:outputPanel>
 
-            <p:outputLabel for="material" value="Материал" rendered="#{attribute.code eq 'material'}"/>
-            <p:selectOneMenu value="#{aggregator.material}"
-                             required="#{attribute.required}"
-                             rendered="#{attribute.code eq 'material'}"
-                             converter="#{materialConverter}"
-                             id="material">
-                <f:selectItem itemLabel="" itemValue=""/>
-                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
-            </p:selectOneMenu>
-        </h:panelGrid>
-    </ui:repeat>
+        </ui:repeat>
 
+    </p:fieldset>
 
 </ui:composition>

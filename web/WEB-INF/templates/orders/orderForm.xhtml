@@ -41,13 +41,10 @@
                                  converter="#{orderStatusConverter}"
                                  required="true"
                                  label="Статус">
-                    <f:selectItem itemLabel="#{orderMB.order.status}" itemValue="#{orderMB.order.status}"/>
-                    <f:selectItems value="#{orderMB.order.status.orderItemStatusLinks}"
-                                   var="statusTransition"
-                                   itemLabel="#{statusTransition.nextStatus}"
-                                   itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                   itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
-                                   itemValue="#{statusTransition.nextStatus}"/>
+                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                                   var="status"
+                                   itemLabel="#{status.name}"
+                                   itemValue="#{status}"/>
                 </p:selectOneMenu>
 
                 Готовность
@@ -56,9 +53,10 @@
                                displayOnly="true"
                                id="orderProgress"/>
             </h:panelGrid>
+
             <br/>
 
-            <p:toolbar rendered="#{orderMB.order.status.code eq OrderStatusEnum.NEW.code and sec:isManager()}">
+            <p:toolbar rendered="#{orderMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
                 <f:facet name="left">
                     <p:commandButton id="addOrderButton"
                                      value="Добавить"

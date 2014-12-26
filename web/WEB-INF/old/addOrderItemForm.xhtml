@@ -33,8 +33,10 @@
                         <pe:case value="#{null}"/>
 
                         <pe:case value="squareMeter">
-                            <pe:inputNumber required="true" label="Количество, кв.м."
-                                            value="#{orderMB.orderItem.amount}" minValue="0">
+                            <pe:inputNumber required="true"
+                                            label="Количество, кв.м."
+                                            value="#{orderMB.orderItem.amount}"
+                                            minValue="0">
                                 <p:ajax event="keyup"
                                         update=":addOrderItemForm:orderItemCost"
                                         process="@this"

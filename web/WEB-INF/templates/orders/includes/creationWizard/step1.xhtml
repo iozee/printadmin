@@ -46,12 +46,23 @@
             </p:dataGrid>
 
             <div class="formControlsBottom">
+
                 <p:commandButton value="Отмена"
-                                 type="button"
+                                 rendered="#{orderCreationMB.isOrderEmpty()}"
                                  icon="ui-icon-close"
+                                 iconPos="right"
                                  onclick="PF('addOrderDialog').hide();
-                                         formEdited = false;"
-                                 iconPos="right"/>
+                                         formEdited = false;"/>
+
+                <p:commandButton value="Отмена"
+                                 icon="ui-icon-close"
+                                 iconPos="right"
+                                 rendered="#{not orderCreationMB.isOrderEmpty()}"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 immediate="true"
+                                 update=":addOrderPanel"
+                                 action="#{orderCreationMB.wizardStep3}"/>
             </div>
 
         </h:form>

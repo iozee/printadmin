@@ -1,7 +1,7 @@
-package ru.iozee.easprint.view.orders.builders;
+package ru.iozee.easprint.service.orders.builders;
 
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 /**
  * @author izerenev

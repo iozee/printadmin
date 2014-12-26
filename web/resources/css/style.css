@@ -181,7 +181,7 @@ input.error, select.error, textarea.error {
   background-color: #fee;
 }
 
-.addOrderFormColumn {
+.myColumn {
   width: 200px !important;
 }
 
@@ -191,3 +191,10 @@ input.error, select.error, textarea.error {
   border-color: inherit !important;
 }
 */
+
+.ui-fieldset-legend {
+  background: transparent !important;
+  border: none !important;
+  font-weight: normal !important;
+  color: #362b36 !important;
+}

@@ -9,10 +9,39 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class DaoHolder {
+
   @Autowired
   private OrderNotebookDao orderNotebookDao;
 
+  @Autowired
+  private OrderBannerDao orderBannerDao;
+
+  @Autowired
+  private OrderVisitingCardDao orderVisitingCardDao;
+
+  @Autowired
+  private OrderBrochureDao orderBrochureDao;
+
+  @Autowired
+  private OrderLeafletDao orderLeafletDao;
+
   public OrderNotebookDao getOrderNotebookDao() {
     return orderNotebookDao;
+  }
+
+  public OrderBannerDao getOrderBannerDao() {
+    return orderBannerDao;
+  }
+
+  public OrderVisitingCardDao getOrderVisitingCardDao() {
+    return orderVisitingCardDao;
+  }
+
+  public OrderBrochureDao getOrderBrochureDao() {
+    return orderBrochureDao;
+  }
+
+  public OrderLeafletDao getOrderLeafletDao() {
+    return orderLeafletDao;
   }
 }

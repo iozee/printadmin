@@ -1,8 +1,8 @@
-package ru.iozee.easprint.view.orders.builders;
+package ru.iozee.easprint.service.orders.builders;
 
 import ru.iozee.easprint.model.OrderPrintWork;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
-import ru.iozee.easprint.view.orders.PrintWork;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.helpers.PrintWork;
 import ru.iozee.easprint.enums.SideEnum;
 
 import java.util.List;

@@ -7,7 +7,7 @@ import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.util.List;
 import java.util.Map;

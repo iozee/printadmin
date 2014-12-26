@@ -19,7 +19,9 @@
                               rendered="#{serviceMB.service.unit.code eq 'piece'}"/>
                 <h:outputText value="От, кв.м. *" styleClass="required"
                               rendered="#{serviceMB.service.unit.code eq 'squareMeter'}"/>
-                <pe:inputNumber decimalPlaces="0" minValue="0" value="#{serviceMB.serviceAmountPrice.amountFrom}"
+                <pe:inputNumber decimalPlaces="0"
+                                minValue="0"
+                                value="#{serviceMB.serviceAmountPrice.amountFrom}"
                                 required="true"
                                 label="От, #{serviceMB.service.unit.code eq 'piece' ? 'шт.' : 'кв.м.'}"/>
 

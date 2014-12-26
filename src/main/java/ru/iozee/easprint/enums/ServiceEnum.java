@@ -6,14 +6,14 @@ package ru.iozee.easprint.enums;
  */
 public enum ServiceEnum implements IService {
 
-  NOTEBOOK;
+  NOTEBOOK,
 
-  public static ServiceEnum getByValue(String value) {
-    for (ServiceEnum type : ServiceEnum.values()) {
-      if (type.name().equalsIgnoreCase(value)) {
-        return type;
-      }
-    }
-    return null;
-  }
+  BANNER,
+
+  VISITING_CARD,
+
+  BROCHURE,
+
+  LEAFLET
+
 }

@@ -6,37 +6,59 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="orderItemForm">
-        <p:dialog header="Позиция заказа" widgetVar="orderItemDialog" modal="true" resizable="false"
-                  position="center center" dynamic="true">
-            <h:panelGrid columns="2" id="orderItemGrid">
+
+    <p:dialog header="#{orderMB.orderItem.service.name}"
+              widgetVar="orderItemDialog"
+              modal="true"
+              resizable="false"
+              width="1000"
+              height="500"
+              dynamic="true"
+              onShow="hideError();">
+
+        <h:form id="orderItemForm">
+
+            <h:panelGrid columns="2" id="orderItemGrid" columnClasses="myColumn">
+
+                <h:outputText value="Вид изделия"/>
+                <h:outputText value="#{orderMB.orderItem.service.name}"/>
+
                 Статус *
                 <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="#{orderItemStatusConverter}"
                                  required="true"
                                  label="Статус">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderMB.allOrderItemStatuses}" var="statusTransition" itemLabel="#{statusTransition.name}"
-                                   itemValue="#{statusTransition}"/>
+                    <f:selectItem itemLabel="#{orderMB.orderItem.status}" itemValue="#{orderMB.order.status}"/>
+                    <f:selectItems value="#{orderMB.orderItem.status.orderItemStatusLinks}"
+                                   var="statusTransition"
+                                   itemLabel="#{statusTransition.nextStatus}"
+                                   itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                   itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
+                                   itemValue="#{statusTransition.nextStatus}"/>
                 </p:selectOneMenu>
 
-                <h:outputText value="Количество, м. *"
-                              rendered="#{orderMB.orderItem.service.unit.code eq 'squareMeter'}"/>
-                <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
-                                rendered="#{orderMB.orderItem.service.unit.code eq 'squareMeter'}"/>
+                Количество *
+                <pe:inputNumber required="true"
+                                label="Количество"
+                                decimalPlaces="0"
+                                value="#{orderMB.orderItem.amount}"/>
 
-                <h:outputText value="Количество, шт. *"
-                              rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}"/>
-                <pe:inputNumber required="true" label="Количество" value="#{orderMB.orderItem.amount}"
-                                rendered="#{orderMB.orderItem.service.unit.code eq 'piece'}" decimalPlaces="0"/>
             </h:panelGrid>
 
-            <div class="formControls">
-                <p:commandButton value="Сохранить" action="#{orderMB.updateOrderItem}"
-                                 styleClass="ui-priority-primary"
-                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"/>
-                <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
+            <ui:include src="includes/attributes.xhtml">
+                <ui:param name="subService" value="#{orderMB.orderItem.service}"/>
+                <ui:param name="aggregator" value="#{orderMB.getAggregator()}"/>
+            </ui:include>
+
+            <div class="formControlsBottom">
+                <p:commandButton value="Закрыть"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 iconPos="right"
+                                 onclick="closeEditDialog();"/>
             </div>
-        </p:dialog>
-    </h:form>
+
+        </h:form>
+
+    </p:dialog>
 
 </ui:composition>

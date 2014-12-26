@@ -8,46 +8,55 @@
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 3}">
 
-        <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
-                     var="aggregator">
-            <p:column headerText="Наименование">
-                #{aggregator.service.name}
-            </p:column>
-            <p:column headerText="Количество">
-                #{aggregator.amount}
-            </p:column>
-            <p:column headerText="Стоимость">
-                <h:outputText value="#{aggregator.cost}">
-                    <f:convertNumber type="currency" currencySymbol="р."/>
-                </h:outputText>
-            </p:column>
-        </p:dataTable>
+        <h:form id="addOrderStep3">
 
-        <div class="formControlsBottom">
-            <p:commandButton value="Назад"
-                             process="@this"
-                             partialSubmit="true"
-                             update=":addOrderPanel"
-                             action="#{orderCreationMB.wizardStep23}"
-                             icon="ui-icon-triangle-1-w"/>
+            <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
+                         emptyMessage="Позиций не добавлено"
+                         var="aggregator"
+                         id="step3OrderItems">
+                <p:column headerText="Наименование">
+                    #{aggregator.service.name}
+                </p:column>
+                <p:column headerText="Количество">
+                    #{aggregator.amount}
+                </p:column>
+                <p:column headerText="Стоимость">
+                    <h:outputText value="#{aggregator.cost}">
+                        <f:convertNumber type="currency" currencySymbol="р."/>
+                    </h:outputText>
+                </p:column>
+                <p:column>
+                    <p:commandLink value="Удалить"
+                                   action="#{orderCreationMB.deleteOrderItem}"
+                                   update=":addOrderStep3">
+                        <f:setPropertyActionListener value="#{aggregator}"
+                                                     target="#{orderCreationMB.aggregatorToDelete}"/>
+                    </p:commandLink>
+                </p:column>
+            </p:dataTable>
 
-            <p:commandButton value="Оформить заказ"
-                             action="#{orderCreationMB.createOrder}"
-                             update=":orderTableForm:orderTable"
-                             icon="ui-icon-circle-plus"/>
+            <div class="formControlsBottom">
+                <p:commandButton value="Оформить заказ"
+                                 action="#{orderCreationMB.createOrder}"
+                                 disabled="#{empty orderCreationMB.getAllOrderItems()}"
+                                 title="#{empty orderCreationMB.getAllOrderItems() ? 'Необходимо добавить позиции к заказу' : ''}"
+                                 update=":orderTableForm:orderTable"
+                                 icon="ui-icon-circle-plus"/>
 
-            <p:commandButton value="Добавить позицию"
-                             action="#{orderCreationMB.addOrderItem}"
-                             update=":addOrderPanel"
-                             icon="ui-icon-plus"/>
+                <p:commandButton value="Добавить позицию"
+                                 action="#{orderCreationMB.addOrderItem}"
+                                 update=":addOrderPanel"
+                                 icon="ui-icon-plus"/>
 
-            <p:commandButton value="Отмена"
-                             type="button"
-                             icon="ui-icon-close"
-                             onclick="PF('addOrderDialog').hide();
+                <p:commandButton value="Отмена"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 onclick="PF('addOrderDialog').hide();
                                          formEdited = false;"
-                             iconPos="right"/>
-        </div>
+                                 iconPos="right"/>
+            </div>
+
+        </h:form>
     </p:outputPanel>
 
 </ui:composition>

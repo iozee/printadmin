@@ -10,7 +10,7 @@ import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.view.orders.OrderDataAggregator;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -156,7 +156,8 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Transactional(readOnly = true)
   public synchronized String getNewOrderId() {
     SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
-    return dateFormat.format(new Date()) + (getFirstOrder().getId() + 1);
+    Order firstOrder = getFirstOrder();
+    return dateFormat.format(new Date()) + ((firstOrder == null ? 0 : firstOrder.getId()) + 1);
   }
 
   @Override
@@ -177,7 +178,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
     }
     throw new IllegalArgumentException();
   }
-
 
   @Override
   public int getAllCount() {

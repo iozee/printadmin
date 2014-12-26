@@ -8,6 +8,7 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.service.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
@@ -35,6 +36,8 @@ public class OrderMB implements Serializable {
   private OrderItem orderItem;
 
   private TimelineModel allOrdersTimeline;
+
+  private OrderDataAggregator aggregator;
 
   public Order getOrder() {
     return order;
@@ -110,5 +113,12 @@ public class OrderMB implements Serializable {
   public void updateOrder() {
     orderService.update(order);
     ViewUtils.changesSavedMessage();
+  }
+
+  public OrderDataAggregator getAggregator() {
+    if (aggregator == null) {
+      aggregator = new OrderDataAggregator(orderItem);
+    }
+    return aggregator;
   }
 }
