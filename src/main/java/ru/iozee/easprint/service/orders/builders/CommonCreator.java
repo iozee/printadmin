@@ -1,7 +1,6 @@
 package ru.iozee.easprint.service.orders.builders;
 
 import ru.iozee.common.dao.CommonDao;
-import ru.iozee.easprint.dao.DaoHolder;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.enums.ServiceEnum;
 
@@ -17,44 +16,15 @@ public class CommonCreator {
 
   private CommonDao dao;
 
-  public CommonCreator(OrderDataAggregator aggregator, DaoHolder daoHolder) {
+  public CommonCreator(OrderDataAggregator aggregator, OrderDaoFactory orderDaoFactory) {
     this.aggregator = aggregator;
-    init(aggregator, daoHolder);
+    init(aggregator, orderDaoFactory);
   }
 
-  private void init(OrderDataAggregator aggregator, final DaoHolder daoHolder) {
-
-    switch (ServiceEnum.valueOf(aggregator.getService().getCode())) {
-
-      case NOTEBOOK:
-        dao = daoHolder.getOrderNotebookDao();
-        entityBuilder = new NotebookBuilder();
-        break;
-
-      case BANNER:
-        dao = daoHolder.getOrderBannerDao();
-        entityBuilder = new BannerBuilder();
-        break;
-
-      case VISITING_CARD:
-        dao = daoHolder.getOrderVisitingCardDao();
-        entityBuilder = new VisitingCardBuilder();
-        break;
-
-      case BROCHURE:
-        dao = daoHolder.getOrderBrochureDao();
-        entityBuilder = new BrochureBuilder();
-        break;
-
-      case LEAFLET:
-        dao = daoHolder.getOrderLeafletDao();
-        entityBuilder = new LeafletBuilder();
-        break;
-
-      default:
-        throw new IllegalArgumentException();
-
-    }
+  private void init(OrderDataAggregator aggregator, final OrderDaoFactory orderDaoFactory) {
+    ServiceEnum service = ServiceEnum.valueOf(aggregator.getService().getCode());
+    entityBuilder = EntityBuilderFactory.getBuilderByService(service);
+    dao = orderDaoFactory.getDaoByService(service);
   }
 
   @SuppressWarnings("unchecked")

@@ -2,7 +2,6 @@ package ru.iozee.easprint.model.orders;
 
 import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.CascadeType;
-import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.model.Lamination;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
@@ -17,11 +16,8 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_brochure")
 @Access(AccessType.FIELD)
-public class OrderBrochure extends CommonEntity {
-
-  @OneToOne
-  @JoinColumn(name = "orderItem", nullable = false)
-  private OrderItem orderItem;
+@PrimaryKeyJoinColumn(name = "id")
+public class OrderBrochure extends OrderItem {
 
   @Column(name = "rootWidth", nullable = false)
   private Integer rootWidth;
@@ -150,14 +146,6 @@ public class OrderBrochure extends CommonEntity {
 
   public void setCoverBackBackPrint(OrderPrintWork coverBackBackPrint) {
     this.coverBackBackPrint = coverBackBackPrint;
-  }
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
   }
 
   public Lamination getCoverLamination() {

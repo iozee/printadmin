@@ -3,7 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.easprint.dao.DaoHolder;
+import ru.iozee.easprint.service.orders.builders.OrderDaoFactory;
 import ru.iozee.easprint.dao.OrderItemDao;
 import ru.iozee.easprint.dao.OrderItemStatusDao;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
@@ -37,7 +37,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   private OrderItemStatusDao orderItemStatusDao;
 
   @Autowired
-  private DaoHolder daoHolder;
+  private OrderDaoFactory orderDaoFactory;
 
   @Override
   @Transactional(readOnly = true)
@@ -62,7 +62,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
     orderItem.setCost(aggregator.getCost());
     orderItem.setAmount(aggregator.getAmount());
     orderItemDao.create(orderItem);
-    new CommonCreator(aggregator, daoHolder).create();
+    new CommonCreator(aggregator, orderDaoFactory).create();
   }
 
   @Override

@@ -12,6 +12,7 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
+@Inheritance(strategy = InheritanceType.JOINED)
 public class OrderItem extends CommonEntity {
 
   @ManyToOne

@@ -8,7 +8,7 @@ import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class BrochureBuilder extends EntityBuilder<OrderBrochure> {
+public class BrochureBuilder implements EntityBuilder<OrderBrochure> {
 
   @Override
   public OrderBrochure buildEntity(OrderDataAggregator aggregator) {
@@ -39,5 +39,10 @@ public class BrochureBuilder extends EntityBuilder<OrderBrochure> {
     order.setCoverBackLamination(partAggregator.getLamination());
 
     return order;
+  }
+
+  @Override
+  public OrderDataAggregator buildAggregator(OrderBrochure order) {
+    return null;
   }
 }

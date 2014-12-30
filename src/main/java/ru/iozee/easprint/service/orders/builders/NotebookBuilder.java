@@ -8,7 +8,7 @@ import ru.iozee.easprint.enums.SideEnum;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
+public class NotebookBuilder implements EntityBuilder<OrderNotebook> {
 
   @Override
   public OrderNotebook buildEntity(OrderDataAggregator aggregator) {
@@ -39,5 +39,16 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
     order.setCoverBackLamination(partAggregator.getLamination());
 
     return order;
+  }
+
+  @Override
+  public OrderDataAggregator buildAggregator(OrderNotebook order) {
+    OrderDataAggregator aggregator = new OrderDataAggregator(order.getOrderItem());
+
+    aggregator.setCost(order.getOrderItem().getCost());
+    aggregator.getFormat().setWidth(order.getRootWidth());
+    aggregator.getFormat().setHeight(order.getRootHeight());
+
+    return aggregator;
   }
 }

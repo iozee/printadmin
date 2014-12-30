@@ -1,6 +1,5 @@
 package ru.iozee.easprint.model.orders;
 
-import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
 
@@ -13,11 +12,8 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_leaflet")
 @Access(AccessType.FIELD)
-public class OrderLeaflet extends CommonEntity {
-
-  @OneToOne
-  @JoinColumn(name = "orderItem", nullable = false)
-  private OrderItem orderItem;
+@PrimaryKeyJoinColumn(name = "id")
+public class OrderLeaflet extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "material", nullable = false)
@@ -28,14 +24,6 @@ public class OrderLeaflet extends CommonEntity {
 
   @Column(name = "height", nullable = false)
   private Integer height;
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-  }
 
   public Material getMaterial() {
     return material;

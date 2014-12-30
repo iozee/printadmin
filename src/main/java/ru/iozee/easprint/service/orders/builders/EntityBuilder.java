@@ -4,11 +4,15 @@ import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 /**
+ * Interface for populating order item with data from aggregator
+ *
  * @author izerenev
  *         Date: 07.10.2014
  */
-public abstract class EntityBuilder<Entity extends CommonEntity> {
+public interface EntityBuilder<Entity extends CommonEntity> {
 
-  protected abstract Entity buildEntity(OrderDataAggregator aggregator);
+  Entity buildEntity(OrderDataAggregator aggregator);
+
+  OrderDataAggregator buildAggregator(Entity order);
 
 }

@@ -14,7 +14,7 @@ import java.util.List;
  * @author izerenev
  *         Date: 08.10.2014
  */
-public class PrintWorkBuilder extends EntityBuilder<OrderPrintWork> {
+public class PrintWorkBuilder implements EntityBuilder<OrderPrintWork> {
 
   private final SideEnum side;
 
@@ -74,5 +74,10 @@ public class PrintWorkBuilder extends EntityBuilder<OrderPrintWork> {
       throw new IllegalStateException("Print type is CMYK but no values are selected");
     }
     return orderPrintWork;
+  }
+
+  @Override
+  public OrderDataAggregator buildAggregator(OrderPrintWork order) {
+    return null;
   }
 }

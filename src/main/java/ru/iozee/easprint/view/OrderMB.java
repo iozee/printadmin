@@ -5,9 +5,12 @@ import org.primefaces.extensions.model.timeline.TimelineModel;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
+import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.service.orders.builders.EntityBuilder;
+import ru.iozee.easprint.service.orders.builders.EntityBuilderFactory;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.service.utils.OrderUtils;
 
@@ -117,7 +120,8 @@ public class OrderMB implements Serializable {
 
   public OrderDataAggregator getAggregator() {
     if (aggregator == null) {
-      aggregator = new OrderDataAggregator(orderItem);
+      EntityBuilder entityBuilder = EntityBuilderFactory.getBuilderByService(ServiceEnum.valueOf(orderItem.getService().getCode()));
+      //aggregator = entityBuilder.buildAggregator(agg)
     }
     return aggregator;
   }
