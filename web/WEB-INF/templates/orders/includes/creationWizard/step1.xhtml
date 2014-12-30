@@ -10,7 +10,7 @@
 
         <h:form id="addOrderStep1">
 
-            <p:outputPanel rendered="#{orderCreationMB.isOrderEmpty()}">
+            <p:outputPanel rendered="#{orderCreationMB.order.client eq null}">
                 <h:panelGrid columns="2">
                     <p:outputLabel for="orderClient" value="Клиент"/>
                     <p:selectOneMenu value="#{orderCreationMB.order.client}"
@@ -62,7 +62,7 @@
                                  partialSubmit="true"
                                  immediate="true"
                                  update=":addOrderPanel"
-                                 action="#{orderCreationMB.wizardStep3}"/>
+                                 action="#{orderCreationMB.cancelItemAddition}"/>
             </div>
 
         </h:form>

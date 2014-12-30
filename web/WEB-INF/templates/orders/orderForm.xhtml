@@ -133,16 +133,19 @@
             </p:dataTable>
 
             <div class="formControlsBottom">
+
                 <p:commandButton value="Сохранить"
                                  action="#{orderMB.updateOrder}"
                                  update=":orderTableForm:orderTable"
                                  icon="ui-icon-circle-check"
                                  rendered="#{false and sec:isManager()}"/>
+
                 <p:commandButton value="Закрыть"
                                  type="button"
                                  icon="ui-icon-close"
                                  onclick="PF('orderDialog').hide(); formEdited = false;"
                                  iconPos="right"/>
+
             </div>
 
         </p:dialog>

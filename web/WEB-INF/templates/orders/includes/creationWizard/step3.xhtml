@@ -8,31 +8,57 @@
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 3}">
 
+        <h:panelGrid columns="2" columnClasses="myColumn">
+            Клиент
+            <h:outputText value="#{orderCreationMB.order.client.name}"/>
+        </h:panelGrid>
+
+        <br/>
+
         <h:form id="addOrderStep3">
 
             <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
                          emptyMessage="Позиций не добавлено"
                          var="aggregator"
                          id="step3OrderItems">
+
                 <p:column headerText="Наименование">
                     #{aggregator.service.name}
                 </p:column>
+
                 <p:column headerText="Количество">
                     #{aggregator.amount}
                 </p:column>
+
                 <p:column headerText="Стоимость">
                     <h:outputText value="#{aggregator.cost}">
                         <f:convertNumber type="currency" currencySymbol="р."/>
                     </h:outputText>
                 </p:column>
+
                 <p:column>
                     <p:commandLink value="Удалить"
                                    action="#{orderCreationMB.deleteOrderItem}"
+                                   partialSubmit="true"
+                                   process="@this"
                                    update=":addOrderStep3">
                         <f:setPropertyActionListener value="#{aggregator}"
                                                      target="#{orderCreationMB.aggregatorToDelete}"/>
                     </p:commandLink>
                 </p:column>
+
+                <p:summaryRow rendered="#{not orderCreationMB.isOrderEmpty()}">
+                    <p:column colspan="2" style="text-align:right">
+                        Итого:
+                    </p:column>
+                    <p:column>
+                        <h:outputText value="#{orderCreationMB.order.cost}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+                    </p:column>
+                    <p:column/>
+                </p:summaryRow>
+
             </p:dataTable>
 
             <div class="formControlsBottom">

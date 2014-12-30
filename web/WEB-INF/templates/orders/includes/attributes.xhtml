@@ -10,6 +10,10 @@
 
     <ui:param name="works" value="#{subService.workSet}"/>
 
+    #{attributes}
+
+    #{works}
+
     <p:fieldset legend="Параметры" rendered="#{not empty attributes}">
 
         <ui:repeat value="#{attributes.toArray()}" var="attribute">
@@ -83,6 +87,10 @@
                 <ui:include src="works/lamination.xhtml">
                     <ui:param name="aggregator" value="#{aggregator}"/>
                 </ui:include>
+            </p:outputPanel>
+
+            <p:outputPanel rendered="#{work.code eq 'mount'}">
+                Монтаж
             </p:outputPanel>
 
         </ui:repeat>

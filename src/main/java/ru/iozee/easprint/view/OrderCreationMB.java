@@ -8,6 +8,7 @@ import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
+import ru.iozee.easprint.service.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
@@ -33,8 +34,6 @@ public class OrderCreationMB implements Serializable {
   private Order order;
 
   private OrderItem orderItem;
-
-  private List<OrderItem> orderItemList = new ArrayList<OrderItem>();
 
   private OrderDataAggregator aggregator;
 
@@ -71,12 +70,8 @@ public class OrderCreationMB implements Serializable {
     aggregatorMap = new HashMap<OrderItem, OrderDataAggregator>();
     if (newOrder) {
       order = new Order();
-      orderItemList = new ArrayList<OrderItem>();
     } else {
       final Set<OrderItem> orderItems = order.getOrderItems();
-      orderItemList = new ArrayList<OrderItem>() {{
-        addAll(orderItems);
-      }};
       for (OrderItem orderItem : orderItems) {
         aggregatorMap.put(orderItem, null);
       }
@@ -131,8 +126,13 @@ public class OrderCreationMB implements Serializable {
   /**
    * transition to step 3
    */
-  public void wizardStep3() {
+  private void wizardStep3() {
     orderWizardStep = 3;
+  }
+
+  public void checkOrder() {
+    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap.values()));
+    wizardStep3();
   }
 
   public void cancelItemAddition() {
@@ -162,13 +162,13 @@ public class OrderCreationMB implements Serializable {
   public void addOrderItem() {
     orderItem = new OrderItem();
     orderItem.setOrder(order);
-    orderItemList.add(orderItem);
-    order.setOrderItems(new HashSet<OrderItem>(orderItemList));
+    aggregatorMap.put(orderItem, null);
+    order.setOrderItems(aggregatorMap.keySet());
     orderWizardStep = 1;
   }
 
   public boolean isOrderEmpty() {
-    return orderItemList.size() == 1;
+    return aggregatorMap.size() == 1;
   }
 
   public Collection<OrderDataAggregator> getAllOrderItems() {

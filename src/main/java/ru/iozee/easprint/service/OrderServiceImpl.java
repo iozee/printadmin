@@ -11,9 +11,9 @@ import ru.iozee.easprint.dao.OrderStatusDao;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
+import ru.iozee.easprint.service.utils.OrderUtils;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -75,12 +75,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   public void create(Order order, Map<OrderItem, OrderDataAggregator> aggregatorMap) throws Exception {
     order.setOrderId(getNewOrderId());
 
-    BigDecimal totalOrderCost = BigDecimal.ZERO;
-    for (OrderDataAggregator aggregator : aggregatorMap.values()) {
-      aggregator.updateOrderItemCost();
-      totalOrderCost = totalOrderCost.add(aggregator.getCost());
-    }
-    order.setCost(totalOrderCost);
+    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap.values()));
 
     order.setDateCreated(new Date());
 
