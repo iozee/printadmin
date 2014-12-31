@@ -17,8 +17,6 @@ public class BrochureBuilder implements EntityBuilder<OrderBrochure> {
     }
     OrderBrochure order = new OrderBrochure();
 
-    order.setOrderItem(aggregator.getOrderItem());
-
     order.setRootWidth(aggregator.getFormat().getWidth());
     order.setRootHeight(aggregator.getFormat().getHeight());
 

@@ -18,8 +18,6 @@ public class VisitingCardBuilder implements EntityBuilder<OrderVisitingCard> {
 
     OrderVisitingCard order = new OrderVisitingCard();
 
-    order.setOrderItem(aggregator.getOrderItem());
-
     order.setMaterial(aggregator.getMaterial());
 
     order.setWidth(aggregator.getFormat().getWidth());

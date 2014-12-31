@@ -16,8 +16,6 @@ public class BannerBuilder implements EntityBuilder<OrderBanner> {
     }
     OrderBanner order = new OrderBanner();
 
-    order.setOrderItem(aggregator.getOrderItem());
-
     order.setMaterial(aggregator.getMaterial());
 
     order.setWidth(aggregator.getFormat().getWidth());

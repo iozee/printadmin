@@ -17,8 +17,6 @@ public class NotebookBuilder implements EntityBuilder<OrderNotebook> {
     }
     OrderNotebook order = new OrderNotebook();
 
-    order.setOrderItem(aggregator.getOrderItem());
-
     order.setRootWidth(aggregator.getFormat().getWidth());
     order.setRootHeight(aggregator.getFormat().getHeight());
 
@@ -43,9 +41,9 @@ public class NotebookBuilder implements EntityBuilder<OrderNotebook> {
 
   @Override
   public OrderDataAggregator buildAggregator(OrderNotebook order) {
-    OrderDataAggregator aggregator = new OrderDataAggregator(order.getOrderItem());
+    OrderDataAggregator aggregator = new OrderDataAggregator(order);
 
-    aggregator.setCost(order.getOrderItem().getCost());
+    aggregator.setCost(order.getCost());
     aggregator.getFormat().setWidth(order.getRootWidth());
     aggregator.getFormat().setHeight(order.getRootHeight());
 
