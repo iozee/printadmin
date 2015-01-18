@@ -8,7 +8,7 @@ import ru.iozee.easprint.enums.ServiceEnum;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class CommonCreator {
+public class OrderItemCreator {
 
   private EntityBuilder entityBuilder;
 
@@ -16,7 +16,7 @@ public class CommonCreator {
 
   private CommonDao dao;
 
-  public CommonCreator(OrderDataAggregator aggregator, OrderDaoFactory orderDaoFactory) {
+  public OrderItemCreator(OrderDataAggregator aggregator, OrderDaoFactory orderDaoFactory) {
     this.aggregator = aggregator;
     init(aggregator, orderDaoFactory);
   }
@@ -28,7 +28,7 @@ public class CommonCreator {
   }
 
   @SuppressWarnings("unchecked")
-  public void create() {
+  public void create() throws Exception {
     dao.create(entityBuilder.buildEntity(aggregator));
   }
 }

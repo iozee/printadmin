@@ -6,7 +6,6 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-
     <p:dialog header="#{orderMB.orderItem.service.name}"
               widgetVar="orderItemDialog"
               modal="true"
@@ -48,6 +47,8 @@
                 <ui:param name="subService" value="#{orderMB.orderItem.service}"/>
                 <ui:param name="aggregator" value="#{orderMB.getAggregator()}"/>
             </ui:include>
+
+            #{orderCreationMB.getServicesForTabViewWithExistingOrderItem(orderMB.orderItem)}
 
             <div class="formControlsBottom">
                 <p:commandButton value="Закрыть"

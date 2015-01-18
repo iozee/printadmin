@@ -3,16 +3,16 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.easprint.service.orders.builders.OrderDaoFactory;
 import ru.iozee.easprint.dao.OrderItemDao;
 import ru.iozee.easprint.dao.OrderItemStatusDao;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
-import ru.iozee.easprint.service.utils.OrderUtils;
+import ru.iozee.easprint.service.orders.builders.OrderDaoFactory;
+import ru.iozee.easprint.service.orders.builders.OrderItemCreator;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
-import ru.iozee.easprint.service.orders.builders.CommonCreator;
+import ru.iozee.easprint.service.utils.OrderUtils;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -57,12 +57,9 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   }
 
   @Override
-  public void create(OrderItem orderItem, OrderDataAggregator aggregator) {
-    orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
-    orderItem.setCost(aggregator.getCost());
-    orderItem.setAmount(aggregator.getAmount());
-    orderItemDao.create(orderItem);
-    new CommonCreator(aggregator, orderDaoFactory).create();
+  public void create(OrderDataAggregator aggregator) throws Exception {
+    aggregator.getOrderItem().setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
+    new OrderItemCreator(aggregator, orderDaoFactory).create();
   }
 
   @Override

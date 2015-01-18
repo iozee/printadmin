@@ -1,7 +1,7 @@
 package ru.iozee.easprint.service.orders.builders;
 
-import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.ServiceEnum;
+import ru.iozee.easprint.model.OrderItem;
 
 /**
  * @author izerenev
@@ -12,7 +12,7 @@ public final class EntityBuilderFactory {
   private EntityBuilderFactory() {
   }
 
-  public static EntityBuilder<? extends CommonEntity> getBuilderByService(ServiceEnum service) {
+  public static EntityBuilder<? extends OrderItem> getBuilderByService(ServiceEnum service) {
     switch (service) {
       case NOTEBOOK:
         return new NotebookBuilder();

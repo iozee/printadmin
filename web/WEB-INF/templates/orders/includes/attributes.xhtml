@@ -10,10 +10,6 @@
 
     <ui:param name="works" value="#{subService.workSet}"/>
 
-    #{attributes}
-
-    #{works}
-
     <p:fieldset legend="Параметры" rendered="#{not empty attributes}">
 
         <ui:repeat value="#{attributes.toArray()}" var="attribute">

@@ -85,7 +85,7 @@
                          widgetVar="orderItems">
 
                 <p:ajax event="rowSelect"
-                        update=":orderItemForm:orderItemGrid"
+                        update=":orderItemForm"
                         oncomplete="hideError(); PF('orderItemDialog').show();"
                         process="@this"
                         partialSubmit="true"/>

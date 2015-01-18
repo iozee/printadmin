@@ -7,26 +7,18 @@ import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class BannerBuilder implements EntityBuilder<OrderBanner> {
+public class BannerBuilder extends EntityBuilder<OrderBanner> {
 
   @Override
-  public OrderBanner buildEntity(OrderDataAggregator aggregator) {
-    if (aggregator == null) {
-      return null;
-    }
-    OrderBanner order = new OrderBanner();
-
-    order.setMaterial(aggregator.getMaterial());
-
-    order.setWidth(aggregator.getFormat().getWidth());
-
-    order.setHeight(aggregator.getFormat().getHeight());
-
-    return order;
+  public void fillOrderItem(OrderDataAggregator aggregator, OrderBanner orderItem) {
+    orderItem.setMaterial(aggregator.getMaterial());
+    orderItem.setWidth(aggregator.getFormat().getWidth());
+    orderItem.setHeight(aggregator.getFormat().getHeight());
   }
 
   @Override
-  public OrderDataAggregator buildAggregator(OrderBanner order) {
-    return null;
+  public void fillAggregator(OrderDataAggregator aggregator, OrderBanner orderItem) {
+
   }
+
 }

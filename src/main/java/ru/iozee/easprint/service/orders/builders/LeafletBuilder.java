@@ -7,28 +7,18 @@ import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class LeafletBuilder implements EntityBuilder<OrderLeaflet> {
+public class LeafletBuilder extends EntityBuilder<OrderLeaflet> {
 
   @Override
-  public OrderLeaflet buildEntity(OrderDataAggregator aggregator) {
-
-    if (aggregator == null) {
-      return null;
-    }
-
-    OrderLeaflet order = new OrderLeaflet();
-
-    order.setMaterial(aggregator.getMaterial());
-
-    order.setWidth(aggregator.getFormat().getWidth());
-
-    order.setHeight(aggregator.getFormat().getHeight());
-
-    return order;
+  public void fillOrderItem(OrderDataAggregator aggregator, OrderLeaflet orderItem) {
+    orderItem.setMaterial(aggregator.getMaterial());
+    orderItem.setWidth(aggregator.getFormat().getWidth());
+    orderItem.setHeight(aggregator.getFormat().getHeight());
   }
 
   @Override
-  public OrderDataAggregator buildAggregator(OrderLeaflet order) {
-    return null;
+  public void fillAggregator(OrderDataAggregator aggregator, OrderLeaflet orderItem) {
+
   }
+
 }

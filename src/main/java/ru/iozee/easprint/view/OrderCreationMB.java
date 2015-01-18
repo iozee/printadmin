@@ -38,14 +38,10 @@ public class OrderCreationMB implements Serializable {
   private OrderDataAggregator aggregator;
 
   // здесь хранится инфа по позициям заказа
-  private Map<OrderItem, OrderDataAggregator> aggregatorMap;
+  private List<OrderDataAggregator> aggregatorMap;
 
   public void resetForNewOrder() {
-    init(true);
-  }
-
-  public void resetForAddingItems() {
-    init(false);
+    init();
   }
 
   // active subservice tab
@@ -63,19 +59,9 @@ public class OrderCreationMB implements Serializable {
     this.aggregatorToDelete = aggregatorToDelete;
   }
 
-  /**
-   * @param newOrder заказ существует или нет
-   */
-  private void init(boolean newOrder) {
-    aggregatorMap = new HashMap<OrderItem, OrderDataAggregator>();
-    if (newOrder) {
-      order = new Order();
-    } else {
-      final Set<OrderItem> orderItems = order.getOrderItems();
-      for (OrderItem orderItem : orderItems) {
-        aggregatorMap.put(orderItem, null);
-      }
-    }
+  private void init() {
+    aggregatorMap = new ArrayList<OrderDataAggregator>();
+    order = new Order();
     addOrderItem();
   }
 
@@ -118,9 +104,9 @@ public class OrderCreationMB implements Serializable {
       return;
     }
     aggregator = new OrderDataAggregator(orderItem);
-    aggregatorMap.put(orderItem, aggregator);
+    aggregatorMap.add(aggregator);
     // need to re-init subservices tabs when adding item
-    initServicesForTabView();
+    initServicesForTabView(orderItem);
   }
 
   /**
@@ -131,13 +117,14 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void checkOrder() {
-    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap.values()));
+    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap));
     wizardStep3();
   }
 
   public void cancelItemAddition() {
-    aggregatorMap.remove(orderItem);
-    wizardStep3();
+    //aggregatorMap.remove(orderItem);
+    throw new UnsupportedOperationException();
+    //wizardStep3();
   }
 
   /**
@@ -150,7 +137,7 @@ public class OrderCreationMB implements Serializable {
 
   public void createOrder() {
     try {
-      orderService.create(order, aggregatorMap);
+      orderService.create(aggregatorMap);
       ViewUtils.showMessage("Заказ № " + order.getOrderId() + " успешно создан");
       RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     } catch (Exception e) {
@@ -162,8 +149,6 @@ public class OrderCreationMB implements Serializable {
   public void addOrderItem() {
     orderItem = new OrderItem();
     orderItem.setOrder(order);
-    aggregatorMap.put(orderItem, null);
-    order.setOrderItems(aggregatorMap.keySet());
     orderWizardStep = 1;
   }
 
@@ -172,7 +157,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public Collection<OrderDataAggregator> getAllOrderItems() {
-    return aggregatorMap.values();
+    return aggregatorMap;
   }
 
   public OrderDataAggregator getAggregatorBySubService(Service service) {
@@ -187,17 +172,21 @@ public class OrderCreationMB implements Serializable {
   }
 
   public List<Service> getServicesForTabView() {
+    return getServicesForTabViewWithExistingOrderItem(orderItem);
+  }
+
+  public List<Service> getServicesForTabViewWithExistingOrderItem(OrderItem orderItem) {
     if (servicesForTabView != null) {
       return servicesForTabView;
     }
-    initServicesForTabView();
+    initServicesForTabView(orderItem);
     return servicesForTabView;
   }
 
   /**
    * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
    */
-  private void initServicesForTabView() {
+  private void initServicesForTabView(OrderItem orderItem) {
     Service service = orderItem.getService();
     Set<Service> subServices = service.getSubServices();
     List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);

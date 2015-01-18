@@ -17,7 +17,6 @@ import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author izerenev
@@ -72,26 +71,29 @@ public class OrderServiceImpl implements OrderService, Serializable {
   }
 
   @Override
-  public void create(Order order, Map<OrderItem, OrderDataAggregator> aggregatorMap) throws Exception {
+  public void create(List<OrderDataAggregator> aggregatorList) throws Exception {
+
+    Order order = aggregatorList.get(0).getOrderItem().getOrder();
+
     order.setOrderId(getNewOrderId());
 
-    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap.values()));
+    order.setCost(OrderUtils.getTotalOrderCost(aggregatorList));
 
     order.setDateCreated(new Date());
 
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
 
-    order.setItemCount(order.getOrderItems().size());
+    order.setItemCount(aggregatorList.size());
+
+    orderDao.create(order);
 
     // creating order items
-    orderDao.create(order);
-    for (OrderItem orderItem : order.getOrderItems()) {
-      OrderDataAggregator orderDataAggregator = aggregatorMap.get(orderItem);
-      if (orderDataAggregator == null) {
+    for (OrderDataAggregator aggregator : aggregatorList) {
+      if (aggregator == null) {
         throw new Exception("OrderDataAggregator associated with orderItem is null");
       }
-      orderItemService.create(orderItem, orderDataAggregator);
+      orderItemService.create(aggregator);
     }
   }
 

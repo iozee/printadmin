@@ -23,6 +23,6 @@ public interface OrderItemService extends CrudService<OrderItem> {
 
   void setStatus(OrderItemStatusEnum status, OrderItem orderItem);
 
-  void create(OrderItem orderItem, OrderDataAggregator orderDataAggregator);
+  void create(OrderDataAggregator orderDataAggregator) throws Exception;
 
 }

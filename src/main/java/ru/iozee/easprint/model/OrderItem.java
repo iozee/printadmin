@@ -16,7 +16,7 @@ import java.math.BigDecimal;
 public class OrderItem extends CommonEntity {
 
   @ManyToOne
-  @JoinColumn(name = "orderId")
+  @JoinColumn(name = "orderId", nullable = false)
   private Order order;
 
   @ManyToOne

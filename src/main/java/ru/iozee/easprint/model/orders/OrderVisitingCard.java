@@ -1,7 +1,7 @@
 package ru.iozee.easprint.model.orders;
 
-import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.model.Material;
+import ru.iozee.easprint.model.OrderItem;
 
 import javax.persistence.*;
 
@@ -13,7 +13,7 @@ import javax.persistence.*;
 @Table(name = "order_visiting_card")
 @Access(AccessType.FIELD)
 @PrimaryKeyJoinColumn(name = "id")
-public class OrderVisitingCard extends CommonEntity {
+public class OrderVisitingCard extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "material", nullable = false)

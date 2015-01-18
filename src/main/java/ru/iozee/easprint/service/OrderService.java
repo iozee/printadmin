@@ -10,7 +10,6 @@ import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author izerenev
@@ -42,7 +41,7 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   List<Lamination> getAllLaminations();
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
-  void create(Order order, Map<OrderItem, OrderDataAggregator> aggregator) throws Exception;
+  void create(List<OrderDataAggregator> aggregator) throws Exception;
 
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)

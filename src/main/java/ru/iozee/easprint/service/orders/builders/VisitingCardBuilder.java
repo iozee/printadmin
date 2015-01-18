@@ -7,28 +7,17 @@ import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
  * @author izerenev
  *         Date: 07.10.2014
  */
-public class VisitingCardBuilder implements EntityBuilder<OrderVisitingCard> {
+public class VisitingCardBuilder extends EntityBuilder<OrderVisitingCard> {
 
   @Override
-  public OrderVisitingCard buildEntity(OrderDataAggregator aggregator) {
-
-    if (aggregator == null) {
-      return null;
-    }
-
-    OrderVisitingCard order = new OrderVisitingCard();
-
-    order.setMaterial(aggregator.getMaterial());
-
-    order.setWidth(aggregator.getFormat().getWidth());
-
-    order.setHeight(aggregator.getFormat().getHeight());
-
-    return order;
+  public void fillOrderItem(OrderDataAggregator aggregator, OrderVisitingCard orderItem) {
+    orderItem.setMaterial(aggregator.getMaterial());
+    orderItem.setWidth(aggregator.getFormat().getWidth());
+    orderItem.setHeight(aggregator.getFormat().getHeight());
   }
 
   @Override
-  public OrderDataAggregator buildAggregator(OrderVisitingCard order) {
-    return null;
+  public void fillAggregator(OrderDataAggregator aggregator, OrderVisitingCard orderItem) {
+
   }
 }
