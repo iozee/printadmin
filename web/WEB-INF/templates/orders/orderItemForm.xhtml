@@ -6,16 +6,17 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <p:dialog header="#{orderMB.orderItem.service.name}"
-              widgetVar="orderItemDialog"
-              modal="true"
-              resizable="false"
-              width="1000"
-              height="500"
-              dynamic="true"
-              onShow="hideError();">
+    <h:form id="orderItemForm">
 
-        <h:form id="orderItemForm">
+        <p:dialog header="#{orderMB.orderItem.service.name}"
+                  widgetVar="orderItemDialog"
+                  modal="true"
+                  resizable="false"
+                  width="1000"
+                  height="500"
+                  dynamic="true"
+                  onShow="hideError();">
+
 
             <h:panelGrid columns="2" id="orderItemGrid" columnClasses="myColumn">
 
@@ -45,12 +46,14 @@
 
             <ui:include src="includes/attributes.xhtml">
                 <ui:param name="subService" value="#{orderMB.orderItem.service}"/>
-                <ui:param name="aggregator" value="#{orderMB.getAggregator()}"/>
+                <ui:param name="aggregator" value="#{orderMB.getPopulatedAggregator()}"/>
             </ui:include>
 
             #{orderCreationMB.getServicesForTabViewWithExistingOrderItem(orderMB.orderItem)}
 
             <div class="formControlsBottom">
+                <p:commandButton value="Сохранить"/>
+
                 <p:commandButton value="Закрыть"
                                  type="button"
                                  icon="ui-icon-close"
@@ -58,8 +61,8 @@
                                  onclick="closeEditDialog();"/>
             </div>
 
-        </h:form>
+        </p:dialog>
 
-    </p:dialog>
+    </h:form>
 
 </ui:composition>

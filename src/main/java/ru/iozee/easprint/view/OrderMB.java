@@ -119,7 +119,7 @@ public class OrderMB implements Serializable {
   }
 
   @SuppressWarnings("unchecked")
-  public OrderDataAggregator getAggregator() {
+  public OrderDataAggregator getPopulatedAggregator() {
     EntityBuilder entityBuilder = EntityBuilderFactory.getBuilderByService(ServiceEnum.valueOf(orderItem.getService().getCode()));
     aggregator = entityBuilder.buildAggregator(orderItem);
     return aggregator;
