@@ -1,14 +1,17 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
         xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:c="http://java.sun.com/jsp/jstl/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
+    <ui:param name="aggregator" value="#{orderMB.getPopulatedAggregator()}"/>
+
     <h:form id="orderItemForm">
 
-        <p:dialog header="#{orderMB.orderItem.service.name}"
+        <p:dialog header="Позиция заказа #{orderMB.orderItem.order.orderId} - #{orderMB.orderItem.service.name}"
                   widgetVar="orderItemDialog"
                   modal="true"
                   resizable="false"
@@ -27,7 +30,7 @@
                 <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="#{orderItemStatusConverter}"
                                  required="true"
                                  label="Статус">
-                    <f:selectItem itemLabel="#{orderMB.orderItem.status}" itemValue="#{orderMB.order.status}"/>
+                    <f:selectItem itemLabel="#{orderMB.orderItem.status}" itemValue="#{orderMB.orderItem.status}"/>
                     <f:selectItems value="#{orderMB.orderItem.status.orderItemStatusLinks}"
                                    var="statusTransition"
                                    itemLabel="#{statusTransition.nextStatus}"
@@ -36,23 +39,19 @@
                                    itemValue="#{statusTransition.nextStatus}"/>
                 </p:selectOneMenu>
 
-                Количество *
-                <pe:inputNumber required="true"
-                                label="Количество"
-                                decimalPlaces="0"
-                                value="#{orderMB.orderItem.amount}"/>
-
             </h:panelGrid>
 
-            <ui:include src="includes/attributes.xhtml">
+            <ui:include src="includes/newAttributes.xhtml">
+                <ui:param name="orderItem" value="#{orderMB.orderItem}"/>
                 <ui:param name="subService" value="#{orderMB.orderItem.service}"/>
-                <ui:param name="aggregator" value="#{orderMB.getPopulatedAggregator()}"/>
             </ui:include>
 
             #{orderCreationMB.getServicesForTabViewWithExistingOrderItem(orderMB.orderItem)}
 
             <div class="formControlsBottom">
-                <p:commandButton value="Сохранить"/>
+                <p:commandButton value="Сохранить"
+                                 icon="ui-icon-check"
+                                 action="#{orderMB.updateOrderItem}"/>
 
                 <p:commandButton value="Закрыть"
                                  type="button"

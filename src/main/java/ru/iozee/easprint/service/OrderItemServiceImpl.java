@@ -10,9 +10,9 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.orders.builders.OrderDaoFactory;
-import ru.iozee.easprint.service.orders.builders.OrderItemCreator;
+import ru.iozee.easprint.service.orders.builders.OrderItemDaoWrapper;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
-import ru.iozee.easprint.service.utils.OrderUtils;
+import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -53,13 +53,18 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
 
   @Override
   public OrderItem create(OrderItem entity) {
-    throw new UnsupportedOperationException();
+    return orderItemDao.create(entity);
   }
 
   @Override
   public void create(OrderDataAggregator aggregator) throws Exception {
     aggregator.getOrderItem().setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
-    new OrderItemCreator(aggregator, orderDaoFactory).create();
+    new OrderItemDaoWrapper(aggregator, orderDaoFactory).create();
+  }
+
+  @Override
+  public void update(OrderDataAggregator aggregator) throws Exception {
+    new OrderItemDaoWrapper(aggregator, orderDaoFactory).update();
   }
 
   @Override

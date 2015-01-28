@@ -21,8 +21,13 @@ public interface OrderItemService extends CrudService<OrderItem> {
 
   OrderItemStatus getItemStatusById(int id);
 
+  @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void setStatus(OrderItemStatusEnum status, OrderItem orderItem);
 
+  @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void create(OrderDataAggregator orderDataAggregator) throws Exception;
+
+  @PreAuthorize(SPELSecurityExpressions.MANAGER)
+  void update(OrderDataAggregator orderDataAggregator) throws Exception;
 
 }

@@ -37,10 +37,10 @@
                         rows="5">
                 <p:panel>
                     <p:commandButton value="#{service.name}"
-                                     action="#{orderCreationMB.wizardStep21}"
+                                     action="#{orderCreationMB.wizardStep2}"
                                      update=":addOrderPanel">
                         <f:setPropertyActionListener value="#{service}"
-                                                     target="#{orderCreationMB.orderItem.service}"/>
+                                                     target="#{orderCreationMB.orderItemService}"/>
                     </p:commandButton>
                 </p:panel>
             </p:dataGrid>

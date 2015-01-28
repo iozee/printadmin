@@ -1,0 +1,22 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+
+    <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{attribute.code eq 'pageCount'}">
+
+        <h:outputText value="Количество страниц"/>
+
+        <pe:inputNumber id="pageCount"
+                        decimalPlaces="0"
+                        required="#{attribute.required}"
+                        value="#{orderItem.pageCount}"/>
+
+    </h:panelGrid>
+
+
+</ui:composition>

@@ -17,21 +17,21 @@
 
         <h:form id="addOrderStep3">
 
-            <p:dataTable value="#{orderCreationMB.getAllOrderItems()}"
+            <p:dataTable value="#{orderCreationMB.orderItemList}"
                          emptyMessage="Позиций не добавлено"
-                         var="aggregator"
+                         var="orderItem"
                          id="step3OrderItems">
 
                 <p:column headerText="Наименование">
-                    #{aggregator.service.name}
+                    #{orderItem.service.name}
                 </p:column>
 
                 <p:column headerText="Количество">
-                    #{aggregator.amount}
+                    #{orderItem.amount}
                 </p:column>
 
                 <p:column headerText="Стоимость">
-                    <h:outputText value="#{aggregator.cost}">
+                    <h:outputText value="#{orderItem.cost}">
                         <f:convertNumber type="currency" currencySymbol="р."/>
                     </h:outputText>
                 </p:column>
@@ -42,8 +42,7 @@
                                    partialSubmit="true"
                                    process="@this"
                                    update=":addOrderStep3">
-                        <f:setPropertyActionListener value="#{aggregator}"
-                                                     target="#{orderCreationMB.aggregatorToDelete}"/>
+
                     </p:commandLink>
                 </p:column>
 
@@ -64,13 +63,13 @@
             <div class="formControlsBottom">
                 <p:commandButton value="Оформить заказ"
                                  action="#{orderCreationMB.createOrder}"
-                                 disabled="#{empty orderCreationMB.getAllOrderItems()}"
-                                 title="#{empty orderCreationMB.getAllOrderItems() ? 'Необходимо добавить позиции к заказу' : ''}"
+                                 disabled="#{empty orderCreationMB.orderItemList}"
+                                 title="#{empty orderCreationMB.orderItemList ? 'Необходимо добавить позиции к заказу' : ''}"
                                  update=":orderTableForm:orderTable"
                                  icon="ui-icon-circle-plus"/>
 
                 <p:commandButton value="Добавить позицию"
-                                 action="#{orderCreationMB.addOrderItem}"
+                                 action="#{orderCreationMB.wizardStep1}"
                                  update=":addOrderPanel"
                                  icon="ui-icon-plus"/>
 

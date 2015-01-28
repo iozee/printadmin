@@ -1,0 +1,71 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <p:outputPanel rendered="#{attribute.code eq 'material'}">
+
+        <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{subService.type eq 'ROOT'}">
+
+            <h:outputText value="Материал - общее *"/>
+
+            <p:selectOneMenu value="#{orderItem.material}"
+                             label="Материал"
+                             converter="#{materialConverter}"
+                             required="true">
+                <f:selectItem itemLabel="" itemValue=""/>
+                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+            </p:selectOneMenu>
+
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{subService.type eq 'COVER'}">
+
+            <h:outputText value="Материал обложки *"/>
+
+            <p:selectOneMenu value="#{orderItem.coverMaterial}"
+                             label="Материал обложки"
+                             converter="#{materialConverter}"
+                             required="true">
+                <f:selectItem itemLabel="" itemValue=""/>
+                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+            </p:selectOneMenu>
+
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{subService.type eq 'BLOCK'}">
+
+            <h:outputText value="Материал блока *"/>
+
+            <p:selectOneMenu value="#{orderItem.blockMaterial}"
+                             label="Материал блока"
+                             converter="#{materialConverter}"
+                             required="true">
+                <f:selectItem itemLabel="" itemValue=""/>
+                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+            </p:selectOneMenu>
+
+        </h:panelGrid>
+
+        <h:panelGrid columns="2" width="100%" columnClasses="myColumn"
+                     rendered="#{subService.type eq 'COVER_BACK'}">
+
+            <h:outputText value="Материал подложки *"/>
+
+            <p:selectOneMenu value="#{orderItem.coverBackMaterial}"
+                             label="Материал подложки"
+                             converter="#{materialConverter}"
+                             required="true">
+                <f:selectItem itemLabel="" itemValue=""/>
+                <f:selectItems value="#{orderCreationMB.allMaterials}"/>
+            </p:selectOneMenu>
+
+        </h:panelGrid>
+
+    </p:outputPanel>
+
+
+</ui:composition>

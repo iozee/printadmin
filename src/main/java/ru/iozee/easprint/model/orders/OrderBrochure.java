@@ -19,11 +19,11 @@ import javax.persistence.*;
 @PrimaryKeyJoinColumn(name = "id")
 public class OrderBrochure extends OrderItem {
 
-  @Column(name = "rootWidth", nullable = false)
-  private Integer rootWidth;
+  @Column(name = "width", nullable = false)
+  private Integer width;
 
-  @Column(name = "rootHeight", nullable = false)
-  private Integer rootHeight;
+  @Column(name = "height", nullable = false)
+  private Integer height;
 
   @ManyToOne
   @JoinColumn(name = "coverMaterial", nullable = false)
@@ -68,20 +68,20 @@ public class OrderBrochure extends OrderItem {
   @JoinColumn(name = "coverBackLamination")
   private Lamination coverBackLamination;
 
-  public Integer getRootWidth() {
-    return rootWidth;
+  public Integer getWidth() {
+    return width;
   }
 
-  public void setRootWidth(Integer rootWidth) {
-    this.rootWidth = rootWidth;
+  public void setWidth(Integer rootWidth) {
+    this.width = rootWidth;
   }
 
-  public Integer getRootHeight() {
-    return rootHeight;
+  public Integer getHeight() {
+    return height;
   }
 
-  public void setRootHeight(Integer rootHeight) {
-    this.rootHeight = rootHeight;
+  public void setHeight(Integer rootHeight) {
+    this.height = rootHeight;
   }
 
   public Material getCoverMaterial() {

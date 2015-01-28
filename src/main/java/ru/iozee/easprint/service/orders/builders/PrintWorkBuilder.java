@@ -75,4 +75,9 @@ public class PrintWorkBuilder implements PlainBuilder<OrderPrintWork> {
     }
     return orderPrintWork;
   }
+
+  @Override
+  public OrderDataAggregator buildAggregator(OrderPrintWork orderItem) {
+    return null;
+  }
 }

@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
 @Inheritance(strategy = InheritanceType.JOINED)
-public class OrderItem extends CommonEntity {
+public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne
   @JoinColumn(name = "orderId", nullable = false)
@@ -28,7 +28,7 @@ public class OrderItem extends CommonEntity {
   private OrderItemStatus status;
 
   @Column(name = "amount", nullable = false)
-  private int amount;
+  private Integer amount;
 
   @Column(name = "cost")
   private BigDecimal cost;
@@ -36,11 +36,11 @@ public class OrderItem extends CommonEntity {
   @Column(name = "comment")
   private String comment;
 
-  public int getAmount() {
+  public Integer getAmount() {
     return amount;
   }
 
-  public void setAmount(int amount) {
+  public void setAmount(Integer amount) {
     this.amount = amount;
   }
 

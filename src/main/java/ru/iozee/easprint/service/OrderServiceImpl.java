@@ -10,8 +10,6 @@ import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
-import ru.iozee.easprint.service.utils.OrderUtils;
 
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
@@ -71,30 +69,18 @@ public class OrderServiceImpl implements OrderService, Serializable {
   }
 
   @Override
-  public void create(List<OrderDataAggregator> aggregatorList) throws Exception {
-
-    Order order = aggregatorList.get(0).getOrderItem().getOrder();
-
+  public Order create(Order order, List<OrderItem> orderItemList) {
     order.setOrderId(getNewOrderId());
-
-    order.setCost(OrderUtils.getTotalOrderCost(aggregatorList));
-
     order.setDateCreated(new Date());
-
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
-
-    order.setItemCount(aggregatorList.size());
-
-    orderDao.create(order);
-
-    // creating order items
-    for (OrderDataAggregator aggregator : aggregatorList) {
-      if (aggregator == null) {
-        throw new Exception("OrderDataAggregator associated with orderItem is null");
-      }
-      orderItemService.create(aggregator);
+    order.setItemCount(order.getOrderItems().size());
+    order = orderDao.create(order);
+    // todo create order items
+    for (OrderItem orderItem : orderItemList) {
+      orderItemService.create(orderItem);
     }
+    return order;
   }
 
   @Override

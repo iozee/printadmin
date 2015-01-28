@@ -1,0 +1,43 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <ui:param name="serviceType" value="#{subService.type}"/>
+    <ui:param name="attributes" value="#{subService.attributes}"/>
+    <ui:param name="works" value="#{subService.workSet}"/>
+
+    <p:fieldset legend="Параметры" rendered="#{not empty attributes}">
+
+        <ui:repeat value="#{attributes.toArray()}" var="attribute">
+
+            <ui:include src="attributes/amount.xhtml">
+                <ui:param name="attribute" value="#{attribute}"/>
+                <ui:param name="orderItem" value="#{orderItem}"/>
+            </ui:include>
+
+            <ui:include src="attributes/format.xhtml">
+                <ui:param name="attribute" value="#{attribute}"/>
+                <ui:param name="orderItem" value="#{orderItem}"/>
+            </ui:include>
+
+            <!-- количество страниц -->
+            <ui:include src="attributes/pageCount.xhtml">
+                <ui:param name="attribute" value="#{attribute}"/>
+                <ui:param name="orderItem" value="#{orderItem}"/>
+            </ui:include>
+
+            <ui:include src="attributes/material.xhtml">
+                <ui:param name="attribute" value="#{attribute}"/>
+                <ui:param name="orderItem" value="#{orderItem}"/>
+                <ui:param name="subService" value="#{subService}"/>
+            </ui:include>
+
+        </ui:repeat>
+
+    </p:fieldset>
+
+</ui:composition>

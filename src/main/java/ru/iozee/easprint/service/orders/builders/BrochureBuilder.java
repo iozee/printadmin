@@ -13,8 +13,8 @@ public class BrochureBuilder extends EntityBuilder<OrderBrochure> {
   @Override
   public void fillOrderItem(OrderDataAggregator aggregator, OrderBrochure orderItem) {
 
-    orderItem.setRootWidth(aggregator.getFormat().getWidth());
-    orderItem.setRootHeight(aggregator.getFormat().getHeight());
+    orderItem.setWidth(aggregator.getFormat().getWidth());
+    orderItem.setHeight(aggregator.getFormat().getHeight());
 
     OrderDataAggregator partAggregator = aggregator.getCover();
     orderItem.setCoverMaterial(aggregator.getCover().getMaterial());

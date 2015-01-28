@@ -2,6 +2,8 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -12,7 +14,7 @@ import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.builders.EntityBuilder;
 import ru.iozee.easprint.service.orders.builders.EntityBuilderFactory;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
-import ru.iozee.easprint.service.utils.OrderUtils;
+import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
@@ -41,6 +43,8 @@ public class OrderMB implements Serializable {
   private TimelineModel allOrdersTimeline;
 
   private OrderDataAggregator aggregator;
+
+  protected static final Logger log = LoggerFactory.getLogger(OrderMB.class);
 
   public Order getOrder() {
     return order;
@@ -118,10 +122,24 @@ public class OrderMB implements Serializable {
     ViewUtils.changesSavedMessage();
   }
 
+  public void updateOrderItem() {
+    try {
+      orderItemService.update(aggregator);
+      ViewUtils.showMessage("Позиция заказа изменена");
+    } catch (Exception e) {
+      log.error(e.getMessage(), e);
+      ViewUtils.showError();
+    }
+  }
+
   @SuppressWarnings("unchecked")
-  public OrderDataAggregator getPopulatedAggregator() {
+  public void populateAggregator() {
     EntityBuilder entityBuilder = EntityBuilderFactory.getBuilderByService(ServiceEnum.valueOf(orderItem.getService().getCode()));
     aggregator = entityBuilder.buildAggregator(orderItem);
+  }
+
+  @SuppressWarnings("unchecked")
+  public OrderDataAggregator getPopulatedAggregator() {
     return aggregator;
   }
 }

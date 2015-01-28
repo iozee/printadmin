@@ -4,17 +4,18 @@ import org.primefaces.context.RequestContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.easprint.enums.ProductPartEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
-import ru.iozee.easprint.service.utils.OrderUtils;
+import ru.iozee.easprint.service.orders.utils.OrderItemFactory;
 
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
 
 /**
  * @author izerenev
@@ -35,13 +36,19 @@ public class OrderCreationMB implements Serializable {
 
   private OrderItem orderItem;
 
-  private OrderDataAggregator aggregator;
+  // OrderItem is abstract, so we can't construct it until we get a Service
+  private Service orderItemService;
 
-  // здесь хранится инфа по позициям заказа
-  private List<OrderDataAggregator> aggregatorMap;
+  private List<OrderItem> orderItemList;
 
-  public void resetForNewOrder() {
-    init();
+  public void init() {
+    orderItemList = new ArrayList<OrderItem>();
+    order = new Order();
+    orderItem = null;
+    orderWizardStep = 1;
+    servicesForTabView = null;
+    activeSubService = null;
+    orderItemService = null;
   }
 
   // active subservice tab
@@ -57,16 +64,6 @@ public class OrderCreationMB implements Serializable {
 
   public void setAggregatorToDelete(OrderDataAggregator aggregatorToDelete) {
     this.aggregatorToDelete = aggregatorToDelete;
-  }
-
-  private void init() {
-    aggregatorMap = new ArrayList<OrderDataAggregator>();
-    order = new Order();
-    addOrderItem();
-  }
-
-  public OrderDataAggregator getAggregator() {
-    return aggregator;
   }
 
   public Order getOrder() {
@@ -89,24 +86,39 @@ public class OrderCreationMB implements Serializable {
     return orderService.getAllLaminations();
   }
 
+  public List<OrderItem> getOrderItemList() {
+    return orderItemList;
+  }
+
+  public void setOrderItemList(List<OrderItem> orderItemList) {
+    this.orderItemList = orderItemList;
+  }
+
+  public Service getOrderItemService() {
+    return orderItemService;
+  }
+
+  public void setOrderItemService(Service orderItemService) {
+    this.orderItemService = orderItemService;
+  }
+
   public int getOrderWizardStep() {
     return orderWizardStep;
   }
 
+  public void wizardStep1() {
+    orderWizardStep = 1;
+  }
+
   /**
-   * transition to step 2 from step 1
+   * transition to step 2
    */
-  public void wizardStep21() {
-    orderWizardStep = 2;
-    if (orderItem.getService() == null) {
-      ViewUtils.showError();
-      LOG.error("Service is null");
-      return;
-    }
-    aggregator = new OrderDataAggregator(orderItem);
-    aggregatorMap.add(aggregator);
+  public void wizardStep2() {
+    orderItem = OrderItemFactory.createOrderItemByService(orderItemService);
+    orderItemList.add(orderItem);
     // need to re-init subservices tabs when adding item
-    initServicesForTabView(orderItem);
+    initServicesForTabView();
+    orderWizardStep = 2;
   }
 
   /**
@@ -116,28 +128,19 @@ public class OrderCreationMB implements Serializable {
     orderWizardStep = 3;
   }
 
-  public void checkOrder() {
-    order.setCost(OrderUtils.getTotalOrderCost(aggregatorMap));
+  public void orderCheckout() {
     wizardStep3();
   }
 
   public void cancelItemAddition() {
-    //aggregatorMap.remove(orderItem);
+    //aggregatorList.remove(orderItem);
     throw new UnsupportedOperationException();
     //wizardStep3();
   }
 
-  /**
-   * transition to step 2
-   */
-  public void wizardStep2() {
-    orderWizardStep = 2;
-    activeSubService = getServicesForTabView().get(0);
-  }
-
   public void createOrder() {
     try {
-      orderService.create(aggregatorMap);
+      orderService.create(order, orderItemList);
       ViewUtils.showMessage("Заказ № " + order.getOrderId() + " успешно создан");
       RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     } catch (Exception e) {
@@ -146,51 +149,41 @@ public class OrderCreationMB implements Serializable {
     }
   }
 
-  public void addOrderItem() {
-    orderItem = new OrderItem();
-    orderItem.setOrder(order);
-    orderWizardStep = 1;
-  }
-
   public boolean isOrderEmpty() {
-    return aggregatorMap.size() == 1;
-  }
-
-  public Collection<OrderDataAggregator> getAllOrderItems() {
-    return aggregatorMap;
-  }
-
-  public OrderDataAggregator getAggregatorBySubService(Service service) {
-    if (service == null) {
-      ViewUtils.showError();
-      return null;
+    // simple service
+    if (orderItemService == null) {
+      return true;
     }
-    if (ProductPartEnum.ROOT == ProductPartEnum.valueOf(service.getType())) {
-      return aggregator;
+    if (orderItemService.getSubServices().isEmpty()) {
+      return orderItemList.isEmpty();
     }
-    return OrderDataAggregator.getAggregatorBySubService(aggregator, service);
+    // service with subservices
+    return orderItemList.size() == 1;
   }
 
   public List<Service> getServicesForTabView() {
-    return getServicesForTabViewWithExistingOrderItem(orderItem);
+    return getServicesForTabViewWithExistingOrderItem();
   }
 
-  public List<Service> getServicesForTabViewWithExistingOrderItem(OrderItem orderItem) {
+  public List<Service> getServicesForTabViewWithExistingOrderItem() {
     if (servicesForTabView != null) {
       return servicesForTabView;
     }
-    initServicesForTabView(orderItem);
+    initServicesForTabView();
     return servicesForTabView;
   }
 
   /**
    * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
    */
-  private void initServicesForTabView(OrderItem orderItem) {
-    Service service = orderItem.getService();
-    Set<Service> subServices = service.getSubServices();
+  private void initServicesForTabView() {
+    Set<Service> subServices = orderItemService.getSubServices();
+    if (subServices.isEmpty()) {
+      activeSubService = orderItemService;
+      return;
+    }
     List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
-    resultList.add(service);
+    resultList.add(orderItemService);
     resultList.addAll(subServices);
     servicesForTabView = resultList;
     activeSubService = servicesForTabView.get(0);
@@ -242,7 +235,6 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void deleteOrderItem() {
-    aggregatorMap.remove(aggregatorToDelete.getOrderItem());
-    ViewUtils.showMessage("Позиция удалена из заказа");
+    throw new UnsupportedOperationException();
   }
 }

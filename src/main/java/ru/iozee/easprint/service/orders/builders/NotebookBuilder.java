@@ -12,18 +12,18 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
 
   @Override
   public void fillOrderItem(OrderDataAggregator aggregator, OrderNotebook orderItem) {
-    orderItem.setRootWidth(aggregator.getFormat().getWidth());
-    orderItem.setRootHeight(aggregator.getFormat().getHeight());
+    orderItem.setWidth(aggregator.getFormat().getWidth());
+    orderItem.setHeight(aggregator.getFormat().getHeight());
 
     OrderDataAggregator partAggregator = aggregator.getCover();
-    orderItem.setCoverMaterial(aggregator.getCover().getMaterial());
+    orderItem.setCoverMaterial(partAggregator.getMaterial());
     orderItem.setCoverFacePrint(new PrintWorkBuilder(SideEnum.FACE).buildEntity(partAggregator));
     orderItem.setCoverBackPrint(new PrintWorkBuilder(SideEnum.BACK).buildEntity(partAggregator));
     orderItem.setCoverLamination(partAggregator.getLamination());
 
     partAggregator = aggregator.getBlock();
     orderItem.setBlockMaterial(partAggregator.getMaterial());
-    orderItem.setBlockPageCount(partAggregator.getPageCount());
+    orderItem.setPageCount(partAggregator.getPageCount());
 
     partAggregator = aggregator.getCoverBack();
     orderItem.setCoverBackMaterial(partAggregator.getMaterial());
@@ -34,8 +34,12 @@ public class NotebookBuilder extends EntityBuilder<OrderNotebook> {
 
   @Override
   public void fillAggregator(OrderDataAggregator aggregator, OrderNotebook orderItem) {
-    aggregator.getFormat().setWidth(orderItem.getRootWidth());
-    aggregator.getFormat().setHeight(orderItem.getRootHeight());
+    aggregator.getFormat().setWidth(orderItem.getWidth());
+    aggregator.getFormat().setHeight(orderItem.getHeight());
+
+    OrderDataAggregator partAggregator = aggregator.getCover();
+    partAggregator.setMaterial(orderItem.getCoverMaterial());
+
   }
 
 }

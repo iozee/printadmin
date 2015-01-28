@@ -7,7 +7,6 @@ import ru.iozee.common.service.CrudService;
 import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.util.List;
 
@@ -40,12 +39,12 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
 
   List<Lamination> getAllLaminations();
 
-  @PreAuthorize(SPELSecurityExpressions.MANAGER)
-  void create(List<OrderDataAggregator> aggregator) throws Exception;
-
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   Order create(Order entity);
+
+  @PreAuthorize(SPELSecurityExpressions.MANAGER)
+  Order create(Order order, List<OrderItem> orderItemList);
 
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
@@ -54,4 +53,5 @@ public interface OrderService extends CrudService<Order>, LazyViewService<Order>
   @Override
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void delete(Order entity);
+
 }

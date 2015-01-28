@@ -26,7 +26,7 @@
                                  oncomplete="hideError();
                                  PF('addOrderDialog').show();"
                                  update=":addOrderDialog"
-                                 action="#{orderCreationMB.resetForNewOrder}"
+                                 action="#{orderCreationMB.init}"
                                  process="@this"
                                  partialSubmit="true"
                                  rendered="#{sec:isManager()}"/>

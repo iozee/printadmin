@@ -1,4 +1,4 @@
-package ru.iozee.easprint.service.utils;
+package ru.iozee.easprint.service.orders.utils;
 
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.Order;

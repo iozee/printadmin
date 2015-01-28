@@ -13,13 +13,21 @@ import java.lang.reflect.ParameterizedType;
  */
 public abstract class EntityBuilder<OrderItemEntity extends OrderItem> implements PlainBuilder<OrderItemEntity> {
 
+  /*
+  Used in order creation
+   */
+  @SuppressWarnings("unchecked")
   public final OrderItemEntity buildEntity(OrderDataAggregator aggregator) throws Exception {
-    OrderItemEntity emptyOrderItem = getEmptyOrderItem();
+    OrderItemEntity emptyOrderItem = aggregator.getOrderItem().getId() == 0 ? getEmptyOrderItem() : (OrderItemEntity) aggregator.getOrderItem();
     fillOrderItemCommonParams(aggregator, emptyOrderItem);
     fillOrderItem(aggregator, emptyOrderItem);
     return emptyOrderItem;
   }
 
+  /*
+  Used in order view/editing
+   */
+  @Override
   public final OrderDataAggregator buildAggregator(OrderItemEntity orderItem) {
     OrderDataAggregator aggregator = new OrderDataAggregator(orderItem);
     fillAggregatorCommonParams(orderItem, aggregator);

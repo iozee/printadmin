@@ -19,11 +19,11 @@ import javax.persistence.*;
 @PrimaryKeyJoinColumn(name = "id")
 public class OrderNotebook extends OrderItem {
 
-  @Column(name = "rootWidth", nullable = false)
-  private Integer rootWidth;
+  @Column(name = "width", nullable = false)
+  private Integer width;
 
-  @Column(name = "rootHeight", nullable = false)
-  private Integer rootHeight;
+  @Column(name = "height", nullable = false)
+  private Integer height;
 
   @ManyToOne
   @JoinColumn(name = "coverMaterial", nullable = false)
@@ -47,8 +47,8 @@ public class OrderNotebook extends OrderItem {
   @JoinColumn(name = "blockMaterial", nullable = false)
   private Material blockMaterial;
 
-  @Column(name = "blockPageCount", nullable = false)
-  private Integer blockPageCount;
+  @Column(name = "pageCount", nullable = false)
+  private Integer pageCount;
 
   @ManyToOne
   @JoinColumn(name = "coverBackMaterial", nullable = false)
@@ -68,20 +68,20 @@ public class OrderNotebook extends OrderItem {
   @JoinColumn(name = "coverBackLamination")
   private Lamination coverBackLamination;
 
-  public Integer getRootWidth() {
-    return rootWidth;
+  public Integer getWidth() {
+    return width;
   }
 
-  public void setRootWidth(Integer rootWidth) {
-    this.rootWidth = rootWidth;
+  public void setWidth(Integer rootWidth) {
+    this.width = rootWidth;
   }
 
-  public Integer getRootHeight() {
-    return rootHeight;
+  public Integer getHeight() {
+    return height;
   }
 
-  public void setRootHeight(Integer rootHeight) {
-    this.rootHeight = rootHeight;
+  public void setHeight(Integer rootHeight) {
+    this.height = rootHeight;
   }
 
   public Material getCoverMaterial() {
@@ -116,12 +116,12 @@ public class OrderNotebook extends OrderItem {
     this.blockMaterial = blockMaterial;
   }
 
-  public Integer getBlockPageCount() {
-    return blockPageCount;
+  public Integer getPageCount() {
+    return pageCount;
   }
 
-  public void setBlockPageCount(Integer blockPageCount) {
-    this.blockPageCount = blockPageCount;
+  public void setPageCount(Integer blockPageCount) {
+    this.pageCount = blockPageCount;
   }
 
   public Material getCoverBackMaterial() {

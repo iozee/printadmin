@@ -86,6 +86,7 @@
 
                 <p:ajax event="rowSelect"
                         update=":orderItemForm"
+                        listener="#{orderMB.populateAggregator}"
                         oncomplete="hideError(); PF('orderItemDialog').show();"
                         process="@this"
                         partialSubmit="true"/>

@@ -9,100 +9,112 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
+        <h:form>
 
+            <table style="width: 100%; height: 100%;" class="top">
+                <tr>
+                    <td>
 
-        <table style="width: 100%; height: 100%;" class="top">
-            <tr>
-                <td>
-
-                    <h:form>
-                        <p:panel header="#{orderCreationMB.activeSubService.type eq 'ROOT'
-                        ? orderCreationMB.activeSubService.name.concat(' - общее')
-                        : orderCreationMB.activeSubService.parent.name.concat(' - ').concat(orderCreationMB.activeSubService.name)}">
+                        <p:panel header="#{orderCreationMB.activeSubService.type eq 'ROOT' ?    (
+                            not empty orderCreationMB.orderItem.service.subServices ?
+                            orderCreationMB.activeSubService.name.concat(' - общее') :
+                            orderCreationMB.activeSubService.name
+                        ) :
+                        orderCreationMB.activeSubService.parent.name.concat(' - ').concat(orderCreationMB.activeSubService.name)}">
                             <table style="width: 100%">
                                 <tr>
                                     <td align="left">
 
-                                        <ui:include src="../attributes.xhtml">
+                                        <ui:include src="../newAttributes.xhtml">
+                                            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
                                             <ui:param name="subService" value="#{orderCreationMB.activeSubService}"/>
-                                            <ui:param name="aggregator"
-                                                      value="#{orderCreationMB.getAggregatorBySubService(orderCreationMB.activeSubService)}"/>
                                         </ui:include>
 
-                                        <br/>
+                                        <p:outputPanel rendered="#{not empty orderCreationMB.servicesForTabView}">
 
-                                        <table style="width: 100%">
-                                            <tr>
-                                                <td align="left">
-                                                    <p:commandButton
-                                                            value="Назад - #{(orderCreationMB.getPreviousSubService().type eq 'ROOT'
+                                            <br/>
+
+                                            <table style="width: 100%">
+                                                <tr>
+                                                    <td align="left">
+                                                        <p:commandButton
+                                                                value="Назад - #{(orderCreationMB.getPreviousSubService().type eq 'ROOT'
                                                             and not orderCreationMB.isSubServiveLast()) ?
                                                             'общее' : orderCreationMB.getPreviousSubService().name}"
-                                                            rendered="#{not orderCreationMB.isSubServiveFirst()}"
-                                                            icon="ui-icon-carat-1-w"
-                                                            action="#{orderCreationMB.goToPreviousTab}"
-                                                            update="@form"
-                                                            process="@this"
-                                                            partialSubmit="true"
-                                                            immediate="true"/>
-                                                </td>
-                                                <td align="right">
-                                                    <p:commandButton
-                                                            value="Далее - #{orderCreationMB.getNextSubService().name}"
-                                                            rendered="#{not orderCreationMB.isSubServiveLast()}"
-                                                            icon="ui-icon-carat-1-e"
-                                                            iconPos="right"
-                                                            action="#{orderCreationMB.goToNextTab}"
-                                                            update="@form"/>
+                                                                rendered="#{not orderCreationMB.isSubServiveFirst()}"
+                                                                icon="ui-icon-carat-1-w"
+                                                                action="#{orderCreationMB.goToPreviousTab}"
+                                                                update="@form"
+                                                                process="@this"
+                                                                partialSubmit="true"
+                                                                immediate="true"/>
+                                                    </td>
+                                                    <td align="right">
+                                                        <p:commandButton
+                                                                value="Далее - #{orderCreationMB.getNextSubService().name}"
+                                                                rendered="#{not orderCreationMB.isSubServiveLast()}"
+                                                                icon="ui-icon-carat-1-e"
+                                                                iconPos="right"
+                                                                action="#{orderCreationMB.goToNextTab}"
+                                                                update="@form"/>
 
-                                                    <p:commandButton value="Проверить и создать заказ"
-                                                                     rendered="#{orderCreationMB.isSubServiveLast()}"
-                                                                     icon="ui-icon-check"
-                                                                     update=":addOrderPanel"
-                                                                     action="#{orderCreationMB.checkOrder}"/>
-                                                </td>
-                                            </tr>
-                                        </table>
+                                                        <p:commandButton value="Проверить и создать заказ"
+                                                                         rendered="#{orderCreationMB.isSubServiveLast()}"
+                                                                         icon="ui-icon-check"
+                                                                         update=":addOrderPanel"
+                                                                         action="#{orderCreationMB.orderCheckout}"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+
+                                        </p:outputPanel>
 
                                     </td>
                                     <td align="center" width="300">
                                         <h2>Сумма заказа</h2>
                                         <pe:inputNumber
-                                                value="#{orderCreationMB.aggregator.cost}"
+                                                value="#{orderCreationMB.order.cost}"
                                                 minValue="0"
                                                 label="Сумма заказа"
                                                 decimalPlaces="2"
-                                                required="#{orderCreationMB.isSubServiveLast()}"/>
+                                                required="#{empty orderCreationMB.orderItemService.subServices or orderCreationMB.isSubServiveLast()}"/>
                                     </td>
                                 </tr>
                             </table>
                         </p:panel>
-                    </h:form>
-                </td>
-            </tr>
-        </table>
+                    </td>
+                </tr>
+            </table>
 
-        <div class="formControlsBottom">
+            <div class="formControlsBottom">
 
-            <p:commandButton value="Отмена"
-                             rendered="#{orderCreationMB.isOrderEmpty()}"
-                             type="button"
-                             icon="ui-icon-close"
-                             iconPos="right"
-                             onclick="PF('addOrderDialog').hide();
+                <p:commandButton value="Проверить и создать заказ"
+                                 rendered="#{empty orderCreationMB.orderItemService.subServices}"
+                                 icon="ui-icon-check"
+                                 update=":addOrderPanel"
+                                 action="#{orderCreationMB.orderCheckout}"/>
+
+                <p:commandButton value="Отмена"
+                                 rendered="#{orderCreationMB.isOrderEmpty()}"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 iconPos="right"
+                                 onclick="PF('addOrderDialog').hide();
                                          formEdited = false;"/>
 
-            <p:commandButton value="Отмена"
-                             icon="ui-icon-close"
-                             iconPos="right"
-                             rendered="#{not orderCreationMB.isOrderEmpty()}"
-                             process="@this"
-                             partialSubmit="true"
-                             immediate="true"
-                             update=":addOrderPanel"
-                             action="#{orderCreationMB.cancelItemAddition}"/>
+                <p:commandButton value="Отмена"
+                                 icon="ui-icon-close"
+                                 iconPos="right"
+                                 rendered="#{not orderCreationMB.isOrderEmpty()}"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 immediate="true"
+                                 update=":addOrderPanel"
+                                 action="#{orderCreationMB.cancelItemAddition}"/>
 
-        </div>
+            </div>
+
+        </h:form>
 
     </p:outputPanel>
 </ui:composition>
