@@ -1,6 +1,7 @@
 package ru.iozee.easprint.service.orders.utils;
 
 import ru.iozee.easprint.enums.ServiceEnum;
+import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.model.orders.*;
@@ -14,7 +15,7 @@ public final class OrderItemFactory {
   private OrderItemFactory() {
   }
 
-  public static OrderItem createOrderItemByService(Service service) {
+  public static OrderItem createOrderItemByService(Order order, Service service) {
     String serviceCode = service.getCode();
     OrderItem result = null;
     if (serviceCode.equals(ServiceEnum.NOTEBOOK.name())) {
@@ -36,6 +37,7 @@ public final class OrderItemFactory {
       throw new IllegalArgumentException();
     }
     result.setService(service);
+    result.setOrder(order);
     return result;
   }
 

@@ -4,6 +4,7 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.dao.CommonDaoImpl;
 import ru.iozee.common.utils.CriteriaUtils;
+import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItemStatus;
 
 /**
@@ -12,11 +13,13 @@ import ru.iozee.easprint.model.OrderItemStatus;
  */
 @Repository
 public class OrderItemStatusDao extends CommonDaoImpl<OrderItemStatus> {
-  public OrderItemStatus getStatusByCode(String code) {
-    OrderItemStatus status = CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("code", code)));
-    if (status == null) {
-      throw new IllegalArgumentException("Error getting order item status by code: " + code);
+
+  public OrderItemStatus getStatusByCode(OrderItemStatusEnum status) {
+    OrderItemStatus result = CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("code", status.toString())));
+    if (result == null) {
+      throw new IllegalArgumentException("Error getting order item status by status: " + status.toString());
     }
-    return status;
+    return result;
   }
+
 }

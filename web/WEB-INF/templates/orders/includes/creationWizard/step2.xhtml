@@ -73,11 +73,11 @@
                                     <td align="center" width="300">
                                         <h2>Сумма заказа</h2>
                                         <pe:inputNumber
-                                                value="#{orderCreationMB.order.cost}"
+                                                value="#{orderCreationMB.orderItem.cost}"
                                                 minValue="0"
                                                 label="Сумма заказа"
                                                 decimalPlaces="2"
-                                                required="#{empty orderCreationMB.orderItemService.subServices or orderCreationMB.isSubServiveLast()}"/>
+                                                required="#{empty orderCreationMB.orderItem.service.subServices or orderCreationMB.isSubServiveLast()}"/>
                                     </td>
                                 </tr>
                             </table>
@@ -89,7 +89,7 @@
             <div class="formControlsBottom">
 
                 <p:commandButton value="Проверить и создать заказ"
-                                 rendered="#{empty orderCreationMB.orderItemService.subServices}"
+                                 rendered="#{empty orderCreationMB.orderItem.service.subServices}"
                                  icon="ui-icon-check"
                                  update=":addOrderPanel"
                                  action="#{orderCreationMB.orderCheckout}"/>

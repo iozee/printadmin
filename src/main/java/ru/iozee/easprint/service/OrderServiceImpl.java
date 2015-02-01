@@ -12,8 +12,10 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -74,13 +76,22 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
-    order.setItemCount(order.getOrderItems().size());
+    order.setItemCount(orderItemList.size());
+    order.setCost(getOrderCost(orderItemList));
     order = orderDao.create(order);
-    // todo create order items
+    order.setOrderItems(new HashSet<OrderItem>(orderItemList));
     for (OrderItem orderItem : orderItemList) {
       orderItemService.create(orderItem);
     }
     return order;
+  }
+
+  private BigDecimal getOrderCost(List<OrderItem> orderItemList) {
+    BigDecimal result = BigDecimal.ZERO;
+    for (OrderItem orderItem : orderItemList) {
+      result = result.add(orderItem.getCost());
+    }
+    return result;
   }
 
   @Override

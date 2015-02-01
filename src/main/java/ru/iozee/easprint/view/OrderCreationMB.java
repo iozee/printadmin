@@ -36,9 +36,6 @@ public class OrderCreationMB implements Serializable {
 
   private OrderItem orderItem;
 
-  // OrderItem is abstract, so we can't construct it until we get a Service
-  private Service orderItemService;
-
   private List<OrderItem> orderItemList;
 
   public void init() {
@@ -48,7 +45,6 @@ public class OrderCreationMB implements Serializable {
     orderWizardStep = 1;
     servicesForTabView = null;
     activeSubService = null;
-    orderItemService = null;
   }
 
   // active subservice tab
@@ -94,14 +90,6 @@ public class OrderCreationMB implements Serializable {
     this.orderItemList = orderItemList;
   }
 
-  public Service getOrderItemService() {
-    return orderItemService;
-  }
-
-  public void setOrderItemService(Service orderItemService) {
-    this.orderItemService = orderItemService;
-  }
-
   public int getOrderWizardStep() {
     return orderWizardStep;
   }
@@ -113,11 +101,10 @@ public class OrderCreationMB implements Serializable {
   /**
    * transition to step 2
    */
-  public void wizardStep2() {
-    orderItem = OrderItemFactory.createOrderItemByService(orderItemService);
-    orderItemList.add(orderItem);
+  public void wizardStep2(Service orderItemService) {
+    orderItem = OrderItemFactory.createOrderItemByService(order, orderItemService);
     // need to re-init subservices tabs when adding item
-    initServicesForTabView();
+    initServicesForTabView(orderItem);
     orderWizardStep = 2;
   }
 
@@ -126,6 +113,7 @@ public class OrderCreationMB implements Serializable {
    */
   private void wizardStep3() {
     orderWizardStep = 3;
+    orderItemList.add(orderItem);
   }
 
   public void orderCheckout() {
@@ -150,40 +138,34 @@ public class OrderCreationMB implements Serializable {
   }
 
   public boolean isOrderEmpty() {
-    // simple service
-    if (orderItemService == null) {
-      return true;
-    }
-    if (orderItemService.getSubServices().isEmpty()) {
-      return orderItemList.isEmpty();
-    }
-    // service with subservices
-    return orderItemList.size() == 1;
+    return orderItemList.isEmpty();
   }
 
   public List<Service> getServicesForTabView() {
-    return getServicesForTabViewWithExistingOrderItem();
+    return getServicesForTabViewWithExistingOrderItem(orderItem);
   }
 
-  public List<Service> getServicesForTabViewWithExistingOrderItem() {
+  public List<Service> getServicesForTabViewWithExistingOrderItem(OrderItem orderItem) {
     if (servicesForTabView != null) {
       return servicesForTabView;
     }
-    initServicesForTabView();
+    initServicesForTabView(orderItem);
     return servicesForTabView;
   }
 
   /**
    * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
+   *
+   * @param orderItem
    */
-  private void initServicesForTabView() {
-    Set<Service> subServices = orderItemService.getSubServices();
+  private void initServicesForTabView(OrderItem orderItem) {
+    Set<Service> subServices = orderItem.getService().getSubServices();
     if (subServices.isEmpty()) {
-      activeSubService = orderItemService;
+      activeSubService = orderItem.getService();
       return;
     }
     List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
-    resultList.add(orderItemService);
+    resultList.add(orderItem.getService());
     resultList.addAll(subServices);
     servicesForTabView = resultList;
     activeSubService = servicesForTabView.get(0);

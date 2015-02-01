@@ -7,13 +7,9 @@ import org.slf4j.LoggerFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
-import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.service.orders.builders.EntityBuilder;
-import ru.iozee.easprint.service.orders.builders.EntityBuilderFactory;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
@@ -41,8 +37,6 @@ public class OrderMB implements Serializable {
   private OrderItem orderItem;
 
   private TimelineModel allOrdersTimeline;
-
-  private OrderDataAggregator aggregator;
 
   protected static final Logger log = LoggerFactory.getLogger(OrderMB.class);
 
@@ -101,7 +95,7 @@ public class OrderMB implements Serializable {
       ViewUtils.showError();
       return;
     }
-    if (orderItem.getStatus().getCode().equals(itemStatus.getCode())) {
+    if (orderItem.getStatus().getCode().equals(itemStatus.toString())) {
       ViewUtils.showError("Позиция заказа уже в статусе \"" + itemStatus.getName() + "\"");
       return;
     }
@@ -124,22 +118,11 @@ public class OrderMB implements Serializable {
 
   public void updateOrderItem() {
     try {
-      orderItemService.update(aggregator);
+      orderItemService.update(orderItem);
       ViewUtils.showMessage("Позиция заказа изменена");
     } catch (Exception e) {
       log.error(e.getMessage(), e);
       ViewUtils.showError();
     }
-  }
-
-  @SuppressWarnings("unchecked")
-  public void populateAggregator() {
-    EntityBuilder entityBuilder = EntityBuilderFactory.getBuilderByService(ServiceEnum.valueOf(orderItem.getService().getCode()));
-    aggregator = entityBuilder.buildAggregator(orderItem);
-  }
-
-  @SuppressWarnings("unchecked")
-  public OrderDataAggregator getPopulatedAggregator() {
-    return aggregator;
   }
 }

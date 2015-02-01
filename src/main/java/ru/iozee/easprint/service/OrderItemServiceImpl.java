@@ -9,9 +9,6 @@ import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
-import ru.iozee.easprint.service.orders.builders.OrderDaoFactory;
-import ru.iozee.easprint.service.orders.builders.OrderItemDaoWrapper;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import java.io.Serializable;
@@ -36,9 +33,6 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   @Autowired
   private OrderItemStatusDao orderItemStatusDao;
 
-  @Autowired
-  private OrderDaoFactory orderDaoFactory;
-
   @Override
   @Transactional(readOnly = true)
   public OrderItem getById(int id) {
@@ -52,24 +46,14 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   }
 
   @Override
-  public OrderItem create(OrderItem entity) {
-    return orderItemDao.create(entity);
-  }
-
-  @Override
-  public void create(OrderDataAggregator aggregator) throws Exception {
-    aggregator.getOrderItem().setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.getCode()));
-    new OrderItemDaoWrapper(aggregator, orderDaoFactory).create();
-  }
-
-  @Override
-  public void update(OrderDataAggregator aggregator) throws Exception {
-    new OrderItemDaoWrapper(aggregator, orderDaoFactory).update();
+  public OrderItem create(OrderItem orderItem) {
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW));
+    return orderItemDao.create(orderItem);
   }
 
   @Override
   public void update(OrderItem orderItem) {
-    throw new UnsupportedOperationException();
+    orderItemDao.update(orderItem);
   }
 
   private void updateOrderAfterOrderItemUpdate(Order order) {
@@ -120,7 +104,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
 
   @Override
   public void setStatus(OrderItemStatusEnum status, OrderItem orderItem) {
-    orderItem.setStatus(orderItemStatusDao.getStatusByCode(status.getCode()));
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(status));
     update(orderItem);
   }
 }

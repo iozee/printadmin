@@ -6,7 +6,6 @@ import ru.iozee.common.service.CrudService;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.util.List;
 
@@ -25,9 +24,9 @@ public interface OrderItemService extends CrudService<OrderItem> {
   void setStatus(OrderItemStatusEnum status, OrderItem orderItem);
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
-  void create(OrderDataAggregator orderDataAggregator) throws Exception;
+  OrderItem create(OrderItem orderItem);
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
-  void update(OrderDataAggregator orderDataAggregator) throws Exception;
+  void update(OrderItem orderItem);
 
 }

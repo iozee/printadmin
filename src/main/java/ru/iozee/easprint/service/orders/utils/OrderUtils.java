@@ -21,7 +21,7 @@ public final class OrderUtils {
   public static void setOrderReadiness(Order order) {
     int readyOrderItems = 0;
     for (OrderItem orderItem : order.getOrderItems()) {
-      if (OrderItemStatusEnum.COMPLETE.getCode().equals(orderItem.getStatus().getCode())) {
+      if (OrderItemStatusEnum.COMPLETE.toString().equals(orderItem.getStatus().getCode())) {
         readyOrderItems++;
       }
     }
