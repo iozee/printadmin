@@ -15,7 +15,7 @@
 
         <p:dialog widgetVar="orderDialog"
                   id="orderDialog"
-                  header="Заказ #{orderMB.order.orderId}"
+                  header="Заказ #{orderCreationMB.order.orderId}"
                   resizable="false"
                   modal="true"
                   width="1000"
@@ -26,29 +26,29 @@
             <h:panelGrid columns="2" id="orderGrid" width="50%">
 
                 Клиент
-                <h:outputText value="#{orderMB.order.client}"/>
+                <h:outputText value="#{orderCreationMB.order.client}"/>
 
                 Дата заказа
-                <h:outputText value="#{orderMB.order.timeCreated}">
+                <h:outputText value="#{orderCreationMB.order.timeCreated}">
                     <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
                 </h:outputText>
 
                 Номер заказа
-                <h:outputText value="#{orderMB.order.orderId}"/>
+                <h:outputText value="#{orderCreationMB.order.orderId}"/>
 
                 Статус *
-                <p:selectOneMenu value="#{orderMB.order.status}"
+                <p:selectOneMenu value="#{orderCreationMB.order.status}"
                                  converter="#{orderStatusConverter}"
                                  required="true"
                                  label="Статус">
-                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                    <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
                                    var="status"
                                    itemLabel="#{status.name}"
                                    itemValue="#{status}"/>
                 </p:selectOneMenu>
 
                 Готовность
-                <p:progressBar value="#{orderMB.order.readiness}"
+                <p:progressBar value="#{orderCreationMB.order.readiness}"
                                labelTemplate="{value}%"
                                displayOnly="true"
                                id="orderProgress"/>
@@ -56,7 +56,7 @@
 
             <br/>
 
-            <p:toolbar rendered="#{orderMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
+            <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
                 <f:facet name="left">
                     <p:commandButton id="addOrderButton"
                                      value="Добавить"
@@ -66,64 +66,65 @@
                                      update=":addOrderDialog"
                                      action="#{orderCreationMB.resetForAddingItems}"
                                      process="@this">
-                        <f:setPropertyActionListener value="#{orderMB.order}"
+                        <f:setPropertyActionListener value="#{orderCreationMB.order}"
                                                      target="#{orderCreationMB.order}"/>
                     </p:commandButton>
                 </f:facet>
             </p:toolbar>
 
             <p:dataTable id="orderItems"
-                         value="#{orderMB.getSortedOrderItems()}"
+                         value="#{orderCreationMB.getSortedOrderItems()}"
                          var="item"
                          emptyMessage="Позиций не добавлено"
-                         selection="#{orderMB.orderItem}"
+                         selection="#{orderCreationMB.orderItem}"
                          selectionMode="single"
                          rowKey="#{item.id}"
-                         scrollable="#{orderMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
-                         scrollHeight="#{orderMB.order.orderItems.size() > 6 ? '170' : '0'}"
+                         scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
+                         scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '170' : '0'}"
                          sortBy="#{item.order.timeCreated}"
                          widgetVar="orderItems">
 
                 <p:ajax event="rowSelect"
                         update=":orderItemForm"
+                        listener="#{orderCreationMB.initForOrderItemEdit}"
                         oncomplete="hideError(); PF('orderItemDialog').show();"
                         process="@this"
                         partialSubmit="true"/>
 
-                <p:column headerText="Услуга" rendered="#{not empty orderMB.order.orderItems}">
+                <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
                     #{item.service.name}
                 </p:column>
 
-                <p:column headerText="Количество" rendered="#{not empty orderMB.order.orderItems}">
+                <p:column headerText="Количество" rendered="#{not empty orderCreationMB.order.orderItems}">
                     #{item.amount}
                 </p:column>
 
-                <p:column headerText="Статус" rendered="#{not empty orderMB.order.orderItems}">
+                <p:column headerText="Статус" rendered="#{not empty orderCreationMB.order.orderItems}">
                     #{item.status}
                 </p:column>
 
-                <p:column headerText="Стоимость" rendered="#{not empty orderMB.order.orderItems}">
+                <p:column headerText="Стоимость" rendered="#{not empty orderCreationMB.order.orderItems}">
                     <h:outputText value="#{item.cost}">
                         <f:convertNumber type="currency" currencySymbol="р."/>
                     </h:outputText>
                 </p:column>
 
                 <p:column styleClass="transparentButton"
-                          rendered="#{sec:isManager() and not empty orderMB.order.orderItems}">
+                          rendered="#{sec:isManager() and not empty orderCreationMB.order.orderItems}">
                     <p:commandButton value="Удалить"
                                      oncomplete="PF('confirmOrderItemDelete').show();"
                                      process="@this"
                                      partialSubmit="true">
-                        <f:setPropertyActionListener value="#{item}" target="#{orderMB.orderItem}"/>
+                        <f:setPropertyActionListener value="#{item}" target="#{orderCreationMB.orderItem}"/>
                     </p:commandButton>
                 </p:column>
 
-                <p:summaryRow rendered="#{orderMB.order.orderItems.size() > 1}">
+                <p:summaryRow rendered="#{orderCreationMB.order.orderItems.size() > 1}">
                     <p:column colspan="3" style="text-align:right">
                         Итого:
                     </p:column>
                     <p:column>
-                        <h:outputText value="#{orderMB.order.cost}">
+                        <h:outputText value="#{orderCreationMB.order.cost}">
                             <f:convertNumber type="currency" currencySymbol="р."/>
                         </h:outputText>
                     </p:column>
@@ -135,7 +136,7 @@
             <div class="formControlsBottom">
 
                 <p:commandButton value="Сохранить"
-                                 action="#{orderMB.updateOrder}"
+                                 action="#{orderCreationMB.updateOrder}"
                                  update=":orderTableForm:orderTable"
                                  icon="ui-icon-circle-check"
                                  rendered="#{false and sec:isManager()}"/>

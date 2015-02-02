@@ -1,13 +1,17 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
+import org.primefaces.extensions.model.timeline.TimelineEvent;
+import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.utils.ViewUtils;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 import ru.iozee.easprint.service.orders.utils.OrderItemFactory;
+import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
@@ -30,6 +34,11 @@ public class OrderCreationMB implements Serializable {
   @Inject
   private OrderService orderService;
 
+  @Inject
+  private OrderItemService orderItemService;
+
+  private TimelineModel allOrdersTimeline;
+
   private int orderWizardStep = 1;
 
   private Order order;
@@ -38,7 +47,7 @@ public class OrderCreationMB implements Serializable {
 
   private List<OrderItem> orderItemList;
 
-  public void init() {
+  public void initForCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
     orderItem = null;
@@ -52,16 +61,6 @@ public class OrderCreationMB implements Serializable {
 
   private List<Service> servicesForTabView;
 
-  private OrderDataAggregator aggregatorToDelete;
-
-  public OrderDataAggregator getAggregatorToDelete() {
-    return aggregatorToDelete;
-  }
-
-  public void setAggregatorToDelete(OrderDataAggregator aggregatorToDelete) {
-    this.aggregatorToDelete = aggregatorToDelete;
-  }
-
   public Order getOrder() {
     return order;
   }
@@ -72,6 +71,10 @@ public class OrderCreationMB implements Serializable {
 
   public OrderItem getOrderItem() {
     return orderItem;
+  }
+
+  public void setOrderItem(OrderItem orderItem) {
+    this.orderItem = orderItem;
   }
 
   public List<Material> getAllMaterials() {
@@ -103,8 +106,8 @@ public class OrderCreationMB implements Serializable {
    */
   public void wizardStep2(Service orderItemService) {
     orderItem = OrderItemFactory.createOrderItemByService(order, orderItemService);
-    // need to re-init subservices tabs when adding item
-    initServicesForTabView(orderItem);
+    // need to re-initForCreation subservices tabs when adding item
+    initForOrderItemEdit();
     orderWizardStep = 2;
   }
 
@@ -121,9 +124,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void cancelItemAddition() {
-    //aggregatorList.remove(orderItem);
     throw new UnsupportedOperationException();
-    //wizardStep3();
   }
 
   public void createOrder() {
@@ -142,10 +143,15 @@ public class OrderCreationMB implements Serializable {
   }
 
   public List<Service> getServicesForTabView() {
-    return getServicesForTabViewWithExistingOrderItem(orderItem);
+    return getServicesForTabViewWithExistingOrderItem();
   }
 
-  public List<Service> getServicesForTabViewWithExistingOrderItem(OrderItem orderItem) {
+  public void initForOrderItemEdit() {
+    servicesForTabView = null;
+    initServicesForTabView(orderItem);
+  }
+
+  public List<Service> getServicesForTabViewWithExistingOrderItem() {
     if (servicesForTabView != null) {
       return servicesForTabView;
     }
@@ -155,8 +161,6 @@ public class OrderCreationMB implements Serializable {
 
   /**
    * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
-   *
-   * @param orderItem
    */
   private void initServicesForTabView(OrderItem orderItem) {
     Set<Service> subServices = orderItem.getService().getSubServices();
@@ -173,6 +177,10 @@ public class OrderCreationMB implements Serializable {
 
   public Service getActiveSubService() {
     return activeSubService;
+  }
+
+  public void setActiveSubService(Service activeSubService) {
+    this.activeSubService = activeSubService;
   }
 
   public Service getNextSubService() {
@@ -218,5 +226,52 @@ public class OrderCreationMB implements Serializable {
 
   public void deleteOrderItem() {
     throw new UnsupportedOperationException();
+  }
+
+  public List<OrderStatus> getAllOrderStatuses() {
+    return orderService.getAllStatuses();
+  }
+
+  public TimelineModel getAllOrdersTimeline() {
+    if (allOrdersTimeline == null) {
+      allOrdersTimeline = new TimelineModel();
+      for (Order order : orderService.getAll()) {
+        allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
+      }
+    }
+    return allOrdersTimeline;
+  }
+
+  public List<Order> getOrdersByClient(Client client) {
+    return orderService.getOrdersByClient(client);
+  }
+
+  public int getAllOrdersCount() {
+    return orderService.getAllCount();
+  }
+
+  public int getNewOrdersCount() {
+    return orderService.getOrdersCountByStatus(OrderStatusEnum.NEW);
+  }
+
+  public int getCompleteOrdersCount() {
+    return orderService.getOrdersCountByStatus(OrderStatusEnum.COMPLETE);
+  }
+
+  public void deleteOrder() {
+    ViewUtils.changesSavedMessage();
+  }
+
+  public List<OrderItem> getSortedOrderItems() {
+    return OrderUtils.getSortedOrderItemList(order.getOrderItems());
+  }
+
+  public void updateOrderItem() {
+    try {
+      orderItemService.update(orderItem);
+      ViewUtils.changesSavedMessage();
+    } catch (Exception e) {
+      ViewUtils.showError();
+    }
   }
 }

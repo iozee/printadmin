@@ -17,7 +17,7 @@
         </f:facet>
 
         <p:overlayPanel for="moreButton">
-            <p:dataTable value="#{orderMB.orderDataAggregator.preferableMaterials}"
+            <p:dataTable value="#{orderCreationMB.orderDataAggregator.preferableMaterials}"
                          var="material"
                          sortBy="#{material.totalWaste}"
                          style="width: 700px;"
@@ -56,28 +56,28 @@
 
         <p:panelGrid columns="2" id="preferableMaterial" style="width: 290px;">
             <f:facet name="header">
-                <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.material}"/>
+                <h:outputText value="#{orderCreationMB.orderDataAggregator.preferableMaterial.material}"/>
             </f:facet>
 
             <h:outputText value="Ширина листа"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.material.width}
+            #{orderCreationMB.orderDataAggregator.preferableMaterial.material.width}
 
             <h:outputText value="Высота листа"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.material.height}
+            #{orderCreationMB.orderDataAggregator.preferableMaterial.material.height}
 
             <h:outputText value="Ориентация"
-                          rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
-            <h:outputText value="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name}"
-                          rendered="#{orderMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
+                          rendered="#{orderCreationMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
+            <h:outputText value="#{orderCreationMB.orderDataAggregator.preferableMaterial.itemOrientation.name}"
+                          rendered="#{orderCreationMB.orderDataAggregator.preferableMaterial.itemOrientation.name ne null}"/>
 
             <h:outputText value="Количество листов"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.listsToPrintCount}
+            #{orderCreationMB.orderDataAggregator.preferableMaterial.listsToPrintCount}
 
             <h:outputText value="Изделий на лист"/>
-            #{orderMB.orderDataAggregator.preferableMaterial.itemsPerList}
+            #{orderCreationMB.orderDataAggregator.preferableMaterial.itemsPerList}
 
             <h:outputText value="Отходы, %"/>
-            <b>#{orderMB.orderDataAggregator.preferableMaterial.totalWaste}</b>
+            <b>#{orderCreationMB.orderDataAggregator.preferableMaterial.totalWaste}</b>
 
         </p:panelGrid>
     </p:panel>

@@ -7,58 +7,79 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <ui:param name="aggregator" value="#{orderMB.getPopulatedAggregator()}"/>
-
     <h:form id="orderItemForm">
 
-        <p:dialog header="Позиция заказа #{orderMB.orderItem.order.orderId} - #{orderMB.orderItem.service.name}"
-                  widgetVar="orderItemDialog"
-                  modal="true"
-                  resizable="false"
-                  width="900"
-                  height="450"
-                  dynamic="true"
-                  onShow="hideError();">
+        <p:dialog
+                header="Позиция заказа #{orderCreationMB.orderItem.order.orderId} - #{orderCreationMB.orderItem.service.name}"
+                widgetVar="orderItemDialog"
+                modal="true"
+                resizable="false"
+                width="900"
+                height="450"
+                dynamic="true"
+                onShow="hideError();">
 
+            <p:outputPanel id="orderItemPanel">
 
-            <h:panelGrid columns="2" id="orderItemGrid" columnClasses="myColumn">
+                <h:panelGrid columns="2" id="orderItemGrid" columnClasses="myColumn">
 
-                <h:outputText value="Вид изделия"/>
-                <h:outputText value="#{orderMB.orderItem.service.name}"/>
+                    <h:outputText value="Вид изделия"/>
+                    <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
 
-                Статус *
-                <p:selectOneMenu value="#{orderMB.orderItem.status}" converter="#{orderItemStatusConverter}"
-                                 required="true"
-                                 label="Статус">
-                    <f:selectItem itemLabel="#{orderMB.orderItem.status}" itemValue="#{orderMB.orderItem.status}"/>
-                    <f:selectItems value="#{orderMB.orderItem.status.orderItemStatusLinks}"
-                                   var="statusTransition"
-                                   itemLabel="#{statusTransition.nextStatus}"
-                                   itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                   itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
-                                   itemValue="#{statusTransition.nextStatus}"/>
-                </p:selectOneMenu>
+                    Статус *
+                    <p:selectOneMenu value="#{orderCreationMB.orderItem.status}" converter="#{orderItemStatusConverter}"
+                                     required="true"
+                                     label="Статус">
+                        <f:selectItem itemLabel="#{orderCreationMB.orderItem.status}"
+                                      itemValue="#{orderCreationMB.orderItem.status}"/>
+                        <f:selectItems value="#{orderCreationMB.orderItem.status.orderItemStatusLinks}"
+                                       var="statusTransition"
+                                       itemLabel="#{statusTransition.nextStatus}"
+                                       itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                       itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
+                                       itemValue="#{statusTransition.nextStatus}"/>
+                    </p:selectOneMenu>
 
-            </h:panelGrid>
+                </h:panelGrid>
 
-            <ui:include src="includes/newAttributes.xhtml">
-                <ui:param name="orderItem" value="#{orderMB.orderItem}"/>
-                <ui:param name="subService" value="#{orderMB.orderItem.service}"/>
-            </ui:include>
+                <ui:include src="includes/newAttributes.xhtml">
+                    <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+                    <ui:param name="subService" value="#{orderCreationMB.activeSubService}"/>
+                </ui:include>
 
-            #{orderCreationMB.getServicesForTabViewWithExistingOrderItem(orderMB.orderItem)}
+                <p:outputPanel
+                        rendered="#{not empty orderCreationMB.getServicesForTabViewWithExistingOrderItem()}">
 
-            <div class="formControlsBottom">
-                <p:commandButton value="Сохранить"
-                                 icon="ui-icon-check"
-                                 action="#{orderMB.updateOrderItem}"/>
+                    <br/>
 
-                <p:commandButton value="Закрыть"
-                                 type="button"
-                                 icon="ui-icon-close"
-                                 iconPos="right"
-                                 onclick="closeEditDialog();"/>
-            </div>
+                    <ui:repeat
+                            value="#{orderCreationMB.getServicesForTabViewWithExistingOrderItem().toArray()}"
+                            var="subService">
+                        <p:commandButton value="#{subService.type eq 'ROOT' ? 'Общее' : subService.name}"
+                                         update=":orderItemForm:orderItemPanel"
+                                         action="#{orderCreationMB.setActiveSubService(subService)}"/>
+                        <span class="ui-separator"/>
+                    </ui:repeat>
+
+                </p:outputPanel>
+
+                <div class="formControlsBottom">
+
+                    <p:commandButton value="Сохранить"
+                                     icon="ui-icon-check"
+                                     action="#{orderCreationMB.updateOrderItem}"/>
+
+                    <span class="ui-separator"/>
+
+                    <p:commandButton value="Закрыть"
+                                     type="button"
+                                     icon="ui-icon-close"
+                                     iconPos="right"
+                                     onclick="closeEditDialog();"/>
+
+                </div>
+
+            </p:outputPanel>
 
         </p:dialog>
 

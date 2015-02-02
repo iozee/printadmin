@@ -9,7 +9,7 @@
     <h:form>
         <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderItemDelete">
             <div class="formControls">
-                <p:commandButton action="#{orderMB.deleteOrderItem}"
+                <p:commandButton action="#{orderCreationMB.deleteOrderItem}"
                                  process="@this"
                                  partialSubmit="true"
                                  update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"

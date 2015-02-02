@@ -169,6 +169,10 @@ span.ui-inplace.ui-hidden-container {
   vertical-align: top;
 }
 
+.top {
+  vertical-align: top !important;
+}
+
 .width50pc {
   width: 50%;
 }

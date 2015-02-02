@@ -73,7 +73,7 @@
                 <p:selectOneMenu value="#{orderSearchMB.status}"
                                  converter="#{orderStatusConverter}">
                     <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderMB.allOrderStatuses}"
+                    <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
                                    var="statusTransition"
                                    itemLabel="#{statusTransition.name}"
                                    itemValue="#{statusTransition}"/>

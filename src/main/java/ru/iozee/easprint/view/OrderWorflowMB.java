@@ -35,7 +35,7 @@ public class OrderWorflowMB {
 
   /*
   @PostConstruct
-  public void init() {
+  public void initForCreation() {
 
     OrderStatus newStatus = orderService.getStatusByCode(OrderStatusEnum.NEW.getCode());
     root = new DefaultTreeNode(newStatus.getName(), null);

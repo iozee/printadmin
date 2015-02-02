@@ -2,8 +2,6 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -12,9 +10,7 @@ import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
-import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
-import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
 
@@ -22,8 +18,7 @@ import java.util.List;
  * @author izerenev
  *         Date: 02.06.2014
  */
-@Named
-@ViewScoped
+@Deprecated
 public class OrderMB implements Serializable {
 
   @Inject
@@ -37,8 +32,6 @@ public class OrderMB implements Serializable {
   private OrderItem orderItem;
 
   private TimelineModel allOrdersTimeline;
-
-  protected static final Logger log = LoggerFactory.getLogger(OrderMB.class);
 
   public Order getOrder() {
     return order;
@@ -114,15 +107,5 @@ public class OrderMB implements Serializable {
   public void updateOrder() {
     orderService.update(order);
     ViewUtils.changesSavedMessage();
-  }
-
-  public void updateOrderItem() {
-    try {
-      orderItemService.update(orderItem);
-      ViewUtils.showMessage("Позиция заказа изменена");
-    } catch (Exception e) {
-      log.error(e.getMessage(), e);
-      ViewUtils.showError();
-    }
   }
 }

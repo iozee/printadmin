@@ -10,7 +10,8 @@
     <ui:param name="attributes" value="#{subService.attributes}"/>
     <ui:param name="works" value="#{subService.workSet}"/>
 
-    <p:fieldset legend="Параметры" rendered="#{not empty attributes}">
+    <p:fieldset legend="Параметры - #{subService.type eq 'ROOT' ? 'общее' : subService.name}"
+                rendered="#{not empty attributes}">
 
         <ui:repeat value="#{attributes.toArray()}" var="attribute">
 

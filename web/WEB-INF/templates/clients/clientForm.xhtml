@@ -39,9 +39,9 @@
                 </p:tab>
                 <p:tab title="История заказов (#{clientMB.client.ordersCount}) - see todo.txt"
                        id="clientOrderHistoryTab">
-                    <p:dataTable value="#{orderMB.getOrdersByClient(clientMB.client)}"
+                    <p:dataTable value="#{orderCreationMB.getOrdersByClient(clientMB.client)}"
                                  var="order"
-                                 selection="#{orderMB.order}"
+                                 selection="#{orderCreationMB.order}"
                                  selectionMode="single"
                                  rowKey="#{order.id}"
                                  emptyMessage="Список заказов пуст"
@@ -90,7 +90,7 @@
                                              oncomplete="PF('confirmOrderDelete').show();"
                                              process="@this"
                                              partialSubmit="true">
-                                <f:setPropertyActionListener value="#{order}" target="#{orderMB.order}"/>
+                                <f:setPropertyActionListener value="#{order}" target="#{orderCreationMB.order}"/>
                             </p:commandButton>
                         </p:column>
                     </p:dataTable>
