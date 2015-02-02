@@ -59,16 +59,14 @@
             <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
                 <f:facet name="left">
                     <p:commandButton id="addOrderButton"
-                                     value="Добавить"
+                                     value="Добавить позицию"
                                      icon="ui-icon-circle-plus"
                                      oncomplete="hideError();
                                              PF('addOrderDialog').show();"
                                      update=":addOrderDialog"
-                                     action="#{orderCreationMB.resetForAddingItems}"
-                                     process="@this">
-                        <f:setPropertyActionListener value="#{orderCreationMB.order}"
-                                                     target="#{orderCreationMB.order}"/>
-                    </p:commandButton>
+                                     action="#{orderCreationMB.initForAddingOrderItem}"
+                                     process="@this"
+                                     partialSubmit="true"/>
                 </f:facet>
             </p:toolbar>
 
@@ -90,6 +88,10 @@
                         oncomplete="hideError(); PF('orderItemDialog').show();"
                         process="@this"
                         partialSubmit="true"/>
+
+                <f:facet name="header">
+                    Позиции заказа
+                </f:facet>
 
                 <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
                     #{item.service.name}

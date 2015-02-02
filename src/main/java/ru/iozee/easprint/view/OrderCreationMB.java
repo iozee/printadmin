@@ -47,13 +47,22 @@ public class OrderCreationMB implements Serializable {
 
   private List<OrderItem> orderItemList;
 
-  public void initForCreation() {
+  public void initForOrderCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
     orderItem = null;
     orderWizardStep = 1;
     servicesForTabView = null;
     activeSubService = null;
+  }
+
+  public void initForOrderItemEdit() {
+    servicesForTabView = null;
+    initServicesForTabView(orderItem);
+  }
+
+  public void initForAddingOrderItem() {
+    int x = 1;
   }
 
   // active subservice tab
@@ -106,7 +115,7 @@ public class OrderCreationMB implements Serializable {
    */
   public void wizardStep2(Service orderItemService) {
     orderItem = OrderItemFactory.createOrderItemByService(order, orderItemService);
-    // need to re-initForCreation subservices tabs when adding item
+    // need to re-initForOrderCreation subservices tabs when adding item
     initForOrderItemEdit();
     orderWizardStep = 2;
   }
@@ -144,11 +153,6 @@ public class OrderCreationMB implements Serializable {
 
   public List<Service> getServicesForTabView() {
     return getServicesForTabViewWithExistingOrderItem();
-  }
-
-  public void initForOrderItemEdit() {
-    servicesForTabView = null;
-    initServicesForTabView(orderItem);
   }
 
   public List<Service> getServicesForTabViewWithExistingOrderItem() {
