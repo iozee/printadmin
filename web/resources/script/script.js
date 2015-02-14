@@ -38,9 +38,9 @@ function resetOrdersFilterByStatus() {
   PF('ordersTable').filter()
 }
 
-function filterOrdersByStatus(status) {
-  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val(status);
-  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append(status);
+function filterOrdersByStatus(statusId, statusName) {
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val(statusId);
+  jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append(statusName);
   PF('ordersTable').filter()
 }
 

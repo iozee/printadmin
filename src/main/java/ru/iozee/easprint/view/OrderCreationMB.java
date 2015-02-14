@@ -10,7 +10,7 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.service.orders.utils.OrderItemFactory;
+import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.faces.view.ViewScoped;
@@ -56,13 +56,20 @@ public class OrderCreationMB implements Serializable {
     activeSubService = null;
   }
 
-  public void initForOrderItemEdit() {
+  public void initForOrderEdit() {
     servicesForTabView = null;
     initServicesForTabView(orderItem);
   }
 
+  /**
+   * Init for adding positions to existing order
+   */
   public void initForAddingOrderItem() {
-    int x = 1;
+    orderItemList = null;
+    orderWizardStep = 1;
+    orderItem = null;
+    servicesForTabView = null;
+    activeSubService = null;
   }
 
   // active subservice tab
@@ -114,9 +121,9 @@ public class OrderCreationMB implements Serializable {
    * transition to step 2
    */
   public void wizardStep2(Service orderItemService) {
-    orderItem = OrderItemFactory.createOrderItemByService(order, orderItemService);
+    orderItem = OrderItemBuilderFactory.createOrderItemByService(order, orderItemService);
     // need to re-initForOrderCreation subservices tabs when adding item
-    initForOrderItemEdit();
+    initForOrderEdit();
     orderWizardStep = 2;
   }
 
@@ -148,7 +155,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public boolean isOrderEmpty() {
-    return orderItemList.isEmpty();
+    return orderItemList == null || orderItemList.isEmpty();
   }
 
   public List<Service> getServicesForTabView() {
@@ -229,7 +236,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void deleteOrderItem() {
-    throw new UnsupportedOperationException();
+    String orderItemServiceName = orderItem.getService().getName();
+    orderItemService.delete(orderItem);
+    ViewUtils.showMessage("Позиция " + orderItemServiceName + " удалена из заказа " + order.getOrderId());
   }
 
   public List<OrderStatus> getAllOrderStatuses() {
@@ -263,7 +272,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void deleteOrder() {
-    ViewUtils.changesSavedMessage();
+    String orderId = order.getOrderId();
+    orderService.delete(order);
+    ViewUtils.showMessage("Заказ номер " + orderId + " успешно удален");
   }
 
   public List<OrderItem> getSortedOrderItems() {
@@ -277,5 +288,15 @@ public class OrderCreationMB implements Serializable {
     } catch (Exception e) {
       ViewUtils.showError();
     }
+  }
+
+  public void addOrderItemToExistingOrder() {
+    orderItemService.addOrderItem(orderItem);
+    ViewUtils.showMessage("Позиция успешно добавлена к заказу " + order.getOrderId());
+    RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
+  }
+
+  public OrderStatus getOrderStatusByCode(String code) {
+    return orderService.getStatusByCode(code);
   }
 }

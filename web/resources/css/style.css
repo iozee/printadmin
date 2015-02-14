@@ -88,6 +88,10 @@ td.transparentButton button:hover span {
   right: 15px !important;
 }
 
+.formControls > button, .formControlsBottom > button {
+  margin-left: 5px !important;
+}
+
 .ui-datatable-header, .ui-datatable-summaryrow {
   color: #2779AA !important;
 }
@@ -186,7 +190,7 @@ input.error, select.error, textarea.error {
 }
 
 .myColumn {
-  width: 200px !important;
+  width: 180px !important;
 }
 
 /*

@@ -6,21 +6,18 @@ package ru.iozee.easprint.enums;
  */
 public enum PrintOptionEnum {
 
-  NO_PRINT("off", "без печати"),
+  NO_PRINT("без печати"),
 
-  FULL_COLOR("fullColor", "полноцвет"),
+  FULL_COLOR("полноцвет"),
 
-  B_W("bw", "черно-белая"),
+  B_W("черно-белая"),
 
-  CMYK("cmyk", "свои настройки");
+  CMYK("свои настройки");
 
   private final String name;
 
-  private final String code;
-
-  PrintOptionEnum(String code, String name) {
+  PrintOptionEnum(String name) {
     this.name = name;
-    this.code = code;
   }
 
   @Override
@@ -28,7 +25,7 @@ public enum PrintOptionEnum {
     return name;
   }
 
-  public String getCode() {
-    return code;
+  public String getName() {
+    return name;
   }
 }

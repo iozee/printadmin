@@ -7,13 +7,18 @@
         xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form rendered="#{sec:isManager()}">
-        <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderDelete">
-            <div class="formControlsBottom">
+    <h:form rendered="#{sec:isManager()}"
+            id="confirmOrderDeleteForm">
+        <p:confirmDialog
+                header="Удалить заказ номер #{orderCreationMB.order.orderId}"
+                message="Вы уверены?"
+                widgetVar="confirmOrderDelete"
+                width="250">
+            <div class="formControls">
                 <p:commandButton action="#{orderCreationMB.deleteOrder}"
                                  process="@this"
                                  partialSubmit="true"
-                                 update=":orderTableForm:orderTable"
+                                 update=":orderTableForm"
                                  value="Да"
                                  styleClass="ui-confirmdialog-yes"
                                  icon="ui-icon-check"

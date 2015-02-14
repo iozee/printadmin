@@ -12,9 +12,7 @@ import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import java.io.Serializable;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * @author izerenev
@@ -52,38 +50,24 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   }
 
   @Override
-  public void update(OrderItem orderItem) {
-    orderItemDao.update(orderItem);
+  public void deleteWithoutOrderUpdate(OrderItem orderItem) {
+    orderItemDao.delete(orderItem);
   }
 
-  private void updateOrderAfterOrderItemUpdate(Order order) {
-    OrderUtils.setOrderReadiness(order);
-    OrderUtils.setOrderCost(order);
-    orderService.update(order);
+  @Override
+  public void update(OrderItem orderItem) {
+    orderItemDao.update(orderItem);
   }
 
   @Override
   public void delete(OrderItem orderItem) {
     orderItemDao.delete(orderItem);
-
-    // TODO ?
     Order order = orderItem.getOrder();
+    order.getOrderItems().remove(orderItem);
     order.setItemCount(order.getItemCount() - 1);
+    OrderUtils.setOrderReadiness(order);
+    OrderUtils.setOrderCost(order);
     orderService.update(order);
-
-
-    updateServiceCount(orderItem, -1);
-    Set<OrderItem> orderItems = orderItem.getOrder().getOrderItems();
-    if (orderItems == null) {
-      orderItems = new HashSet<OrderItem>();
-      orderItem.getOrder().setOrderItems(orderItems);
-    }
-    orderItems.remove(orderItem);
-    updateOrderAfterOrderItemUpdate(orderItem.getOrder());
-  }
-
-  private void updateServiceCount(OrderItem orderItem, int delta) {
-    throw new UnsupportedOperationException();
   }
 
   @Override
@@ -106,5 +90,14 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   public void setStatus(OrderItemStatusEnum status, OrderItem orderItem) {
     orderItem.setStatus(orderItemStatusDao.getStatusByCode(status));
     update(orderItem);
+  }
+
+  @Override
+  public Order addOrderItem(OrderItem orderItem) {
+    Order order = orderItem.getOrder();
+    order.getOrderItems().add(create(orderItem));
+    order.setItemCount(order.getOrderItems().size());
+    orderService.update(order);
+    return order;
   }
 }

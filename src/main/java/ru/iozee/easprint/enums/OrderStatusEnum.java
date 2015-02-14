@@ -6,10 +6,20 @@ package ru.iozee.easprint.enums;
  */
 public enum OrderStatusEnum {
 
-  NEW,
+  NEW("Новый"),
 
-  IN_WORK,
+  IN_WORK("В работе"),
 
-  COMPLETE
+  COMPLETE("Завершен");
+
+  String name;
+
+  OrderStatusEnum(String name) {
+    this.name = name;
+  }
+
+  public String getName() {
+    return name;
+  }
 
 }

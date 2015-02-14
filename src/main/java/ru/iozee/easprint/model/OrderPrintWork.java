@@ -1,8 +1,11 @@
 package ru.iozee.easprint.model;
 
 import ru.iozee.common.model.CommonEntity;
+import ru.iozee.easprint.enums.PrintOptionEnum;
 
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author izerenev
@@ -11,24 +14,16 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_print_work")
 @Access(AccessType.FIELD)
-public class OrderPrintWork extends CommonEntity {
+public class OrderPrintWork extends CommonEntity implements IWork {
 
-  @OneToOne
-  @JoinColumn(name = "orderItem", nullable = false)
-  private OrderItem orderItem;
+  @Transient
+  private PrintOptionEnum printOption;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "service", nullable = false)
-  private Service service;
-
-  /**
-   * о чем речь: лицевая сторона или оборотная
-   */
-  @Column(name = "isFaceSide")
-  private boolean isFaceSide;
+  @Transient
+  private List<String> cmyk;
 
   @Column(name = "isFullColor")
-  private boolean fullColor;
+  private boolean isFullColor;
 
   @Column(name = "bw")
   private boolean bw;
@@ -45,20 +40,82 @@ public class OrderPrintWork extends CommonEntity {
   @Column(name = "k")
   private boolean k;
 
-  public Service getService() {
-    return service;
+  public PrintOptionEnum getPrintOption() {
+    if (printOption != null) {
+      return printOption;
+    }
+    if (bw) {
+      return PrintOptionEnum.B_W;
+    }
+    if (isFullColor) {
+      return PrintOptionEnum.FULL_COLOR;
+    }
+    if (c || m || y || k) {
+      return PrintOptionEnum.CMYK;
+    }
+    return PrintOptionEnum.NO_PRINT;
   }
 
-  public void setService(Service service) {
-    this.service = service;
+  public void setPrintOption(PrintOptionEnum printOption) {
+    this.printOption = printOption;
+    switch (printOption) {
+      case FULL_COLOR:
+        isFullColor = true;
+        return;
+      case B_W:
+        bw = true;
+        return;
+    }
+  }
+
+  public List<String> getCmyk() {
+    if (cmyk != null) {
+      return cmyk;
+    }
+    return new ArrayList<String>(4) {{
+      if (c) {
+        add("c");
+      }
+      if (m) {
+        add("m");
+      }
+      if (k) {
+        add("y");
+      }
+      if (c) {
+        add("k");
+      }
+    }};
+  }
+
+  public void setCmyk(List<String> cmyk) {
+    this.cmyk = cmyk;
+    for (String color : cmyk) {
+      if ("c".equals(color)) {
+        c = true;
+        continue;
+      }
+      if ("m".equals(color)) {
+        m = true;
+        continue;
+      }
+      if ("y".equals(color)) {
+        y = true;
+        continue;
+      }
+      if ("k".equals(color)) {
+        k = true;
+        continue;
+      }
+    }
   }
 
   public boolean isFullColor() {
-    return fullColor;
+    return isFullColor;
   }
 
-  public void setFullColor(boolean fullColor) {
-    this.fullColor = fullColor;
+  public void setIsFullColor(boolean fullColor) {
+    this.isFullColor = fullColor;
   }
 
   public boolean isBw() {
@@ -101,19 +158,4 @@ public class OrderPrintWork extends CommonEntity {
     this.k = k;
   }
 
-  public boolean isIsFaceSide() {
-    return isFaceSide;
-  }
-
-  public void setIsFaceSide(boolean faceSide) {
-    this.isFaceSide = faceSide;
-  }
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-  }
 }

@@ -4,20 +4,25 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form>
-        <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmOrderItemDelete">
+    <h:form rendered="#{sec:isManager()}"
+            id="confirmOrderItemDelete">
+        <p:confirmDialog header="Удалить позицию из заказа #{orderCreationMB.order.orderId}"
+                         message="#{'Удаление позиции '.concat(orderCreationMB.orderItem.service.name).concat('. Вы уверены?')}"
+                         widgetVar="confirmOrderItemDelete">
             <div class="formControls">
                 <p:commandButton action="#{orderCreationMB.deleteOrderItem}"
                                  process="@this"
                                  partialSubmit="true"
-                                 update=":orderTableForm :orderForm:orderItems :orderForm:orderGrid"
+                                 update=":orderTableForm :orderForm:orderPanel"
                                  value="Да"
-                                 styleClass="ui-confirmdialog-yes"
                                  icon="ui-icon-check"
                                  oncomplete="PF('confirmOrderItemDelete').hide();"/>
-                <p:commandButton value="Нет" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+                <p:commandButton value="Нет"
+                                 type="button"
+                                 icon="ui-icon-close"
                                  onclick="PF('confirmOrderItemDelete').hide();"/>
             </div>
         </p:confirmDialog>

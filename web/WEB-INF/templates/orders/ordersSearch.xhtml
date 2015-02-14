@@ -18,68 +18,97 @@
                   resizable="false"
                   draggable="true">
 
-            <h:panelGrid columns="2"
-                         width="350"
-                         id="orderSearchTable">
+            <p:outputPanel id="orderSearchTable">
 
-                Номер заказа содержит
-                <p:inputText value="#{orderSearchMB.orderId}"/>
+                <h:panelGrid columns="2" columnClasses="top top">
 
-                Клиент
-                <p:selectOneMenu value="#{orderSearchMB.client}"
-                                 id="orderClient"
-                                 converter="#{clientConverter}"
-                                 var="cl"
-                                 filter="true"
-                                 filterMatchMode="contains"
-                                 label="Клиент">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{clientMB.allClients}"/>
-                    <p:column>
-                        #{cl.name}
-                    </p:column>
-                </p:selectOneMenu>
+                    <h:panelGrid columns="2"
+                                 width="350">
 
-                Дата с
-                <p:calendar id="startDate"
-                            value="#{orderSearchMB.startDate}"
-                            maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
-                            pattern="dd-MM-yyyy"
-                            mask="true"
-                            locale="ru">
-                    <p:ajax event="dateSelect"
-                            update=":orderSearchForm:endDate"
-                            process="@this"
-                            partialSubmit="true"/>
-                </p:calendar>
+                        Номер заказа начинается с
+                        <p:inputText value="#{orderSearchMB.orderId}"/>
 
-                Дата по
-                <p:calendar id="endDate"
-                            value="#{orderSearchMB.endDate}"
-                            mindate="#{orderSearchMB.startDate != null ? orderSearchMB.startDate : ''}"
-                            maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
-                            pattern="dd-MM-yyyy"
-                            mask="true"
-                            locale="ru">
-                </p:calendar>
+                        Клиент
+                        <p:selectOneMenu value="#{orderSearchMB.client}"
+                                         id="orderClient"
+                                         converter="#{clientConverter}"
+                                         var="cl"
+                                         filter="true"
+                                         filterMatchMode="contains"
+                                         label="Клиент">
+                            <f:selectItem itemLabel="" itemValue=""/>
+                            <f:selectItems value="#{clientMB.allClients}"/>
+                            <p:column>
+                                #{cl.name}
+                            </p:column>
+                        </p:selectOneMenu>
 
-                Сумма от
-                <p:inputText value="#{orderSearchMB.costFrom}"/>
+                        Дата с
+                        <p:calendar id="startDate"
+                                    value="#{orderSearchMB.startDate}"
+                                    maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
+                                    pattern="dd-MM-yyyy"
+                                    mask="true"
+                                    locale="ru">
+                            <p:ajax event="dateSelect"
+                                    update=":orderSearchForm:endDate"
+                                    process="@this"
+                                    partialSubmit="true"/>
+                        </p:calendar>
 
-                Сумма до
-                <pe:inputNumber value="#{orderSearchMB.costTo}"/>
+                        Дата по
+                        <p:calendar id="endDate"
+                                    value="#{orderSearchMB.endDate}"
+                                    mindate="#{orderSearchMB.startDate != null ? orderSearchMB.startDate : ''}"
+                                    maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
+                                    pattern="dd-MM-yyyy"
+                                    mask="true"
+                                    locale="ru">
+                        </p:calendar>
 
-                Статус
-                <p:selectOneMenu value="#{orderSearchMB.status}"
-                                 converter="#{orderStatusConverter}">
-                    <f:selectItem itemLabel="" itemValue=""/>
-                    <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
-                                   var="statusTransition"
-                                   itemLabel="#{statusTransition.name}"
-                                   itemValue="#{statusTransition}"/>
-                </p:selectOneMenu>
+                        Сумма от
+                        <p:inputText value="#{orderSearchMB.costFrom}"/>
 
-            </h:panelGrid>
+                        Сумма до
+                        <pe:inputNumber value="#{orderSearchMB.costTo}"/>
+
+                    </h:panelGrid>
+
+                    <h:panelGrid columns="2"
+                                 width="350">
+
+                        Статус
+                        <p:selectOneMenu value="#{orderSearchMB.status}"
+                                         converter="#{orderStatusConverter}">
+                            <f:selectItem itemLabel="" itemValue=""/>
+                            <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
+                                           var="statusTransition"
+                                           itemLabel="#{statusTransition.name}"
+                                           itemValue="#{statusTransition}"/>
+                        </p:selectOneMenu>
+
+                        Услуги
+                        <p:selectManyMenu value="#{orderSearchMB.services}"
+                                          scrollHeight="100"
+                                          converter="#{serviceConverter}"
+                                          var="service"
+                                          filter="true"
+                                          filterMatchMode="contains"
+                                          showCheckbox="true">
+                            <f:selectItems value="#{serviceMB.allServices}"
+                                           var="s"
+                                           itemLabel="#{s.name}"
+                                           itemValue="#{s}"/>
+                            <p:column>
+                                <h:outputText value="#{service.name}"/>
+                            </p:column>
+                        </p:selectManyMenu>
+
+                    </h:panelGrid>
+
+                </h:panelGrid>
+            </p:outputPanel>
+
 
             <div style="height: 50px"></div>
 
@@ -87,8 +116,7 @@
                 <p:commandButton value="Поиск"
                                  id="orderSearchRunButton"
                                  action="#{orderSearchMB.search}"
-                                 update=":orderTableForm:orderTable
-                                 :orderTableForm:orderSearchButton"
+                                 update=":orderTableForm:orderTable"
                                  oncomplete="PF('orderSearchDialog').hide()"
                                  icon="ui-icon-search"/>
 
@@ -99,7 +127,7 @@
                                  partialSubmit="true"
                                  id="orderSearchResetButton"
                                  action="#{orderSearchMB.resetSearch}"
-                                 update=":orderTableForm:orderTable :orderSearchForm:orderSearchTable"
+                                 update=":orderTableForm:orderTable"
                                  oncomplete="PF('orderSearchDialog').hide()"/>
 
                 <span class="ui-separator"/>

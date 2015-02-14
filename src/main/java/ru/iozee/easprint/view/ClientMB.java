@@ -1,9 +1,6 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
-import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
-import ru.iozee.common.criteria.MyCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
@@ -13,7 +10,6 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
-import java.util.Map;
 
 /**
  * @author izerenev
@@ -25,13 +21,21 @@ public class ClientMB implements Serializable {
 
   private Client client;
 
+  private String mobileFirst;
+
   @Inject
   private ClientService clientService;
 
-  private LazyDataModel<Client> lazyDataModel;
-
   public void setClient(Client client) {
     this.client = client;
+  }
+
+  public String getMobileFirst() {
+    return mobileFirst;
+  }
+
+  public void setMobileFirst(String mobileFirst) {
+    this.mobileFirst = mobileFirst;
   }
 
   public Client getClient() {
@@ -47,7 +51,6 @@ public class ClientMB implements Serializable {
       return;
     }
     clientService.create(client);
-    resetEntity();
     RequestContext.getCurrentInstance().execute("PF('addClientDialog').hide();");
     ViewUtils.showMessage("Клиент добавлен в базу данных");
   }
@@ -63,24 +66,6 @@ public class ClientMB implements Serializable {
 
   public void resetEntity() {
     client = new Client();
-  }
-
-  public LazyDataModel<Client> getLazyDataModel() {
-    if (lazyDataModel == null && clientService != null) {
-      lazyDataModel = new LazyDataModel<Client>() {
-        @Override
-        public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-          List<Client> result = clientService.getAllByCriteria(new MyCriteria(first, pageSize, sortField, sortOrder, filters));
-          lazyDataModel.setRowCount(result.size());
-          return result;
-        }
-      };
-    }
-    return lazyDataModel;
-  }
-
-  public void setLazyDataModel(LazyDataModel<Client> lazyDataModel) {
-    this.lazyDataModel = lazyDataModel;
   }
 
   public void deleteClient() {

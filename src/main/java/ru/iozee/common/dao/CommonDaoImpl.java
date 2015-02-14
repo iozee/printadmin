@@ -8,8 +8,8 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
-import ru.iozee.common.criteria.MyCondition;
-import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.CriteriaTransformer;
+import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.common.utils.CriteriaUtils;
 
@@ -49,40 +49,33 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return CriteriaUtils.listAndCast(createCriteria().setCacheable(true).addOrder(Order.asc("id")));
   }
 
-  public final List<Entity> getAll(MyCriteria myCriteria) {
+  public final List<Entity> getByCriteria(CommonCriteria commonCriteria) {
     Criteria criteria = createCriteria()
-        .setFirstResult(myCriteria.getFirstItemIndex()) // offset
-        .setMaxResults(myCriteria.getLimit());          // limit
-    //  order
-    if (myCriteria.getSortOrder() != null && !Strings.isNullOrEmpty(myCriteria.getSortField()) && myCriteria.getSortOrder().getHibernateOrder(myCriteria.getSortField()) != null) {
-      criteria.addOrder(myCriteria.getSortOrder().getHibernateOrder(myCriteria.getSortField()));
-    } else {
-      // if no order specified - order by id DESC
-      criteria.addOrder(Order.desc("id"));
-    }
-    // conditions
-    if (myCriteria.getConditions() != null && !myCriteria.getConditions().isEmpty()) {
-      for (MyCondition condition : myCriteria.getConditions()) {
-        condition.addToHibernateCriteria(criteria);
-      }
-    } else {
-      // cache results if no filters are applied
-      criteria.setCacheable(true);
+        .setFirstResult(commonCriteria.getFirstItemIndex()) // offset
+        .setMaxResults(commonCriteria.getLimit());          // limit
+    applySorting(commonCriteria, criteria);
+    for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
+      criteriaTransformer.transformCriteria(criteria);
     }
     return CriteriaUtils.listAndCast(criteria);
   }
 
-  public final int getAllCount(MyCriteria myCriteria) {
+  public final int getCountByCriteria(CommonCriteria commonCriteria) {
     Criteria criteria = createCriteria();
-    if (myCriteria.getConditions() != null && !myCriteria.getConditions().isEmpty()) {
-      for (MyCondition condition : myCriteria.getConditions()) {
-        condition.addToHibernateCriteria(criteria);
-      }
-    } else {
-      // cache results if no filters are applied
-      criteria.setCacheable(true);
+    for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
+      criteriaTransformer.transformCriteria(criteria);
     }
     return ((Number) criteria.setProjection(Projections.rowCount()).uniqueResult()).intValue();
+  }
+
+  private void applySorting(CommonCriteria commonCriteria, Criteria criteria) {
+    //  order
+    if (commonCriteria.getSortOrder() != null && !Strings.isNullOrEmpty(commonCriteria.getSortField()) && commonCriteria.getSortOrder().getHibernateOrder(commonCriteria.getSortField()) != null) {
+      criteria.addOrder(commonCriteria.getSortOrder().getHibernateOrder(commonCriteria.getSortField()));
+    } else {
+      // if no order specified - order by id DESC
+      criteria.addOrder(Order.desc("id"));
+    }
   }
 
   @Override
@@ -117,7 +110,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
   }
 
   protected final Criteria createCriteria() {
-    return getSession().createCriteria(entityClass);
+    return getSession().createCriteria(entityClass, entityClass.getSimpleName() + "Alias");
   }
 
   @SuppressWarnings("unchecked")

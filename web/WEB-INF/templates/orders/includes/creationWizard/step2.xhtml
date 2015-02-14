@@ -6,93 +6,57 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:o="http://omnifaces.org/ui">
+
+    <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
         <h:form>
 
-            <table style="width: 100%; height: 100%;" class="top">
+            <table style="width: 100%" class="top">
                 <tr>
-                    <td>
+                    <td align="left">
 
-                        <p:panel header="#{orderCreationMB.activeSubService.type eq 'ROOT' ?    (
-                            not empty orderCreationMB.orderItem.service.subServices ?
-                            orderCreationMB.activeSubService.name.concat(' - общее') :
-                            orderCreationMB.activeSubService.name
-                        ) :
-                        orderCreationMB.activeSubService.parent.name.concat(' - ').concat(orderCreationMB.activeSubService.name)}">
-                            <table style="width: 100%">
-                                <tr>
-                                    <td align="left">
+                        <!-- JSTL here is important! -->
+                        <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.VISITING_CARD}">
+                            <ui:include src="../visitingCard.xhtml">
+                                <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+                            </ui:include>
+                        </c:if>
 
-                                        <ui:include src="../newAttributes.xhtml">
-                                            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-                                            <ui:param name="subService" value="#{orderCreationMB.activeSubService}"/>
-                                        </ui:include>
+                        <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.NOTEBOOK}">
+                            <ui:include src="../notebook.xhtml">
+                                <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+                            </ui:include>
+                        </c:if>
 
-                                        <p:outputPanel rendered="#{not empty orderCreationMB.servicesForTabView}">
-
-                                            <br/>
-
-                                            <table style="width: 100%">
-                                                <tr>
-                                                    <td align="left">
-                                                        <p:commandButton
-                                                                value="Назад - #{(orderCreationMB.getPreviousSubService().type eq 'ROOT'
-                                                            and not orderCreationMB.isSubServiveLast()) ?
-                                                            'общее' : orderCreationMB.getPreviousSubService().name}"
-                                                                rendered="#{not orderCreationMB.isSubServiveFirst()}"
-                                                                icon="ui-icon-carat-1-w"
-                                                                action="#{orderCreationMB.goToPreviousTab}"
-                                                                update="@form"
-                                                                process="@this"
-                                                                partialSubmit="true"
-                                                                immediate="true"/>
-                                                    </td>
-                                                    <td align="right">
-                                                        <p:commandButton
-                                                                value="Далее - #{orderCreationMB.getNextSubService().name}"
-                                                                rendered="#{not orderCreationMB.isSubServiveLast()}"
-                                                                icon="ui-icon-carat-1-e"
-                                                                iconPos="right"
-                                                                action="#{orderCreationMB.goToNextTab}"
-                                                                update="@form"/>
-
-                                                        <p:commandButton value="Проверить и создать заказ"
-                                                                         rendered="#{orderCreationMB.isSubServiveLast()}"
-                                                                         icon="ui-icon-check"
-                                                                         update=":addOrderPanel"
-                                                                         action="#{orderCreationMB.orderCheckout}"/>
-                                                    </td>
-                                                </tr>
-                                            </table>
-
-                                        </p:outputPanel>
-
-                                    </td>
-                                    <td align="center" width="300">
-                                        <h2>Сумма заказа</h2>
-                                        <pe:inputNumber
-                                                value="#{orderCreationMB.orderItem.cost}"
-                                                minValue="0"
-                                                label="Сумма заказа"
-                                                decimalPlaces="2"
-                                                required="#{empty orderCreationMB.orderItem.service.subServices or orderCreationMB.isSubServiveLast()}"/>
-                                    </td>
-                                </tr>
-                            </table>
-                        </p:panel>
+                    </td>
+                    <td align="center" width="300">
+                        <h2>Сумма, р.</h2>
+                        <pe:inputNumber
+                                value="#{orderCreationMB.orderItem.cost}"
+                                minValue="0"
+                                label="Сумма"
+                                decimalPlaces="2"
+                                required="true"/>
                     </td>
                 </tr>
             </table>
 
-            <div class="formControlsBottom">
+            <div class="formControls">
 
                 <p:commandButton value="Проверить и создать заказ"
-                                 rendered="#{empty orderCreationMB.orderItem.service.subServices}"
+                                 rendered="#{orderCreationMB.order.id eq 0}"
                                  icon="ui-icon-check"
                                  update=":addOrderPanel"
                                  action="#{orderCreationMB.orderCheckout}"/>
+
+                <p:commandButton value="Добавить позицию к заказу"
+                                 rendered="#{orderCreationMB.order.id ne 0}"
+                                 icon="ui-icon-check"
+                                 update=":orderForm:orderPanel :orderTableForm"
+                                 action="#{orderCreationMB.addOrderItemToExistingOrder}"/>
 
                 <p:commandButton value="Отмена"
                                  rendered="#{orderCreationMB.isOrderEmpty()}"

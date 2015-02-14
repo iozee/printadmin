@@ -5,18 +5,18 @@ import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
 import ru.iozee.common.utils.ViewUtils;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author izerenev
  *         Date: 24.06.2014
+ * @Named
+ * @ViewScoped
  */
-@ManagedBean
-@ViewScoped
-public class PanelManagerMB {
+@Deprecated
+public class PanelManagerMB implements Serializable {
 
   private PanelManagerMB() {
     panels.put(PanelCode.ORDERS, new Panel(PanelCode.ORDERS));

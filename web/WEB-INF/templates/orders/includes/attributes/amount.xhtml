@@ -7,11 +7,12 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
 
-    <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{attribute.code eq 'amount'}">
+    <h:panelGrid columns="2" width="100%" columnClasses="myColumn">
 
-        <h:outputText value="Тираж *"/>
+        <h:outputText value="Тираж"/>
 
         <pe:inputNumber value="#{orderItem.amount}"
+                        decimalPlaces="0"
                         required="true"/>
 
     </h:panelGrid>

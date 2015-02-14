@@ -18,7 +18,6 @@ public class MyTabView implements Serializable {
     change(event, "face");
   }
 
-
   public void backPrintOptionChange(AjaxBehaviorEvent event) {
     change(event, "back");
   }

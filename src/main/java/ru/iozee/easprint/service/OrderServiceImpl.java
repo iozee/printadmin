@@ -2,7 +2,7 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.dao.LaminationDao;
 import ru.iozee.easprint.dao.MaterialDao;
@@ -55,14 +55,14 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Order> getAllByCriteria(MyCriteria criteria) {
-    return orderDao.getAll(criteria);
+  public List<Order> getAllByCriteria(CommonCriteria criteria) {
+    return orderDao.getByCriteria(criteria);
   }
 
   @Override
   @Transactional(readOnly = true)
-  public int getObjectsCount(MyCriteria criteria) {
-    return orderDao.getAllCount(criteria);
+  public int getObjectsCount(CommonCriteria criteria) {
+    return orderDao.getCountByCriteria(criteria);
   }
 
   @Override
@@ -107,6 +107,9 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   public void delete(Order order) {
+    for (OrderItem orderItem : order.getOrderItems()) {
+      orderItemService.deleteWithoutOrderUpdate(orderItem);
+    }
     orderDao.delete(order);
   }
 

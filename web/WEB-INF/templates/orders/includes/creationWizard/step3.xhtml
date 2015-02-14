@@ -61,17 +61,17 @@
             </p:dataTable>
 
             <div class="formControlsBottom">
+                <p:commandButton value="Добавить позицию"
+                                 action="#{orderCreationMB.wizardStep1}"
+                                 update=":addOrderPanel"
+                                 icon="ui-icon-plus"/>
+
                 <p:commandButton value="Оформить заказ"
                                  action="#{orderCreationMB.createOrder}"
                                  disabled="#{empty orderCreationMB.orderItemList}"
                                  title="#{empty orderCreationMB.orderItemList ? 'Необходимо добавить позиции к заказу' : ''}"
                                  update=":orderTableForm:orderTable"
                                  icon="ui-icon-circle-plus"/>
-
-                <p:commandButton value="Добавить позицию"
-                                 action="#{orderCreationMB.wizardStep1}"
-                                 update=":addOrderPanel"
-                                 icon="ui-icon-plus"/>
 
                 <p:commandButton value="Отмена"
                                  type="button"

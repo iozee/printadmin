@@ -20,136 +20,148 @@
                   modal="true"
                   width="1000"
                   height="500"
-                  position="center center"
                   dynamic="true">
 
-            <h:panelGrid columns="2" id="orderGrid" width="50%">
+            <p:outputPanel id="orderPanel">
 
-                Клиент
-                <h:outputText value="#{orderCreationMB.order.client}"/>
+                <p:panelGrid columns="2" id="orderGrid" style="width: 100%" layout="grid">
 
-                Дата заказа
-                <h:outputText value="#{orderCreationMB.order.timeCreated}">
-                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
-                </h:outputText>
+                    <h:panelGrid columns="2" width="80%" cellpadding="5">
 
-                Номер заказа
-                <h:outputText value="#{orderCreationMB.order.orderId}"/>
+                        Клиент
+                        <h:outputText value="#{orderCreationMB.order.client}"/>
 
-                Статус *
-                <p:selectOneMenu value="#{orderCreationMB.order.status}"
-                                 converter="#{orderStatusConverter}"
-                                 required="true"
-                                 label="Статус">
-                    <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
-                                   var="status"
-                                   itemLabel="#{status.name}"
-                                   itemValue="#{status}"/>
-                </p:selectOneMenu>
+                        Дата заказа
+                        <h:outputText value="#{orderCreationMB.order.timeCreated}">
+                            <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                        </h:outputText>
 
-                Готовность
-                <p:progressBar value="#{orderCreationMB.order.readiness}"
-                               labelTemplate="{value}%"
-                               displayOnly="true"
-                               id="orderProgress"/>
-            </h:panelGrid>
+                        Номер заказа
+                        <h:outputText value="#{orderCreationMB.order.orderId}"/>
 
-            <br/>
+                    </h:panelGrid>
 
-            <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
-                <f:facet name="left">
-                    <p:commandButton id="addOrderButton"
-                                     value="Добавить позицию"
-                                     icon="ui-icon-circle-plus"
-                                     oncomplete="hideError();
-                                             PF('addOrderDialog').show();"
-                                     update=":addOrderDialog"
-                                     action="#{orderCreationMB.initForAddingOrderItem}"
-                                     process="@this"
-                                     partialSubmit="true"/>
-                </f:facet>
-            </p:toolbar>
+                    <h:panelGrid columns="2" width="80%" cellpadding="5">
+                        Статус *
+                        <p:selectOneMenu value="#{orderCreationMB.order.status}"
+                                         converter="#{orderStatusConverter}"
+                                         required="true"
+                                         label="Статус">
+                            <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
+                                           var="status"
+                                           itemLabel="#{status.name}"
+                                           itemValue="#{status}"/>
+                        </p:selectOneMenu>
 
-            <p:dataTable id="orderItems"
-                         value="#{orderCreationMB.getSortedOrderItems()}"
-                         var="item"
-                         emptyMessage="Позиций не добавлено"
-                         selection="#{orderCreationMB.orderItem}"
-                         selectionMode="single"
-                         rowKey="#{item.id}"
-                         scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
-                         scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '170' : '0'}"
-                         sortBy="#{item.order.timeCreated}"
-                         widgetVar="orderItems">
+                        Готовность
+                        <p:progressBar value="#{orderCreationMB.order.readiness}"
+                                       labelTemplate="{value}%"
+                                       displayOnly="true"
+                                       id="orderProgress"/>
+                    </h:panelGrid>
 
-                <p:ajax event="rowSelect"
-                        update=":orderItemForm"
-                        listener="#{orderCreationMB.initForOrderItemEdit}"
-                        oncomplete="hideError(); PF('orderItemDialog').show();"
-                        process="@this"
-                        partialSubmit="true"/>
+                </p:panelGrid>
 
-                <f:facet name="header">
-                    Позиции заказа
-                </f:facet>
+                <br/>
 
-                <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
-                    #{item.service.name}
-                </p:column>
+                <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
+                    <f:facet name="left">
+                        <p:commandButton id="addOrderButton"
+                                         value="Добавить позицию"
+                                         icon="ui-icon-circle-plus"
+                                         oncomplete="hideError();
+                                            PF('addOrderDialog').show();"
+                                         update=":addOrderDialog"
+                                         action="#{orderCreationMB.initForAddingOrderItem}"
+                                         process="@this"
+                                         partialSubmit="true"/>
+                    </f:facet>
+                </p:toolbar>
 
-                <p:column headerText="Количество" rendered="#{not empty orderCreationMB.order.orderItems}">
-                    #{item.amount}
-                </p:column>
+                <p:dataTable id="orderItems"
+                             value="#{orderCreationMB.getSortedOrderItems()}"
+                             var="item"
+                             emptyMessage="Позиций не добавлено"
+                             selection="#{orderCreationMB.orderItem}"
+                             selectionMode="single"
+                             rowKey="#{item.id}"
+                             scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
+                             scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '205' : '0'}"
+                             sortBy="#{item.order.timeCreated}"
+                             widgetVar="orderItems">
 
-                <p:column headerText="Статус" rendered="#{not empty orderCreationMB.order.orderItems}">
-                    #{item.status}
-                </p:column>
+                    <p:ajax event="rowSelect"
+                            update=":orderItemForm"
+                            listener="#{orderCreationMB.initForOrderEdit}"
+                            oncomplete="hideError(); PF('orderItemDialog').show();"
+                            process="@this"
+                            partialSubmit="true"/>
 
-                <p:column headerText="Стоимость" rendered="#{not empty orderCreationMB.order.orderItems}">
-                    <h:outputText value="#{item.cost}">
-                        <f:convertNumber type="currency" currencySymbol="р."/>
-                    </h:outputText>
-                </p:column>
+                    <f:facet name="header">
+                        Позиции заказа
+                    </f:facet>
 
-                <p:column styleClass="transparentButton"
-                          rendered="#{sec:isManager() and not empty orderCreationMB.order.orderItems}">
-                    <p:commandButton value="Удалить"
-                                     oncomplete="PF('confirmOrderItemDelete').show();"
-                                     process="@this"
-                                     partialSubmit="true">
-                        <f:setPropertyActionListener value="#{item}" target="#{orderCreationMB.orderItem}"/>
-                    </p:commandButton>
-                </p:column>
-
-                <p:summaryRow rendered="#{orderCreationMB.order.orderItems.size() > 1}">
-                    <p:column colspan="3" style="text-align:right">
-                        Итого:
+                    <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
+                        #{item.service.name}
                     </p:column>
-                    <p:column>
-                        <h:outputText value="#{orderCreationMB.order.cost}">
+
+                    <p:column headerText="Статус" rendered="#{not empty orderCreationMB.order.orderItems}">
+                        #{item.status}
+                    </p:column>
+
+                    <p:column headerText="Количество" rendered="#{not empty orderCreationMB.order.orderItems}">
+                        #{item.amount}
+                    </p:column>
+
+                    <p:column headerText="Сумма" rendered="#{not empty orderCreationMB.order.orderItems}">
+                        <h:outputText value="#{item.cost}">
                             <f:convertNumber type="currency" currencySymbol="р."/>
                         </h:outputText>
                     </p:column>
-                    <p:column/>
-                </p:summaryRow>
 
-            </p:dataTable>
+                    <p:column styleClass="transparentButton"
+                              rendered="#{sec:isManager() and not empty orderCreationMB.order.orderItems}">
+                        <p:commandButton value="Удалить"
+                                         oncomplete="PF('confirmOrderItemDelete').show();"
+                                         process="@this"
+                                         partialSubmit="true">
+                            <f:setPropertyActionListener value="#{item}" target="#{orderCreationMB.orderItem}"/>
+                        </p:commandButton>
+                    </p:column>
 
-            <div class="formControlsBottom">
+                    <p:summaryRow rendered="#{orderCreationMB.order.orderItems.size() > 1}">
+                        <p:column style="border-right: none !important;">
+                            #{commonMB.getWordForm(orderCreationMB.order.orderItems.size(), "позиция", "позиции", "позиций")}
+                        </p:column>
+                        <p:column colspan="2" style="text-align: right; border-left: none">
+                            Итого:
+                        </p:column>
+                        <p:column colspan="2">
+                            <h:outputText value="#{orderCreationMB.order.cost}">
+                                <f:convertNumber type="currency" currencySymbol="р."/>
+                            </h:outputText>
+                        </p:column>
+                    </p:summaryRow>
 
-                <p:commandButton value="Сохранить"
-                                 action="#{orderCreationMB.updateOrder}"
-                                 update=":orderTableForm:orderTable"
-                                 icon="ui-icon-circle-check"
-                                 rendered="#{false and sec:isManager()}"/>
+                </p:dataTable>
 
-                <p:commandButton value="Закрыть"
-                                 type="button"
-                                 icon="ui-icon-close"
-                                 onclick="PF('orderDialog').hide(); formEdited = false;"
-                                 iconPos="right"/>
+                <div class="formControlsBottom">
 
-            </div>
+                    <p:commandButton value="Сохранить"
+                                     action="#{orderCreationMB.updateOrder}"
+                                     update=":orderTableForm:orderTable"
+                                     icon="ui-icon-circle-check"
+                                     rendered="#{false and sec:isManager()}"/>
+
+                    <p:commandButton value="Закрыть"
+                                     type="button"
+                                     icon="ui-icon-close"
+                                     onclick="PF('orderDialog').hide(); formEdited = false;"
+                                     iconPos="right"/>
+
+                </div>
+
+            </p:outputPanel>
 
         </p:dialog>
     </h:form>

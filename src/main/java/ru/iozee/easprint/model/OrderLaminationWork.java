@@ -11,7 +11,7 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_lamination_work")
 @Access(AccessType.FIELD)
-public class OrderLaminationWork extends CommonEntity {
+public class OrderLaminationWork extends CommonEntity implements IWork {
 
   @OneToOne
   @JoinColumn(name = "orderItem", nullable = false)

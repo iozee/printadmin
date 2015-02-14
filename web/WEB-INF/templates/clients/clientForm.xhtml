@@ -7,12 +7,24 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form id="clientForm" styleClass="editMonitor">
-        <p:dialog widgetVar="clientDialog" id="clientDialog" header="Клиент: #{clientMB.client.name}"
-                  resizable="false" width="1000" height="500" dynamic="true" modal="true" position="center center"
+        <p:dialog widgetVar="clientDialog"
+                  id="clientDialog"
+                  header="Клиент: #{clientMB.client.name}"
+                  resizable="false"
+                  width="1000"
+                  height="500"
+                  dynamic="true"
+                  modal="true"
                   onShow="hideError();">
-            <p:tabView prependId="false" id="clientTabView" dynamic="true">
-                <p:tab title="Общая информация" id="clientTab">
+
+            <p:tabView id="clientTabView"
+                       dynamic="true">
+
+                <p:tab title="Общая информация"
+                       id="clientTab">
+
                     <h:panelGrid columns="2" id="clientGrid">
+
                         Имя *
                         <p:inputText value="#{clientMB.client.name}" label="Имя" required="true"
                                      maxlength="100"/>
@@ -32,31 +44,36 @@
                     </h:panelGrid>
 
                     <div class="formControls">
-                        <p:commandButton value="Сохранить" action="#{clientMB.updateClient}" id="saveClientBtn"
-                                         styleClass="ui-priority-primary" update=":clientTableForm:clientTable"/>
-                        <p:commandButton value="Закрыть" type="button" onclick="closeEditDialog();"/>
+                        <p:commandButton value="Сохранить"
+                                         action="#{clientMB.updateClient}"
+                                         update=":clientTableForm:clientTable"/>
+                        <p:commandButton value="Закрыть"
+                                         type="button"
+                                         onclick="closeEditDialog();"/>
                     </div>
                 </p:tab>
-                <p:tab title="История заказов (#{clientMB.client.ordersCount}) - see todo.txt"
-                       id="clientOrderHistoryTab">
+                <p:tab title="История заказов (#{clientMB.client.ordersCount})">
+
                     <p:dataTable value="#{orderCreationMB.getOrdersByClient(clientMB.client)}"
                                  var="order"
                                  selection="#{orderCreationMB.order}"
                                  selectionMode="single"
                                  rowKey="#{order.id}"
                                  emptyMessage="Список заказов пуст"
-                                 widgetVar="ordersTable"
+                                 widgetVar="clientFormOrdersTable"
                                  scrollable="#{clientMB.client.ordersCount > 6 ? 'true' : 'false'}"
                                  scrollHeight="#{clientMB.client.ordersCount > 6 ? '170' : '0'}"
                                  sortBy="#{order.timeCreated}"
-                                 styleClass="#{clientMB.client.ordersCount eq 0 ? ' hide-columns' : null}"
                                  style="width: 928px !important;">
 
-                        <p:ajax
-                                event="rowSelect"
+                        <p:ajax event="rowSelect"
                                 listener="#{panelManagerMB.showOrderFromClientHistory}"
                                 process="@this"
                                 partialSubmit="true"/>
+
+                        <p:column headerText="Номер">
+                            #{order.orderId}
+                        </p:column>
 
                         <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
                             #{order.itemCount}
@@ -68,16 +85,28 @@
                             </h:outputText>
                         </p:column>
 
-                        <p:column headerText="Дата">
-                            <a href="orders/#{order.id}"
-                               style="display: block; border: 0 !important; text-decoration: none !important;">
-                                <h:outputText value="#{order.dateCreated}">
-                                    <f:convertDateTime pattern="dd.MM.yyyy"/>
-                                </h:outputText>
-                            </a>
+                        <p:column headerText="Дата" sortBy="#{order.timeCreated}">
+                            <h:outputText value="#{order.timeCreated}">
+                                <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                            </h:outputText>
                         </p:column>
 
-                        <p:column headerText="Статус" sortBy="#{order.status}">
+                        <p:column headerText="Статус"
+                                  filterBy="#{order.status}"
+                                  filterMatchMode="exact">
+                            <f:facet name="filter">
+                                <p:selectOneMenu converter="#{orderStatusConverter}"
+                                                 filter="true"
+                                                 filterMatchMode="contains"
+                                                 label="Статус"
+                                                 onchange="PF('clientFormOrdersTable').filter()">
+                                    <f:selectItem itemLabel="" itemValue=""/>
+                                    <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
+                                                   var="statusTransition"
+                                                   itemLabel="#{statusTransition.name}"
+                                                   itemValue="#{statusTransition}"/>
+                                </p:selectOneMenu>
+                            </f:facet>
                             #{order.status}
                         </p:column>
 
@@ -94,11 +123,6 @@
                             </p:commandButton>
                         </p:column>
                     </p:dataTable>
-
-
-                </p:tab>
-                <p:tab title="Спец. цены на услуги">
-
                 </p:tab>
             </p:tabView>
 

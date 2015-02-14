@@ -4,10 +4,12 @@ import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.comparators.IdComparator;
-import ru.iozee.easprint.service.orders.helpers.OrderDataAggregator;
 
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 /**
  * @author izerenev
@@ -45,12 +47,4 @@ public final class OrderUtils {
     return list;
   }
 
-  public static BigDecimal getTotalOrderCost(Collection<OrderDataAggregator> aggregators) {
-    BigDecimal totalOrderCost = BigDecimal.ZERO;
-    for (OrderDataAggregator aggregator : aggregators) {
-      aggregator.updateOrderItemCost();
-      totalOrderCost = totalOrderCost.add(aggregator.getCost());
-    }
-    return totalOrderCost;
-  }
 }

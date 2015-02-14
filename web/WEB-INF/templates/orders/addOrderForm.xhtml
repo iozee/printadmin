@@ -6,15 +6,22 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <p:dialog header="Добавить заказ"
-              widgetVar="addOrderDialog"
-              id="addOrderDialog"
-              modal="true"
-              resizable="false"
-              width="1000"
-              height="500"
-              dynamic="true"
-              onShow="hideError();">
+    <p:dialog
+            header="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
+                'Добавить заказ' :
+                'Добавить позицию к заказу '.concat(orderCreationMB.order.orderId)}"
+            widgetVar="addOrderDialog"
+            id="addOrderDialog"
+            modal="true"
+            resizable="false"
+            width="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
+                1000 :
+                900}"
+            height="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
+                500 :
+                450}"
+            dynamic="true"
+            onShow="hideError();">
 
         <p:outputPanel id="addOrderPanel">
 

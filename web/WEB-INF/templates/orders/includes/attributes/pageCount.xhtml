@@ -6,17 +6,17 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-
-    <h:panelGrid columns="2" width="100%" columnClasses="myColumn" rendered="#{attribute.code eq 'pageCount'}">
+    <h:panelGrid columns="2"
+                 width="100%"
+                 columnClasses="myColumn">
 
         <h:outputText value="Количество страниц"/>
 
         <pe:inputNumber id="pageCount"
                         decimalPlaces="0"
-                        required="#{attribute.required}"
+                        required="true"
                         value="#{orderItem.pageCount}"/>
 
     </h:panelGrid>
-
 
 </ui:composition>

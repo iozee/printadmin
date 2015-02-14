@@ -3,7 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.easprint.dao.ClientDao;
 import ru.iozee.easprint.model.Client;
 
@@ -34,8 +34,8 @@ public class ClientServiceImpl implements ClientService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Client> getAllByCriteria(MyCriteria criteria) {
-    return dao.getAll(criteria);
+  public List<Client> getAllByCriteria(CommonCriteria criteria) {
+    return dao.getByCriteria(criteria);
   }
 
   @Override
@@ -45,8 +45,8 @@ public class ClientServiceImpl implements ClientService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public int getObjectsCount(MyCriteria сriteria) {
-    return dao.getAllCount(сriteria);
+  public int getObjectsCount(CommonCriteria сriteria) {
+    return dao.getCountByCriteria(сriteria);
   }
 
   @Override

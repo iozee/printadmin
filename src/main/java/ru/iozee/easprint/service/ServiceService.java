@@ -15,23 +15,9 @@ import java.util.List;
 @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface ServiceService extends CrudService<Service>, LazyViewService<Service> {
 
-  List<ServiceAttributeColor> getAllColors();
-
-  ServiceAttributeColor getColorById(int id);
-
-  List<ServiceAttributeFormat> getAllFormats();
-
-  ServiceAttributeFormat getFormatById(int id);
-
-  List<ServiceAttributeDensity> getAllDensitites();
-
-  ServiceAttributeDensity getDensityById(int id);
-
   List<Material> getAllMaterials();
 
   Material getMaterialById(int id);
-
-  void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices);
 
   List<Service> getAllServices();
 

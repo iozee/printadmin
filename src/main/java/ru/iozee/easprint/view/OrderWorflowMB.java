@@ -6,19 +6,20 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
-import javax.faces.bean.ViewScoped;
+import javax.faces.view.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.io.Serializable;
 
 /**
  * @author izerenev
  *         Date: 20.11.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
-public class OrderWorflowMB {
+public class OrderWorflowMB implements Serializable {
 
-  @ManagedProperty(value = "#{orderService}")
+  @Inject
   private OrderService orderService;
 
   private TreeNode root;
@@ -32,19 +33,6 @@ public class OrderWorflowMB {
   public void setOrderService(OrderService orderService) {
     this.orderService = orderService;
   }
-
-  /*
-  @PostConstruct
-  public void initForOrderCreation() {
-
-    OrderStatus newStatus = orderService.getStatusByCode(OrderStatusEnum.NEW.getCode());
-    root = new DefaultTreeNode(newStatus.getName(), null);
-    root.setExpanded(true);
-    root.setRowKey(newStatus.getCode());
-    populate(root, newStatus);
-
-  }
-*/
 
   private void populate(TreeNode parent, OrderStatus status) {
     /*Set<OrderStatus> nextStatuses = status.getNextStatuses();

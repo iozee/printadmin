@@ -7,17 +7,20 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form>
-        <p:confirmDialog header="Удалить" message="Вы уверены?" widgetVar="confirmClientDelete">
+        <p:confirmDialog header="Удалить клиента #{clientMB.client.name}"
+                         message="Вы уверены?"
+                         widgetVar="confirmClientDelete">
             <div class="formControls">
                 <p:commandButton action="#{clientMB.deleteClient}"
                                  process="@this"
                                  partialSubmit="true"
                                  update=":clientTableForm:clientTable"
                                  value="Да"
-                                 styleClass="ui-confirmdialog-yes"
                                  icon="ui-icon-check"
                                  oncomplete="PF('confirmClientDelete').hide();"/>
-                <p:commandButton value="Нет" type="button" styleClass="ui-confirmdialog-no" icon="ui-icon-close"
+                <p:commandButton value="Нет"
+                                 type="button"
+                                 icon="ui-icon-close"
                                  onclick="PF('confirmClientDelete').hide();"/>
             </div>
         </p:confirmDialog>

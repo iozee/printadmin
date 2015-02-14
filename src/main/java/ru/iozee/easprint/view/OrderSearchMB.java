@@ -3,16 +3,17 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import ru.iozee.common.criteria.MyCriteria;
-import ru.iozee.common.criteria.SQLEnum;
+import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderStatus;
+import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderService;
 
-import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ManagedProperty;
 import javax.faces.bean.ViewScoped;
+import javax.inject.Inject;
+import javax.inject.Named;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -22,11 +23,11 @@ import java.util.Map;
  * @author izerenev
  *         Date: 20.11.2014
  */
-@ManagedBean
+@Named
 @ViewScoped
-public class OrderSearchMB {
+public class OrderSearchMB implements Serializable {
 
-  @ManagedProperty(value = "#{orderService}")
+  @Inject
   private OrderService orderService;
 
   private LazyDataModel<Order> lazyDataModel;
@@ -44,6 +45,8 @@ public class OrderSearchMB {
   private Client client;
 
   private OrderStatus status;
+
+  private List<Service> services;
 
   public OrderService getOrderService() {
     return orderService;
@@ -109,6 +112,14 @@ public class OrderSearchMB {
     this.status = status;
   }
 
+  public List<Service> getServices() {
+    return services;
+  }
+
+  public void setServices(List<Service> services) {
+    this.services = services;
+  }
+
   public LazyDataModel<Order> getLazyDataModel() {
     if (lazyDataModel == null) {
       initDataModel();
@@ -120,7 +131,7 @@ public class OrderSearchMB {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        MyCriteria myCriteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters);
+        OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, sortOrder, filters);
         List<Order> result = orderService.getAllByCriteria(myCriteria);
         lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
         return result;
@@ -133,34 +144,38 @@ public class OrderSearchMB {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        MyCriteria criteria = new MyCriteria(first, pageSize, sortField, sortOrder, filters);
+        OrderCriteria criteria = new OrderCriteria(first, pageSize, sortField, sortOrder, filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
-          criteria.addCondition("orderId", orderId);
+          criteria.addOrderIdCondition(orderId);
         }
 
         if (client != null) {
-          criteria.addCondition("client", client);
+          criteria.addClientCondition(client);
         }
 
         if (startDate != null && endDate != null) {
-          criteria.addCondition("dateCreated", SQLEnum.BETWEEN, startDate, endDate);
+          criteria.addDateBetweenCondition(startDate, endDate);
         } else if (startDate != null) {
-          criteria.addCondition("dateCreated", SQLEnum.GREATER_EQUAL, startDate);
+          criteria.addStartDateCondition(startDate);
         } else if (endDate != null) {
-          criteria.addCondition("dateCreated", SQLEnum.LESS_EQUAL, endDate);
+          criteria.addEndDateCondition(endDate);
         }
 
         if (costFrom != null && costTo != null) {
-          criteria.addCondition("cost", SQLEnum.BETWEEN, costFrom, costTo);
+          criteria.addCostBetweenCondition(costFrom, costTo);
         } else if (costFrom != null) {
-          criteria.addCondition("cost", SQLEnum.GREATER_EQUAL, costFrom);
+          criteria.addCostFromCondition(costFrom);
         } else if (costTo != null) {
-          criteria.addCondition("cost", SQLEnum.LESS_EQUAL, costTo);
+          criteria.addCostToCondition(costTo);
         }
 
         if (status != null) {
-          criteria.addCondition("status", status);
+          criteria.addStatusCondition(status);
+        }
+
+        if (services != null && !services.isEmpty()) {
+          criteria.addServicesCondition(services);
         }
 
         List<Order> result = orderService.getAllByCriteria(criteria);
@@ -183,6 +198,7 @@ public class OrderSearchMB {
       costFrom = null;
       costTo = null;
       status = null;
+      services = null;
     }
   }
 

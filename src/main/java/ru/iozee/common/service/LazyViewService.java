@@ -1,7 +1,7 @@
 package ru.iozee.common.service;
 
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.CommonCriteria;
 
 import java.util.List;
 
@@ -11,8 +11,8 @@ import java.util.List;
  */
 public interface LazyViewService<Entity extends CommonEntity> {
 
-  List<Entity> getAllByCriteria(MyCriteria criteria);
+  List<Entity> getAllByCriteria(CommonCriteria criteria);
 
-  int getObjectsCount(MyCriteria criteria);
+  int getObjectsCount(CommonCriteria criteria);
 
 }

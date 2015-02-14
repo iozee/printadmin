@@ -2,7 +2,7 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.MyCriteria;
+import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.easprint.dao.*;
 import ru.iozee.easprint.model.*;
 
@@ -21,19 +21,7 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   private ServiceDao serviceDao;
 
   @Autowired
-  private ServiceAttributeColorDao serviceColorDao;
-
-  @Autowired
-  private ServiceAttributeFormatDao serviceFormatDao;
-
-  @Autowired
-  private ServiceAttributeDensityDao serviceDensityDao;
-
-  @Autowired
   private MaterialDao materialDao;
-
-  @Autowired
-  private ServiceAmountPriceDao serviceAmountPriceDao;
 
   @Override
   public Service getById(int id) {
@@ -48,14 +36,14 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Service> getAllByCriteria(MyCriteria criteria) {
-    return serviceDao.getAll(criteria);
+  public List<Service> getAllByCriteria(CommonCriteria criteria) {
+    return serviceDao.getByCriteria(criteria);
   }
 
   @Override
   @Transactional(readOnly = true)
-  public int getObjectsCount(MyCriteria criteria) {
-    return serviceDao.getAllCount(criteria);
+  public int getObjectsCount(CommonCriteria criteria) {
+    return serviceDao.getCountByCriteria(criteria);
   }
 
   @Override
@@ -75,42 +63,6 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<ServiceAttributeColor> getAllColors() {
-    return serviceColorDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public ServiceAttributeColor getColorById(int id) {
-    return serviceColorDao.getById(id);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<ServiceAttributeFormat> getAllFormats() {
-    return serviceFormatDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public ServiceAttributeFormat getFormatById(int id) {
-    return serviceFormatDao.getById(id);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<ServiceAttributeDensity> getAllDensitites() {
-    return serviceDensityDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public ServiceAttributeDensity getDensityById(int id) {
-    return serviceDensityDao.getById(id);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<Material> getAllMaterials() {
     return materialDao.getAll();
   }
@@ -119,16 +71,6 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   @Transactional(readOnly = true)
   public Material getMaterialById(int id) {
     return materialDao.getById(id);
-  }
-
-  @Override
-  public void createServiceWithPrices(Service service, List<ServiceAmountPrice> serviceAmountPrices) {
-    create(service);
-    for (ServiceAmountPrice serviceAmountPrice : serviceAmountPrices) {
-      serviceAmountPrice.setService(service);
-      serviceAmountPriceDao.create(serviceAmountPrice);
-    }
-    serviceDao.refresh(service);
   }
 
   @Override

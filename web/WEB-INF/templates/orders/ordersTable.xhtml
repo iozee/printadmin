@@ -10,13 +10,15 @@
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="orderTableForm"
-            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+    <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
 
-        <io:blockUI target=":orderTableForm" trigger=":orderTableForm:addOrderButton
+    <io:blockUI target=":orderTableForm" trigger=":orderTableForm:addOrderButton
                                                        :orderTableForm:orderTable
                                                        :orderSearchForm:orderSearchRunButton
                                                        :orderSearchForm:orderSearchResetButton"/>
+
+    <h:form id="orderTableForm"
+            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <p:toolbar>
             <f:facet name="left">
@@ -53,19 +55,24 @@
             </f:facet>
 
             <f:facet name="right">
-                <p:commandButton type="button" value="Все: #{orderCreationMB.allOrdersCount}"
-                                 onclick="resetOrdersFilterByStatus();"/>
+                <p:commandButton process="@this"
+                                 partialSubmit="true"
+                                 value="Все: #{orderCreationMB.allOrdersCount}"
+                                 oncomplete="resetOrdersFilterByStatus();"/>
 
                 <span class="ui-separator"/>
 
-                <p:commandButton type="button" value="Новые: #{orderCreationMB.newOrdersCount}"
-                                 onclick="filterOrdersByStatus('Новый');"/>
+                <p:commandButton type="button"
+                                 value="Новые: #{orderCreationMB.newOrdersCount}"
+                                 onclick="filterOrdersByStatus(#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.NEW).id},
+                                    '#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.NEW).name}');"/>
 
                 <span class="ui-separator"/>
 
                 <p:commandButton type="button"
                                  value="Выполненные: #{orderCreationMB.completeOrdersCount}"
-                                 onclick="filterOrdersByStatus('Выполнен');"/>
+                                 onclick="filterOrdersByStatus(#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.COMPLETE).id},
+                                    '#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.COMPLETE).name}');"/>
             </f:facet>
         </p:toolbar>
 
@@ -93,6 +100,10 @@
                     process="@this"
                     partialSubmit="true"/>
 
+            <p:column headerText="Номер" sortBy="#{order.orderId}" filterBy="#{order.orderId}">
+                #{order.orderId}
+            </p:column>
+
             <p:column headerText="Клиент"
                       filterBy="#{order.client}"
                       filterMatchMode="exact">
@@ -111,10 +122,6 @@
 
                 #{order.client}
 
-            </p:column>
-
-            <p:column headerText="Номер" sortBy="#{order.orderId}" filterBy="#{order.orderId}">
-                #{order.orderId}
             </p:column>
 
             <p:column headerText="Позиций в заказе" sortBy="#{order.itemCount}">
@@ -141,9 +148,7 @@
                                      filter="true"
                                      filterMatchMode="contains"
                                      label="Статус"
-                                     onchange="PF('ordersTable').filter()"
-                                     widgetVar="orderStatusMenu"
-                                     id="orderStatusMenu">
+                                     onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
                         <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
                                        var="statusTransition"
@@ -163,6 +168,7 @@
                       rendered="#{sec:isManager()}">
                 <p:commandButton value="Удалить"
                                  oncomplete="PF('confirmOrderDelete').show();"
+                                 update=":confirmOrderDeleteForm"
                                  process="@this"
                                  partialSubmit="true">
                     <f:setPropertyActionListener value="#{order}" target="#{orderCreationMB.order}"/>

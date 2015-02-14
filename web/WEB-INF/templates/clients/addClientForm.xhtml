@@ -6,42 +6,56 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="addClientForm" styleClass="editMonitor">
-        <p:dialog header="Добавить клиента" widgetVar="addClientDialog" modal="true" resizable="false" dynamic="true"
+    <h:form id="addClientForm"
+            styleClass="editMonitor">
+
+        <p:dialog header="Добавить клиента"
+                  widgetVar="addClientDialog"
+                  modal="true"
+                  resizable="false"
+                  dynamic="true"
+                  width="370"
+                  height="180"
                   onShow="hideError();">
-            <p:panel>
-                <h:panelGrid columns="2" id="addClGrid">
-                    Имя *
-                    <p:inputText value="#{clientMB.client.name}" label="Имя" required="true" maxlength="100"/>
 
-                    Телефон (моб.)
-                    <p:inputMask value="#{clientMB.client.mobileFirst}" mask="+7 (999) 999-99-99"/>
+            <h:panelGrid columns="2"
+                         columnClasses="myColumn myColumn">
+                Имя *
+                <p:inputText value="#{clientMB.client.name}"
+                             label="Имя"
+                             required="true"/>
 
-                    Телефон
-                    <p:inputMask value="#{clientMB.client.phoneFirst}" mask="8 (999) 999-99-99"/>
+                Телефон (моб.)
+                <p:inputMask value="#{clientMB.client.mobileFirst}"
+                             mask="+7 (999) 999-99-99"/>
 
-                    Email
-                    <p:inputText label="Email" validatorMessage="Неверный формат электронной почты"
-                                 value="#{clientMB.client.email}">
-                        <f:validateRegex
-                                pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
-                    </p:inputText>
+                Телефон
+                <p:inputMask value="#{clientMB.client.phoneFirst}"
+                             mask="8 (999) 999-99-99"/>
 
-                    Скидка, %
-                    <pe:inputNumber value="#{clientMB.client.discount}"
-                                    label="Скидка, %"
-                                    decimalPlaces="0"
-                                    minValue="0"
-                                    maxValue="100"/>
-                </h:panelGrid>
+                Email
+                <p:inputText label="Email"
+                             validatorMessage="Неверный формат электронной почты"
+                             value="#{clientMB.client.email}">
+                    <f:validateRegex
+                            pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
+                </p:inputText>
+            </h:panelGrid>
 
-                <div class="formControls">
-                    <p:commandButton value="Добавить" action="#{clientMB.createClient}" id="addClientBtn"
-                                     styleClass="ui-priority-primary"
-                                     update=":clientTableForm:clientTable :addClientForm:addClGrid"/>
-                    <p:commandButton value="Отмена" type="button" onclick="PF('addClientDialog').hide();"/>
-                </div>
-            </p:panel>
+            <div class="formControlsBottom">
+
+                <p:commandButton value="Добавить клиента"
+                                 icon="ui-icon-circle-plus"
+                                 action="#{clientMB.createClient}"
+                                 update=":clientTableForm:clientTable"/>
+
+                <p:commandButton value="Отмена"
+                                 type="button"
+                                 icon="ui-icon-close"
+                                 iconPos="right"
+                                 onclick="PF('addClientDialog').hide(); formEdited = false;"/>
+
+            </div>
         </p:dialog>
     </h:form>
 

@@ -7,27 +7,40 @@
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="clientTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
-
-        <io:blockUI target=":clientTableForm" trigger=":clientTableForm:addOrderButton
+    <io:blockUI target=":clientTableForm" trigger=":clientTableForm:addOrderButton
                                                         :clientTableForm:clientTable"/>
+
+    <h:form id="clientTableForm"
+            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <p:toolbar>
             <f:facet name="left">
+
                 <p:commandButton value="Добавить"
                                  icon="ui-icon-circle-plus"
                                  id="addOrderButton"
                                  oncomplete="PF('addClientDialog').show();"
                                  action="#{clientMB.resetEntity}"
-                                 update=":addClientForm:addClGrid"
+                                 update=":addClientForm"
                                  process="@this"
                                  partialSubmit="true"/>
+
+                <span class="ui-separator"/>
+
+                <p:commandButton value="Поиск"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 oncomplete="PF('clientSearchDialog').show();"
+                                 icon="ui-icon-search"
+                                 update=":clientSearchForm:clientSearchTable"/>
+
             </f:facet>
         </p:toolbar>
 
         <p:dataTable id="clientTable"
+                     widgetVar="clientTable"
                      var="client"
-                     value="#{clientMB.lazyDataModel}"
+                     value="#{clientSearchMB.lazyDataModel}"
                      rows="20"
                      selection="#{clientMB.client}"
                      selectionMode="single"
@@ -48,17 +61,15 @@
                     partialSubmit="true"
                     oncomplete="PF('clientDialog').show();"/>
 
-            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" id="name">
+            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" filterMatchMode="" id="name">
                 #{client.name}
             </p:column>
 
-            <p:column headerText="Телефон (моб.)" sortBy="#{client.mobileFirst}" filterBy="#{client.mobileFirst}"
-                      id="mobileFirst">
+            <p:column headerText="Телефон (моб.)">
                 #{client.mobileFirst}
             </p:column>
 
-            <p:column headerText="Телефон" sortBy="#{client.phoneFirst}" filterBy="#{client.phoneFirst}"
-                      id="phoneFirst">
+            <p:column headerText="Телефон">
                 #{client.phoneFirst}
             </p:column>
 
