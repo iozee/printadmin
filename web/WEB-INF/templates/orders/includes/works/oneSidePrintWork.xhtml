@@ -1,0 +1,44 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:o="http://omnifaces.org/ui">
+
+    <o:importConstants type="ru.iozee.easprint.enums.PrintOptionEnum"/>
+
+    <h:panelGrid columns="3"
+                 columnClasses="myColumn">
+
+        Печать
+
+        <p:selectOneMenu value="#{link.printOption}"
+                         id="facePrint_#{service}">
+            <f:selectItem itemLabel="#{PrintOptionEnum.NO_PRINT.name}" itemValue="#{PrintOptionEnum.NO_PRINT}"/>
+            <f:selectItem itemLabel="#{PrintOptionEnum.FULL_COLOR.name}" itemValue="#{PrintOptionEnum.FULL_COLOR}"/>
+            <f:selectItem itemLabel="#{PrintOptionEnum.B_W.name}" itemValue="#{PrintOptionEnum.B_W}"/>
+            <f:selectItem itemLabel="#{PrintOptionEnum.CMYK.name}" itemValue="#{PrintOptionEnum.CMYK}"/>
+            <p:ajax event="change"
+                    listener="#{myTabView.facePrintOptionChange}"
+                    process="@this"
+                    partialSubmit="true"/>
+        </p:selectOneMenu>
+
+        <p:outputPanel id="faceCmyk_#{service}">
+            <p:selectManyButton
+                    value="#{link.cmyk}"
+                    required="true"
+                    label="Цветность - лицевая сторона"
+                    rendered="#{not empty link.printOption and link.printOption.name() eq 'CMYK'}">
+                <f:selectItem itemLabel="C" itemValue="c"/>
+                <f:selectItem itemLabel="M" itemValue="m"/>
+                <f:selectItem itemLabel="Y" itemValue="y"/>
+                <f:selectItem itemLabel="K" itemValue="k"/>
+            </p:selectManyButton>
+        </p:outputPanel>
+
+    </h:panelGrid>
+
+</ui:composition>

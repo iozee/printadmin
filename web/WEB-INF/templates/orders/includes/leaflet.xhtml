@@ -1,0 +1,26 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <ui:include src="attributes/amount.xhtml">
+        <ui:param name="orderItem" value="#{orderItem}"/>
+    </ui:include>
+
+    <ui:include src="attributes/format.xhtml">
+        <ui:param name="orderItem" value="#{orderItem}"/>
+    </ui:include>
+
+    <ui:include src="attributes/material.xhtml">
+        <ui:param name="link" value="#{orderItem.material}"/>
+    </ui:include>
+
+    <ui:include src="works/twoSidePrintWork.xhtml">
+        <ui:param name="faceLink" value="#{orderItem.facePrint}"/>
+        <ui:param name="backLink" value="#{orderItem.backPrint}"/>
+    </ui:include>
+
+</ui:composition>

@@ -41,6 +41,9 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Autowired
   private LaminationDao laminationDao;
 
+  @Autowired
+  private ClientService clientService;
+
   @Override
   @Transactional(readOnly = true)
   public Order getById(int id) {
@@ -78,12 +81,22 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setStatus(orderStatus);
     order.setItemCount(orderItemList.size());
     order.setCost(getOrderCost(orderItemList));
+    updateClientOrdersCount(order, 1);
     order = orderDao.create(order);
     order.setOrderItems(new HashSet<OrderItem>(orderItemList));
     for (OrderItem orderItem : orderItemList) {
       orderItemService.create(orderItem);
     }
     return order;
+  }
+
+  private void updateClientOrdersCount(Order order, int delta) {
+    int ordersCount = order.getClient().getOrdersCount() + delta;
+    if (ordersCount < 0) {
+      ordersCount = 0;
+    }
+    order.getClient().setOrdersCount(ordersCount);
+    clientService.update(order.getClient());
   }
 
   private BigDecimal getOrderCost(List<OrderItem> orderItemList) {
@@ -110,6 +123,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
     for (OrderItem orderItem : order.getOrderItems()) {
       orderItemService.deleteWithoutOrderUpdate(orderItem);
     }
+    updateClientOrdersCount(order, -1);
     orderDao.delete(order);
   }
 

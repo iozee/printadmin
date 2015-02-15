@@ -22,6 +22,9 @@ public class OrderPrintWork extends CommonEntity implements IWork {
   @Transient
   private List<String> cmyk;
 
+  @Column(name = "noPrint")
+  private boolean noPrint;
+
   @Column(name = "isFullColor")
   private boolean isFullColor;
 
@@ -50,6 +53,9 @@ public class OrderPrintWork extends CommonEntity implements IWork {
     if (isFullColor) {
       return PrintOptionEnum.FULL_COLOR;
     }
+    if (noPrint) {
+      return PrintOptionEnum.NO_PRINT;
+    }
     if (c || m || y || k) {
       return PrintOptionEnum.CMYK;
     }
@@ -60,10 +66,40 @@ public class OrderPrintWork extends CommonEntity implements IWork {
     this.printOption = printOption;
     switch (printOption) {
       case FULL_COLOR:
+        noPrint = false;
         isFullColor = true;
+        bw = false;
+        c = false;
+        m = false;
+        y = false;
+        k = false;
         return;
       case B_W:
+        noPrint = false;
+        isFullColor = false;
         bw = true;
+        c = false;
+        m = false;
+        y = false;
+        k = false;
+        return;
+      case NO_PRINT:
+        noPrint = true;
+        isFullColor = false;
+        bw = false;
+        c = false;
+        m = false;
+        y = false;
+        k = false;
+        return;
+      case CMYK:
+        noPrint = false;
+        isFullColor = false;
+        bw = false;
+        c = false;
+        m = false;
+        y = false;
+        k = false;
         return;
     }
   }
@@ -79,10 +115,10 @@ public class OrderPrintWork extends CommonEntity implements IWork {
       if (m) {
         add("m");
       }
-      if (k) {
+      if (y) {
         add("y");
       }
-      if (c) {
+      if (k) {
         add("k");
       }
     }};
@@ -108,6 +144,14 @@ public class OrderPrintWork extends CommonEntity implements IWork {
         continue;
       }
     }
+  }
+
+  public boolean isNoPrint() {
+    return noPrint;
+  }
+
+  public void setNoPrint(boolean noPrint) {
+    this.noPrint = noPrint;
   }
 
   public boolean isFullColor() {

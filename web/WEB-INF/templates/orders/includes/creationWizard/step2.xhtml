@@ -18,18 +18,7 @@
                 <tr>
                     <td align="left">
 
-                        <!-- JSTL here is important! -->
-                        <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.VISITING_CARD}">
-                            <ui:include src="../visitingCard.xhtml">
-                                <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-                            </ui:include>
-                        </c:if>
-
-                        <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.NOTEBOOK}">
-                            <ui:include src="../notebook.xhtml">
-                                <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-                            </ui:include>
-                        </c:if>
+                        <ui:include src="../attributesByService.xhtml"/>
 
                     </td>
                     <td align="center" width="300">

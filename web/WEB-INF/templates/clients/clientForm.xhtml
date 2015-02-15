@@ -23,7 +23,9 @@
                 <p:tab title="Общая информация"
                        id="clientTab">
 
-                    <h:panelGrid columns="2" id="clientGrid">
+                    <h:panelGrid columns="2"
+                                 columnClasses="myColumn myColumn"
+                                 id="clientGrid">
 
                         Имя *
                         <p:inputText value="#{clientMB.client.name}" label="Имя" required="true"
@@ -41,6 +43,10 @@
                             <f:validateRegex
                                     pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$"/>
                         </p:inputText>
+
+                        Количество заказов
+                        <h:outputText value="#{clientMB.client.ordersCount}"/>
+
                     </h:panelGrid>
 
                     <div class="formControls">

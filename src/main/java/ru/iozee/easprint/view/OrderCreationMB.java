@@ -146,7 +146,7 @@ public class OrderCreationMB implements Serializable {
   public void createOrder() {
     try {
       orderService.create(order, orderItemList);
-      ViewUtils.showMessage("Заказ № " + order.getOrderId() + " успешно создан");
+      ViewUtils.showMessage("Заказ номер " + order.getOrderId() + " успешно создан");
       RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     } catch (Exception e) {
       LOG.error(e.getMessage(), e);

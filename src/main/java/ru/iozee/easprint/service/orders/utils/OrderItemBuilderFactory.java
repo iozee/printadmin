@@ -4,9 +4,7 @@ import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.service.orders.builders.EntityBuilder;
-import ru.iozee.easprint.service.orders.builders.NotebookBuilder;
-import ru.iozee.easprint.service.orders.builders.VisitingCardBuilder;
+import ru.iozee.easprint.service.orders.builders.*;
 
 /**
  * @author izerenev
@@ -23,16 +21,16 @@ public final class OrderItemBuilderFactory {
       return new NotebookBuilder();
     }
     if (serviceCode.equals(ServiceEnum.BANNER.name())) {
-
+      return new BannerBuilder();
     }
     if (serviceCode.equals(ServiceEnum.VISITING_CARD.name())) {
       return new VisitingCardBuilder();
     }
     if (serviceCode.equals(ServiceEnum.BROCHURE.name())) {
-
+      return new BrochureBuilder();
     }
     if (serviceCode.equals(ServiceEnum.LEAFLET.name())) {
-
+      return new LeafletBuilder();
     }
     throw new IllegalArgumentException();
   }

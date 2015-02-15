@@ -1,7 +1,10 @@
 package ru.iozee.easprint.model.orders;
 
+import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.CascadeType;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderPrintWork;
 
 import javax.persistence.*;
 
@@ -25,6 +28,16 @@ public class OrderLeaflet extends OrderItem {
   @Column(name = "height", nullable = false)
   private Integer height;
 
+  @OneToOne
+  @JoinColumn(name = "facePrint", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
+  private OrderPrintWork facePrint;
+
+  @OneToOne
+  @JoinColumn(name = "backPrint", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
+  private OrderPrintWork backPrint;
+
   public Material getMaterial() {
     return material;
   }
@@ -47,5 +60,21 @@ public class OrderLeaflet extends OrderItem {
 
   public void setHeight(Integer height) {
     this.height = height;
+  }
+
+  public OrderPrintWork getFacePrint() {
+    return facePrint;
+  }
+
+  public void setFacePrint(OrderPrintWork facePrint) {
+    this.facePrint = facePrint;
+  }
+
+  public OrderPrintWork getBackPrint() {
+    return backPrint;
+  }
+
+  public void setBackPrint(OrderPrintWork backPrint) {
+    this.backPrint = backPrint;
   }
 }

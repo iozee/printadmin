@@ -29,12 +29,12 @@ public class OrderVisitingCard extends OrderItem {
   private Integer height;
 
   @OneToOne
-  @JoinColumn(name = "facePrint")
+  @JoinColumn(name = "facePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork facePrint;
 
   @OneToOne
-  @JoinColumn(name = "backPrint")
+  @JoinColumn(name = "backPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork backPrint;
 

@@ -61,7 +61,7 @@
                     partialSubmit="true"
                     oncomplete="PF('clientDialog').show();"/>
 
-            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" filterMatchMode="" id="name">
+            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" filterMatchMode="contains">
                 #{client.name}
             </p:column>
 
@@ -71,6 +71,10 @@
 
             <p:column headerText="Телефон">
                 #{client.phoneFirst}
+            </p:column>
+
+            <p:column headerText="Количество заказов" sortBy="#{client.ordersCount}">
+                #{client.ordersCount}
             </p:column>
 
             <p:column headerText="Email" sortBy="#{client.email}" filterBy="#{client.email}" id="email">

@@ -1,0 +1,43 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:c="http://java.sun.com/jsp/jstl/core"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:o="http://omnifaces.org/ui">
+
+    <!-- JSTL here is important! -->
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.NOTEBOOK}">
+        <ui:include src="notebook.xhtml">
+            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+        </ui:include>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.BANNER}">
+        <ui:include src="banner.xhtml">
+            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+        </ui:include>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.VISITING_CARD}">
+        <ui:include src="visitingCard.xhtml">
+            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+        </ui:include>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.BROCHURE}">
+        <ui:include src="brochure.xhtml">
+            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+        </ui:include>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.LEAFLET}">
+        <ui:include src="leaflet.xhtml">
+            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+        </ui:include>
+    </c:if>
+
+</ui:composition>

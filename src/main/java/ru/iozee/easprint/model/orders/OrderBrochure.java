@@ -30,12 +30,12 @@ public class OrderBrochure extends OrderItem {
   private Material coverMaterial;
 
   @OneToOne
-  @JoinColumn(name = "coverFacePrint")
+  @JoinColumn(name = "coverFacePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverFacePrint;
 
   @OneToOne
-  @JoinColumn(name = "coverBackPrint")
+  @JoinColumn(name = "coverBackPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackPrint;
 
@@ -55,12 +55,12 @@ public class OrderBrochure extends OrderItem {
   private Material coverBackMaterial;
 
   @OneToOne
-  @JoinColumn(name = "coverBackFacePrint")
+  @JoinColumn(name = "coverBackFacePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackFacePrint;
 
   @OneToOne
-  @JoinColumn(name = "coverBackBackPrint")
+  @JoinColumn(name = "coverBackBackPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackBackPrint;
 
