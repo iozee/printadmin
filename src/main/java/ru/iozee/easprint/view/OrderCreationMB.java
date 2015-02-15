@@ -51,8 +51,6 @@ public class OrderCreationMB implements Serializable {
     order = new Order();
     orderItem = null;
     orderWizardStep = 1;
-    servicesForTabView = null;
-    activeSubService = null;
   }
 
   /**
@@ -62,14 +60,7 @@ public class OrderCreationMB implements Serializable {
     orderItemList = null;
     orderWizardStep = 1;
     orderItem = null;
-    servicesForTabView = null;
-    activeSubService = null;
   }
-
-  // active subservice tab
-  private Service activeSubService;
-
-  private List<Service> servicesForTabView;
 
   public Order getOrder() {
     return order;
@@ -211,7 +202,4 @@ public class OrderCreationMB implements Serializable {
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
   }
 
-  public OrderStatus getOrderStatusByCode(String code) {
-    return orderService.getStatusByCode(code);
-  }
 }
