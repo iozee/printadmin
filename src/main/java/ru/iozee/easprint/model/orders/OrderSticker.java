@@ -1,0 +1,68 @@
+package ru.iozee.easprint.model.orders;
+
+import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.CascadeType;
+import ru.iozee.easprint.model.Material;
+import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderPrintWork;
+
+import javax.persistence.*;
+
+/**
+ * @author izerenev
+ *         Date: 25.12.2014
+ */
+@Entity
+@Table(name = "order_sticker")
+@Access(AccessType.FIELD)
+@PrimaryKeyJoinColumn(name = "id")
+public class OrderSticker extends OrderItem {
+
+  @ManyToOne
+  @JoinColumn(name = "material", nullable = false)
+  private Material material;
+
+  @Column(name = "width", nullable = false)
+  private Integer width;
+
+  @Column(name = "height", nullable = false)
+  private Integer height;
+
+  @OneToOne
+  @JoinColumn(name = "facePrint", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
+  private OrderPrintWork facePrint;
+
+  public Material getMaterial() {
+    return material;
+  }
+
+  public void setMaterial(Material material) {
+    this.material = material;
+  }
+
+  public Integer getWidth() {
+    return width;
+  }
+
+  public void setWidth(Integer width) {
+    this.width = width;
+  }
+
+  public Integer getHeight() {
+    return height;
+  }
+
+  public void setHeight(Integer height) {
+    this.height = height;
+  }
+
+  public OrderPrintWork getFacePrint() {
+    return facePrint;
+  }
+
+  public void setFacePrint(OrderPrintWork facePrint) {
+    this.facePrint = facePrint;
+  }
+
+}

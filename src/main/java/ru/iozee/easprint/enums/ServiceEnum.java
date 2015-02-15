@@ -14,6 +14,12 @@ public enum ServiceEnum implements IService {
 
   BROCHURE,
 
-  LEAFLET
+  LEAFLET,
+
+  BOOKLET,
+
+  CALENDAR,
+
+  STICKER
 
 }

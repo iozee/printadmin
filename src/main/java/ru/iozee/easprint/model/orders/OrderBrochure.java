@@ -47,9 +47,6 @@ public class OrderBrochure extends OrderItem {
   @JoinColumn(name = "blockMaterial", nullable = false)
   private Material blockMaterial;
 
-  @Column(name = "blockPageCount", nullable = false)
-  private Integer blockPageCount;
-
   @ManyToOne
   @JoinColumn(name = "coverBackMaterial", nullable = false)
   private Material coverBackMaterial;
@@ -67,6 +64,9 @@ public class OrderBrochure extends OrderItem {
   @ManyToOne
   @JoinColumn(name = "coverBackLamination")
   private Lamination coverBackLamination;
+
+  @Column(name = "pageCount", nullable = false)
+  private Integer pageCount;
 
   public Integer getWidth() {
     return width;
@@ -116,14 +116,6 @@ public class OrderBrochure extends OrderItem {
     this.blockMaterial = blockMaterial;
   }
 
-  public Integer getBlockPageCount() {
-    return blockPageCount;
-  }
-
-  public void setBlockPageCount(Integer blockPageCount) {
-    this.blockPageCount = blockPageCount;
-  }
-
   public Material getCoverBackMaterial() {
     return coverBackMaterial;
   }
@@ -162,5 +154,13 @@ public class OrderBrochure extends OrderItem {
 
   public void setCoverBackLamination(Lamination coverBackLamination) {
     this.coverBackLamination = coverBackLamination;
+  }
+
+  public Integer getPageCount() {
+    return pageCount;
+  }
+
+  public void setPageCount(Integer pageCount) {
+    this.pageCount = pageCount;
   }
 }

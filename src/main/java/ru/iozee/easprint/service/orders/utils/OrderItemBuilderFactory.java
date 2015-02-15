@@ -32,6 +32,15 @@ public final class OrderItemBuilderFactory {
     if (serviceCode.equals(ServiceEnum.LEAFLET.name())) {
       return new LeafletBuilder();
     }
+    if (serviceCode.equals(ServiceEnum.BOOKLET.name())) {
+      return new BookletBuilder();
+    }
+    if (serviceCode.equals(ServiceEnum.CALENDAR.name())) {
+      return new CalendarBuilder();
+    }
+    if (serviceCode.equals(ServiceEnum.STICKER.name())) {
+      return new StickerBuilder();
+    }
     throw new IllegalArgumentException();
   }
 

@@ -33,8 +33,7 @@
 
             <p:dataGrid value="#{serviceMB.allServices}"
                         var="service"
-                        columns="4"
-                        rows="5">
+                        columns="4">
                 <p:panel>
                     <p:commandButton value="#{service.name}"
                                      action="#{orderCreationMB.wizardStep2(service)}"

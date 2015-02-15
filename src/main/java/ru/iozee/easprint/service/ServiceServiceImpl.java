@@ -76,6 +76,6 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public List<Service> getAllServices() {
-    return serviceDao.getAllServices();
+    return serviceDao.getAll();
   }
 }

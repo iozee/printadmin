@@ -72,7 +72,7 @@
   <!-- set to Production to cache static resources -->
   <context-param>
     <param-name>javax.faces.PROJECT_STAGE</param-name>
-    <param-value>Production</param-value>
+    <param-value>Development</param-value>
   </context-param>
 
   <filter>

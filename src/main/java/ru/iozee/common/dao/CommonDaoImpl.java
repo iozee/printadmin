@@ -46,7 +46,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final List<Entity> getAll() {
-    return CriteriaUtils.listAndCast(createCriteria().setCacheable(true).addOrder(Order.asc("id")));
+    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc("id")));
   }
 
   public final List<Entity> getByCriteria(CommonCriteria commonCriteria) {
@@ -85,12 +85,12 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final List<Entity> getAllASC(String attribute) {
-    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc(attribute)).setCacheable(true));
+    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc(attribute)));
   }
 
   @Override
   public final List<Entity> getAllDESC(String attribute) {
-    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.desc(attribute)).setCacheable(true));
+    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.desc(attribute)));
   }
 
   @SuppressWarnings("unchecked")

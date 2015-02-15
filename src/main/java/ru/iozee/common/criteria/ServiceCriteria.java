@@ -14,7 +14,4 @@ public final class ServiceCriteria extends CommonCriteria {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 
-  public void addParentIsNullCondition() {
-    addIsNullCondition("parent");
-  }
 }

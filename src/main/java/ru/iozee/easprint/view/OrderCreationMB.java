@@ -19,7 +19,6 @@ import javax.inject.Named;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 /**
  * @author izerenev
@@ -54,11 +53,6 @@ public class OrderCreationMB implements Serializable {
     orderWizardStep = 1;
     servicesForTabView = null;
     activeSubService = null;
-  }
-
-  public void initForOrderEdit() {
-    servicesForTabView = null;
-    initServicesForTabView(orderItem);
   }
 
   /**
@@ -122,8 +116,6 @@ public class OrderCreationMB implements Serializable {
    */
   public void wizardStep2(Service orderItemService) {
     orderItem = OrderItemBuilderFactory.createOrderItemByService(order, orderItemService);
-    // need to re-initForOrderCreation subservices tabs when adding item
-    initForOrderEdit();
     orderWizardStep = 2;
   }
 
@@ -156,83 +148,6 @@ public class OrderCreationMB implements Serializable {
 
   public boolean isOrderEmpty() {
     return orderItemList == null || orderItemList.isEmpty();
-  }
-
-  public List<Service> getServicesForTabView() {
-    return getServicesForTabViewWithExistingOrderItem();
-  }
-
-  public List<Service> getServicesForTabViewWithExistingOrderItem() {
-    if (servicesForTabView != null) {
-      return servicesForTabView;
-    }
-    initServicesForTabView(orderItem);
-    return servicesForTabView;
-  }
-
-  /**
-   * инитим вкладки - шаги создания позиции заказа для выбранной услуги на шаге 2
-   */
-  private void initServicesForTabView(OrderItem orderItem) {
-    Set<Service> subServices = orderItem.getService().getSubServices();
-    if (subServices.isEmpty()) {
-      activeSubService = orderItem.getService();
-      return;
-    }
-    List<Service> resultList = new ArrayList<Service>(subServices.size() + 1);
-    resultList.add(orderItem.getService());
-    resultList.addAll(subServices);
-    servicesForTabView = resultList;
-    activeSubService = servicesForTabView.get(0);
-  }
-
-  public Service getActiveSubService() {
-    return activeSubService;
-  }
-
-  public void setActiveSubService(Service activeSubService) {
-    this.activeSubService = activeSubService;
-  }
-
-  public Service getNextSubService() {
-    int activeSubServiceIndex = getServicesForTabView().indexOf(activeSubService);
-    int lastindex = getServicesForTabView().size() - 1;
-    if (activeSubServiceIndex < lastindex) {
-      return getServicesForTabView().get(activeSubServiceIndex + 1);
-    }
-    throw new IllegalStateException();
-  }
-
-  public Service getPreviousSubService() {
-    int activeSubServiceIndex = getServicesForTabView().indexOf(activeSubService);
-    if (activeSubServiceIndex > 0) {
-      return getServicesForTabView().get(activeSubServiceIndex - 1);
-    }
-    throw new IllegalStateException();
-  }
-
-  public boolean isSubServiveFirst() {
-    return activeSubService == getServicesForTabView().get(0);
-  }
-
-  public boolean isSubServiveLast() {
-    return activeSubService == getServicesForTabView().get(getServicesForTabView().size() - 1);
-  }
-
-  public void goToPreviousTab() {
-    if (!isSubServiveFirst()) {
-      activeSubService = getPreviousSubService();
-    } else {
-      throw new IllegalStateException("Error going to previous subservice: subservice " + activeSubService + " is already first.");
-    }
-  }
-
-  public void goToNextTab() {
-    if (!isSubServiveLast()) {
-      activeSubService = getNextSubService();
-    } else {
-      throw new IllegalStateException("Error going to next subservice: subservice " + activeSubService + " is already last.");
-    }
   }
 
   public void deleteOrderItem() {

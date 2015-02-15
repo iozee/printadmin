@@ -6,6 +6,8 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
+    <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+
     <ui:include src="attributes/amount.xhtml">
         <ui:param name="orderItem" value="#{orderItem}"/>
     </ui:include>
@@ -19,7 +21,7 @@
     </ui:include>
 
     <ui:include src="works/oneSidePrintWork.xhtml">
-        <ui:param name="link" value="#{orderItem.print}"/>
+        <ui:param name="faceLink" value="#{orderItem.print}"/>
     </ui:include>
 
 </ui:composition>

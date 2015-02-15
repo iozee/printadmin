@@ -1,0 +1,64 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+
+    <p:fieldset legend="Общее">
+
+        <ui:include src="attributes/amount.xhtml">
+            <ui:param name="orderItem" value="#{orderItem}"/>
+        </ui:include>
+
+        <ui:include src="attributes/format.xhtml">
+            <ui:param name="orderItem" value="#{orderItem}"/>
+        </ui:include>
+
+    </p:fieldset>
+
+    <p:fieldset legend="Обложка">
+
+        <ui:include src="attributes/material.xhtml">
+            <ui:param name="link" value="#{orderItem.coverMaterial}"/>
+        </ui:include>
+
+        <ui:include src="works/twoSidePrintWork.xhtml">
+            <ui:param name="faceLink" value="#{orderItem.coverFacePrint}"/>
+            <ui:param name="backLink" value="#{orderItem.coverBackPrint}"/>
+            <ui:param name="service" value="calendar_cover"/>
+        </ui:include>
+
+    </p:fieldset>
+
+    <p:fieldset legend="Блок">
+
+        <ui:include src="attributes/pageCount.xhtml">
+            <ui:param name="orderItem" value="#{orderItem}"/>
+        </ui:include>
+
+        <ui:include src="attributes/material.xhtml">
+            <ui:param name="link" value="#{orderItem.blockMaterial}"/>
+        </ui:include>
+
+    </p:fieldset>
+
+    <p:fieldset legend="Подложка">
+
+        <ui:include src="attributes/material.xhtml">
+            <ui:param name="link" value="#{orderItem.coverBackMaterial}"/>
+            <ui:param name="title" value="Материал подложки"/>
+        </ui:include>
+
+        <ui:include src="works/twoSidePrintWork.xhtml">
+            <ui:param name="faceLink" value="#{orderItem.coverBackFacePrint}"/>
+            <ui:param name="backLink" value="#{orderItem.coverBackBackPrint}"/>
+            <ui:param name="service" value="calendar_cover_back"/>
+        </ui:include>
+
+    </p:fieldset>
+
+</ui:composition>

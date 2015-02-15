@@ -11,33 +11,35 @@
 
     <!-- JSTL here is important! -->
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.NOTEBOOK}">
-        <ui:include src="notebook.xhtml">
-            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-        </ui:include>
+        <ui:include src="notebook.xhtml"/>
     </c:if>
 
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.BANNER}">
-        <ui:include src="banner.xhtml">
-            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-        </ui:include>
+        <ui:include src="banner.xhtml"/>
     </c:if>
 
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.VISITING_CARD}">
-        <ui:include src="visitingCard.xhtml">
-            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-        </ui:include>
+        <ui:include src="visitingCard.xhtml"/>
     </c:if>
 
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.BROCHURE}">
-        <ui:include src="brochure.xhtml">
-            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-        </ui:include>
+        <ui:include src="brochure.xhtml"/>
     </c:if>
 
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.LEAFLET}">
-        <ui:include src="leaflet.xhtml">
-            <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
-        </ui:include>
+        <ui:include src="leaflet.xhtml"/>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.BOOKLET}">
+        <ui:include src="booklet.xhtml"/>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.CALENDAR}">
+        <ui:include src="calendar.xhtml"/>
+    </c:if>
+
+    <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.STICKER}">
+        <ui:include src="sticker.xhtml"/>
     </c:if>
 
 </ui:composition>
