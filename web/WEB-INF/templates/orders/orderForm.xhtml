@@ -42,6 +42,11 @@
                     </h:panelGrid>
 
                     <h:panelGrid columns="2" width="80%" cellpadding="5">
+                        Сумма
+                        <h:outputText value="#{orderCreationMB.order.cost}">
+                            <f:convertNumber type="currency" currencySymbol="р."/>
+                        </h:outputText>
+
                         Статус *
                         <p:selectOneMenu value="#{orderCreationMB.order.status}"
                                          converter="#{orderStatusConverter}"
@@ -86,7 +91,7 @@
                              selectionMode="single"
                              rowKey="#{item.id}"
                              scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
-                             scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '205' : '0'}"
+                             scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '250' : '0'}"
                              sortBy="#{item.order.timeCreated}"
                              widgetVar="orderItems">
 

@@ -12,9 +12,10 @@
     <h:panelGrid columns="3"
                  columnClasses="myColumn">
 
-        Печать - лицевая сторона
+        Печать - лицевая сторона *
 
         <p:selectOneMenu value="#{faceLink.printOption}"
+                         required="true"
                          id="facePrint_#{service}">
             <f:selectItem itemLabel="#{PrintOptionEnum.NO_PRINT.name}" itemValue="#{PrintOptionEnum.NO_PRINT}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.FULL_COLOR.name}" itemValue="#{PrintOptionEnum.FULL_COLOR}"/>
@@ -44,9 +45,10 @@
     <h:panelGrid columns="3"
                  columnClasses="myColumn">
 
-        Печать - оборотная сторона
+        Печать - оборотная сторона *
 
         <p:selectOneMenu value="#{backLink.printOption}"
+                         required="true"
                          id="backPrint_#{service}">
             <f:selectItem itemLabel="#{PrintOptionEnum.NO_PRINT.name}" itemValue="#{PrintOptionEnum.NO_PRINT}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.FULL_COLOR.name}" itemValue="#{PrintOptionEnum.FULL_COLOR}"/>

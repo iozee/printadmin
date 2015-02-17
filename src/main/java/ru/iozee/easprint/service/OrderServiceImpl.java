@@ -12,7 +12,6 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashSet;
@@ -46,18 +45,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public Order getById(int id) {
-    return orderDao.getById(id);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<Order> getAll() {
-    return orderDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<Order> getAllByCriteria(CommonCriteria criteria) {
     return orderDao.getByCriteria(criteria);
   }
@@ -69,23 +56,16 @@ public class OrderServiceImpl implements OrderService, Serializable {
   }
 
   @Override
-  public Order create(Order order) {
-    throw new UnsupportedOperationException();
-  }
-
-  @Override
   public Order create(Order order, List<OrderItem> orderItemList) {
     order.setOrderId(getNewOrderId());
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
-    order.setItemCount(orderItemList.size());
-    order.setCost(getOrderCost(orderItemList));
     updateClientOrdersCount(order, 1);
     order = orderDao.create(order);
     order.setOrderItems(new HashSet<OrderItem>(orderItemList));
     for (OrderItem orderItem : orderItemList) {
-      orderItemService.create(orderItem);
+      orderItemService.createOrderItem(orderItem);
     }
     return order;
   }
@@ -97,14 +77,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
     }
     order.getClient().setOrdersCount(ordersCount);
     clientService.update(order.getClient());
-  }
-
-  private BigDecimal getOrderCost(List<OrderItem> orderItemList) {
-    BigDecimal result = BigDecimal.ZERO;
-    for (OrderItem orderItem : orderItemList) {
-      result = result.add(orderItem.getCost());
-    }
-    return result;
   }
 
   @Override
@@ -193,5 +165,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   public int getAllCount() {
     return orderDao.getAllCount();
+  }
+
+  @Override
+  public void refreshOrderInSession(Order order) {
+    orderDao.refresh(order);
   }
 }

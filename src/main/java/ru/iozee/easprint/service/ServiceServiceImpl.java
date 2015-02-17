@@ -24,14 +24,9 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   private MaterialDao materialDao;
 
   @Override
+  @Transactional(readOnly = true)
   public Service getById(int id) {
     return serviceDao.getById(id);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<Service> getAll() {
-    return serviceDao.getAll();
   }
 
   @Override
@@ -46,17 +41,14 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
     return serviceDao.getCountByCriteria(criteria);
   }
 
-  @Override
   public Service create(Service service) {
     return serviceDao.create(service);
   }
 
-  @Override
   public void update(Service service) {
     serviceDao.update(service);
   }
 
-  @Override
   public void delete(Service service) {
     serviceDao.delete(service);
   }
@@ -65,12 +57,6 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   @Transactional(readOnly = true)
   public List<Material> getAllMaterials() {
     return materialDao.getAll();
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public Material getMaterialById(int id) {
-    return materialDao.getById(id);
   }
 
   @Override

@@ -1,6 +1,7 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
         xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:c="http://java.sun.com/jsp/jstl/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
@@ -24,7 +25,7 @@
 
             <p:outputPanel id="orderItemPanel">
 
-                <table style="width: 100%" class="top">
+                <table style="width: 100%">
                     <tr>
                         <td align="left">
 
@@ -34,19 +35,23 @@
                                 <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
 
                                 Статус *
-                                <p:selectOneMenu value="#{orderCreationMB.orderItem.status}"
-                                                 converter="#{orderItemStatusConverter}"
-                                                 required="true"
-                                                 label="Статус">
-                                    <f:selectItem itemLabel="#{orderCreationMB.orderItem.status}"
-                                                  itemValue="#{orderCreationMB.orderItem.status}"/>
-                                    <f:selectItems value="#{orderCreationMB.orderItem.status.orderItemStatusLinks}"
-                                                   var="statusTransition"
-                                                   itemLabel="#{statusTransition.nextStatus}"
-                                                   itemDescription="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                                   itemDisabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
-                                                   itemValue="#{statusTransition.nextStatus}"/>
-                                </p:selectOneMenu>
+                                <p:outputPanel>
+                                    <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
+                                                  iconPos="right">
+                                        <c:forEach
+                                                items="#{orderCreationMB.orderItem.status.orderItemStatusLinks.toArray()}"
+                                                var="statusTransition"
+                                                varStatus="currentItem">
+                                            <p:separator rendered="#{currentItem.index > 0 and
+                                                    fn:length(orderCreationMB.orderItem.status.orderItemStatusLinks) > 1}"/>
+                                            <p:menuitem value="#{statusTransition.nextStatus.name}"
+                                                        action="#{orderCreationMB.setOrderItemStatus(statusTransition.nextStatus)}"
+                                                        process="@this"
+                                                        partialSubmit="true"
+                                                        update=":orderItemForm:orderItemGrid :orderForm:orderPanel"/>
+                                        </c:forEach>
+                                    </p:menuButton>
+                                </p:outputPanel>
 
                             </h:panelGrid>
 

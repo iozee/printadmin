@@ -42,4 +42,10 @@
         <ui:include src="sticker.xhtml"/>
     </c:if>
 
+    <h:panelGrid columns="2"
+                 columnClasses="myColumn myColumn">
+        Комментарий
+        <p:inputTextarea value="#{orderCreationMB.orderItem.comment}"/>
+    </h:panelGrid>
+
 </ui:composition>

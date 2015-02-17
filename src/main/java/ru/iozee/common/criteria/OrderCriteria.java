@@ -22,6 +22,10 @@ import java.util.Map;
  */
 public final class OrderCriteria extends CommonCriteria {
 
+  public OrderCriteria() {
+    super();
+  }
+
   public OrderCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }

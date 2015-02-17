@@ -27,16 +27,22 @@ public abstract class CommonCriteria {
 
   private List<CriteriaTransformer> criteriaTransformers;
 
+  public CommonCriteria() {
+    this(0, 0, "id", PFSortOrderConverter.getSortOrder(IozeeSortOrder.DESCENDING), null);
+  }
+
   public CommonCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
     this.firstItemIndex = firstItemIndex;
     this.limit = limit;
     this.sortField = sortField;
     this.sortOrder = PFSortOrderConverter.getSortOrder(sortOrder);
-    for (Map.Entry<String, Object> entry : conditions.entrySet()) {
-      if (entry.getValue() instanceof String) {
-        addStartsWithCondition(entry.getKey(), (String) entry.getValue());
-      } else {
-        addCondition(entry.getKey(), entry.getValue());
+    if (conditions != null) {
+      for (Map.Entry<String, Object> entry : conditions.entrySet()) {
+        if (entry.getValue() instanceof String) {
+          addStartsWithCondition(entry.getKey(), (String) entry.getValue());
+        } else {
+          addCondition(entry.getKey(), entry.getValue());
+        }
       }
     }
   }

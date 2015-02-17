@@ -1,6 +1,7 @@
 package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.Formula;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
@@ -25,7 +26,7 @@ public class Order extends CommonEntity {
   @BatchSize(size = 2)
   private Set<OrderItem> orderItems;
 
-  @Column(name = "itemCount")
+  @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.orderId = id)")
   private int itemCount;
 
   @Column(name = "dateCreated")
@@ -34,14 +35,32 @@ public class Order extends CommonEntity {
   @Column(name = "timeCreated")
   private Date timeCreated;
 
-  @Column(name = "readiness")
+  @Formula("(SELECT IFNULL( (" +
+      "SELECT CEILING( (" +
+      "(" +
+      "SELECT COUNT(*)" +
+      "FROM order_item " +
+      "INNER JOIN order_item_status " +
+      "STATUS ON order_item.status = status.id " +
+      "WHERE order_item.orderId = id " +
+      "AND status.code " +
+      "IN (" +
+      "'COMPLETE', 'GIVEN_TO_CLIENT'" +
+      ") ) / (" +
+      "SELECT COUNT( * ) " +
+      "FROM order_item " +
+      "WHERE order_item.orderId = id )" +
+      ") * 100" +
+      ")" +
+      "), 0" +
+      "))")
   private byte readiness;
 
   @ManyToOne
   @JoinColumn(name = "status", nullable = false)
   private OrderStatus status;
 
-  @Column(name = "cost")
+  @Formula("(SELECT SUM(order_item.cost) FROM order_item WHERE order_item.orderId = id)")
   private BigDecimal cost;
 
   @Column(name = "orderId", nullable = false)
@@ -65,10 +84,6 @@ public class Order extends CommonEntity {
 
   public int getItemCount() {
     return itemCount;
-  }
-
-  public void setItemCount(int itemCount) {
-    this.itemCount = itemCount;
   }
 
   public Date getDateCreated() {
@@ -99,16 +114,8 @@ public class Order extends CommonEntity {
     return readiness;
   }
 
-  public void setReadiness(byte readiness) {
-    this.readiness = readiness;
-  }
-
   public BigDecimal getCost() {
     return cost;
-  }
-
-  public void setCost(BigDecimal cost) {
-    this.cost = cost;
   }
 
   public String getOrderId() {

@@ -45,7 +45,7 @@
                                  rendered="#{orderCreationMB.order.id ne 0}"
                                  icon="ui-icon-check"
                                  update=":orderForm:orderPanel :orderTableForm"
-                                 action="#{orderCreationMB.addOrderItemToExistingOrder}"/>
+                                 action="#{orderCreationMB.addOrderItem}"/>
 
                 <p:commandButton value="Отмена"
                                  rendered="#{orderCreationMB.isOrderEmpty()}"

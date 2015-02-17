@@ -5,6 +5,7 @@ import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
@@ -141,12 +142,6 @@ public class OrderCreationMB implements Serializable {
     return orderItemList == null || orderItemList.isEmpty();
   }
 
-  public void deleteOrderItem() {
-    String orderItemServiceName = orderItem.getService().getName();
-    orderItemService.delete(orderItem);
-    ViewUtils.showMessage("Позиция " + orderItemServiceName + " удалена из заказа " + order.getOrderId());
-  }
-
   public List<OrderStatus> getAllOrderStatuses() {
     return orderService.getAllStatuses();
   }
@@ -154,7 +149,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAll()) {
+      for (Order order : orderService.getAllByCriteria(new OrderCriteria())) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -196,10 +191,28 @@ public class OrderCreationMB implements Serializable {
     }
   }
 
-  public void addOrderItemToExistingOrder() {
-    orderItemService.addOrderItem(orderItem);
+  public void addOrderItem() {
+    orderItemService.createOrderItem(orderItem);
+    orderService.refreshOrderInSession(order);
     ViewUtils.showMessage("Позиция успешно добавлена к заказу " + order.getOrderId());
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
+  }
+
+  public void deleteOrderItem() {
+    String orderItemServiceName = orderItem.getService().getName();
+    orderItemService.delete(orderItem);
+    orderService.refreshOrderInSession(order);
+    ViewUtils.showMessage("Позиция " + orderItemServiceName + " удалена из заказа " + order.getOrderId());
+  }
+
+  public OrderStatus getOrderStatusByCode(String code) {
+    return orderService.getStatusByCode(code);
+  }
+
+  public void setOrderItemStatus(OrderItemStatus newStatus) {
+    orderItemService.setStatus(newStatus, orderItem);
+    orderService.refreshOrderInSession(order);
+    ViewUtils.showMessage("Статус позиции заказа изменен на " + newStatus.getName());
   }
 
 }
