@@ -127,6 +127,7 @@
                               rendered="#{sec:isManager() and not empty orderCreationMB.order.orderItems}">
                         <p:commandButton value="Удалить"
                                          oncomplete="PF('confirmOrderItemDelete').show();"
+                                         update=":confirmOrderItemDelete"
                                          process="@this"
                                          partialSubmit="true">
                             <f:setPropertyActionListener value="#{item}" target="#{orderCreationMB.orderItem}"/>
