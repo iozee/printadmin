@@ -40,14 +40,3 @@ process="@this" на p:ajax
 просмотр
 удаление
 редактирование
-
------------
-
-service attrs in db
-++++++++++
-required
-hide/show attrs
-
-service attrs in class
-++++++++++
-наглядность

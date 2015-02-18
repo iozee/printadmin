@@ -2,6 +2,7 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.annotations.Formula;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
@@ -31,7 +32,7 @@ public class Client extends NamedCommonEntity {
   @Column(name = "email")
   private String email;
 
-  @Column(name = "ordersCount")
+  @Formula("(SELECT COUNT(*) FROM orders WHERE orders.clientId = id)")
   private int ordersCount;
 
   public String getPhoneFirst() {
@@ -78,7 +79,4 @@ public class Client extends NamedCommonEntity {
     return ordersCount;
   }
 
-  public void setOrdersCount(int ordersCount) {
-    this.ordersCount = ordersCount;
-  }
 }

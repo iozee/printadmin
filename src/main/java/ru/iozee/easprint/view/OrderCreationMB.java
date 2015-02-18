@@ -1,6 +1,7 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
+import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
@@ -213,6 +214,12 @@ public class OrderCreationMB implements Serializable {
     orderItemService.setStatus(newStatus, orderItem);
     orderService.refreshOrderInSession(order);
     ViewUtils.showMessage("Статус позиции заказа изменен на " + newStatus.getName());
+  }
+
+  public void onHistoryEntrySelect(TimelineSelectEvent e) {
+    OrderCriteria criteria = new OrderCriteria();
+    criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
+    order = orderService.getAllByCriteria(criteria).get(0);
   }
 
 }

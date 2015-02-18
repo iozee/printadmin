@@ -7,9 +7,11 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <h:form>
-        <p:dialog header="История заказов" widgetVar="orderHistoryDialog" modal="true" resizable="false"
-                  position="center center" dynamic="true">
-            <pe:timeline id="timeline" value="#{orderCreationMB.allOrdersTimeline}"
+        <p:dialog header="История заказов"
+                  widgetVar="orderHistoryDialog"
+                  modal="true" resizable="false"
+                  dynamic="true">
+            <pe:timeline value="#{orderCreationMB.allOrdersTimeline}"
                          width="1000px"
                          height="400px"
                          selectable="true"
@@ -21,6 +23,11 @@
                          showCurrentTime="true"
                          showNavigation="false"
                          locale="ru">
+                <p:ajax event="select"
+                        listener="#{orderCreationMB.onHistoryEntrySelect}"
+                        oncomplete="PF('orderDialog').show();"
+                        update=":orderForm"
+                        process="@form"/>
             </pe:timeline>
         </p:dialog>
     </h:form>

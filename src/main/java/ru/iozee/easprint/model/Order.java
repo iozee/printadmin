@@ -14,7 +14,7 @@ import java.util.Set;
  *         Date: 08.05.2014
  */
 @Entity
-@Table(name = "\"order\"")
+@Table(name = "orders")
 @Access(AccessType.FIELD)
 public class Order extends CommonEntity {
 

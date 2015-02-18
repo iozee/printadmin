@@ -61,22 +61,12 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setDateCreated(new Date());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
-    updateClientOrdersCount(order, 1);
     order = orderDao.create(order);
     order.setOrderItems(new HashSet<OrderItem>(orderItemList));
     for (OrderItem orderItem : orderItemList) {
       orderItemService.createOrderItem(orderItem);
     }
     return order;
-  }
-
-  private void updateClientOrdersCount(Order order, int delta) {
-    int ordersCount = order.getClient().getOrdersCount() + delta;
-    if (ordersCount < 0) {
-      ordersCount = 0;
-    }
-    order.getClient().setOrdersCount(ordersCount);
-    clientService.update(order.getClient());
   }
 
   @Override
@@ -95,7 +85,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
     for (OrderItem orderItem : order.getOrderItems()) {
       orderItemService.deleteWithoutOrderUpdate(orderItem);
     }
-    updateClientOrdersCount(order, -1);
     orderDao.delete(order);
   }
 
