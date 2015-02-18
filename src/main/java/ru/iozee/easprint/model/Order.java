@@ -60,7 +60,7 @@ public class Order extends CommonEntity {
   @JoinColumn(name = "status", nullable = false)
   private OrderStatus status;
 
-  @Formula("(SELECT SUM(order_item.cost) FROM order_item WHERE order_item.orderId = id)")
+  @Formula("(SELECT IFNULL((SELECT SUM(order_item.cost) FROM order_item WHERE order_item.orderId = id), 0))")
   private BigDecimal cost;
 
   @Column(name = "orderId", nullable = false)
