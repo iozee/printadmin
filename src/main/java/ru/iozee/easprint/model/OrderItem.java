@@ -1,5 +1,8 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
@@ -13,18 +16,22 @@ import java.math.BigDecimal;
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
 @Inheritance(strategy = InheritanceType.JOINED)
+@Audited
 public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne
   @JoinColumn(name = "orderId", nullable = false)
+  @NotAudited
   private Order order;
 
   @ManyToOne
   @JoinColumn(name = "serviceId", nullable = false)
+  @NotAudited
   private Service service;
 
   @ManyToOne
   @JoinColumn(name = "status", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private OrderItemStatus status;
 
   @Column(name = "amount", nullable = false)

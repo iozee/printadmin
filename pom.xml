@@ -12,17 +12,12 @@
   <properties>
     <spring>4.0.5.RELEASE</spring>
     <spring-security>3.2.4.RELEASE</spring-security>
-    <hibernate>4.3.6.Final</hibernate>
-
+    <hibernate>4.3.8.Final</hibernate>
     <jsf>2.2.8-02</jsf>
-
     <primefaces>5.1</primefaces>
     <primefaces-themes>1.0.10</primefaces-themes>
     <primefaces-extensions>3.0.0</primefaces-extensions>
-
     <omnifaces>2.0</omnifaces>
-
-    <iozee-common>1.0-SNAPSHOT</iozee-common>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -226,6 +221,11 @@
     <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-ehcache</artifactId>
+      <version>${hibernate}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-envers</artifactId>
       <version>${hibernate}</version>
     </dependency>
 

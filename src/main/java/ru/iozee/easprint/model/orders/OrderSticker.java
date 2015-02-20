@@ -2,6 +2,8 @@ package ru.iozee.easprint.model.orders;
 
 import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.CascadeType;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderPrintWork;
@@ -16,10 +18,12 @@ import javax.persistence.*;
 @Table(name = "order_sticker")
 @Access(AccessType.FIELD)
 @PrimaryKeyJoinColumn(name = "id")
+@Audited
 public class OrderSticker extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "material", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material material;
 
   @Column(name = "width", nullable = false)
@@ -31,6 +35,7 @@ public class OrderSticker extends OrderItem {
   @OneToOne
   @JoinColumn(name = "facePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private OrderPrintWork facePrint;
 
   public Material getMaterial() {
