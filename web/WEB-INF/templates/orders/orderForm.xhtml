@@ -31,7 +31,7 @@
                         Клиент
                         <h:outputText value="#{orderCreationMB.order.client}"/>
 
-                        Дата заказа
+                        Дата создания
                         <h:outputText value="#{orderCreationMB.order.timeCreated}">
                             <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
                         </h:outputText>
@@ -92,8 +92,7 @@
                              rowKey="#{item.id}"
                              scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
                              scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '250' : '0'}"
-                             sortBy="#{item.order.timeCreated}"
-                             widgetVar="orderItems">
+                             sortBy="#{item.order.id}">
 
                     <p:ajax event="rowSelect"
                             update=":orderItemForm"
@@ -104,6 +103,12 @@
                     <f:facet name="header">
                         Позиции заказа
                     </f:facet>
+
+                    <p:column headerText="Дата создания" rendered="#{not empty orderCreationMB.order.orderItems}">
+                        <h:outputText value="#{item.timeCreated}">
+                            <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                        </h:outputText>
+                    </p:column>
 
                     <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
                         #{item.service.name}
@@ -141,7 +146,7 @@
                         <p:column colspan="2" style="text-align: right; border-left: none">
                             Итого:
                         </p:column>
-                        <p:column colspan="2">
+                        <p:column colspan="3">
                             <h:outputText value="#{orderCreationMB.order.cost}">
                                 <f:convertNumber type="currency" currencySymbol="р."/>
                             </h:outputText>

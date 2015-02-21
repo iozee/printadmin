@@ -47,6 +47,8 @@
                                                     fn:length(orderCreationMB.orderItem.status.orderItemStatusLinks) > 1}"/>
                                             <p:menuitem value="#{statusTransition.nextStatus.name}"
                                                         action="#{orderCreationMB.setOrderItemStatus(statusTransition.nextStatus)}"
+                                                        title="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                                        disabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
                                                         process="@this"
                                                         partialSubmit="true"
                                                         update=":orderItemForm:orderItemGrid :orderForm:orderPanel"/>

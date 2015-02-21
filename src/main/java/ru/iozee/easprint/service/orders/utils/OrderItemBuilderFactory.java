@@ -6,6 +6,8 @@ import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.orders.builders.*;
 
+import java.util.Date;
+
 /**
  * @author izerenev
  *         Date: 26.01.2015
@@ -47,6 +49,8 @@ public final class OrderItemBuilderFactory {
   public static OrderItem createOrderItemByService(Order order, Service service) {
     OrderItem result = getBuilder(service).build();
     result.setService(service);
+    result.setDateCreated(new Date());
+    result.setTimeCreated(new Date());
     result.setOrder(order);
     return result;
   }

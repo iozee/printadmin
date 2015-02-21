@@ -9,6 +9,7 @@ import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  * @author izerenev
@@ -41,11 +42,33 @@ public abstract class OrderItem extends CommonEntity {
   @Column(name = "amount", nullable = false)
   private Integer amount;
 
-  @Column(name = "cost")
+  @Column(name = "cost", nullable = false)
   private BigDecimal cost;
 
   @Column(name = "comment")
   private String comment;
+
+  @Column(name = "dateCreated", nullable = false)
+  private Date dateCreated;
+
+  @Column(name = "timeCreated", nullable = false)
+  private Date timeCreated;
+
+  public void setDateCreated(Date dateCreated) {
+    this.dateCreated = dateCreated;
+  }
+
+  public void setTimeCreated(Date timeCreated) {
+    this.timeCreated = timeCreated;
+  }
+
+  public Date getTimeCreated() {
+    return timeCreated;
+  }
+
+  public Date getDateCreated() {
+    return dateCreated;
+  }
 
   public Integer getAmount() {
     return amount;

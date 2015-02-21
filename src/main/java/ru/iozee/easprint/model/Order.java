@@ -29,10 +29,10 @@ public class Order extends CommonEntity {
   @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.orderId = id)")
   private int itemCount;
 
-  @Column(name = "dateCreated")
+  @Column(name = "dateCreated", nullable = false)
   private Date dateCreated;
 
-  @Column(name = "timeCreated")
+  @Column(name = "timeCreated", nullable = false)
   private Date timeCreated;
 
   @Formula("(SELECT IFNULL( (" +
@@ -66,6 +66,18 @@ public class Order extends CommonEntity {
   @Column(name = "orderId", nullable = false)
   private String orderId;
 
+  public Date getDateCreated() {
+    return dateCreated;
+  }
+
+  public void setDateCreated(Date dateCreated) {
+    this.dateCreated = dateCreated;
+  }
+
+  public void setTimeCreated(Date timeCreated) {
+    this.timeCreated = timeCreated;
+  }
+
   public Client getClient() {
     return client;
   }
@@ -86,14 +98,6 @@ public class Order extends CommonEntity {
     return itemCount;
   }
 
-  public Date getDateCreated() {
-    return dateCreated;
-  }
-
-  public void setDateCreated(Date dateCreated) {
-    this.dateCreated = dateCreated;
-  }
-
   public OrderStatus getStatus() {
     return status;
   }
@@ -104,10 +108,6 @@ public class Order extends CommonEntity {
 
   public Date getTimeCreated() {
     return timeCreated;
-  }
-
-  public void setTimeCreated(Date timeCreated) {
-    this.timeCreated = timeCreated;
   }
 
   public byte getReadiness() {

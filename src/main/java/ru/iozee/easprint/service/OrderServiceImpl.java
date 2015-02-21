@@ -57,8 +57,9 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   public Order create(Order order, List<OrderItem> orderItemList) {
-    order.setOrderId(getNewOrderId());
     order.setDateCreated(new Date());
+    order.setTimeCreated(new Date());
+    order.setOrderId(getNewOrderId());
     OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
     order.setStatus(orderStatus);
     order = orderDao.create(order);
