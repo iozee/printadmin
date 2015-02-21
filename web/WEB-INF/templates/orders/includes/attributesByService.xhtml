@@ -45,7 +45,10 @@
     <h:panelGrid columns="2"
                  columnClasses="myColumn myColumn">
         Комментарий
-        <p:inputTextarea value="#{orderCreationMB.orderItem.comment}"/>
+        <p:inputTextarea value="#{orderCreationMB.orderItem.comment}"
+                         autoResize="false"
+                         rows="5"
+                         cols="45"/>
     </h:panelGrid>
 
 </ui:composition>

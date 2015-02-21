@@ -1,5 +1,7 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SelectBeforeUpdate;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
@@ -11,6 +13,8 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_lamination_work")
 @Access(AccessType.FIELD)
+@DynamicUpdate
+@SelectBeforeUpdate
 public class OrderLaminationWork extends CommonEntity implements IWork {
 
   @OneToOne

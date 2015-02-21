@@ -1,5 +1,8 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SelectBeforeUpdate;
+import org.hibernate.envers.Audited;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.PrintOptionEnum;
 
@@ -14,6 +17,9 @@ import java.util.List;
 @Entity
 @Table(name = "order_print_work")
 @Access(AccessType.FIELD)
+@Audited
+@DynamicUpdate
+@SelectBeforeUpdate
 public class OrderPrintWork extends CommonEntity implements IWork {
 
   @Transient

@@ -1,6 +1,7 @@
 package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.BatchSize;
+import org.hibernate.annotations.Immutable;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.common.model.Role;
 
@@ -18,6 +19,7 @@ import java.util.Set;
 @Entity
 @Table(name = "order_item_status_link")
 @Access(AccessType.FIELD)
+@Immutable
 public class OrderItemStatusLink extends CommonEntity {
 
   @ManyToOne

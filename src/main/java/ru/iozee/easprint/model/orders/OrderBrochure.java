@@ -2,6 +2,10 @@ package ru.iozee.easprint.model.orders;
 
 import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.CascadeType;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SelectBeforeUpdate;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.easprint.model.Lamination;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
@@ -17,6 +21,9 @@ import javax.persistence.*;
 @Table(name = "order_brochure")
 @Access(AccessType.FIELD)
 @PrimaryKeyJoinColumn(name = "id")
+@Audited
+@DynamicUpdate
+@SelectBeforeUpdate
 public class OrderBrochure extends OrderItem {
 
   @Column(name = "width", nullable = false)
@@ -27,6 +34,7 @@ public class OrderBrochure extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "coverMaterial", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material coverMaterial;
 
   @OneToOne
@@ -41,14 +49,17 @@ public class OrderBrochure extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "coverLamination")
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination coverLamination;
 
   @ManyToOne
   @JoinColumn(name = "blockMaterial", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material blockMaterial;
 
   @ManyToOne
   @JoinColumn(name = "coverBackMaterial", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material coverBackMaterial;
 
   @OneToOne
@@ -63,6 +74,7 @@ public class OrderBrochure extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "coverBackLamination")
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination coverBackLamination;
 
   @Column(name = "pageCount", nullable = false)

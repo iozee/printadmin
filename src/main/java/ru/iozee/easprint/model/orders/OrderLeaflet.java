@@ -2,6 +2,10 @@ package ru.iozee.easprint.model.orders;
 
 import org.hibernate.annotations.Cascade;
 import org.hibernate.annotations.CascadeType;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SelectBeforeUpdate;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderPrintWork;
@@ -16,10 +20,14 @@ import javax.persistence.*;
 @Table(name = "order_leaflet")
 @Access(AccessType.FIELD)
 @PrimaryKeyJoinColumn(name = "id")
+@Audited
+@DynamicUpdate
+@SelectBeforeUpdate
 public class OrderLeaflet extends OrderItem {
 
   @ManyToOne
   @JoinColumn(name = "material", nullable = false)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material material;
 
   @Column(name = "width", nullable = false)

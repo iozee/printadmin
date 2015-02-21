@@ -1,5 +1,7 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
 import org.hibernate.envers.RelationTargetAuditMode;
@@ -17,6 +19,8 @@ import java.math.BigDecimal;
 @Access(AccessType.FIELD)
 @Inheritance(strategy = InheritanceType.JOINED)
 @Audited
+@DynamicUpdate
+@SelectBeforeUpdate
 public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne

@@ -1,9 +1,12 @@
 package ru.iozee.easprint.model;
 
+import org.hibernate.annotations.Immutable;
 import ru.iozee.common.model.NamedCommonEntity;
 
-import javax.persistence.*;
-import java.math.BigDecimal;
+import javax.persistence.Access;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  * @author izerenev
@@ -12,16 +15,6 @@ import java.math.BigDecimal;
 @Entity
 @Table(name = "lamination")
 @Access(AccessType.FIELD)
+@Immutable
 public class Lamination extends NamedCommonEntity {
-
-  @Column(name = "price")
-  private BigDecimal price;
-
-  public BigDecimal getPrice() {
-    return price;
-  }
-
-  public void setPrice(BigDecimal price) {
-    this.price = price;
-  }
 }
