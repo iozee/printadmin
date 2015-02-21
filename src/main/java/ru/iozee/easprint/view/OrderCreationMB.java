@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.utils.ViewUtils;
+import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
@@ -210,10 +211,22 @@ public class OrderCreationMB implements Serializable {
     return orderService.getStatusByCode(code);
   }
 
-  public void setOrderItemStatus(OrderItemStatus newStatus) {
+  public void setOrderItemStatus(OrderItemStatusLink statusLink) {
+    if (!orderItemService.isStatusChangeAllowed(statusLink)) {
+      ViewUtils.showMessage("Нет прав для перевода в статус");
+      return;
+    }
+    OrderItemStatus newStatus = statusLink.getNextStatus();
     orderItemService.setStatus(newStatus, orderItem);
     orderService.refreshOrderInSession(order);
+    if (newStatus.getCode().equals(OrderItemStatusEnum.COMPLETE.name())) {
+      RequestContext.getCurrentInstance().update("orderTableForm");
+    }
     ViewUtils.showMessage("Статус позиции заказа изменен на " + newStatus.getName());
+  }
+
+  public boolean isStatusChangeAllowed(OrderItemStatusLink statusLink) {
+    return orderItemService.isStatusChangeAllowed(statusLink);
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {

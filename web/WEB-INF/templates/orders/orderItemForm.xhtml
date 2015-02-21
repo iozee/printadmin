@@ -7,6 +7,7 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:o="http://omnifaces.org/ui">
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
@@ -34,8 +35,13 @@
                                 <h:outputText value="Вид изделия"/>
                                 <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
 
+                                Дата создания
+                                <h:outputText value="#{orderCreationMB.orderItem.timeCreated}">
+                                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                                </h:outputText>
+
                                 Статус *
-                                <p:outputPanel>
+                                <p:outputPanel id="orderItemStatusButton">
                                     <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
                                                   rendered="#{not empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
                                                   iconPos="right">
@@ -46,14 +52,16 @@
                                             <p:separator rendered="#{currentItem.index > 0 and
                                                     fn:length(orderCreationMB.orderItem.status.orderItemStatusLinks) > 1}"/>
                                             <p:menuitem value="#{statusTransition.nextStatus.name}"
-                                                        action="#{orderCreationMB.setOrderItemStatus(statusTransition.nextStatus)}"
-                                                        title="#{orderSecurityMB.isTransitionElegible(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                                        disabled="#{not orderSecurityMB.isTransitionElegible(statusTransition)}"
+                                                        action="#{orderCreationMB.setOrderItemStatus(statusTransition)}"
+                                                        title="#{orderCreationMB.isStatusChangeAllowed(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                                        disabled="#{not orderCreationMB.isStatusChangeAllowed(statusTransition)}"
                                                         process="@this"
                                                         partialSubmit="true"
-                                                        update=":orderItemForm:orderItemGrid :orderForm:orderPanel"/>
+                                                        update=":orderItemForm:orderItemGrid
+                                                                    :orderForm:orderPanel"/>
                                         </c:forEach>
                                     </p:menuButton>
+
                                     <h:outputText value="#{orderCreationMB.orderItem.status.name}"
                                                   rendered="#{empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
                                                   style="font-weight: bold"/>

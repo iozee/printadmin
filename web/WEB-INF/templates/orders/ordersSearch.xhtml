@@ -43,7 +43,7 @@
                             </p:column>
                         </p:selectOneMenu>
 
-                        Дата с
+                        Дата создания с
                         <p:calendar id="startDate"
                                     value="#{orderSearchMB.startDate}"
                                     maxdate="#{of:formatDate(now, 'dd-MM-yyyy')}"
@@ -56,7 +56,7 @@
                                     partialSubmit="true"/>
                         </p:calendar>
 
-                        Дата по
+                        Дата создания по
                         <p:calendar id="endDate"
                                     value="#{orderSearchMB.endDate}"
                                     mindate="#{orderSearchMB.startDate != null ? orderSearchMB.startDate : ''}"

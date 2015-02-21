@@ -4,6 +4,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import ru.iozee.common.security.SPELSecurityExpressions;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
+import ru.iozee.easprint.model.OrderItemStatusLink;
 
 /**
  * @author izerenev
@@ -28,5 +29,7 @@ public interface OrderItemService {
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void update(OrderItem orderItem);
+
+  boolean isStatusChangeAllowed(OrderItemStatusLink statusLink);
 
 }

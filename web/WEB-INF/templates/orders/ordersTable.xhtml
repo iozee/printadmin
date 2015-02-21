@@ -134,9 +134,9 @@
                 </h:outputText>
             </p:column>
 
-            <p:column headerText="Дата" sortBy="#{order.timeCreated}">
-                <h:outputText value="#{order.timeCreated}">
-                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+            <p:column headerText="Дата создания" sortBy="#{order.dateCreated}">
+                <h:outputText value="#{order.dateCreated}">
+                    <f:convertDateTime pattern="dd.MM.yyyy"/>
                 </h:outputText>
             </p:column>
 
@@ -178,6 +178,5 @@
         </p:dataTable>
 
     </h:form>
-
 
 </ui:composition>

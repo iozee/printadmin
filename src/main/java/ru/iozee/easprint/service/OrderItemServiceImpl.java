@@ -3,11 +3,14 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.common.security.RolesEnum;
+import ru.iozee.common.security.SecurityUtils;
 import ru.iozee.easprint.dao.OrderItemDao;
 import ru.iozee.easprint.dao.OrderItemStatusDao;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
+import ru.iozee.easprint.model.OrderItemStatusLink;
 
 import java.io.Serializable;
 
@@ -46,6 +49,11 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   @Override
   public void update(OrderItem orderItem) {
     orderItemDao.update(orderItem);
+  }
+
+  @Override
+  public boolean isStatusChangeAllowed(OrderItemStatusLink statusLink) {
+    return SecurityUtils.isSA() || SecurityUtils.hasAnyRole(RolesEnum.toRoleSet(statusLink.getRoles()));
   }
 
   @Override

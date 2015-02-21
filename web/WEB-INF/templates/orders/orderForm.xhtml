@@ -6,9 +6,13 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:o="http://omnifaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
+
+    <io:blockUI target=":orderForm" trigger=":orderForm:addOrderItemButton
+                                                    :orderForm:orderItemTable"/>
 
     <h:form id="orderForm"
             styleClass="editMonitor">
@@ -71,7 +75,7 @@
 
                 <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
                     <f:facet name="left">
-                        <p:commandButton id="addOrderButton"
+                        <p:commandButton id="addOrderItemButton"
                                          value="Добавить позицию"
                                          icon="ui-icon-circle-plus"
                                          oncomplete="hideError();
@@ -83,7 +87,7 @@
                     </f:facet>
                 </p:toolbar>
 
-                <p:dataTable id="orderItems"
+                <p:dataTable id="orderItemTable"
                              value="#{orderCreationMB.getSortedOrderItems()}"
                              var="item"
                              emptyMessage="Позиций не добавлено"
