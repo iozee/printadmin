@@ -6,13 +6,40 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:panelGrid columns="2" columnClasses="myColumn">
-        <p:outputLabel for="lamination" value="Ламинация"/>
-        <p:selectOneMenu value="#{aggregator.lamination}"
+    <h:panelGrid columns="3"
+                 columnClasses="myColumn myColumn">
+
+        Ламинация *
+
+        <p:selectOneMenu value="#{orderCreationMB.orderItem.lamination.lamination}"
                          converter="#{laminationConverter}"
-                         id="lamination">
-            <f:selectItem itemLabel="нет" itemValue="#{null}"/>
-            <f:selectItems value="#{orderCreationMB.allLaminations}"/>
+                         id="laminationOption"
+                         label="Ламинация">
+            <f:selectItem itemLabel="без ламинации" itemValue="#{null}"/>
+            <f:selectItems value="#{orderCreationMB.allLaminations}"
+                           var="lamination"
+                           itemLabel="#{lamination.name}"
+                           itemValue="#{lamination}">
+            </f:selectItems>
+            <p:ajax event="change"
+                    listener="#{myTabView.updateLaminationTypes}"
+                    process="@this"
+                    partialSubmit="true"/>
         </p:selectOneMenu>
+
+        <p:outputPanel id="laminationType">
+
+            <p:selectOneListbox value="#{orderCreationMB.orderItem.lamination.bothSide}"
+                                rendered="#{not empty orderCreationMB.orderItem.lamination.lamination}"
+                                required="true"
+                                label="Ламинация: односторонняяя или двусторонняя">
+                <f:selectItem itemLabel="выберите тип" itemValue="#{null}" itemDisabled="true"/>
+                <f:selectItem itemLabel="двусторонняя" itemValue="#{true}"/>
+                <f:selectItem itemLabel="односторонняя" itemValue="#{false}"/>
+            </p:selectOneListbox>
+
+        </p:outputPanel>
+
     </h:panelGrid>
+
 </ui:composition>

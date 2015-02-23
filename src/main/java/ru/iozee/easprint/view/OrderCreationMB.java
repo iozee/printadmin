@@ -158,6 +158,10 @@ public class OrderCreationMB implements Serializable {
     return allOrdersTimeline;
   }
 
+  public void resetOrderHistoryTimeline() {
+    allOrdersTimeline = null;
+  }
+
   public List<Order> getOrdersByClient(Client client) {
     return orderService.getOrdersByClient(client);
   }

@@ -2,6 +2,8 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.SelectBeforeUpdate;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
@@ -13,40 +15,24 @@ import javax.persistence.*;
 @Entity
 @Table(name = "order_lamination_work")
 @Access(AccessType.FIELD)
+@Audited
 @DynamicUpdate
 @SelectBeforeUpdate
 public class OrderLaminationWork extends CommonEntity implements IWork {
 
-  @OneToOne
-  @JoinColumn(name = "orderItem", nullable = false)
-  private OrderItem orderItem;
-
-  /**
-   * о чем речь: лицевая сторона или оборотная
-   */
-  @Column(name = "isFaceSide")
-  private boolean isFaceSide;
-
   /**
    * двусторонняя ламинация
    */
-  @Column(name = "isBothSide")
-  private boolean isBothSide;
+  @Column(name = "isBothSide", nullable = false)
+  private Boolean bothSide;
 
   /**
    * Ссылка на вид ламинации
    */
   @ManyToOne
-  @JoinColumn(name = "lamination", nullable = false)
+  @JoinColumn(name = "lamination")
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination lamination;
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-  }
 
   public Lamination getLamination() {
     return lamination;
@@ -56,19 +42,11 @@ public class OrderLaminationWork extends CommonEntity implements IWork {
     this.lamination = coverLamination;
   }
 
-  public boolean isFaceSide() {
-    return isFaceSide;
+  public Boolean getBothSide() {
+    return bothSide;
   }
 
-  public void setFaceSide(boolean isFaceSide) {
-    this.isFaceSide = isFaceSide;
-  }
-
-  public boolean isBothSide() {
-    return isBothSide;
-  }
-
-  public void setBothSide(boolean isBothSide) {
-    this.isBothSide = isBothSide;
+  public void setBothSide(Boolean isBothSide) {
+    this.bothSide = isBothSide;
   }
 }

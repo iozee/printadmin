@@ -14,7 +14,7 @@
 
         Печать *
 
-        <p:selectOneMenu value="#{faceLink.printOption}"
+        <p:selectOneMenu value="#{orderCreationMB.orderItem.print.printOption}"
                          required="true"
                          id="facePrint_#{service}">
             <f:selectItem itemLabel="#{PrintOptionEnum.NO_PRINT.name}" itemValue="#{PrintOptionEnum.NO_PRINT}"/>
@@ -29,10 +29,10 @@
 
         <p:outputPanel id="faceCmyk_#{service}">
             <p:selectManyButton
-                    value="#{faceLink.cmyk}"
+                    value="#{orderCreationMB.orderItem.print.cmyk}"
                     required="true"
                     label="Цветность - лицевая сторона"
-                    rendered="#{not empty faceLink.printOption and faceLink.printOption.name() eq 'CMYK'}">
+                    rendered="#{not empty orderCreationMB.orderItem.print.printOption and orderCreationMB.orderItem.print.printOption.name() eq 'CMYK'}">
                 <f:selectItem itemLabel="C" itemValue="c"/>
                 <f:selectItem itemLabel="M" itemValue="m"/>
                 <f:selectItem itemLabel="Y" itemValue="y"/>

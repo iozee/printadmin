@@ -6,23 +6,21 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <ui:param name="orderItem" value="#{orderCreationMB.orderItem}"/>
+    <ui:include src="attributes/amount.xhtml"/>
 
-    <ui:include src="attributes/amount.xhtml">
-        <ui:param name="orderItem" value="#{orderItem}"/>
-    </ui:include>
-
-    <ui:include src="attributes/format.xhtml">
-        <ui:param name="orderItem" value="#{orderItem}"/>
-    </ui:include>
+    <ui:include src="attributes/format.xhtml"/>
 
     <ui:include src="attributes/material.xhtml">
-        <ui:param name="link" value="#{orderItem.material}"/>
+        <ui:param name="link" value="#{orderCreationMB.orderItem.material}"/>
+        <ui:param name="title" value="Материал"/>
     </ui:include>
 
-    <ui:include src="works/twoSidePrintWork.xhtml">
-        <ui:param name="faceLink" value="#{orderItem.facePrint}"/>
-        <ui:param name="backLink" value="#{orderItem.backPrint}"/>
+    <ui:include src="works/twoSidePrint.xhtml">
+        <ui:param name="faceLink" value="#{orderCreationMB.orderItem.facePrint}"/>
+        <ui:param name="backLink" value="#{orderCreationMB.orderItem.backPrint}"/>
+        <ui:param name="service" value="visiting_card"/>
     </ui:include>
+
+    <ui:include src="works/lamination.xhtml"/>
 
 </ui:composition>

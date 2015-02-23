@@ -24,9 +24,10 @@
 
         <ui:include src="attributes/material.xhtml">
             <ui:param name="link" value="#{orderItem.coverMaterial}"/>
+            <ui:param name="title" value="Материал обложки"/>
         </ui:include>
 
-        <ui:include src="works/twoSidePrintWork.xhtml">
+        <ui:include src="works/twoSidePrint.xhtml">
             <ui:param name="faceLink" value="#{orderItem.coverFacePrint}"/>
             <ui:param name="backLink" value="#{orderItem.coverBackPrint}"/>
             <ui:param name="service" value="notebook_cover"/>
@@ -36,12 +37,11 @@
 
     <p:fieldset legend="Блок">
 
-        <ui:include src="attributes/pageCount.xhtml">
-            <ui:param name="orderItem" value="#{orderItem}"/>
-        </ui:include>
+        <ui:include src="attributes/pageCount.xhtml"/>
 
         <ui:include src="attributes/material.xhtml">
             <ui:param name="link" value="#{orderItem.blockMaterial}"/>
+            <ui:param name="title" value="Материал блока"/>
         </ui:include>
 
     </p:fieldset>
@@ -53,7 +53,7 @@
             <ui:param name="title" value="Материал подложки"/>
         </ui:include>
 
-        <ui:include src="works/twoSidePrintWork.xhtml">
+        <ui:include src="works/twoSidePrint.xhtml">
             <ui:param name="faceLink" value="#{orderItem.coverBackFacePrint}"/>
             <ui:param name="backLink" value="#{orderItem.coverBackBackPrint}"/>
             <ui:param name="service" value="notebook_cover_back"/>

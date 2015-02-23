@@ -18,11 +18,13 @@
 
     <ui:include src="attributes/material.xhtml">
         <ui:param name="link" value="#{orderItem.material}"/>
+        <ui:param name="title" value="Материал"/>
     </ui:include>
 
-    <ui:include src="works/twoSidePrintWork.xhtml">
+    <ui:include src="works/twoSidePrint.xhtml">
         <ui:param name="faceLink" value="#{orderItem.facePrint}"/>
         <ui:param name="backLink" value="#{orderItem.backPrint}"/>
+        <ui:param name="service" value="leaflet"/>
     </ui:include>
 
 </ui:composition>

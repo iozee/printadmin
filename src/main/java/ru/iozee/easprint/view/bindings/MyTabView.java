@@ -15,15 +15,19 @@ import java.io.Serializable;
 public class MyTabView implements Serializable {
 
   public void facePrintOptionChange(AjaxBehaviorEvent event) {
-    change(event, "face");
+    update(event, "face", "Print", "Cmyk");
   }
 
   public void backPrintOptionChange(AjaxBehaviorEvent event) {
-    change(event, "back");
+    update(event, "back", "Print", "Cmyk");
   }
 
-  private void change(AjaxBehaviorEvent event, String prefix) {
-    RequestContext.getCurrentInstance().update(((SelectOneMenu) event.getSource()).getClientId().replace(prefix + "Print", prefix + "Cmyk"));
+  private void update(AjaxBehaviorEvent event, String prefix, String postfix1, String postfix2) {
+    RequestContext.getCurrentInstance().update(((SelectOneMenu) event.getSource()).getClientId().replace(prefix + postfix1, prefix + postfix2));
+  }
+
+  public void updateLaminationTypes(AjaxBehaviorEvent event) {
+    update(event, "lamination", "Option", "Type");
   }
 
 }

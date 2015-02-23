@@ -6,9 +6,7 @@ import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.RelationTargetAuditMode;
-import ru.iozee.easprint.model.Material;
-import ru.iozee.easprint.model.OrderItem;
-import ru.iozee.easprint.model.OrderPrintWork;
+import ru.iozee.easprint.model.*;
 
 import javax.persistence.*;
 
@@ -45,6 +43,19 @@ public class OrderVisitingCard extends OrderItem {
   @JoinColumn(name = "backPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork backPrint;
+
+  @OneToOne
+  @JoinColumn(name = "lamination", nullable = false)
+  @Cascade(CascadeType.SAVE_UPDATE)
+  private OrderLaminationWork lamination;
+
+  public OrderLaminationWork getLamination() {
+    return lamination;
+  }
+
+  public void setLamination(OrderLaminationWork lamination) {
+    this.lamination = lamination;
+  }
 
   public Material getMaterial() {
     return material;

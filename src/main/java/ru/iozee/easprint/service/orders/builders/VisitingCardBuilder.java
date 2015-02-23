@@ -1,5 +1,6 @@
 package ru.iozee.easprint.service.orders.builders;
 
+import ru.iozee.easprint.model.OrderLaminationWork;
 import ru.iozee.easprint.model.OrderPrintWork;
 import ru.iozee.easprint.model.orders.OrderVisitingCard;
 
@@ -13,6 +14,7 @@ public class VisitingCardBuilder implements EntityBuilder<OrderVisitingCard> {
     OrderVisitingCard result = new OrderVisitingCard();
     result.setFacePrint(new OrderPrintWork());
     result.setBackPrint(new OrderPrintWork());
+    result.setLamination(new OrderLaminationWork());
     return result;
   }
 

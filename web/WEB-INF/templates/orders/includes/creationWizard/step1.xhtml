@@ -37,6 +37,7 @@
                 <p:panel>
                     <p:commandButton value="#{service.name}"
                                      action="#{orderCreationMB.wizardStep2(service)}"
+                                     oncomplete="hideError();"
                                      update=":addOrderPanel"/>
                 </p:panel>
             </p:dataGrid>

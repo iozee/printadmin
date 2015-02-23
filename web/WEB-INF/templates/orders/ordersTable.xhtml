@@ -14,6 +14,7 @@
 
     <io:blockUI target=":orderTableForm" trigger=":orderTableForm:addOrderButton
                                                        :orderTableForm:orderTable
+                                                       :orderTableForm:orderHistoryButton
                                                        :orderSearchForm:orderSearchRunButton
                                                        :orderSearchForm:orderSearchResetButton"/>
 
@@ -37,10 +38,11 @@
                     <span class="ui-separator"/>
                 </mysec:manager>
 
-                <p:commandButton type="button"
-                                 value="История"
+                <p:commandButton value="История"
                                  id="orderHistoryButton"
-                                 onclick="PF('orderHistoryDialog').show();"
+                                 update=":orderHistoryForm"
+                                 action="#{orderCreationMB.resetOrderHistoryTimeline}"
+                                 oncomplete="PF('orderHistoryDialog').show();"
                                  icon="ui-icon-script"/>
 
                 <span class="ui-separator"/>
@@ -145,8 +147,6 @@
                       filterMatchMode="exact">
                 <f:facet name="filter">
                     <p:selectOneMenu converter="#{orderStatusConverter}"
-                                     filter="true"
-                                     filterMatchMode="contains"
                                      label="Статус"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
