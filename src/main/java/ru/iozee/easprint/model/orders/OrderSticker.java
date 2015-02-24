@@ -37,10 +37,10 @@ public class OrderSticker extends OrderItem {
   private Integer height;
 
   @OneToOne
-  @JoinColumn(name = "facePrint", nullable = false)
+  @JoinColumn(name = "print", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   @Audited
-  private OrderPrintWork facePrint;
+  private OrderPrintWork print;
 
   public Material getMaterial() {
     return material;
@@ -66,12 +66,12 @@ public class OrderSticker extends OrderItem {
     this.height = height;
   }
 
-  public OrderPrintWork getFacePrint() {
-    return facePrint;
+  public OrderPrintWork getPrint() {
+    return print;
   }
 
-  public void setFacePrint(OrderPrintWork facePrint) {
-    this.facePrint = facePrint;
+  public void setPrint(OrderPrintWork facePrint) {
+    this.print = facePrint;
   }
 
 }

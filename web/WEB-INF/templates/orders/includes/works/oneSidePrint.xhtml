@@ -15,14 +15,14 @@
         Печать *
 
         <p:selectOneMenu value="#{orderCreationMB.orderItem.print.printOption}"
-                         required="true"
-                         id="facePrint_#{service}">
+                         required="true">
             <f:selectItem itemLabel="#{PrintOptionEnum.NO_PRINT.name}" itemValue="#{PrintOptionEnum.NO_PRINT}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.FULL_COLOR.name}" itemValue="#{PrintOptionEnum.FULL_COLOR}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.B_W.name}" itemValue="#{PrintOptionEnum.B_W}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.CMYK.name}" itemValue="#{PrintOptionEnum.CMYK}"/>
             <p:ajax event="change"
-                    listener="#{myTabView.facePrintOptionChange}"
+                    update=":orderItemForm:faceCmyk_#{service}
+                            :orderItemAddForm:faceCmyk_#{service}"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>

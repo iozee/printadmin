@@ -20,7 +20,8 @@
             <p:dataTable value="#{orderCreationMB.orderItemList}"
                          emptyMessage="Позиций не добавлено"
                          var="orderItem"
-                         id="step3OrderItems">
+                         id="step3OrderItems"
+                         sortBy="#{orderItem.order.id}">
 
                 <p:column headerText="Наименование">
                     #{orderItem.service.name}
@@ -36,7 +37,7 @@
                     </h:outputText>
                 </p:column>
 
-                <p:column>
+                <p:column styleClass="transparentButton">
                     <p:commandLink value="Удалить"
                                    action="#{orderCreationMB.deleteOrderItem}"
                                    partialSubmit="true"
@@ -47,15 +48,17 @@
                 </p:column>
 
                 <p:summaryRow rendered="#{not orderCreationMB.isOrderEmpty()}">
-                    <p:column colspan="2" style="text-align:right">
+                    <p:column style="border-right: none">
+                        #{commonMB.getWordForm(orderCreationMB.orderItemList.size(), "позиция", "позиции", "позиций")}
+                    </p:column>
+                    <p:column style="text-align: right; border-left: none; border-right: none">
                         Итого:
                     </p:column>
-                    <p:column>
-                        <h:outputText value="#{orderCreationMB.order.cost}">
+                    <p:column colspan="2" style="border-left: none">
+                        <h:outputText value="#{orderCreationMB.totalOrderCost}">
                             <f:convertNumber type="currency" currencySymbol="р."/>
                         </h:outputText>
                     </p:column>
-                    <p:column/>
                 </p:summaryRow>
 
             </p:dataTable>

@@ -147,10 +147,10 @@
                         <p:column style="border-right: none !important;">
                             #{commonMB.getWordForm(orderCreationMB.order.orderItems.size(), "позиция", "позиции", "позиций")}
                         </p:column>
-                        <p:column colspan="2" style="text-align: right; border-left: none">
+                        <p:column colspan="2" style="text-align: right; border-left: none; border-right: none">
                             Итого:
                         </p:column>
-                        <p:column colspan="3">
+                        <p:column colspan="3" style="border-left: none">
                             <h:outputText value="#{orderCreationMB.order.cost}">
                                 <f:convertNumber type="currency" currencySymbol="р."/>
                             </h:outputText>

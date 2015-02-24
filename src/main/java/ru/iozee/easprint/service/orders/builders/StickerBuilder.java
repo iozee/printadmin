@@ -11,7 +11,7 @@ public class StickerBuilder implements EntityBuilder<OrderSticker> {
   @Override
   public OrderSticker build() {
     OrderSticker result = new OrderSticker();
-    result.setFacePrint(new OrderPrintWork());
+    result.setPrint(new OrderPrintWork());
     return result;
   }
 

@@ -20,6 +20,7 @@ import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -207,8 +208,14 @@ public class OrderCreationMB implements Serializable {
   public void deleteOrderItem() {
     String orderItemServiceName = orderItem.getService().getName();
     orderItemService.delete(orderItem);
-    orderService.refreshOrderInSession(order);
-    ViewUtils.showMessage("Позиция " + orderItemServiceName + " удалена из заказа " + order.getOrderId());
+    String message = "Позиция " + orderItemServiceName + " удалена из заказа";
+    if (order.getId() == 0) {
+      orderItemList.remove(orderItem);
+    } else {
+      orderService.refreshOrderInSession(order);
+      message += " " + order.getOrderId();
+    }
+    ViewUtils.showMessage(message);
   }
 
   public OrderStatus getOrderStatusByCode(String code) {
@@ -237,6 +244,14 @@ public class OrderCreationMB implements Serializable {
     OrderCriteria criteria = new OrderCriteria();
     criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
     order = orderService.getAllByCriteria(criteria).get(0);
+  }
+
+  public BigDecimal getTotalOrderCost() {
+    BigDecimal result = BigDecimal.ZERO;
+    for (OrderItem orderItem : getOrderItemList()) {
+      result = result.add(orderItem.getCost());
+    }
+    return result;
   }
 
 }

@@ -26,9 +26,6 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   private OrderItemDao orderItemDao;
 
   @Autowired
-  private OrderService orderService;
-
-  @Autowired
   private OrderItemStatusDao orderItemStatusDao;
 
   @Override

@@ -13,7 +13,6 @@
 
         <p:selectOneMenu value="#{orderCreationMB.orderItem.lamination.lamination}"
                          converter="#{laminationConverter}"
-                         id="laminationOption"
                          label="Ламинация">
             <f:selectItem itemLabel="без ламинации" itemValue="#{null}"/>
             <f:selectItems value="#{orderCreationMB.allLaminations}"
@@ -22,7 +21,8 @@
                            itemValue="#{lamination}">
             </f:selectItems>
             <p:ajax event="change"
-                    listener="#{myTabView.updateLaminationTypes}"
+                    update=":orderItemForm:laminationType
+                            :orderItemAddForm:laminationType"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
