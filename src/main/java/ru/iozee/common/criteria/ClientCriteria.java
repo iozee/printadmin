@@ -1,6 +1,7 @@
 package ru.iozee.common.criteria;
 
 import org.primefaces.model.SortOrder;
+import ru.iozee.common.dao.MySortOrder;
 
 import java.util.Map;
 
@@ -10,7 +11,7 @@ import java.util.Map;
  */
 public final class ClientCriteria extends CommonCriteria {
 
-  public ClientCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
+  public ClientCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 

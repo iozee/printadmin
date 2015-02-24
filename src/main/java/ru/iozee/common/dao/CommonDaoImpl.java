@@ -1,6 +1,5 @@
 package ru.iozee.common.dao;
 
-import com.google.common.base.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -8,8 +7,8 @@ import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
-import ru.iozee.common.criteria.CriteriaTransformer;
 import ru.iozee.common.criteria.CommonCriteria;
+import ru.iozee.common.criteria.CriteriaTransformer;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.common.utils.CriteriaUtils;
 
@@ -46,14 +45,11 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final List<Entity> getAll() {
-    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc("id")));
+    return CriteriaUtils.listAndCast(createCriteria());
   }
 
   public final List<Entity> getByCriteria(CommonCriteria commonCriteria) {
-    Criteria criteria = createCriteria()
-        .setFirstResult(commonCriteria.getFirstItemIndex()) // offset
-        .setMaxResults(commonCriteria.getLimit());          // limit
-    applySorting(commonCriteria, criteria);
+    Criteria criteria = createCriteria();
     for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
       criteriaTransformer.transformCriteria(criteria);
     }
@@ -68,35 +64,9 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return ((Number) criteria.setProjection(Projections.rowCount()).uniqueResult()).intValue();
   }
 
-  private void applySorting(CommonCriteria commonCriteria, Criteria criteria) {
-    //  order
-    if (commonCriteria.getSortOrder() != null && !Strings.isNullOrEmpty(commonCriteria.getSortField()) && commonCriteria.getSortOrder().getHibernateOrder(commonCriteria.getSortField()) != null) {
-      criteria.addOrder(commonCriteria.getSortOrder().getHibernateOrder(commonCriteria.getSortField()));
-    } else {
-      // if no order specified - order by id DESC
-      criteria.addOrder(Order.desc("id"));
-    }
-  }
-
   @Override
   public final void update(Entity e) {
     getSession().update(e);
-  }
-
-  @Override
-  public final List<Entity> getAllASC(String attribute) {
-    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.asc(attribute)));
-  }
-
-  @Override
-  public final List<Entity> getAllDESC(String attribute) {
-    return CriteriaUtils.listAndCast(createCriteria().addOrder(Order.desc(attribute)));
-  }
-
-  @SuppressWarnings("unchecked")
-  @Override
-  public final Entity getFirstASC(String attribute) {
-    return (Entity) createCriteria().addOrder(Order.asc(attribute)).setMaxResults(1).uniqueResult();
   }
 
   @SuppressWarnings("unchecked")

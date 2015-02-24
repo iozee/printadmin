@@ -1,11 +1,10 @@
 package ru.iozee.common.criteria;
 
+import com.google.common.base.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.MatchMode;
 import org.hibernate.criterion.Restrictions;
-import org.primefaces.model.SortOrder;
-import ru.iozee.common.dao.IozeeSortOrder;
-import ru.iozee.common.view.PFSortOrderConverter;
+import ru.iozee.common.dao.MySortOrder;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,25 +16,18 @@ import java.util.Map;
  */
 public abstract class CommonCriteria {
 
-  private final int firstItemIndex;
-
-  private final int limit;
-
-  private final String sortField;
-
-  private final IozeeSortOrder sortOrder;
-
   private List<CriteriaTransformer> criteriaTransformers;
 
   public CommonCriteria() {
-    this(0, 0, "id", PFSortOrderConverter.getSortOrder(IozeeSortOrder.DESCENDING), null);
+    this(0, 0, null, null, null);
   }
 
-  public CommonCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
-    this.firstItemIndex = firstItemIndex;
-    this.limit = limit;
-    this.sortField = sortField;
-    this.sortOrder = PFSortOrderConverter.getSortOrder(sortOrder);
+  public CommonCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+    setFirstResult(firstItemIndex);
+    setMaxResult(limit);
+    if (!Strings.isNullOrEmpty(sortField) && sortOrder != null) {
+      addOrderByCondition(sortField, sortOrder);
+    }
     if (conditions != null) {
       for (Map.Entry<String, Object> entry : conditions.entrySet()) {
         if (entry.getValue() instanceof String) {
@@ -47,24 +39,35 @@ public abstract class CommonCriteria {
     }
   }
 
+  private void setMaxResult(final int limit) {
+    addCriteriaTransformer(new CriteriaTransformer() {
+      @Override
+      public void transformCriteria(Criteria criteria) {
+        criteria.setMaxResults(limit);
+      }
+    });
+  }
+
+  private void setFirstResult(final int firstItemIndex) {
+    addCriteriaTransformer(new CriteriaTransformer() {
+      @Override
+      public void transformCriteria(Criteria criteria) {
+        criteria.setFirstResult(firstItemIndex);
+      }
+    });
+  }
+
+  protected void addOrderByCondition(final String sortField, final MySortOrder sortOrder) {
+    addCriteriaTransformer(new CriteriaTransformer() {
+      @Override
+      public void transformCriteria(Criteria criteria) {
+        criteria.addOrder(sortOrder.getHibernateOrder(sortField));
+      }
+    });
+  }
+
   protected void addCriteriaTransformer(CriteriaTransformer criteriaTransformer) {
     getCriteriaTransformers().add(criteriaTransformer);
-  }
-
-  public int getFirstItemIndex() {
-    return firstItemIndex;
-  }
-
-  public int getLimit() {
-    return limit;
-  }
-
-  public String getSortField() {
-    return sortField;
-  }
-
-  public IozeeSortOrder getSortOrder() {
-    return sortOrder;
   }
 
   protected final void addCondition(final String attribute, final Object value) {

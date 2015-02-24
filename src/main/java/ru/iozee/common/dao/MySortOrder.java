@@ -6,7 +6,7 @@ import org.hibernate.criterion.Order;
  * @author izerenev
  *         Date: 15.05.2014
  */
-public enum IozeeSortOrder {
+public enum MySortOrder {
 
   ASCENDING, DESCENDING, UNSORTED;
 
@@ -17,6 +17,6 @@ public enum IozeeSortOrder {
       case DESCENDING:
         return Order.desc(attribute);
     }
-    return null;
+    throw new IllegalStateException();
   }
 }

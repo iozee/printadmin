@@ -3,6 +3,7 @@ package ru.iozee.easprint.view;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.criteria.ServiceCriteria;
+import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.ServiceService;
 
@@ -43,7 +44,7 @@ public class ServiceMB implements Serializable {
         @Override
         public List<Service> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
           // all root services
-          ServiceCriteria serviceCriteria = new ServiceCriteria(first, pageSize, sortField, sortOrder, filters);
+          ServiceCriteria serviceCriteria = new ServiceCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
           List<Service> result = serviceService.getAllByCriteria(serviceCriteria);
           lazyDataModel.setRowCount(result.size());
           return result;
@@ -57,7 +58,7 @@ public class ServiceMB implements Serializable {
     this.lazyDataModel = lazyDataModel;
   }
 
-  public List<Service> getAllServices() {
-    return serviceService.getAllServices();
+  public List<Service> getServicesSortedByOrdersCount() {
+    return serviceService.getAllByCriteria(new ServiceCriteria().addOrderByOrderItemsCountCondition());
   }
 }

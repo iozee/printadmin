@@ -4,6 +4,7 @@ import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.criteria.OrderCriteria;
+import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderStatus;
@@ -131,7 +132,7 @@ public class OrderSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, sortOrder, filters);
+        OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
         List<Order> result = orderService.getAllByCriteria(myCriteria);
         lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
         return result;
@@ -144,7 +145,7 @@ public class OrderSearchMB implements Serializable {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        OrderCriteria criteria = new OrderCriteria(first, pageSize, sortField, sortOrder, filters);
+        OrderCriteria criteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addOrderIdCondition(orderId);

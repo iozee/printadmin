@@ -94,7 +94,9 @@
                      rowsPerPageLabel="показывать по"
                      lazy="true"
                      emptyMessage="Список заказов пуст"
-                     widgetVar="ordersTable">
+                     widgetVar="ordersTable"
+                     sortBy="#{order.id}"
+                     sortOrder="descending">
 
             <p:ajax event="rowSelect"
                     update=":orderForm:orderDialog"

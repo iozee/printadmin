@@ -4,6 +4,7 @@ import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.criteria.ClientCriteria;
+import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
@@ -98,7 +99,7 @@ public class ClientSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Client>() {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        ClientCriteria myCriteria = new ClientCriteria(first, pageSize, sortField, sortOrder, filters);
+        ClientCriteria myCriteria = new ClientCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
         List<Client> result = clientService.getAllByCriteria(myCriteria);
         lazyDataModel.setRowCount(clientService.getObjectsCount(myCriteria));
         return result;
@@ -110,7 +111,7 @@ public class ClientSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Client>() {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        ClientCriteria criteria = new ClientCriteria(first, pageSize, sortField, sortOrder, filters);
+        ClientCriteria criteria = new ClientCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(name)) {
           criteria.addNameCondition(name);

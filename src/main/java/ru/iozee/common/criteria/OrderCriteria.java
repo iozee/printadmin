@@ -5,7 +5,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
-import org.primefaces.model.SortOrder;
+import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderStatus;
@@ -26,7 +26,7 @@ public final class OrderCriteria extends CommonCriteria {
     super();
   }
 
-  public OrderCriteria(int firstItemIndex, int limit, String sortField, SortOrder sortOrder, Map<String, Object> conditions) {
+  public OrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 

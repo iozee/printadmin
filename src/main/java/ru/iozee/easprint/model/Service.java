@@ -1,7 +1,6 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
+import org.hibernate.annotations.Formula;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
@@ -13,8 +12,10 @@ import javax.persistence.*;
 @Entity
 @Table(name = "service")
 @Access(AccessType.FIELD)
-@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Service extends NamedCommonEntity {
+
+  @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.serviceId = id)")
+  private int orderItemsCount;
 
   @Column(name = "code")
   private String code;
@@ -25,5 +26,9 @@ public class Service extends NamedCommonEntity {
 
   public void setCode(String code) {
     this.code = code;
+  }
+
+  public int getOrderItemsCount() {
+    return orderItemsCount;
   }
 }
