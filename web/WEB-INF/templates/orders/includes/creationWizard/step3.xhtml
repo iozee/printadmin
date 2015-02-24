@@ -73,7 +73,7 @@
                                  action="#{orderCreationMB.createOrder}"
                                  disabled="#{empty orderCreationMB.orderItemList}"
                                  title="#{empty orderCreationMB.orderItemList ? 'Необходимо добавить позиции к заказу' : ''}"
-                                 update=":orderTableForm:orderTable"
+                                 update=":orderTableForm"
                                  icon="ui-icon-circle-plus"/>
 
                 <p:commandButton value="Отмена"

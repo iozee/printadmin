@@ -147,6 +147,7 @@
                       filterMatchMode="exact">
                 <f:facet name="filter">
                     <p:selectOneMenu converter="#{orderStatusConverter}"
+                                     id="orderStatusMenu"
                                      label="Статус"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
