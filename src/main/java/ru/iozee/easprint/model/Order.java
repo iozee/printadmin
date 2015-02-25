@@ -3,6 +3,7 @@ package ru.iozee.easprint.model;
 import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Formula;
 import ru.iozee.common.model.CommonEntity;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 
 import javax.persistence.*;
 import java.math.BigDecimal;
@@ -56,9 +57,8 @@ public class Order extends CommonEntity {
       "))")
   private byte readiness;
 
-  @ManyToOne
-  @JoinColumn(name = "status", nullable = false)
-  private OrderStatus status;
+  @Transient
+  private OrderStatusEnum status;
 
   @Formula("(SELECT IFNULL((SELECT SUM(order_item.cost) FROM order_item WHERE order_item.orderId = id), 0))")
   private BigDecimal cost;
@@ -98,12 +98,15 @@ public class Order extends CommonEntity {
     return itemCount;
   }
 
-  public OrderStatus getStatus() {
+  public OrderStatusEnum getStatus() {
+    if (readiness == 0) {
+      status = OrderStatusEnum.NEW;
+    } else if (readiness > 0 && readiness < 100) {
+      status = OrderStatusEnum.IN_WORK;
+    } else {
+      status = OrderStatusEnum.COMPLETE;
+    }
     return status;
-  }
-
-  public void setStatus(OrderStatus orderStatus) {
-    this.status = orderStatus;
   }
 
   public Date getTimeCreated() {

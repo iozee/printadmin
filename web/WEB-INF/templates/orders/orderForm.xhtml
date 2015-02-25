@@ -30,7 +30,7 @@
 
                 <p:panelGrid columns="2" id="orderGrid" style="width: 100%" layout="grid">
 
-                    <h:panelGrid columns="2" width="80%" cellpadding="5">
+                    <h:panelGrid columns="2" width="100%" cellpadding="5">
 
                         Клиент
                         <h:outputText value="#{orderCreationMB.order.client}"/>
@@ -45,35 +45,29 @@
 
                     </h:panelGrid>
 
-                    <h:panelGrid columns="2" width="80%" cellpadding="5">
+                    <h:panelGrid columns="2" width="100%" cellpadding="5">
+
                         Сумма
                         <h:outputText value="#{orderCreationMB.order.cost}">
                             <f:convertNumber type="currency" currencySymbol="р."/>
                         </h:outputText>
 
-                        Статус *
-                        <p:selectOneMenu value="#{orderCreationMB.order.status}"
-                                         converter="#{orderStatusConverter}"
-                                         required="true"
-                                         label="Статус">
-                            <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
-                                           var="status"
-                                           itemLabel="#{status.name}"
-                                           itemValue="#{status}"/>
-                        </p:selectOneMenu>
+                        Статус
+                        <h:outputText value="#{orderCreationMB.order.status.name}"/>
 
                         Готовность
                         <p:progressBar value="#{orderCreationMB.order.readiness}"
                                        labelTemplate="{value}%"
                                        displayOnly="true"
                                        id="orderProgress"/>
+
                     </h:panelGrid>
 
                 </p:panelGrid>
 
                 <br/>
 
-                <p:toolbar rendered="#{orderCreationMB.order.status.code eq OrderStatusEnum.NEW and sec:isManager()}">
+                <p:toolbar rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}">
                     <f:facet name="left">
                         <p:commandButton id="addOrderItemButton"
                                          value="Добавить позицию"

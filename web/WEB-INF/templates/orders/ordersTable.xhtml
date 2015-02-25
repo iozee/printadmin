@@ -59,20 +59,20 @@
             <f:facet name="right">
                 <p:commandButton process="@this"
                                  partialSubmit="true"
-                                 value="Все: #{orderCreationMB.allOrdersCount}"
+                                 value="Все: "
                                  oncomplete="resetOrdersFilterByStatus();"/>
 
                 <span class="ui-separator"/>
 
                 <p:commandButton type="button"
-                                 value="Новые: #{orderCreationMB.newOrdersCount}"
+                                 value="Новые: "
                                  onclick="filterOrdersByStatus(#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.NEW).id},
                                     '#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.NEW).name}');"/>
 
                 <span class="ui-separator"/>
 
                 <p:commandButton type="button"
-                                 value="Выполненные: #{orderCreationMB.completeOrdersCount}"
+                                 value="Выполненные: "
                                  onclick="filterOrdersByStatus(#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.COMPLETE).id},
                                     '#{orderCreationMB.getOrderStatusByCode(OrderStatusEnum.COMPLETE).name}');"/>
             </f:facet>
@@ -153,13 +153,14 @@
                                      label="Статус"
                                      onchange="PF('ordersTable').filter()">
                         <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
-                                       var="statusTransition"
-                                       itemLabel="#{statusTransition.name}"
-                                       itemValue="#{statusTransition}"/>
+                        <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}" itemValue="#{OrderStatusEnum.NEW}"/>
+                        <f:selectItem itemLabel="#{OrderStatusEnum.IN_WORK.name}"
+                                      itemValue="#{OrderStatusEnum.IN_WORK}"/>
+                        <f:selectItem itemLabel="#{OrderStatusEnum.COMPLETE.name}"
+                                      itemValue="#{OrderStatusEnum.COMPLETE}"/>
                     </p:selectOneMenu>
                 </f:facet>
-                #{order.status}
+                #{order.status.name}
             </p:column>
 
             <p:column headerText="Готовность" sortBy="#{order.readiness}">

@@ -78,4 +78,15 @@ public final class OrderCriteria extends CommonCriteria {
     addCondition("status", status);
   }
 
+  public void addNewStatusCondition() {
+    addCondition("readiness", (byte) 0);
+  }
+
+  public void addInWorkStatusCondition() {
+    addBetweenCondition("readiness", (byte) 1, (byte) 99);
+  }
+
+  public void addCompleteStatusCondition() {
+    addCondition("readiness", (byte) 100);
+  }
 }

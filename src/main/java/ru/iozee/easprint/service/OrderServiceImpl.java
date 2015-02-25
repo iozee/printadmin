@@ -60,8 +60,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setDateCreated(new Date());
     order.setTimeCreated(new Date());
     order.setOrderId(getNewOrderId());
-    OrderStatus orderStatus = orderStatusDao.getStatusByCode(OrderStatusEnum.NEW.toString());
-    order.setStatus(orderStatus);
     order = orderDao.create(order);
     order.setOrderItems(new HashSet<OrderItem>(orderItemList));
     for (OrderItem orderItem : orderItemList) {

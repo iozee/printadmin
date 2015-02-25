@@ -80,11 +80,11 @@
                         Статус
                         <p:selectOneMenu value="#{orderSearchMB.status}"
                                          converter="#{orderStatusConverter}">
-                            <f:selectItem itemLabel="" itemValue=""/>
-                            <f:selectItems value="#{orderCreationMB.allOrderStatuses}"
-                                           var="statusTransition"
-                                           itemLabel="#{statusTransition.name}"
-                                           itemValue="#{statusTransition}"/>
+                            <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}" itemValue="#{OrderStatusEnum.NEW}"/>
+                            <f:selectItem itemLabel="#{OrderStatusEnum.IN_WORK.name}"
+                                          itemValue="#{OrderStatusEnum.IN_WORK}"/>
+                            <f:selectItem itemLabel="#{OrderStatusEnum.COMPLETE.name}"
+                                          itemValue="#{OrderStatusEnum.COMPLETE}"/>
                         </p:selectOneMenu>
 
                         Услуги

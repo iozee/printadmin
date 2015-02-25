@@ -6,14 +6,14 @@ jQuery(document).ready(function () {
 
   jQuery("form.editMonitor").on("keyup", "input", function (event) {
     if (event.which != 13 && event.which != 27) {
-      formEdited = true;
+      //formEdited = true;
     }
   });
 
   var bodyElement = jQuery("body");
 
   bodyElement.on("mouseup", "li.ui-selectonemenu-item:not(.ui-state-highlight)", function (event) {
-    formEdited = true;
+    //formEdited = true;
   });
 
   bodyElement.on("mouseup", ".ui-widget-overlay", function () {

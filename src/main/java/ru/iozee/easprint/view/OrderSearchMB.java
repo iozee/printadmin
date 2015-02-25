@@ -5,9 +5,9 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderService;
 
@@ -45,7 +45,7 @@ public class OrderSearchMB implements Serializable {
 
   private Client client;
 
-  private OrderStatus status;
+  private OrderStatusEnum status;
 
   private List<Service> services;
 
@@ -105,11 +105,11 @@ public class OrderSearchMB implements Serializable {
     this.costFrom = costFrom;
   }
 
-  public OrderStatus getStatus() {
+  public OrderStatusEnum getStatus() {
     return status;
   }
 
-  public void setStatus(OrderStatus status) {
+  public void setStatus(OrderStatusEnum status) {
     this.status = status;
   }
 
@@ -132,7 +132,9 @@ public class OrderSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+
+        OrderCriteria myCriteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
+
         List<Order> result = orderService.getAllByCriteria(myCriteria);
         lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
         return result;
@@ -140,12 +142,24 @@ public class OrderSearchMB implements Serializable {
     };
   }
 
+  private OrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+    OrderStatusEnum statusFilter = null;
+    if (filters.containsKey("status")) {
+      statusFilter = (OrderStatusEnum) filters.remove("status");
+    }
+    OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+    if (statusFilter != null) {
+      addStatusCondition(statusFilter, myCriteria);
+    }
+    return myCriteria;
+  }
+
   public void search() {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        OrderCriteria criteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        OrderCriteria criteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addOrderIdCondition(orderId);
@@ -172,7 +186,7 @@ public class OrderSearchMB implements Serializable {
         }
 
         if (status != null) {
-          criteria.addStatusCondition(status);
+          addStatusCondition(status, criteria);
         }
 
         if (services != null && !services.isEmpty()) {
@@ -184,6 +198,20 @@ public class OrderSearchMB implements Serializable {
         return result;
       }
     };
+  }
+
+  private void addStatusCondition(OrderStatusEnum statusFilter, OrderCriteria criteria) {
+    switch (statusFilter) {
+      case NEW:
+        criteria.addNewStatusCondition();
+        break;
+      case IN_WORK:
+        criteria.addInWorkStatusCondition();
+        break;
+      case COMPLETE:
+        criteria.addCompleteStatusCondition();
+        break;
+    }
   }
 
   /**
