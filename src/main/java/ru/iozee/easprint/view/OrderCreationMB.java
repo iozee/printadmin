@@ -50,6 +50,8 @@ public class OrderCreationMB implements Serializable {
 
   private List<OrderItem> orderItemList;
 
+  private boolean orderUnionMode;
+
   public void initForOrderCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
@@ -254,4 +256,11 @@ public class OrderCreationMB implements Serializable {
     return result;
   }
 
+  public boolean isOrderUnionMode() {
+    return orderUnionMode;
+  }
+
+  public void setOrderUnionMode(boolean orderUnionMode) {
+    this.orderUnionMode = orderUnionMode;
+  }
 }

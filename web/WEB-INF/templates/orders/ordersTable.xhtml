@@ -54,6 +54,17 @@
                                  id="orderSearchButton"
                                  icon="ui-icon-search"
                                  update=":orderSearchForm:orderSearchTable"/>
+
+                <span class="ui-separator"/>
+
+                <p:commandButton value="Объединить заказы"
+                                 icon="ui-icon-link"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 action="#{orderCreationMB.setOrderUnionMode(not orderCreationMB.orderUnionMode)}"
+                                 update=":orderTableForm:orderTable"
+                                 oncomplete="PF('orderUnionBar').toggle();"/>
+
             </f:facet>
 
             <f:facet name="right">
@@ -104,6 +115,15 @@
                     process="@this"
                     partialSubmit="true"/>
 
+            <p:column rendered="#{orderCreationMB.orderUnionMode}"
+                      width="25">
+
+                <p:commandButton icon="ui-icon-link"
+                                 process="@this"
+                                 partialSubmit="true"/>
+
+            </p:column>
+
             <p:column headerText="Номер" sortBy="#{order.orderId}" filterBy="#{order.orderId}">
                 #{order.orderId}
             </p:column>
@@ -151,13 +171,19 @@
                     <p:selectOneMenu converter="#{orderStatusConverter}"
                                      id="orderStatusMenu"
                                      label="Статус"
+                                     var="status"
                                      onchange="PF('ordersTable').filter()">
-                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItem itemLabel="все" itemValue=""/>
                         <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}" itemValue="#{OrderStatusEnum.NEW}"/>
                         <f:selectItem itemLabel="#{OrderStatusEnum.IN_WORK.name}"
                                       itemValue="#{OrderStatusEnum.IN_WORK}"/>
                         <f:selectItem itemLabel="#{OrderStatusEnum.COMPLETE.name}"
                                       itemValue="#{OrderStatusEnum.COMPLETE}"/>
+                        <p:column>
+                            <p:progressBar
+                                    value="#{status eq OrderStatusEnum.NEW ? 0 : status eq OrderStatusEnum.IN_WORK ? 40 : 100}"
+                                    labelTemplate="#{status.name}" displayOnly="true"/>
+                        </p:column>
                     </p:selectOneMenu>
                 </f:facet>
                 #{order.status.name}
@@ -180,6 +206,13 @@
             </p:column>
 
         </p:dataTable>
+
+        <p:notificationBar position="bottom"
+                           effect="slide"
+                           style="height: 50px;"
+                           widgetVar="orderUnionBar">
+            <h:outputText value="PrimeFaces Rocks!" style="font-size: 36px;"/>
+        </p:notificationBar>
 
     </h:form>
 

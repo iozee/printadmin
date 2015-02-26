@@ -2,7 +2,7 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.BatchSize;
 import org.hibernate.annotations.Immutable;
-import ru.iozee.common.model.CommonEntity;
+import ru.iozee.common.model.NamedCommonEntity;
 import ru.iozee.common.model.Role;
 
 import javax.persistence.*;
@@ -20,7 +20,7 @@ import java.util.Set;
 @Table(name = "order_item_status_link")
 @Access(AccessType.FIELD)
 @Immutable
-public class OrderItemStatusLink extends CommonEntity {
+public class OrderItemStatusLink extends NamedCommonEntity {
 
   @ManyToOne
   @JoinColumn(name = "orderItemStatusId", nullable = false)
