@@ -52,6 +52,8 @@ public class OrderCreationMB implements Serializable {
 
   private boolean orderUnionMode;
 
+  private OrderViewMode viewMode = OrderViewMode.ORDER_LIST;
+
   public void initForOrderCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
@@ -66,6 +68,10 @@ public class OrderCreationMB implements Serializable {
     orderItemList = null;
     orderWizardStep = 1;
     orderItem = null;
+  }
+
+  public OrderViewMode getViewMode() {
+    return viewMode;
   }
 
   public Order getOrder() {
@@ -263,4 +269,13 @@ public class OrderCreationMB implements Serializable {
   public void setOrderUnionMode(boolean orderUnionMode) {
     this.orderUnionMode = orderUnionMode;
   }
+
+  public void setOrderListViewMode() {
+    viewMode = OrderViewMode.ORDER_LIST;
+  }
+
+  public void setOrderViewMode() {
+    viewMode = OrderViewMode.ORDER;
+  }
+
 }

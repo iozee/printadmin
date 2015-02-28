@@ -10,23 +10,64 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
+    <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
 
     <io:blockUI target=":orderForm" trigger=":orderForm:addOrderItemButton
                                                     :orderForm:orderItemTable"/>
 
     <h:form id="orderForm"
-            styleClass="editMonitor">
+            styleClass="editMonitor" style="width: 100%; height: 100%">
 
-        <p:dialog widgetVar="orderDialog"
-                  id="orderDialog"
-                  header="Заказ #{orderCreationMB.order.orderId}"
-                  resizable="false"
-                  modal="true"
-                  width="1000"
-                  height="500"
-                  dynamic="true">
 
-            <p:outputPanel id="orderPanel">
+        <p:outputPanel rendered="#{orderCreationMB.viewMode eq OrderViewMode.ORDER}">
+
+            <p:outputPanel
+
+                    style="background-color: #313b3f;
+                text-align: center;
+        margin-top: -35px;
+    float: left;
+    overflow: hidden;
+    position: fixed;
+    height: 100%;
+    width: 300px;
+    padding-top: 70px">
+
+                <p:commandButton id="addOrderItemButton"
+                                 rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
+                                 value="Добавить позицию"
+                                 icon="ui-icon-circle-plus"
+                                 oncomplete="hideError();
+                                                    PF('addOrderDialog').show();"
+                                 update=":addOrderDialog"
+                                 action="#{orderCreationMB.initForAddingOrderItem}"
+                                 process="@this"
+                                 partialSubmit="true"/>
+                <br/>
+                <br/>
+                <p:commandButton value="Закрыть"
+                                 process="@this"
+                                 partialSubmit="true"
+                                 icon="ui-icon-close"
+                                 update=":orderTableForm :orderForm"
+                                 action="#{orderCreationMB.setOrderListViewMode}"/>
+            </p:outputPanel>
+
+            <p:outputPanel id="orderPanel" style="margin-left: 300px;    overflow: hidden;    width: auto;">
+
+                <p:breadCrumb homeDisplay="text">
+                    <p:menuitem value="Заказы"
+                                action="#{orderCreationMB.setOrderListViewMode}"
+                                process="@this"
+                                partialSubmit="true"
+                                update=":orderTableForm :orderForm"
+                                ajax="true"/>
+                    <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
+                                disabled="true"
+                                ajax="true"
+                                process="@this"
+                                partialSubmit="true"/>
+                </p:breadCrumb>
 
                 <p:panelGrid columns="2" id="orderGrid" style="width: 100%" layout="grid">
 
@@ -42,10 +83,6 @@
 
                         Номер заказа
                         <h:outputText value="#{orderCreationMB.order.orderId}"/>
-
-                    </h:panelGrid>
-
-                    <h:panelGrid columns="2" width="100%" cellpadding="5">
 
                         Сумма
                         <h:outputText value="#{orderCreationMB.order.cost}">
@@ -64,22 +101,6 @@
                     </h:panelGrid>
 
                 </p:panelGrid>
-
-                <br/>
-
-                <p:toolbar rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}">
-                    <f:facet name="left">
-                        <p:commandButton id="addOrderItemButton"
-                                         value="Добавить позицию"
-                                         icon="ui-icon-circle-plus"
-                                         oncomplete="hideError();
-                                            PF('addOrderDialog').show();"
-                                         update=":addOrderDialog"
-                                         action="#{orderCreationMB.initForAddingOrderItem}"
-                                         process="@this"
-                                         partialSubmit="true"/>
-                    </f:facet>
-                </p:toolbar>
 
                 <p:dataTable id="orderItemTable"
                              value="#{orderCreationMB.getSortedOrderItems()}"
@@ -102,7 +123,8 @@
                         Позиции заказа
                     </f:facet>
 
-                    <p:column headerText="Дата создания" rendered="#{not empty orderCreationMB.order.orderItems}">
+                    <p:column headerText="Дата создания"
+                              rendered="#{not empty orderCreationMB.order.orderItems}">
                         <h:outputText value="#{item.timeCreated}">
                             <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
                         </h:outputText>
@@ -153,13 +175,7 @@
 
                 </p:dataTable>
 
-                <div class="formControlsBottom">
-
-                    <p:commandButton value="Сохранить"
-                                     action="#{orderCreationMB.updateOrder}"
-                                     update=":orderTableForm:orderTable"
-                                     icon="ui-icon-circle-check"
-                                     rendered="#{false and sec:isManager()}"/>
+                <div class="formControls">
 
                     <p:commandButton value="Закрыть"
                                      type="button"
@@ -170,8 +186,8 @@
                 </div>
 
             </p:outputPanel>
+        </p:outputPanel>
 
-        </p:dialog>
     </h:form>
 
 </ui:composition>

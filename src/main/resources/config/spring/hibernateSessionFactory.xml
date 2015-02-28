@@ -22,7 +22,7 @@ http://www.springframework.org/schema/tx/spring-tx.xsd">
         <prop key="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</prop>
         <prop key="hibernate.temp.use_jdbc_metadata_defaults">false</prop>
 
-        <prop key="hibernate.hbm2ddl.auto">update</prop>
+        <!--<prop key="hibernate.hbm2ddl.auto">update</prop>-->
         <prop key="org.hibernate.envers.audit_strategy">org.hibernate.envers.strategy.ValidityAuditStrategy</prop>
 
       </props>
