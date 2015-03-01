@@ -8,6 +8,9 @@
                 xmlns:pe="http://primefaces.org/ui/extensions">
     <ui:define name="title">Заказы</ui:define>
     <ui:define name="content">
+
+        <f:event listener="#{orderCreationMB.setOrderListViewMode}" type="preRenderView"/>
+
         <ui:include src="WEB-INF/templates/orders/ordersTable.xhtml"/>
         <ui:include src="WEB-INF/templates/orders/ordersSearch.xhtml"/>
         <ui:include src="WEB-INF/templates/orders/orderForm.xhtml"/>

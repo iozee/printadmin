@@ -16,6 +16,7 @@ import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
+import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -271,7 +272,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void setOrderListViewMode() {
-    viewMode = OrderViewMode.ORDER_LIST;
+    if (!FacesContext.getCurrentInstance().isPostback()) {
+      viewMode = OrderViewMode.ORDER_LIST;
+    }
   }
 
   public void setOrderViewMode() {
