@@ -1,6 +1,7 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
@@ -277,7 +278,7 @@ public class OrderCreationMB implements Serializable {
     }
   }
 
-  public void setOrderViewMode() {
+  public void setOrderViewMode(SelectEvent e) {
     viewMode = OrderViewMode.ORDER;
   }
 

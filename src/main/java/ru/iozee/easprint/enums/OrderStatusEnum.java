@@ -10,7 +10,7 @@ public enum OrderStatusEnum {
 
   IN_WORK("В работе"),
 
-  COMPLETE("Завершен");
+  COMPLETE("Выполнен");
 
   String name;
 

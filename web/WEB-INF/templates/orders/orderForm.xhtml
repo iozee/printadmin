@@ -20,28 +20,35 @@
 
         <p:layout>
             <p:layoutUnit position="west" resizable="false" size="300" gutter="0" collapsible="true">
-                <p:commandButton id="addOrderItemButton"
-                                 rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
-                                 value="Добавить позицию"
-                                 icon="ui-icon-circle-plus"
-                                 oncomplete="hideError();
+                <p:menu style="width: 281px">
+                    <p:menuitem ajax="true"
+                                id="addOrderItemButton"
+                                rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
+                                value="Добавить позицию"
+                                icon="ui-icon-circle-plus"
+                                oncomplete="hideError();
                                                     PF('addOrderDialog').show();"
-                                 update=":addOrderDialog"
-                                 action="#{orderCreationMB.initForAddingOrderItem}"
-                                 process="@this"
-                                 partialSubmit="true"/>
-                <br/>
-                <br/>
-                <p:commandButton value="Закрыть"
-                                 type="button"
-                                 icon="ui-icon-close"
-                                 onclick="jQuery('#orderTableForm').show();
+                                update=":addOrderDialog"
+                                action="#{orderCreationMB.initForAddingOrderItem}"
+                                process="@this"
+                                partialSubmit="true"/>
+                    <p:menuitem ajax="true"
+                                process="@this"
+                                partialSubmit="true"
+                                value="Закрыть"
+                                icon="ui-icon-close"
+                                oncomplete="jQuery('#orderTableForm').show();
                                                 jQuery('#orderForm').hide();"/>
+                </p:menu>
+
+
             </p:layoutUnit>
 
             <p:layoutUnit position="center" resizable="false" gutter="0">
                 <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
                 <p:outputPanel id="orderPanel" rendered="#{orderCreationMB.viewMode eq OrderViewMode.ORDER}">
+
+                    <h3>Заказ #{orderCreationMB.order.orderId}</h3>
 
                     <h:panelGrid columns="2" width="75%" cellpadding="5">
 
@@ -144,16 +151,6 @@
                         </p:summaryRow>
 
                     </p:dataTable>
-
-                    <div class="formControls">
-
-                        <p:commandButton value="Закрыть"
-                                         type="button"
-                                         icon="ui-icon-close"
-                                         onclick="PF('orderDialog').hide(); formEdited = false;"
-                                         iconPos="right"/>
-
-                    </div>
 
                 </p:outputPanel>
             </p:layoutUnit>
