@@ -206,3 +206,12 @@ input.error, select.error, textarea.error {
   font-weight: normal !important;
   color: #362b36 !important;
 }
+
+.searchLabels {
+  text-align: left;
+  margin-bottom: 4px;
+}
+
+.searchLabels span {
+  font-weight: normal;
+}

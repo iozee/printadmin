@@ -31,7 +31,7 @@ public final class OrderCriteria extends CommonCriteria {
   }
 
   public void addOrderIdCondition(String orderId) {
-    addStartsWithCondition("orderId", orderId);
+    addContainsCondition("orderId", orderId);
   }
 
   public void addClientCondition(Client client) {

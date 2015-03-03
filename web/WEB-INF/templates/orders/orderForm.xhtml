@@ -48,6 +48,11 @@
                 <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
                 <p:outputPanel id="orderPanel" rendered="#{orderCreationMB.viewMode eq OrderViewMode.ORDER}">
 
+                    <p:breadCrumb homeDisplay="text">
+                        <p:menuitem value="Заказы" url="/orders"/>
+                        <p:menuitem value="Заказ #{orderCreationMB.order.orderId}" url="#"/>
+                    </p:breadCrumb>
+
                     <h3>Заказ #{orderCreationMB.order.orderId}</h3>
 
                     <h:panelGrid columns="2" width="75%" cellpadding="5">

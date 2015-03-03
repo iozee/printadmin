@@ -6,6 +6,7 @@ import org.primefaces.model.SortOrder;
 import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.enums.OrderStatusEnum;
+import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
@@ -16,7 +17,9 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
@@ -231,8 +234,42 @@ public class OrderSearchMB implements Serializable {
     }
   }
 
-  private boolean isSearchOn() {
-    return !Strings.isNullOrEmpty(orderId) || startDate != null || endDate != null
-        || costFrom != null || costTo != null || client != null || status != null;
+  public boolean isSearchOn() {
+    return !Strings.isNullOrEmpty(orderId) ||
+        client != null ||
+        startDate != null ||
+        endDate != null ||
+        costFrom != null ||
+        costTo != null ||
+        status != null ||
+        (services != null && !services.isEmpty());
+  }
+
+  public String convertDate(Date date) {
+    return new SimpleDateFormat("dd.MM.yyyy").format(date);
+  }
+
+  public boolean containsService(ServiceEnum serviceEnum) {
+    if (services == null) {
+      return false;
+    }
+    for (Service service : services) {
+      if (service.getCode().equals(serviceEnum.toString())) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  public void removeService(ServiceEnum serviceEnum) {
+    if (services == null) {
+      return;
+    }
+    for (Iterator<Service> iterator = services.iterator(); iterator.hasNext(); ) {
+      if (iterator.next().getCode().equals(serviceEnum.toString())) {
+        iterator.remove();
+        return;
+      }
+    }
   }
 }

@@ -1,0 +1,210 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:o="http://omnifaces.org/ui"
+        xmlns:of="http://omnifaces.org/functions">
+
+    <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
+
+    <p:panel rendered="true">
+
+        <p:commandButton value="Номер заказа содержит #{orderSearchMB.orderId}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.orderId}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.orderId}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Клиент #{orderSearchMB.client.name}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.client}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.client}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.startDate)}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.startDate}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.startDate}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.endDate)}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.endDate}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.endDate}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Сумма от #{orderSearchMB.costFrom}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.costFrom}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.costFrom}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Сумма до #{orderSearchMB.costTo}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.costTo}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.costTo}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Статус #{orderSearchMB.status.name}"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.status}">
+            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.status}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Блокнот"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.containsService(ServiceEnum.NOTEBOOK)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.NOTEBOOK)}"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Баннер"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BANNER)}">
+            <p:collector value="#{ServiceEnum.BANNER}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Визитка"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.VISITING_CARD)}">
+            <p:collector value="#{ServiceEnum.VISITING_CARD}" removeFrom="#{orderSearchMB.servicesEnums}"
+                         unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Брошюра"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BROCHURE)}">
+            <p:collector value="#{ServiceEnum.BROCHURE}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Лифлет"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.LEAFLET)}">
+            <p:collector value="#{ServiceEnum.LEAFLET}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Буклет"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BOOKLET)}">
+            <p:collector value="#{ServiceEnum.BOOKLET}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Календарь"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.CALENDAR)}">
+            <p:collector value="#{ServiceEnum.CALENDAR}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+        <span class="ui-separator"/>
+
+        <p:commandButton value="Наклейка"
+                         icon="ui-icon-close"
+                         partialSubmit="true"
+                         process="@this"
+                         update=":orderMenu:orderSearchForm
+                            :orderTableForm"
+                         action="#{orderSearchMB.search}"
+                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.STICKER)}">
+            <p:collector value="#{ServiceEnum.STICKER}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+        </p:commandButton>
+
+    </p:panel>
+</ui:composition>
