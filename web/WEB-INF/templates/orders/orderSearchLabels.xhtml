@@ -110,7 +110,7 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.containsService(ServiceEnum.NOTEBOOK)}">
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.NOTEBOOK)}">
             <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.NOTEBOOK)}"/>
         </p:commandButton>
 
@@ -123,8 +123,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BANNER)}">
-            <p:collector value="#{ServiceEnum.BANNER}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.BANNER)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BANNER)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -136,9 +136,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.VISITING_CARD)}">
-            <p:collector value="#{ServiceEnum.VISITING_CARD}" removeFrom="#{orderSearchMB.servicesEnums}"
-                         unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.VISITING_CARD)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.VISITING_CARD)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -150,8 +149,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BROCHURE)}">
-            <p:collector value="#{ServiceEnum.BROCHURE}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.BROCHURE)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BROCHURE)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -163,8 +162,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.LEAFLET)}">
-            <p:collector value="#{ServiceEnum.LEAFLET}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.LEAFLET)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.LEAFLET)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -176,8 +175,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.BOOKLET)}">
-            <p:collector value="#{ServiceEnum.BOOKLET}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.BOOKLET)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BOOKLET)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -189,8 +188,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.CALENDAR)}">
-            <p:collector value="#{ServiceEnum.CALENDAR}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.CALENDAR)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.CALENDAR)}"/>
         </p:commandButton>
 
         <span class="ui-separator"/>
@@ -202,8 +201,8 @@
                          update=":orderMenu:orderSearchForm
                             :orderTableForm"
                          action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.servicesEnums and orderSearchMB.servicesEnums.contains(ServiceEnum.STICKER)}">
-            <p:collector value="#{ServiceEnum.STICKER}" removeFrom="#{orderSearchMB.servicesEnums}" unique="true"/>
+                         rendered="#{orderSearchMB.containsService(ServiceEnum.STICKER)}">
+            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.STICKER)}"/>
         </p:commandButton>
 
     </p:panel>

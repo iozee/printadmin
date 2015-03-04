@@ -14,26 +14,24 @@
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
     <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
 
-    <!--
 
-    <io:blockUI target=":orderTableForm" trigger=":orderSearchForm:orderMenu:addOrderButton
+    <io:blockUI target=":orderTableForm" trigger=":orderMenu:orderMenuForm:addOrderButton
                                                     :orderTableForm:orderTable
-                                                    :orderSearchForm:orderMenu:orderHistoryButton
-                                                    :orderSearchForm:orderMenu:orderSearchRunButton
-                                                    :orderSearchForm:orderMenu:orderSearchResetButton"/>
-
-                                                    -->
+                                                    :orderMenu:orderMenuForm:orderHistoryButton
+                                                    :orderMenu:orderSearchForm:orderSearchRunButton
+                                                    :orderMenu:orderSearchForm:orderSearchResetButton"/>
 
     <p:outputPanel>
 
         <p:layout>
+
             <p:layoutUnit position="west" resizable="false" size="300" gutter="0" collapsible="true">
 
 
                 <p:accordionPanel id="orderMenu" style="height: 600px" prependId="false">
                     <p:tab title="Действия">
 
-                        <h:form>
+                        <h:form id="orderMenuForm">
 
                             <p:commandLink value="Добавить"
                                            action="#{orderCreationMB.initForOrderCreation}"
