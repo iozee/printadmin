@@ -7,7 +7,7 @@
         xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:of="http://omnifaces.org/functions">
 
-    <h:form id="orderSearchForm">
+    <h:form id="orderSearchForm" prependId="false">
 
         <p:outputPanel id="orderSearchTable">
 
@@ -114,7 +114,7 @@
             <p:commandButton value="Поиск"
                              id="orderSearchRunButton"
                              action="#{orderSearchMB.search}"
-                             update=":orderTableForm"
+                             update=":orderListLayout:orderTableForm"
                              icon="ui-icon-search"/>
 
             <span class="ui-separator"/>
@@ -124,7 +124,7 @@
                              partialSubmit="true"
                              id="orderSearchResetButton"
                              action="#{orderSearchMB.resetSearch}"
-                             update="orderSearchForm :orderTableForm"
+                             update="orderSearchForm"
                              icon="ui-icon-close"/>
 
         </p:outputPanel>

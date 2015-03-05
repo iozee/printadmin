@@ -1,0 +1,80 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:o="http://omnifaces.org/ui"
+        xmlns:of="http://omnifaces.org/functions"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
+        xmlns:mysec="http://java.sun.com/jsf/composite/iozee/mysec"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
+    <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
+
+    <io:blockUI target=":orderListLayout" trigger="@(.addOrderButton)
+                                                    @(.orderHistoryButton)
+                                                    @(.orderSearchRunButton)
+                                                    @(.orderSearchResetButton)
+                                                    @(.orderTable)"/>
+
+    <io:table id="orderListLayout">
+
+        <f:facet name="left">
+
+            <p:accordionPanel id="orderMenu" style="height: 600px" prependId="false">
+
+                <p:tab title="Действия">
+
+                    <h:form id="orderMenuForm" prependId="false">
+
+                        <p:commandLink value="Добавить"
+                                       action="#{orderCreationMB.initForOrderCreation}"
+                                       update=":addOrderDialog"
+                                       process="@this"
+                                       partialSubmit="true"
+                                       ajax="true"
+                                       rendered="#{sec:isManager()}"
+                                       oncomplete="hideError();
+                                                    PF('addOrderDialog').show();"
+                                       icon="ui-icon-circle-plus"
+                                       id="addOrderButton"
+                                       styleClass="addOrderButton"/>
+
+                        <br/>
+                        <br/>
+
+                        <p:commandLink ajax="true"
+                                       value="История"
+                                       id="orderHistoryButton"
+                                       styleClass="orderHistoryButton"
+                                       update=":orderHistoryForm"
+                                       action="#{orderCreationMB.resetOrderHistoryTimeline}"
+                                       oncomplete="PF('orderHistoryDialog').show();"
+                                       icon="ui-icon-script"/>
+
+                    </h:form>
+
+                </p:tab>
+
+                <p:tab title="Поиск">
+
+                    <ui:include src="orderSearch.xhtml"/>
+
+                </p:tab>
+
+            </p:accordionPanel>
+
+        </f:facet>
+
+        <f:facet name="center">
+
+            <ui:include src="orderTableForm.xhtml"/>
+
+        </f:facet>
+
+    </io:table>
+
+</ui:composition>

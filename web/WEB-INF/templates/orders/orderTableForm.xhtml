@@ -8,7 +8,9 @@
         xmlns:of="http://omnifaces.org/functions">
 
     <h:form id="orderTableForm"
-            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
+            prependId="false"
+            onkeypress="if(event.keyCode == 13){event.preventDefault();}"
+            styleClass="orderTableForm">
 
         <p:outputPanel styleClass="searchLabels"
                        rendered="#{orderSearchMB.isSearchOn()}">
@@ -16,6 +18,7 @@
         </p:outputPanel>
 
         <p:dataTable id="orderTable"
+                     styleClass="orderTable"
                      var="order"
                      value="#{orderSearchMB.lazyDataModel}"
                      rows="20"

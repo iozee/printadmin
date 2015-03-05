@@ -1,0 +1,30 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sec="http://iozee.ru/spring/security/tags"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:composite="http://java.sun.com/jsf/composite">
+
+<composite:interface/>
+
+<composite:implementation>
+
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" id="#{cc.id}">
+
+        <tr style="vertical-align: top">
+
+            <td width="300px">
+                <composite:renderFacet name="left" required="true"/>
+            </td>
+
+            <td>
+                <composite:renderFacet name="center" required="true"/>
+            </td>
+
+        </tr>
+
+    </table>
+
+</composite:implementation>
+
+</html>

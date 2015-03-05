@@ -11,7 +11,7 @@
 
         <f:event listener="#{orderCreationMB.setOrderListViewMode}" type="preRenderView"/>
 
-        <ui:include src="WEB-INF/templates/orders/ordersTable.xhtml"/>
+        <ui:include src="WEB-INF/templates/orders/orderList.xhtml"/>
         <!-- <ui:include src="WEB-INF/templates/orders/ordersSearch.xhtml"/> -->
         <ui:include src="WEB-INF/templates/orders/orderForm.xhtml"/>
         <ui:include src="WEB-INF/templates/orders/addOrderForm.xhtml"/>
@@ -19,5 +19,6 @@
         <ui:include src="WEB-INF/templates/orders/deleteOrderItem.xhtml"/>
         <ui:include src="WEB-INF/templates/orders/deleteOrder.xhtml"/>
         <ui:include src="WEB-INF/templates/orders/ordersHistory.xhtml"/>
+
     </ui:define>
 </ui:composition>
