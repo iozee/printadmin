@@ -113,6 +113,7 @@
 
             <p:commandButton value="Поиск"
                              id="orderSearchRunButton"
+                             styleClass="orderSearchRunButton"
                              action="#{orderSearchMB.search}"
                              update=":orderListLayout:orderTableForm"
                              icon="ui-icon-search"/>
@@ -123,6 +124,7 @@
                              process="@this"
                              partialSubmit="true"
                              id="orderSearchResetButton"
+                             styleClass="orderSearchResetButton"
                              action="#{orderSearchMB.resetSearch}"
                              update="orderSearchForm"
                              icon="ui-icon-close"/>
