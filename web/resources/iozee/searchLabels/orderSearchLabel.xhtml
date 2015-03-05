@@ -1,0 +1,32 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sec="http://iozee.ru/spring/security/tags"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:io="http://java.sun.com/jsf/composite/iozee/searchLabels"
+      xmlns:composite="http://java.sun.com/jsf/composite">
+
+<composite:interface>
+    <composite:attribute name="label" required="true"/>
+    <composite:attribute name="clearField"/>
+    <composite:attribute name="isLast" type="java.lang.Boolean" default="false"/>
+    <composite:attribute name="action" method-signature="void action()"/>
+</composite:interface>
+
+<composite:implementation>
+
+    <io:searchLabel update="@(.orderSearchForm) @(.orderTableForm)"
+                    action="#{orderSearchMB.search}"
+                    label="#{cc.attrs.label}"
+                    clearField="#{cc.attrs.clearField}"
+                    isLast="#{cc.attrs.isLast}"
+                    styleClass="orderSearchLabel">
+
+        <composite:insertChildren/>
+
+    </io:searchLabel>
+
+</composite:implementation>
+
+</html>

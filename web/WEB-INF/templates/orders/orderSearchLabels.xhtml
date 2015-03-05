@@ -4,15 +4,27 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:myLabel="http://java.sun.com/jsf/composite/iozee/searchLabels"
         xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:o="http://omnifaces.org/ui"
         xmlns:of="http://omnifaces.org/functions">
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
-    <p:panel rendered="false">
+    <!--
+     multiple blocks
+    <io:blockUI target=":orderListLayout" trigger="@(.orderSearchLabel)" id="myTrigger"/>
+     -->
 
-        <p:commandButton value="Номер заказа содержит #{orderSearchMB.orderId}"
+    <myLabel:orderSearchLabel label="Номер заказа содержит #{orderSearchMB.orderId}"
+                              clearField="#{orderSearchMB.orderId}"
+                              rendered="#{not empty orderSearchMB.orderId}"/>
+
+
+    <p:outputPanel rendered="false">
+
+        <p:commandButton value=""
                          icon="ui-icon-close"
                          partialSubmit="true"
                          process="@this"
@@ -205,5 +217,6 @@
             <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.STICKER)}"/>
         </p:commandButton>
 
-    </p:panel>
+    </p:outputPanel>
+
 </ui:composition>

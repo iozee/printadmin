@@ -1,0 +1,38 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sec="http://iozee.ru/spring/security/tags"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:composite="http://java.sun.com/jsf/composite">
+
+<composite:interface>
+    <composite:attribute name="label" required="true"/>
+    <composite:attribute name="update" required="true"/>
+    <composite:attribute name="clearField"/>
+    <composite:attribute name="styleClass"/>
+    <composite:attribute name="isLast" type="java.lang.Boolean" default="false"/>
+    <composite:attribute name="action" method-signature="void action()"/>
+</composite:interface>
+
+<composite:implementation>
+
+    <p:commandButton value="#{cc.attrs.label}"
+                     icon="ui-icon-close"
+                     partialSubmit="true"
+                     process="@this"
+                     update="#{cc.attrs.update}"
+                     action="#{cc.attrs.action}"
+                     styleClass="#{cc.attrs.styleClass}">
+
+        <c:if test="#{not empty cc.attrs.clearField}">
+            <f:setPropertyActionListener value="#{null}" target="#{cc.attrs.clearField}"/>
+        </c:if>
+
+        <composite:insertChildren/>
+
+    </p:commandButton>
+
+</composite:implementation>
+
+</html>
