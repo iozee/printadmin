@@ -14,10 +14,12 @@
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
     <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
 
-    <io:blockUI target=":orderListLayout" trigger="@(.addOrderButton)
-                                                    @(.orderHistoryButton)
-                                                    @(.orderSearchRunButton)
-                                                    @(.orderSearchResetButton)"/>
+    <io:blockUI target=":orderListLayout"
+                trigger="@(.addOrderButton)
+                        @(.orderHistoryButton)
+                        @(.orderSearchRunButton)
+                        @(.orderSearchResetButton)"
+                id="orderListLayoutBlock"/>
 
     <io:table id="orderListLayout">
 
