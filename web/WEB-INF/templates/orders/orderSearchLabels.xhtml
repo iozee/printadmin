@@ -21,33 +21,11 @@
                               clearField="#{orderSearchMB.orderId}"
                               rendered="#{not empty orderSearchMB.orderId}"/>
 
+    <myLabel:orderSearchLabel label="Клиент #{orderSearchMB.client.name}"
+                              clearField="#{orderSearchMB.client}"
+                              rendered="#{not empty orderSearchMB.client}"/>
+
     <p:outputPanel rendered="false">
-
-        <p:commandButton value=""
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.orderId}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.orderId}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Клиент #{orderSearchMB.client.name}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.client}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.client}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
 
         <p:commandButton value="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.startDate)}"
                          icon="ui-icon-close"

@@ -8,11 +8,12 @@
 <composite:interface>
     <composite:attribute name="target" required="true"/>
     <composite:attribute name="trigger" required="true"/>
+    <composite:attribute name="widgetVar"/>
 </composite:interface>
 
 <composite:implementation>
 
-    <p:blockUI block="#{cc.attrs.target}" trigger="#{cc.attrs.trigger}">
+    <p:blockUI block="#{cc.attrs.target}" trigger="#{cc.attrs.trigger}" widgetVar="#{cc.attrs.widgetVar}">
         <p:graphicImage library="images" name="ajaxloader/gray.gif"/>
     </p:blockUI>
 

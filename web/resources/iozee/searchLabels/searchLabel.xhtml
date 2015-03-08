@@ -11,6 +11,8 @@
     <composite:attribute name="update" required="true"/>
     <composite:attribute name="clearField"/>
     <composite:attribute name="styleClass"/>
+    <composite:attribute name="onStart"/>
+    <composite:attribute name="onComplete"/>
     <composite:attribute name="isLast" type="java.lang.Boolean" default="false"/>
     <composite:attribute name="action" method-signature="void action()"/>
 </composite:interface>
@@ -23,6 +25,8 @@
                      process="@this"
                      update="#{cc.attrs.update}"
                      action="#{cc.attrs.action}"
+                     onstart="#{cc.attrs.onStart}"
+                     oncomplete="#{cc.attrs.onComplete}"
                      styleClass="#{cc.attrs.styleClass}">
 
         <c:if test="#{not empty cc.attrs.clearField}">

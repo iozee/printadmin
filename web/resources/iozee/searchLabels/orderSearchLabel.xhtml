@@ -21,6 +21,8 @@
                     label="#{cc.attrs.label}"
                     clearField="#{cc.attrs.clearField}"
                     isLast="#{cc.attrs.isLast}"
+                    onStart="PF('orderListBlock').show()"
+                    onComplete="PF('orderListBlock').hide()"
                     styleClass="orderSearchLabel">
 
         <composite:insertChildren/>
