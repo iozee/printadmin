@@ -1,196 +1,196 @@
 html {
-  padding: 0;
-  margin: 0;
-  width: 100% !important;
-  height: 100% !important;
+    padding: 0;
+    margin: 0;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 body {
-  padding: 0;
-  margin: 0;
-  font-size: 12px;
-  width: 100% !important;
-  height: 100% !important;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 :-webkit-full-screen {
-  background: white;
+    background: white;
 }
 
 :-moz-full-screen {
-  background: white;
+    background: white;
 }
 
 .ui-paginator {
-  font-weight: normal !important;
+    font-weight: normal !important;
 }
 
 .ui-growl {
-  z-index: 999999 !important;
+    z-index: 999999 !important;
 }
 
 th.transparentButton {
-  text-align: center !important;
+    text-align: center !important;
 }
 
 td.transparentButton {
-  margin: 0 !important;
-  padding: 0 0 0 0 !important;
-  text-align: center !important;
+    margin: 0 !important;
+    padding: 0 0 0 0 !important;
+    text-align: center !important;
 }
 
 .transparentButton button {
-  border: 0 !important;
-  background: none !important;
-  font-weight: normal !important;
-  white-space: nowrap !important;
+    border: 0 !important;
+    background: none !important;
+    font-weight: normal !important;
+    white-space: nowrap !important;
 }
 
 td.transparentButton button span {
-  padding: 0 !important;
-  margin: 0 5px 0 5px !important;
-  text-decoration: none !important;
-  border-bottom: 1px #2779AA dotted !important;
+    padding: 0 !important;
+    margin: 0 5px 0 5px !important;
+    text-decoration: none !important;
+    border-bottom: 1px #2779AA dotted !important;
 }
 
 td.transparentButton button:hover span {
-  border-bottom-color: transparent !important;
+    border-bottom-color: transparent !important;
 }
 
 .transparentButton.ui-state-active {
-  display: none !important;
+    display: none !important;
 }
 
 .alignTop td:first-child {
-  vertical-align: top !important;
-  padding-top: 5px !important;
+    vertical-align: top !important;
+    padding-top: 5px !important;
 }
 
 .ui-wizard-step-title {
-  font-size: 12px !important;
-  font-weight: normal !important;
-  border: none !important;
+    font-size: 12px !important;
+    font-weight: normal !important;
+    border: none !important;
 }
 
 .ui-toolbar {
-  border: none !important;
+    border: none !important;
 }
 
 .formControls {
-  text-align: right !important;
-  padding: 5px !important;
-  padding-right: 0 !important;
+    text-align: right !important;
+    padding: 5px !important;
+    padding-right: 0 !important;
 }
 
 .formControlsBottom {
-  position: absolute !important;
-  bottom: 15px !important;
-  right: 15px !important;
+    position: absolute !important;
+    bottom: 15px !important;
+    right: 15px !important;
 }
 
 .formControls > button, .formControlsBottom > button {
-  margin-left: 5px !important;
+    margin-left: 5px !important;
 }
 
 .ui-datatable-header, .ui-datatable-summaryrow {
-  color: #2779AA !important;
+    color: #2779AA !important;
 }
 
 .ui-datatable-footer {
-  font-weight: normal !important;
-  color: #2779AA !important;
+    font-weight: normal !important;
+    color: #2779AA !important;
 }
 
 .hide-columns table thead tr {
-  display: none;
+    display: none;
 }
 
 .ui-datatable-footer {
-  text-align: left !important;
+    text-align: left !important;
 }
 
 span.ui-inplace.ui-hidden-container {
-  text-decoration: none !important;
-  border-bottom: 1px dotted !important;
+    text-decoration: none !important;
+    border-bottom: 1px dotted !important;
 }
 
 .ui-paginator-rpp-options, .ui-progressbar-label {
-  font-weight: normal !important;
+    font-weight: normal !important;
 }
 
 .ui-paginator-rpp-label {
-  padding-left: 10px !important;
+    padding-left: 10px !important;
 }
 
 .firstColumn {
-  width: 100% !important;
+    width: 100% !important;
 }
 
 .secondColumn {
 }
 
 .ui-dialog .ui-datatable {
-  width: 972px !important;
+    width: 972px !important;
 }
 
 .ui-outputpanel-loading {
-  background: url("#{resource['images:ajaxloader/gray.gif']}") center center no-repeat !important;
-  width: 97px !important;
-  height: 11px !important;
-  position: fixed !important;
-  margin-top: -6px;
-  margin-left: -48px;
-  top: 50% !important;
-  left: 50% !important;
+    background: url("#{resource['images:ajaxloader/gray.gif']}") center center no-repeat !important;
+    width: 97px !important;
+    height: 11px !important;
+    position: fixed !important;
+    margin-top: -6px;
+    margin-left: -48px;
+    top: 50% !important;
+    left: 50% !important;
 }
 
 .imageLink {
-  text-decoration: none;
-  cursor: default;
+    text-decoration: none;
+    cursor: default;
 }
 
 .required {
-  float: left;
+    float: left;
 }
 
 .help {
-  width: 16px;
-  height: 16px;
-  background: url("#{resource['primefaces-cupertino:images/ui-icons_72a7cf_256x240.png']}") -16px -144px;
-  float: left;
-  margin-left: 3px;
+    width: 16px;
+    height: 16px;
+    background: url("#{resource['primefaces-cupertino:images/ui-icons_72a7cf_256x240.png']}") -16px -144px;
+    float: left;
+    margin-left: 3px;
 }
 
 .hideHeader table thead tr {
-  display: none;
+    display: none;
 }
 
 .centeredColumn {
-  text-align: center !important;
+    text-align: center !important;
 }
 
 .top td {
-  vertical-align: top;
+    vertical-align: top;
 }
 
 .top {
-  vertical-align: top !important;
+    vertical-align: top !important;
 }
 
 .width50pc {
-  width: 50%;
+    width: 50%;
 }
 
 label.error {
-  color: #f00;
+    color: #f00;
 }
 
 input.error, select.error, textarea.error {
-  background-color: #fee;
+    background-color: #fee;
 }
 
 .myColumn {
-  width: 180px !important;
+    width: 180px !important;
 }
 
 /*
@@ -201,17 +201,33 @@ input.error, select.error, textarea.error {
 */
 
 .ui-fieldset-legend {
-  background: transparent !important;
-  border: none !important;
-  font-weight: normal !important;
-  color: #362b36 !important;
+    background: transparent !important;
+    border: none !important;
+    font-weight: normal !important;
+    color: #362b36 !important;
 }
 
 .searchLabels {
-  text-align: left;
-  margin-bottom: 4px;
+    text-align: left;
+    margin-bottom: 4px;
 }
 
 .searchLabels span {
-  font-weight: normal;
+    font-weight: normal;
+}
+
+.leftMenuAccordion h3:first-child {
+    margin-top: 0;
+}
+
+.ui-corner-bottom, .leftMenuAccordion h3 {
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+    border-radius: 0;
+}
+
+.noRoundCorners {
+    -moz-border-radius: 0;
+    -webkit-border-radius: 0;
+    border-radius: 0;
 }
