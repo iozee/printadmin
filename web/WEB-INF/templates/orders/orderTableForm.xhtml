@@ -18,6 +18,7 @@
         </p:outputPanel>
 
         <p:dataTable id="orderTable"
+                     styleClass="orderTable"
                      var="order"
                      value="#{orderSearchMB.lazyDataModel}"
                      rows="20"
@@ -40,7 +41,7 @@
             <p:ajax event="rowSelect"
                     update=":orderForm"
                     listener="#{orderCreationMB.setOrderViewMode}"
-                    oncomplete="hideError(); jQuery('#orderTableForm').hide(); jQuery('#orderForm').show();"
+                    oncomplete="hideError(); jQuery('#orderListLayout').hide(); jQuery('#orderForm').show();"
                     process="@this"
                     partialSubmit="true"/>
 

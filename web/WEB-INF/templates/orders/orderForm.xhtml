@@ -36,12 +36,12 @@
                     <p:menuitem ajax="true"
                                 process="@this"
                                 partialSubmit="true"
+                                update="@(.orderTable)"
                                 value="Закрыть"
                                 icon="ui-icon-close"
-                                oncomplete="jQuery('#orderTableForm').show();
-                                                jQuery('#orderForm').hide();"/>
+                                onstart="jQuery('#orderListLayout').show();
+                                            jQuery('#orderForm').hide();"/>
                 </p:menu>
-
 
             </p:layoutUnit>
 
