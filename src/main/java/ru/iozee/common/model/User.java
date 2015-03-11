@@ -18,7 +18,6 @@ import java.util.Set;
 @Table(name = "user", uniqueConstraints = {@UniqueConstraint(columnNames = "name")})
 @Access(AccessType.FIELD)
 @Inheritance(strategy = InheritanceType.JOINED)
-@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class User extends NamedCommonEntity {
 
   @Column(name = "password")

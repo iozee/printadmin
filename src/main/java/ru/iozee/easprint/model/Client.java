@@ -1,7 +1,5 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Formula;
 import ru.iozee.common.model.NamedCommonEntity;
 
@@ -14,7 +12,6 @@ import javax.persistence.*;
 @Entity
 @Table(name = "client")
 @Access(AccessType.FIELD)
-@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Client extends NamedCommonEntity {
 
   @Column(name = "phoneFirst")

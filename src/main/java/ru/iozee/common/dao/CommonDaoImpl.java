@@ -78,7 +78,9 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
   }
 
   private Session getSession() {
-    return sessionFactory.getCurrentSession();
+    Session session = sessionFactory.getCurrentSession();
+    session.enableFilter("deletedOrderItemFilter");
+    return session;
   }
 
   protected final Criteria createCriteria() {

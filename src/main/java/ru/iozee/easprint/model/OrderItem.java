@@ -1,13 +1,15 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.DynamicUpdate;
-import org.hibernate.annotations.SelectBeforeUpdate;
+import org.hibernate.annotations.*;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
 import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -19,9 +21,15 @@ import java.util.Date;
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
 @Inheritance(strategy = InheritanceType.JOINED)
+
 @Audited
 @DynamicUpdate
 @SelectBeforeUpdate
+
+@SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
+
+@FilterDef(name = "deletedOrderItemFilter", defaultCondition = "deleted = 0")
+@Filter(name = "deletedOrderItemFilter")
 public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne
@@ -53,6 +61,10 @@ public abstract class OrderItem extends CommonEntity {
 
   @Column(name = "timeCreated", nullable = false)
   private Date timeCreated;
+
+  @Column(name = "deleted")
+  @NotAudited
+  private boolean deleted;
 
   public void setDateCreated(Date dateCreated) {
     this.dateCreated = dateCreated;
@@ -116,5 +128,9 @@ public abstract class OrderItem extends CommonEntity {
 
   public void setComment(String comment) {
     this.comment = comment;
+  }
+
+  public boolean isDeleted() {
+    return deleted;
   }
 }

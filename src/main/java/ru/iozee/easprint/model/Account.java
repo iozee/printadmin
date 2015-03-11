@@ -1,7 +1,5 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
@@ -13,7 +11,6 @@ import javax.persistence.*;
 @Entity
 @Table(name = "account")
 @Access(AccessType.FIELD)
-@Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Account extends NamedCommonEntity {
 
   @Column(name = "enabled", nullable = false)

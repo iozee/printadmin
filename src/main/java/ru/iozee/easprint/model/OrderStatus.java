@@ -1,7 +1,5 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
 import org.hibernate.annotations.Immutable;
 import ru.iozee.common.model.NamedCommonEntity;
 
@@ -15,7 +13,6 @@ import javax.persistence.*;
 @Table(name = "order_status")
 @Access(AccessType.FIELD)
 @Immutable
-@Cache(usage = CacheConcurrencyStrategy.READ_ONLY)
 public class OrderStatus extends NamedCommonEntity {
 
   @Column(name = "code")

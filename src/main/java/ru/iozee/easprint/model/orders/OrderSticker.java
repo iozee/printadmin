@@ -1,9 +1,7 @@
 package ru.iozee.easprint.model.orders;
 
-import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.*;
 import org.hibernate.annotations.CascadeType;
-import org.hibernate.annotations.DynamicUpdate;
-import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.easprint.model.Material;
@@ -11,6 +9,9 @@ import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderPrintWork;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  * @author izerenev
@@ -20,9 +21,14 @@ import javax.persistence.*;
 @Table(name = "order_sticker")
 @Access(AccessType.FIELD)
 @PrimaryKeyJoinColumn(name = "id")
+
 @Audited
 @DynamicUpdate
 @SelectBeforeUpdate
+
+@SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
+
+@Filter(name = "deletedOrderItemFilter")
 public class OrderSticker extends OrderItem {
 
   @ManyToOne

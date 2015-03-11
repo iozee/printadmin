@@ -1,11 +1,13 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.BatchSize;
-import org.hibernate.annotations.Formula;
+import org.hibernate.annotations.*;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
@@ -25,9 +27,10 @@ public class Order extends CommonEntity {
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
   @BatchSize(size = 2)
+  @Filter(name = "deletedOrderItemFilter")
   private Set<OrderItem> orderItems;
 
-  @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.orderId = id)")
+  @Formula("(SELECT COUNT(*) FROM order_item oi WHERE oi.orderId = id and oi.deleted = 0)")
   private int itemCount;
 
   @Column(name = "dateCreated", nullable = false)
@@ -44,13 +47,13 @@ public class Order extends CommonEntity {
       "INNER JOIN order_item_status " +
       "STATUS ON order_item.status = status.id " +
       "WHERE order_item.orderId = id " +
-      "AND status.code " +
+      "AND status.code AND order_item.deleted = 0 " +
       "IN (" +
       "'COMPLETE', 'GIVEN_TO_CLIENT'" +
       ") ) / (" +
       "SELECT COUNT( * ) " +
       "FROM order_item " +
-      "WHERE order_item.orderId = id )" +
+      "WHERE order_item.orderId = id AND order_item.deleted = 0)" +
       ") * 100" +
       ")" +
       "), 0" +
@@ -60,7 +63,7 @@ public class Order extends CommonEntity {
   @Transient
   private OrderStatusEnum status;
 
-  @Formula("(SELECT IFNULL((SELECT SUM(order_item.cost) FROM order_item WHERE order_item.orderId = id), 0))")
+  @Formula("(SELECT IFNULL((SELECT SUM(oi.cost) FROM order_item oi WHERE oi.orderId = id AND oi.deleted = 0), 0))")
   private BigDecimal cost;
 
   @Column(name = "orderId", nullable = false)
