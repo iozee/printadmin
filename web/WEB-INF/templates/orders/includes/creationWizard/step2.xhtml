@@ -45,7 +45,7 @@
                 <p:commandButton value="Добавить позицию к заказу"
                                  rendered="#{orderCreationMB.order.id ne 0}"
                                  icon="ui-icon-check"
-                                 update=":orderForm:orderPanel :orderTableForm"
+                                 update="@(.orderPanel) :orderTableForm"
                                  action="#{orderCreationMB.addOrderItem}"/>
 
                 <p:commandButton value="Отмена"

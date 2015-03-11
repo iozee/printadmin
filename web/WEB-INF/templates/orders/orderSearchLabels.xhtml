@@ -12,11 +12,6 @@
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
-    <!--
-     multiple blocks
-    <io:blockUI target=":orderListLayout" trigger="@(.orderSearchLabel)" id="myTrigger"/>
-     -->
-
     <myLabel:orderSearchLabel label="Номер заказа содержит #{orderSearchMB.orderId}"
                               clearField="#{orderSearchMB.orderId}"
                               rendered="#{not empty orderSearchMB.orderId}"/>
@@ -25,175 +20,40 @@
                               clearField="#{orderSearchMB.client}"
                               rendered="#{not empty orderSearchMB.client}"/>
 
-    <p:outputPanel rendered="false">
+    <myLabel:orderSearchLabel label="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.startDate)}"
+                              clearField="#{orderSearchMB.startDate}"
+                              rendered="#{not empty orderSearchMB.startDate}"/>
 
-        <p:commandButton value="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.startDate)}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.startDate}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.startDate}"/>
-        </p:commandButton>
+    <myLabel:orderSearchLabel label="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.endDate)}"
+                              clearField="#{orderSearchMB.endDate}"
+                              rendered="#{not empty orderSearchMB.endDate}"/>
 
-        <span class="ui-separator"/>
+    <myLabel:orderSearchLabel label="Сумма от #{orderSearchMB.costFrom}"
+                              clearField="#{orderSearchMB.costFrom}"
+                              rendered="#{not empty orderSearchMB.costFrom}"/>
 
-        <p:commandButton value="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.endDate)}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.endDate}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.endDate}"/>
-        </p:commandButton>
+    <myLabel:orderSearchLabel label="Сумма до #{orderSearchMB.costTo}"
+                              clearField="#{orderSearchMB.costTo}"
+                              rendered="#{not empty orderSearchMB.costTo}"/>
 
-        <span class="ui-separator"/>
+    <myLabel:orderSearchLabel label="Статус #{orderSearchMB.status.name}"
+                              clearField="#{orderSearchMB.status}"
+                              rendered="#{not empty orderSearchMB.status}"/>
 
-        <p:commandButton value="Сумма от #{orderSearchMB.costFrom}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.costFrom}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.costFrom}"/>
-        </p:commandButton>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.NOTEBOOK}"/>
 
-        <span class="ui-separator"/>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.BANNER}"/>
 
-        <p:commandButton value="Сумма до #{orderSearchMB.costTo}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.costTo}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.costTo}"/>
-        </p:commandButton>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.VISITING_CARD}"/>
 
-        <span class="ui-separator"/>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.BROCHURE}"/>
 
-        <p:commandButton value="Статус #{orderSearchMB.status.name}"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{not empty orderSearchMB.status}">
-            <f:setPropertyActionListener value="#{null}" target="#{orderSearchMB.status}"/>
-        </p:commandButton>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.LEAFLET}"/>
 
-        <span class="ui-separator"/>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.BOOKLET}"/>
 
-        <p:commandButton value="Блокнот"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.NOTEBOOK)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.NOTEBOOK)}"/>
-        </p:commandButton>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.CALENDAR}"/>
 
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Баннер"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.BANNER)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BANNER)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Визитка"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.VISITING_CARD)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.VISITING_CARD)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Брошюра"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.BROCHURE)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BROCHURE)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Лифлет"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.LEAFLET)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.LEAFLET)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Буклет"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.BOOKLET)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.BOOKLET)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Календарь"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.CALENDAR)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.CALENDAR)}"/>
-        </p:commandButton>
-
-        <span class="ui-separator"/>
-
-        <p:commandButton value="Наклейка"
-                         icon="ui-icon-close"
-                         partialSubmit="true"
-                         process="@this"
-                         update=":orderMenu:orderSearchForm
-                            :orderTableForm"
-                         action="#{orderSearchMB.search}"
-                         rendered="#{orderSearchMB.containsService(ServiceEnum.STICKER)}">
-            <f:actionListener binding="#{orderSearchMB.removeService(ServiceEnum.STICKER)}"/>
-        </p:commandButton>
-
-    </p:outputPanel>
+    <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.STICKER}"/>
 
 </ui:composition>

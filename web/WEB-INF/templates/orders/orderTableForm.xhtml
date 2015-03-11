@@ -40,7 +40,6 @@
 
             <p:ajax event="rowSelect"
                     update=":orderForm"
-                    listener="#{orderCreationMB.setOrderViewMode}"
                     oncomplete="hideError(); jQuery('#orderListLayout').hide(); jQuery('#orderForm').show();"
                     process="@this"
                     partialSubmit="true"/>

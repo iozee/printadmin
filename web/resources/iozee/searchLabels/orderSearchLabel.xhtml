@@ -10,24 +10,26 @@
 <composite:interface>
     <composite:attribute name="label" required="true"/>
     <composite:attribute name="clearField"/>
-    <composite:attribute name="isLast" type="java.lang.Boolean" default="false"/>
-    <composite:attribute name="action" method-signature="void action()"/>
 </composite:interface>
 
 <composite:implementation>
 
-    <io:searchLabel update="@(.orderSearchForm) @(.orderTableForm)"
-                    action="#{orderSearchMB.search}"
-                    label="#{cc.attrs.label}"
-                    clearField="#{cc.attrs.clearField}"
-                    isLast="#{cc.attrs.isLast}"
-                    onStart="PF('orderListBlock').show()"
-                    onComplete="PF('orderListBlock').hide()"
-                    styleClass="orderSearchLabel">
+    <p:commandButton value="#{cc.attrs.label}"
+                     icon="ui-icon-close"
+                     iconPos="right"
+                     partialSubmit="true"
+                     process="@this"
+                     update="@(.orderSearchForm) @(.orderTableForm)"
+                     action="#{orderSearchMB.search}"
+                     onstart="PF('orderListBlock').show()"
+                     oncomplete="PF('orderListBlock').hide()"
+                     styleClass="orderSearchLabel">
 
-        <composite:insertChildren/>
+        <c:if test="#{not empty cc.attrs.clearField}">
+            <f:setPropertyActionListener value="#{null}" target="#{cc.attrs.clearField}"/>
+        </c:if>
 
-    </io:searchLabel>
+    </p:commandButton>
 
 </composite:implementation>
 

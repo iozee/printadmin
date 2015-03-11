@@ -16,7 +16,7 @@
                 <p:commandButton action="#{orderCreationMB.deleteOrderItem}"
                                  process="@this"
                                  partialSubmit="true"
-                                 update=" :orderForm:orderPanel"
+                                 update="@(.orderPanel)"
                                  value="Да"
                                  icon="ui-icon-check"
                                  oncomplete="PF('confirmOrderItemDelete').hide();"/>

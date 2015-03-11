@@ -29,7 +29,6 @@ public class ServiceMB implements Serializable {
 
   private LazyDataModel<Service> lazyDataModel;
 
-
   public Service getService() {
     return service;
   }
@@ -58,7 +57,7 @@ public class ServiceMB implements Serializable {
     this.lazyDataModel = lazyDataModel;
   }
 
-  public List<Service> getServicesSortedByOrdersCount() {
-    return serviceService.getAllByCriteria(new ServiceCriteria().addOrderByOrderItemsCountCondition());
+  public List<Service> getAllServices() {
+    return serviceService.getAllByCriteria(new ServiceCriteria());
   }
 }

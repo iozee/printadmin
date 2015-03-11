@@ -12,6 +12,7 @@ import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.model.Service;
 
 import java.math.BigDecimal;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,7 @@ public final class OrderCriteria extends CommonCriteria {
     addCondition("client", client);
   }
 
-  public void addServicesCondition(final List<Service> services) {
+  public void addServicesCondition(final Collection<Service> services) {
     addCriteriaTransformer(new CriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {

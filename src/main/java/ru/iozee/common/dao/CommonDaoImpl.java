@@ -61,6 +61,8 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
       criteriaTransformer.transformCriteria(criteria);
     }
+    criteria.setFirstResult(0);
+    criteria.setMaxResults(0);
     return ((Number) criteria.setProjection(Projections.rowCount()).uniqueResult()).intValue();
   }
 

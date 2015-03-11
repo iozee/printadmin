@@ -11,7 +11,7 @@
         <h:form>
 
             <p:panel>
-                Ошибка <h:outputText value="#{userMB.getErrorCode()}" rendered="#{userMB.getErrorCode() != null}"/>
+                Ошибка <h:outputText value="#{userMB.getErrorCode()}" rendered="#{not empty userMB.getErrorCode()}"/>
                 <br/>
                 <br/>
                 <p:commandButton value="На главную"

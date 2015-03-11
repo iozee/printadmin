@@ -97,7 +97,7 @@
                                       filterMatchMode="contains"
                                       showCheckbox="true"
                                       id="orderSearchServices">
-                        <f:selectItems value="#{serviceMB.servicesSortedByOrdersCount}"
+                        <f:selectItems value="#{serviceMB.allServices}"
                                        var="s"
                                        itemLabel="#{s.name}"
                                        itemValue="#{s}"/>

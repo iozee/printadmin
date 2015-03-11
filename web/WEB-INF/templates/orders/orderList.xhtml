@@ -12,7 +12,6 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
-    <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
 
     <io:blockUI target=":orderListLayout"
                 trigger="@(.addOrderButton)
@@ -26,7 +25,7 @@
 
         <f:facet name="left">
 
-            <p:accordionPanel id="orderMenu" prependId="false" styleClass="leftMenuAccordion">
+            <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
 
                 <p:tab title="Действия">
 

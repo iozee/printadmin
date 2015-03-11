@@ -10,44 +10,51 @@
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
-    <o:importConstants type="ru.iozee.easprint.view.OrderViewMode"/>
 
-    <io:blockUI target=":orderForm" trigger=":orderForm:addOrderItemButton
-                                                    :orderForm:orderItemTable"/>
+    <io:blockUI target=":orderForm" trigger="@(.addOrderItemButton) @(.orderItemTable)"/>
 
     <h:form id="orderForm"
             styleClass="editMonitor">
 
-        <p:layout>
-            <p:layoutUnit position="west" resizable="false" size="300" gutter="0" collapsible="true">
+        <io:table>
 
-                <p:menu style="width: 281px" id="orderMenu">
-                    <p:menuitem ajax="true"
-                                id="addOrderItemButton"
-                                rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
-                                value="Добавить позицию"
-                                icon="ui-icon-circle-plus"
-                                oncomplete="hideError();
-                                                    PF('addOrderDialog').show();"
-                                update=":addOrderDialog"
-                                action="#{orderCreationMB.initForAddingOrderItem}"
-                                process="@this"
-                                partialSubmit="true"/>
-                    <p:menuitem ajax="true"
-                                process="@this"
-                                partialSubmit="true"
-                                update="@(.orderTable)"
-                                value="Закрыть"
-                                icon="ui-icon-close"
-                                onstart="jQuery('#orderListLayout').show();
+            <f:facet name="left">
+
+                <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
+
+                    <p:tab title="Действия">
+
+                        <p:commandLink ajax="true"
+                                       styleClass="addOrderItemButton"
+                                       rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
+                                       value="Добавить позицию"
+                                       icon="ui-icon-circle-plus"
+                                       oncomplete="hideError(); PF('addOrderDialog').show();"
+                                       update=":addOrderDialog"
+                                       action="#{orderCreationMB.initForAddingOrderItem}"
+                                       process="@this"
+                                       partialSubmit="true"/>
+
+                        <br/>
+                        <br/>
+
+                        <p:commandLink ajax="true"
+                                       process="@this"
+                                       partialSubmit="true"
+                                       value="Закрыть"
+                                       icon="ui-icon-close"
+                                       oncomplete="jQuery('#orderListLayout').show();
                                             jQuery('#orderForm').hide();"/>
-                </p:menu>
+                    </p:tab>
 
-            </p:layoutUnit>
+                </p:accordionPanel>
 
-            <p:layoutUnit position="center" resizable="false" gutter="0">
+            </f:facet>
+
+            <f:facet name="center">
                 <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
-                <p:outputPanel id="orderPanel" rendered="#{orderCreationMB.viewMode eq OrderViewMode.ORDER}">
+                <p:outputPanel styleClass="orderPanel"
+                               rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
 
                     <p:breadCrumb homeDisplay="text">
                         <p:menuitem value="Заказы" url="/orders"/>
@@ -85,7 +92,7 @@
 
                     </h:panelGrid>
 
-                    <p:dataTable id="orderItemTable"
+                    <p:dataTable styleClass="orderItemTable"
                                  value="#{orderCreationMB.getSortedOrderItems()}"
                                  var="item"
                                  emptyMessage="Позиций не добавлено"
@@ -159,8 +166,8 @@
                     </p:dataTable>
 
                 </p:outputPanel>
-            </p:layoutUnit>
-        </p:layout>
+            </f:facet>
+        </io:table>
 
     </h:form>
 

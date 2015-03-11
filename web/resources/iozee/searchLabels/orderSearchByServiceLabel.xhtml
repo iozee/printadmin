@@ -1,0 +1,31 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:sec="http://iozee.ru/spring/security/tags"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:c="http://java.sun.com/jstl/core"
+      xmlns:io="http://java.sun.com/jsf/composite/iozee/searchLabels"
+      xmlns:composite="http://java.sun.com/jsf/composite">
+
+<composite:interface>
+    <composite:attribute name="serviceEnum" required="true" type="ru.iozee.easprint.enums.ServiceEnum"/>
+</composite:interface>
+
+<composite:implementation>
+
+    <p:commandButton value="#{cc.attrs.serviceEnum.name}"
+                     icon="ui-icon-close"
+                     iconPos="right"
+                     partialSubmit="true"
+                     process="@this"
+                     update="@(.orderSearchForm) @(.orderTableForm)"
+                     action="#{orderSearchMB.search}"
+                     onstart="PF('orderListBlock').show()"
+                     oncomplete="PF('orderListBlock').hide()"
+                     rendered="#{orderSearchMB.containsService(cc.attrs.serviceEnum)}">
+        <f:actionListener binding="#{orderSearchMB.removeService(cc.attrs.serviceEnum)}"/>
+    </p:commandButton>
+
+</composite:implementation>
+
+</html>
