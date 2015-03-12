@@ -159,4 +159,9 @@ public class OrderServiceImpl implements OrderService, Serializable {
   public void refreshOrderInSession(Order order) {
     orderDao.refresh(order);
   }
+
+  @Override
+  public Order getById(int id) {
+    return orderDao.getById(id);
+  }
 }

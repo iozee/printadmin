@@ -1,8 +1,5 @@
 package ru.iozee.common.model;
 
-import org.hibernate.annotations.Cache;
-import org.hibernate.annotations.CacheConcurrencyStrategy;
-
 import javax.persistence.*;
 import java.util.Date;
 import java.util.Set;

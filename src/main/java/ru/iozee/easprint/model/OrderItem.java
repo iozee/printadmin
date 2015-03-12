@@ -29,7 +29,7 @@ import java.util.Date;
 @SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
 
 @FilterDef(name = "deletedOrderItemFilter", defaultCondition = "deleted = 0")
-@Filter(name = "deletedOrderItemFilter")
+@Filter(name = "deletedOrderItemFilter", condition = "deleted = 0")
 public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne

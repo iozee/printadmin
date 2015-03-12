@@ -26,7 +26,6 @@ public class Order extends CommonEntity {
   private Client client;
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
-  @BatchSize(size = 2)
   @Filter(name = "deletedOrderItemFilter")
   private Set<OrderItem> orderItems;
 

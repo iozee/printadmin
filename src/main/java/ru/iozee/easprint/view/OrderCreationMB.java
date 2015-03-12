@@ -1,7 +1,6 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
-import org.primefaces.event.SelectEvent;
 import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
@@ -17,7 +16,6 @@ import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
-import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;

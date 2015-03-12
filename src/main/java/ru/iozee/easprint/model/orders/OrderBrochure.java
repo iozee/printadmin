@@ -1,9 +1,7 @@
 package ru.iozee.easprint.model.orders;
 
-import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.*;
 import org.hibernate.annotations.CascadeType;
-import org.hibernate.annotations.DynamicUpdate;
-import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.easprint.model.Lamination;
@@ -12,6 +10,9 @@ import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderPrintWork;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  * @author izerenev
@@ -32,17 +33,20 @@ public class OrderBrochure extends OrderItem {
   @Column(name = "height", nullable = false)
   private Integer height;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverMaterial", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material coverMaterial;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverFacePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverFacePrint;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverBackPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackPrint;
@@ -52,22 +56,26 @@ public class OrderBrochure extends OrderItem {
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination coverLamination;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "blockMaterial", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material blockMaterial;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverBackMaterial", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material coverBackMaterial;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverBackFacePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackFacePrint;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "coverBackBackPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackBackPrint;

@@ -1,14 +1,18 @@
 package ru.iozee.easprint.model.orders;
 
-import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.*;
 import org.hibernate.annotations.CascadeType;
-import org.hibernate.annotations.DynamicUpdate;
-import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.RelationTargetAuditMode;
-import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.model.Material;
+import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.OrderLaminationWork;
+import ru.iozee.easprint.model.OrderPrintWork;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 /**
  * @author izerenev
@@ -23,7 +27,8 @@ import javax.persistence.*;
 @SelectBeforeUpdate
 public class OrderVisitingCard extends OrderItem {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "material", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Material material;
@@ -34,17 +39,20 @@ public class OrderVisitingCard extends OrderItem {
   @Column(name = "height", nullable = false)
   private Integer height;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "facePrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork facePrint;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "backPrint", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork backPrint;
 
-  @OneToOne
+  @OneToOne(fetch = FetchType.LAZY, optional = false)
+  @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "lamination", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderLaminationWork lamination;

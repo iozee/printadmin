@@ -48,4 +48,6 @@ public interface OrderService extends LazyViewService<Order> {
   void delete(Order entity);
 
   void refreshOrderInSession(Order order);
+
+  Order getById(int id);
 }
