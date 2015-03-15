@@ -30,4 +30,14 @@ http://www.springframework.org/schema/aop http://www.springframework.org/schema/
 
 
 
+  <aop:config>
+    <aop:aspect id="forceFilter" ref="sessionFilterAdvice">
+      <aop:pointcut id="hibernateSessionFactoryGetSession"
+                    expression="execution(* org.hibernate.SessionFactory.openSession(..))"/>
+      <aop:after-returning method="setupFilter"
+                           pointcut-ref="hibernateSessionFactoryGetSession"
+                           returning="session"/>
+    </aop:aspect>
+  </aop:config>
+
 </beans>
