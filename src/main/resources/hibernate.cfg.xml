@@ -13,6 +13,30 @@
     <property name="current_session_context_class">thread</property>
     <property name="show_sql">true</property>
     <property name="dialect">org.hibernate.dialect.MySQL5Dialect</property>
+
+    <mapping class="ru.iozee.easprint.model.Order"/>
+    <mapping class="ru.iozee.easprint.model.Client"/>
+    <mapping class="ru.iozee.easprint.model.OrderItem"/>
+
+    <mapping class="ru.iozee.easprint.model.Material"/>
+    <mapping class="ru.iozee.easprint.model.OrderPrintWork"/>
+    <mapping class="ru.iozee.easprint.model.Lamination"/>
+    <mapping class="ru.iozee.easprint.model.OrderLaminationWork"/>
+
+    <mapping class="ru.iozee.easprint.model.orders.OrderBanner" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderBooklet" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderCalendar" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderLeaflet" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderNotebook" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderSticker" />
+    <mapping class="ru.iozee.easprint.model.orders.OrderVisitingCard" />
+
+    <mapping class="ru.iozee.easprint.model.Service"/>
+    <mapping class="ru.iozee.easprint.model.OrderItemStatus"/>
+    <mapping class="ru.iozee.easprint.model.OrderItemStatusLink"/>
+    <mapping class="ru.iozee.easprint.model.OrderItemStatusLinkSecurity"/>
+    <mapping class="ru.iozee.common.model.Role"/>
+
   </session-factory>
 
 </hibernate-configuration>

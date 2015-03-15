@@ -1,12 +1,11 @@
 package ru.iozee;
 
-import net.sf.ehcache.hibernate.HibernateUtil;
-import org.hibernate.Filter;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.service.ServiceRegistry;
+import ru.iozee.easprint.model.Order;
 
 public class Test {
 
@@ -29,8 +28,8 @@ public class Test {
 
   public static void main(String[] args) {
     Session session = HibernateUtils.getSessionFactory().openSession();
-    //System.out.println("****** Enabled Filter ******");
-    //Filter filter = session.enableFilter("stockRecordFilter");
+    session.enableFilter("deletedOrderItemFilter");
+    session.createCriteria(Order.class).list();
   }
 
 }
