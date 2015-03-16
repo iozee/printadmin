@@ -26,7 +26,6 @@ public class Order extends CommonEntity {
   private Client client;
 
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
-  @Filter(name = "deletedOrderItemFilter", condition = "0 = deleted")
   private Set<OrderItem> orderItems;
 
   @Formula("(SELECT COUNT(*) FROM order_item oi WHERE oi.orderId = id and oi.deleted = 0)")

@@ -28,7 +28,6 @@ import javax.persistence.Table;
 
 @SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
 
-@Filter(name = "deletedOrderItemFilter", condition = "0 = deleted")
 public class OrderSticker extends OrderItem {
 
   @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -47,7 +46,6 @@ public class OrderSticker extends OrderItem {
   @LazyToOne(LazyToOneOption.NO_PROXY)
   @JoinColumn(name = "print", nullable = false)
   @Cascade(CascadeType.SAVE_UPDATE)
-  @Audited
   private OrderPrintWork print;
 
   public Material getMaterial() {

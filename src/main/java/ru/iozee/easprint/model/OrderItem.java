@@ -26,10 +26,8 @@ import java.util.Date;
 @DynamicUpdate
 @SelectBeforeUpdate
 
+// soft delete
 @SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
-
-@FilterDef(name = "deletedOrderItemFilter", defaultCondition = "0 = deleted")
-@Filter(name = "deletedOrderItemFilter", condition = "0 = deleted")
 public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne
@@ -63,7 +61,6 @@ public abstract class OrderItem extends CommonEntity {
   private Date timeCreated;
 
   @Column(name = "deleted")
-  @NotAudited
   private boolean deleted;
 
   public void setDateCreated(Date dateCreated) {
