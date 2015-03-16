@@ -9,6 +9,7 @@ import java.io.Serializable;
  */
 @MappedSuperclass
 public abstract class CommonEntity implements Serializable {
+
   private int id;
 
   @Id

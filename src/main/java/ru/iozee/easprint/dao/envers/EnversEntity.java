@@ -8,7 +8,7 @@ import javax.persistence.*;
 
 @Entity
 @RevisionEntity(EnversListener.class)
-@Table(name = "revinfo")
+@Table(name = "envers_custom")
 @Access(AccessType.FIELD)
 public class EnversEntity extends DefaultRevisionEntity {
 
