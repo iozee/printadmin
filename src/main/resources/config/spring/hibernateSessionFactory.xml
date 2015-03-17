@@ -35,8 +35,6 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
       </props>
     </property>
 
-    <aop:scoped-proxy proxy-target-class="false"/>
-
   </bean>
 
   <bean id="transactionManager" class="org.springframework.orm.hibernate4.HibernateTransactionManager">

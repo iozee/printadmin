@@ -1,6 +1,7 @@
 package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.*;
+import org.hibernate.envers.Audited;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 
@@ -19,6 +20,13 @@ import java.util.Set;
 @Entity
 @Table(name = "orders")
 @Access(AccessType.FIELD)
+
+@Audited
+@DynamicUpdate
+@SelectBeforeUpdate
+
+// soft delete
+@SQLDelete(sql = "UPDATE orders SET deleted = 1 WHERE id = ?")
 public class Order extends CommonEntity {
 
   @ManyToOne
