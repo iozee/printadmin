@@ -2,6 +2,7 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.*;
 import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 
@@ -36,6 +37,7 @@ public class Order extends CommonEntity {
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
   private Set<OrderItem> orderItems;
 
+  @NotAudited
   @Formula("(SELECT COUNT(*) FROM order_item oi WHERE oi.orderId = id and oi.deleted = 0)")
   private int itemCount;
 
@@ -45,6 +47,7 @@ public class Order extends CommonEntity {
   @Column(name = "timeCreated", nullable = false)
   private Date timeCreated;
 
+  @NotAudited
   @Formula("(SELECT IFNULL( (" +
       "SELECT CEILING( (" +
       "(" +
@@ -69,6 +72,7 @@ public class Order extends CommonEntity {
   @Transient
   private OrderStatusEnum status;
 
+  @NotAudited
   @Formula("(SELECT IFNULL((SELECT SUM(oi.cost) FROM order_item oi WHERE oi.orderId = id AND oi.deleted = 0), 0))")
   private BigDecimal cost;
 

@@ -94,7 +94,7 @@
 
                     <p:commandButton value="Удалить"
                                      icon="ui-icon-trash"
-                                     update=":orderTableForm @(.orderPanel)"
+                                     update="@(.orderTableForm) @(.orderPanel)"
                                      oncomplete="PF('orderItemDialog').hide();"
                                      action="#{orderCreationMB.deleteOrderItem}"/>
 

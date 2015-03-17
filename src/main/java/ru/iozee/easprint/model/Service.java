@@ -1,6 +1,7 @@
 package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.Formula;
+import org.hibernate.envers.NotAudited;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
@@ -14,6 +15,7 @@ import javax.persistence.*;
 @Access(AccessType.FIELD)
 public class Service extends NamedCommonEntity {
 
+  @NotAudited
   @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.serviceId = id)")
   private int orderItemsCount;
 
