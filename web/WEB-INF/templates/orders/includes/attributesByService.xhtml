@@ -7,7 +7,7 @@
         xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
-        xmlns:o="http://omnifaces.org/ui">
+        xmlns:o="http://omnifaces.org/ui" xmlns:io="http://java.sun.com/jsf/html">
 
     <!-- JSTL here is important! -->
     <c:if test="#{orderCreationMB.orderItem.service.code eq ServiceEnum.NOTEBOOK}">
@@ -42,13 +42,12 @@
         <ui:include src="sticker.xhtml"/>
     </c:if>
 
-    <h:panelGrid columns="2"
-                 columnClasses="myColumn myColumn">
+    <io:panelGrid>
         Комментарий
         <p:inputTextarea value="#{orderCreationMB.orderItem.comment}"
                          autoResize="false"
                          rows="5"
                          cols="45"/>
-    </h:panelGrid>
+    </io:panelGrid>
 
 </ui:composition>

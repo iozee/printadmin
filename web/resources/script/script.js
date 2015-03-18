@@ -31,7 +31,6 @@ jQuery(document).ready(function () {
    }
    }); */
 
-  jQuery("#orderForm").hide();
 });
 
 function resetOrdersFilterByStatus() {
@@ -127,3 +126,11 @@ function closeEditable(dialogId) {
   PF('\'' + orderSearchDialog + '\'').hide();
   formEdited = false;
 }
+
+// init PF SelectOneMenu width if not visible at page load
+PrimeFaces.widget.SelectOneMenu.prototype.refresh = function (cfg) {
+  var _self = this;
+  setTimeout(function () {
+    _self.init(cfg);
+  }, 10);
+};

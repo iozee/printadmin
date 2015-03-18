@@ -14,7 +14,8 @@
     <io:blockUI target=":orderForm" trigger="@(.addOrderItemButton) @(.orderItemTable)"/>
 
     <h:form id="orderForm"
-            styleClass="editMonitor">
+            styleClass="editMonitor"
+            style="display: none;">
 
         <io:table>
 
@@ -56,8 +57,8 @@
 
             <f:facet name="center">
                 <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
-                <p:outputPanel styleClass="orderPanel"
-                               rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
+                <p:panel styleClass="orderPanel"
+                         rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
 
                     <p:breadCrumb homeDisplay="text">
                         <p:menuitem value="Заказы" url="/orders"/>
@@ -66,7 +67,7 @@
 
                     <h3 style="margin-left: 4px;">Заказ #{orderCreationMB.order.orderId}</h3>
 
-                    <h:panelGrid columns="2" width="75%" cellpadding="5">
+                    <io:panelGrid>
 
                         Клиент
                         <h:outputText value="#{orderCreationMB.order.client}"/>
@@ -93,7 +94,7 @@
                                        displayOnly="true"
                                        id="orderProgress"/>
 
-                    </h:panelGrid>
+                    </io:panelGrid>
 
                     <p:dataTable styleClass="orderItemTable"
                                  value="#{orderCreationMB.getSortedOrderItems()}"
@@ -108,7 +109,7 @@
 
                         <p:ajax event="rowSelect"
                                 update=":orderItemForm"
-                                oncomplete="hideError(); PF('orderItemDialog').show();"
+                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').show();"
                                 process="@this"
                                 partialSubmit="true"/>
 
@@ -168,8 +169,10 @@
 
                     </p:dataTable>
 
-                </p:outputPanel>
+                </p:panel>
+
             </f:facet>
+
         </io:table>
 
     </h:form>

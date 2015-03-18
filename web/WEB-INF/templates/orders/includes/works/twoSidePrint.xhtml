@@ -5,12 +5,12 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
-        xmlns:o="http://omnifaces.org/ui">
+        xmlns:o="http://omnifaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee">
 
     <o:importConstants type="ru.iozee.easprint.enums.PrintOptionEnum"/>
 
-    <h:panelGrid columns="3"
-                 columnClasses="myColumn">
+    <io:panelGrid columns="3">
 
         Печать - лицевая сторона *
 
@@ -40,11 +40,6 @@
             </p:selectManyButton>
         </p:outputPanel>
 
-    </h:panelGrid>
-
-    <h:panelGrid columns="3"
-                 columnClasses="myColumn">
-
         Печать - оборотная сторона *
 
         <p:selectOneMenu value="#{backLink.printOption}"
@@ -73,6 +68,6 @@
             </p:selectManyButton>
         </p:outputPanel>
 
-    </h:panelGrid>
+    </io:panelGrid>
 
 </ui:composition>

@@ -12,79 +12,113 @@
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
-    <h:form id="orderItemForm">
+    <h:form id="orderItemForm"
+            style="display: none">
 
-        <p:dialog
-                header="Позиция заказа #{orderCreationMB.orderItem.order.orderId} - #{orderCreationMB.orderItem.service.name}"
-                widgetVar="orderItemDialog"
-                modal="true"
-                resizable="false"
-                width="900"
-                height="450"
-                dynamic="true"
-                onShow="hideError();">
+        <io:table>
+            <f:facet name="left">
 
-            <p:outputPanel id="orderItemPanel">
+                <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
 
-                <table style="width: 100%">
-                    <tr>
-                        <td align="left">
+                    <p:tab title="Действия">
 
-                            <h:panelGrid columns="2" id="orderItemGrid" columnClasses="myColumn">
+                        <p:commandLink ajax="true"
+                                       value="Сохранить"
+                                       icon="ui-icon-check"
+                                       action="#{orderCreationMB.updateOrderItem}"/>
 
-                                <h:outputText value="Вид изделия"/>
-                                <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
+                        <br/>
+                        <br/>
 
-                                Дата создания
-                                <h:outputText value="#{orderCreationMB.orderItem.timeCreated}">
-                                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
-                                </h:outputText>
+                        <p:commandLink ajax="true"
+                                       value="Удалить"
+                                       icon="ui-icon-trash"
+                                       update="@(.orderTableForm) @(.orderPanel)"
+                                       oncomplete="PF('orderItemDialog').hide();"
+                                       partialSubmit="true"
+                                       process="@this"
+                                       action="#{orderCreationMB.deleteOrderItem}"/>
 
-                                Статус *
-                                <p:outputPanel id="orderItemStatusButton">
-                                    <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
-                                                  rendered="#{not empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
-                                                  iconPos="right">
-                                        <c:forEach
-                                                items="#{orderCreationMB.orderItem.status.orderItemStatusLinks.toArray()}"
-                                                var="statusTransition"
-                                                varStatus="currentItem">
-                                            <p:separator rendered="#{currentItem.index > 0 and
+                        <br/>
+                        <br/>
+
+                        <p:commandLink ajax="true"
+                                       value="Закрыть"
+                                       type="button"
+                                       icon="ui-icon-close"
+                                       iconPos="right"
+                                       oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+
+                    </p:tab>
+
+                </p:accordionPanel>
+
+            </f:facet>
+
+            <f:facet name="center">
+
+                <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
+                <p:panel styleClass="orderItemPanel"
+                         rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
+
+                    <p:breadCrumb homeDisplay="text">
+                        <p:menuitem value="Заказы" url="/orders"/>
+                        <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
+                                    ajax="true"
+                                    oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+                        <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#" ajax="true"/>
+                    </p:breadCrumb>
+
+                    <io:panelGrid>
+
+                        <h:outputText value="Вид изделия"/>
+                        <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
+
+                        Дата создания
+                        <h:outputText value="#{orderCreationMB.orderItem.timeCreated}">
+                            <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                        </h:outputText>
+
+                        Статус *
+                        <p:outputPanel styleClass="orderItemStatusButton">
+                            <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
+                                          rendered="#{not empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
+                                          iconPos="right">
+                                <c:forEach
+                                        items="#{orderCreationMB.orderItem.status.orderItemStatusLinks.toArray()}"
+                                        var="statusTransition"
+                                        varStatus="currentItem">
+                                    <p:separator rendered="#{currentItem.index > 0 and
                                                     fn:length(orderCreationMB.orderItem.status.orderItemStatusLinks) > 1}"/>
-                                            <p:menuitem value="#{statusTransition.nextStatus.name}"
-                                                        action="#{orderCreationMB.setOrderItemStatus(statusTransition)}"
-                                                        title="#{orderCreationMB.isStatusChangeAllowed(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                                        disabled="#{not orderCreationMB.isStatusChangeAllowed(statusTransition)}"
-                                                        process="@this"
-                                                        partialSubmit="true"
-                                                        update=":orderItemForm:orderItemGrid
-                                                                    @(.orderPanel)"/>
-                                        </c:forEach>
-                                    </p:menuButton>
+                                    <p:menuitem value="#{statusTransition.nextStatus.name}"
+                                                action="#{orderCreationMB.setOrderItemStatus(statusTransition)}"
+                                                title="#{orderCreationMB.isStatusChangeAllowed(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                                disabled="#{not orderCreationMB.isStatusChangeAllowed(statusTransition)}"
+                                                process="@this"
+                                                partialSubmit="true"
+                                                update="@(.orderItemStatusButton) @(.orderPanel)"/>
+                                </c:forEach>
+                            </p:menuButton>
 
-                                    <h:outputText value="#{orderCreationMB.orderItem.status.name}"
-                                                  rendered="#{empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
-                                                  style="font-weight: bold"/>
-                                </p:outputPanel>
+                            <h:outputText value="#{orderCreationMB.orderItem.status.name}"
+                                          rendered="#{empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
+                                          style="font-weight: bold"/>
+                        </p:outputPanel>
 
-                            </h:panelGrid>
+                    </io:panelGrid>
 
-                            <ui:include src="includes/attributesByService.xhtml"/>
+                    <ui:include src="includes/attributesByService.xhtml"/>
 
-                        </td>
-                        <td align="center" width="300">
-                            <h2>Сумма, р.</h2>
-                            <pe:inputNumber
-                                    value="#{orderCreationMB.orderItem.cost}"
-                                    minValue="0"
-                                    label="Сумма"
-                                    decimalPlaces="2"
-                                    required="true"/>
-                        </td>
-                    </tr>
-                </table>
+                    <h2>Сумма, р.</h2>
+                    <pe:inputNumber
+                            value="#{orderCreationMB.orderItem.cost}"
+                            minValue="0"
+                            label="Сумма"
+                            decimalPlaces="2"
+                            required="true"/>
 
-                <div class="formControls">
+                    <br/>
+                    <br/>
 
                     <p:commandButton value="Сохранить"
                                      icon="ui-icon-check"
@@ -104,13 +138,13 @@
                                      type="button"
                                      icon="ui-icon-close"
                                      iconPos="right"
-                                     onclick="closeEditDialog();"/>
+                                     onclick="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
 
-                </div>
+                </p:panel>
 
-            </p:outputPanel>
+            </f:facet>
 
-        </p:dialog>
+        </io:table>
 
     </h:form>
 

@@ -5,12 +5,12 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
-        xmlns:o="http://omnifaces.org/ui">
+        xmlns:o="http://omnifaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee">
 
     <o:importConstants type="ru.iozee.easprint.enums.PrintOptionEnum"/>
 
-    <h:panelGrid columns="3"
-                 columnClasses="myColumn">
+    <io:panelGrid columns="3">
 
         Печать *
 
@@ -21,13 +21,12 @@
             <f:selectItem itemLabel="#{PrintOptionEnum.B_W.name}" itemValue="#{PrintOptionEnum.B_W}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.CMYK.name}" itemValue="#{PrintOptionEnum.CMYK}"/>
             <p:ajax event="change"
-                    update=":orderItemForm:faceCmyk_#{service}
-                            :orderItemAddForm:faceCmyk_#{service}"
+                    update="@(.faceCmyk_#{service})"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
 
-        <p:outputPanel id="faceCmyk_#{service}">
+        <p:outputPanel styleClass="faceCmyk_#{service}">
             <p:selectManyButton
                     value="#{orderCreationMB.orderItem.print.cmyk}"
                     required="true"
@@ -40,6 +39,6 @@
             </p:selectManyButton>
         </p:outputPanel>
 
-    </h:panelGrid>
+    </io:panelGrid>
 
 </ui:composition>

@@ -221,17 +221,25 @@ input.error, select.error, textarea.error {
 }
 
 .leftMenuAccordion h3:first-child {
-  margin-top: 0;
+  /*margin-top: 0;*/
 }
 
 .ui-corner-bottom, .leftMenuAccordion h3 {
-  -moz-border-radius: 0;
-  -webkit-border-radius: 0;
-  border-radius: 0;
+  /*-moz-border-radius: 0;*/
+  /*-webkit-border-radius: 0;*/
+  /*border-radius: 0;*/
 }
 
 .noRoundCorners {
   -moz-border-radius: 0;
   -webkit-border-radius: 0;
   border-radius: 0;
+}
+
+.ui-breadcrumb {
+  font-weight: normal;
+}
+
+.ui-breadcrumb > ul > li:last-child > a {
+  text-decoration: none;
 }

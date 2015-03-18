@@ -4,11 +4,10 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:panelGrid columns="2"
-                 width="100%"
-                 columnClasses="myColumn">
+    <io:panelGrid>
 
         <h:outputText value="Количество страниц *"/>
 
@@ -18,6 +17,6 @@
                         label="Количество страниц"
                         value="#{orderCreationMB.orderItem.pageCount}"/>
 
-    </h:panelGrid>
+    </io:panelGrid>
 
 </ui:composition>
