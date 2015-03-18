@@ -8,7 +8,7 @@ import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
-import javax.faces.bean.ViewScoped;
+import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
