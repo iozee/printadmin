@@ -10,6 +10,7 @@ import javax.persistence.*;
 @RevisionEntity(EnversListener.class)
 @Table(name = "envers_custom")
 @Access(AccessType.FIELD)
+@Inheritance(strategy = InheritanceType.JOINED)
 public class EnversEntity extends DefaultRevisionEntity {
 
   @ManyToOne

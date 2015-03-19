@@ -7,11 +7,12 @@
 
 <composite:interface>
     <composite:attribute name="columns" default="2"/>
+    <composite:attribute name="width" default="75%"/>
 </composite:interface>
 
 <composite:implementation>
 
-    <h:panelGrid columns="#{cc.attrs.columns}" width="75%" cellpadding="5" columnClasses="myColumn">
+    <h:panelGrid columns="#{cc.attrs.columns}" width="#{cc.attrs.width}" cellpadding="5" columnClasses="myColumn">
 
         <composite:insertChildren/>
 

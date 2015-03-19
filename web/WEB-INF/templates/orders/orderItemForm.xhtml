@@ -69,76 +69,88 @@
                         <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#" ajax="true"/>
                     </p:breadCrumb>
 
-                    <io:panelGrid>
+                    <h:panelGrid columns="2">
 
-                        <h:outputText value="Вид изделия"/>
-                        <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
+                        <p:outputPanel>
 
-                        Дата создания
-                        <h:outputText value="#{orderCreationMB.orderItem.timeCreated}">
-                            <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
-                        </h:outputText>
+                            <io:panelGrid width="700px">
 
-                        Статус *
-                        <p:outputPanel styleClass="orderItemStatusButton">
-                            <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
-                                          rendered="#{not empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
-                                          iconPos="right">
-                                <c:forEach
-                                        items="#{orderCreationMB.orderItem.status.orderItemStatusLinks.toArray()}"
-                                        var="statusTransition"
-                                        varStatus="currentItem">
-                                    <p:separator rendered="#{currentItem.index > 0 and
+                                <h:outputText value="Вид изделия"/>
+                                <h:outputText value="#{orderCreationMB.orderItem.service.name}"/>
+
+                                Дата создания
+                                <h:outputText value="#{orderCreationMB.orderItem.timeCreated}">
+                                    <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+                                </h:outputText>
+
+                                Статус *
+                                <p:outputPanel styleClass="orderItemStatusButton">
+                                    <p:menuButton value="#{orderCreationMB.orderItem.status.name}"
+                                                  rendered="#{not empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
+                                                  iconPos="right">
+                                        <c:forEach
+                                                items="#{orderCreationMB.orderItem.status.orderItemStatusLinks.toArray()}"
+                                                var="statusTransition"
+                                                varStatus="currentItem">
+                                            <p:separator rendered="#{currentItem.index > 0 and
                                                     fn:length(orderCreationMB.orderItem.status.orderItemStatusLinks) > 1}"/>
-                                    <p:menuitem value="#{statusTransition.nextStatus.name}"
-                                                action="#{orderCreationMB.setOrderItemStatus(statusTransition)}"
-                                                title="#{orderCreationMB.isStatusChangeAllowed(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
-                                                disabled="#{not orderCreationMB.isStatusChangeAllowed(statusTransition)}"
-                                                process="@this"
-                                                partialSubmit="true"
-                                                update="@(.orderItemStatusButton) @(.orderPanel)"/>
-                                </c:forEach>
-                            </p:menuButton>
+                                            <p:menuitem value="#{statusTransition.nextStatus.name}"
+                                                        action="#{orderCreationMB.setOrderItemStatus(statusTransition)}"
+                                                        title="#{orderCreationMB.isStatusChangeAllowed(statusTransition) ? '' : 'Нет прав для перевода в статус'}"
+                                                        disabled="#{not orderCreationMB.isStatusChangeAllowed(statusTransition)}"
+                                                        process="@this"
+                                                        partialSubmit="true"
+                                                        update="@(.orderItemStatusButton) @(.orderPanel)"/>
+                                        </c:forEach>
+                                    </p:menuButton>
 
-                            <h:outputText value="#{orderCreationMB.orderItem.status.name}"
-                                          rendered="#{empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
-                                          style="font-weight: bold"/>
+                                    <h:outputText value="#{orderCreationMB.orderItem.status.name}"
+                                                  rendered="#{empty orderCreationMB.orderItem.status.orderItemStatusLinks}"
+                                                  style="font-weight: bold"/>
+                                </p:outputPanel>
+
+                            </io:panelGrid>
+
+                            <ui:include src="includes/attributesByService.xhtml"/>
+
+                            <h2>Сумма, р.</h2>
+                            <pe:inputNumber
+                                    value="#{orderCreationMB.orderItem.cost}"
+                                    minValue="0"
+                                    label="Сумма"
+                                    decimalPlaces="2"
+                                    required="true"/>
+
+                            <br/>
+                            <br/>
+
+                            <p:commandButton value="Сохранить"
+                                             icon="ui-icon-check"
+                                             action="#{orderCreationMB.updateOrderItem}"/>
+
+                            <span class="ui-separator"/>
+
+                            <p:commandButton value="Удалить"
+                                             icon="ui-icon-trash"
+                                             update="@(.orderTableForm) @(.orderPanel)"
+                                             oncomplete="PF('orderItemDialog').hide();"
+                                             action="#{orderCreationMB.deleteOrderItem}"/>
+
+                            <span class="ui-separator"/>
+
+                            <p:commandButton value="Закрыть"
+                                             type="button"
+                                             icon="ui-icon-close"
+                                             iconPos="right"
+                                             onclick="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+
                         </p:outputPanel>
 
-                    </io:panelGrid>
+                        <p:outputPanel>
+                            111
+                        </p:outputPanel>
 
-                    <ui:include src="includes/attributesByService.xhtml"/>
-
-                    <h2>Сумма, р.</h2>
-                    <pe:inputNumber
-                            value="#{orderCreationMB.orderItem.cost}"
-                            minValue="0"
-                            label="Сумма"
-                            decimalPlaces="2"
-                            required="true"/>
-
-                    <br/>
-                    <br/>
-
-                    <p:commandButton value="Сохранить"
-                                     icon="ui-icon-check"
-                                     action="#{orderCreationMB.updateOrderItem}"/>
-
-                    <span class="ui-separator"/>
-
-                    <p:commandButton value="Удалить"
-                                     icon="ui-icon-trash"
-                                     update="@(.orderTableForm) @(.orderPanel)"
-                                     oncomplete="PF('orderItemDialog').hide();"
-                                     action="#{orderCreationMB.deleteOrderItem}"/>
-
-                    <span class="ui-separator"/>
-
-                    <p:commandButton value="Закрыть"
-                                     type="button"
-                                     icon="ui-icon-close"
-                                     iconPos="right"
-                                     onclick="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+                    </h:panelGrid>
 
                 </p:panel>
 
