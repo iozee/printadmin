@@ -7,8 +7,6 @@ import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.ServiceService;
 
-import javax.annotation.PostConstruct;
-
 public class MyBeansFactory {
 
   private MyBeansFactory() {
@@ -48,11 +46,6 @@ public class MyBeansFactory {
 
   public ServiceService getServiceService() {
     return serviceService;
-  }
-
-  @PostConstruct
-  public void test() {
-    int x = 0;
   }
 
 }

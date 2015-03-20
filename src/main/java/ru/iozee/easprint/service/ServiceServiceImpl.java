@@ -9,10 +9,6 @@ import ru.iozee.easprint.model.*;
 import java.io.Serializable;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @org.springframework.stereotype.Service
 @Transactional
 public class ServiceServiceImpl implements ServiceService, Serializable {

@@ -10,10 +10,6 @@ import ru.iozee.easprint.model.Client;
 import java.io.Serializable;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
 @Service
 @Transactional
 public class ClientServiceImpl implements ClientService, Serializable {

@@ -12,10 +12,6 @@ import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
 @Named
 @ViewScoped
 public class ClientMB implements Serializable {

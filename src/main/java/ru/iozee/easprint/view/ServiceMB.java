@@ -15,10 +15,6 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @Named
 @ViewScoped
 public class ServiceMB implements Serializable {

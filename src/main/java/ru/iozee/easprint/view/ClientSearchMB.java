@@ -16,10 +16,6 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
-/**
- * @author izerenev
- *         Date: 20.11.2014
- */
 @Named
 @ViewScoped
 public class ClientSearchMB implements Serializable {

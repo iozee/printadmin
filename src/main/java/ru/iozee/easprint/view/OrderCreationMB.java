@@ -26,10 +26,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @Named
 @ViewScoped
 public class OrderCreationMB implements Serializable {
