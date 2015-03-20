@@ -16,6 +16,7 @@ import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
+import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -52,6 +53,7 @@ public class OrderCreationMB implements Serializable {
 
   private boolean orderUnionMode;
 
+  @PostConstruct
   public void initForOrderCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
