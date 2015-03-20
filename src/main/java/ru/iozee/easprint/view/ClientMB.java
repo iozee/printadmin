@@ -1,12 +1,13 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
+import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
+import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
@@ -23,8 +24,12 @@ public class ClientMB implements Serializable {
 
   private String mobileFirst;
 
-  @Inject
   private ClientService clientService;
+
+  @PostConstruct
+  public void init() {
+    clientService = MyBeansFactory.getInstance().getClientService();
+  }
 
   public void setClient(Client client) {
     this.client = client;

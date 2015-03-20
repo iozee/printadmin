@@ -2,13 +2,14 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.ServiceCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.ServiceService;
 
+import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
@@ -24,10 +25,14 @@ public class ServiceMB implements Serializable {
 
   private Service service;
 
-  @Inject
   private ServiceService serviceService;
 
   private LazyDataModel<Service> lazyDataModel;
+
+  @PostConstruct
+  public void init() {
+    serviceService = MyBeansFactory.getInstance().getServiceService();
+  }
 
   public Service getService() {
     return service;

@@ -3,6 +3,7 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -12,8 +13,8 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.OrderService;
 
+import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -31,7 +32,6 @@ import java.util.Map;
 @ViewScoped
 public class OrderSearchMB implements Serializable {
 
-  @Inject
   private OrderService orderService;
 
   private LazyDataModel<Order> lazyDataModel;
@@ -51,6 +51,11 @@ public class OrderSearchMB implements Serializable {
   private OrderStatusEnum status;
 
   private List<Service> services;
+
+  @PostConstruct
+  public void init() {
+    orderService = MyBeansFactory.getInstance().getOrderService();
+  }
 
   public OrderService getOrderService() {
     return orderService;

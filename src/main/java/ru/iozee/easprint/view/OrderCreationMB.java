@@ -1,11 +1,13 @@
 package ru.iozee.easprint.view;
 
+import org.jboss.weld.exceptions.UnsupportedOperationException;
 import org.primefaces.context.RequestContext;
 import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.OrderCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
@@ -18,7 +20,6 @@ import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -35,10 +36,8 @@ public class OrderCreationMB implements Serializable {
 
   private static final Logger LOG = LoggerFactory.getLogger(OrderCreationMB.class);
 
-  @Inject
   private OrderService orderService;
 
-  @Inject
   private OrderItemService orderItemService;
 
   private TimelineModel allOrdersTimeline;
@@ -54,6 +53,11 @@ public class OrderCreationMB implements Serializable {
   private boolean orderUnionMode;
 
   @PostConstruct
+  public void init() {
+    orderService = MyBeansFactory.getInstance().getOrderService();
+    orderItemService = MyBeansFactory.getInstance().getOrderItemService();
+  }
+
   public void initForOrderCreation() {
     orderItemList = new ArrayList<OrderItem>();
     order = new Order();
@@ -265,7 +269,6 @@ public class OrderCreationMB implements Serializable {
   public void setOrderUnionMode(boolean orderUnionMode) {
     this.orderUnionMode = orderUnionMode;
   }
-
 
 
 }

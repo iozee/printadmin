@@ -3,13 +3,14 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
+import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.ClientCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
+import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
-import javax.inject.Inject;
 import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
@@ -23,7 +24,6 @@ import java.util.Map;
 @ViewScoped
 public class ClientSearchMB implements Serializable {
 
-  @Inject
   private ClientService clientService;
 
   private LazyDataModel<Client> lazyDataModel;
@@ -39,6 +39,11 @@ public class ClientSearchMB implements Serializable {
   private Integer ordersCountFrom;
 
   private Integer ordersCountTo;
+
+  @PostConstruct
+  public void init() {
+    clientService = MyBeansFactory.getInstance().getClientService();
+  }
 
   public String getName() {
     return name;
