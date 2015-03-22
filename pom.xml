@@ -10,12 +10,13 @@
   <packaging>war</packaging>
 
   <properties>
-    <spring>4.0.5.RELEASE</spring>
-    <spring-security>3.2.4.RELEASE</spring-security>
+    <spring>4.1.5.RELEASE</spring>
+    <spring-security>3.2.6.RELEASE</spring-security>
+    <spring-faces>2.4.1.RELEASE</spring-faces>
     <hibernate>4.3.8.Final</hibernate>
-    <jsf>2.2.8-02</jsf>
+    <jsf>2.2.10</jsf>
     <primefaces>5.1</primefaces>
-    <primefaces-themes>1.0.10</primefaces-themes>
+    <primefaces-theme>1.0.10</primefaces-theme>
     <primefaces-extensions>3.0.0</primefaces-extensions>
     <omnifaces>2.0</omnifaces>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -112,25 +113,6 @@
       </plugin>
 
       <plugin>
-        <groupId>org.codehaus.mojo</groupId>
-        <artifactId>native2ascii-maven-plugin</artifactId>
-        <version>1.0-beta-1</version>
-        <executions>
-          <execution>
-            <id>native2ascii-utf8-resources</id>
-            <goals>
-              <goal>native2ascii</goal>
-            </goals>
-            <configuration>
-              <dest>target/resources</dest>
-              <src>src/main/resources</src>
-              <encoding>UTF8</encoding>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
-
-      <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-deploy-plugin</artifactId>
         <version>2.8.2</version>
@@ -149,12 +131,12 @@
     <!-- spring -->
     <dependency>
       <groupId>org.springframework</groupId>
-      <artifactId>spring-beans</artifactId>
+      <artifactId>spring-core</artifactId>
       <version>${spring}</version>
     </dependency>
     <dependency>
       <groupId>org.springframework</groupId>
-      <artifactId>spring-web</artifactId>
+      <artifactId>spring-beans</artifactId>
       <version>${spring}</version>
     </dependency>
     <dependency>
@@ -164,34 +146,14 @@
     </dependency>
     <dependency>
       <groupId>org.springframework</groupId>
-      <artifactId>spring-jdbc</artifactId>
-      <version>${spring}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
       <artifactId>spring-orm</artifactId>
       <version>${spring}</version>
     </dependency>
+    <!--for JSF-->
     <dependency>
       <groupId>org.springframework</groupId>
-      <artifactId>spring-context-support</artifactId>
+      <artifactId>spring-web</artifactId>
       <version>${spring}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-aop</artifactId>
-      <version>${spring}</version>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.webflow</groupId>
-      <artifactId>spring-faces</artifactId>
-      <version>2.3.3.RELEASE</version>
-    </dependency>
-
-    <dependency>
-      <groupId>org.aspectj</groupId>
-      <artifactId>aspectjweaver</artifactId>
-      <version>1.7.4</version>
     </dependency>
 
     <!-- Spring Security -->
@@ -199,11 +161,23 @@
       <groupId>org.springframework.security</groupId>
       <artifactId>spring-security-core</artifactId>
       <version>${spring-security}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-expression</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.springframework.security</groupId>
       <artifactId>spring-security-web</artifactId>
       <version>${spring-security}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-expression</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <dependency>
       <groupId>org.springframework.security</groupId>
@@ -212,9 +186,9 @@
     </dependency>
 
     <dependency>
-      <groupId>org.springframework.data</groupId>
-      <artifactId>spring-data-jpa</artifactId>
-      <version>1.7.0.RELEASE</version>
+      <groupId>org.aspectj</groupId>
+      <artifactId>aspectjweaver</artifactId>
+      <version>1.8.5</version>
     </dependency>
 
     <!-- hibernate -->
@@ -266,8 +240,8 @@
     </dependency>
     <dependency>
       <groupId>org.primefaces.themes</groupId>
-      <artifactId>all-themes</artifactId>
-      <version>${primefaces-themes}</version>
+      <artifactId>bootstrap</artifactId>
+      <version>${primefaces-theme}</version>
     </dependency>
     <dependency>
       <groupId>org.primefaces.extensions</groupId>
