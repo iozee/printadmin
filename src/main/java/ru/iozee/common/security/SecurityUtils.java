@@ -4,12 +4,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 import ru.iozee.common.model.User;
 import ru.iozee.common.service.UserData;
 
-import javax.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -78,15 +75,16 @@ public class SecurityUtils {
   }
 
   private static boolean isCurrentUserInRole(RolesEnum role) {
-    HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.getRequestAttributes()).getRequest();
-    return request.isUserInRole(applyRole(role));
-  }
-
-  private static String applyRole(RolesEnum role) {
-    if (role == RolesEnum.ROLE_SA) {
-      return RolesEnum.ROLE_SA.toString();
+    Collection<? extends GrantedAuthority> userAuthoriries = SecurityContextHolder.getContext().getAuthentication().getAuthorities();
+    for (GrantedAuthority userAuthority : userAuthoriries) {
+      if (userAuthority.getAuthority().equals(RolesEnum.ROLE_SA.toString())) {
+        return true;
+      }
+      if (userAuthority.getAuthority().equals(role.toString())) {
+        return true;
+      }
     }
-    return RolesEnum.ROLE_SA + "," + role;
+    return false;
   }
 
   private static boolean isRolesIntersect(Collection<RolesEnum> firstSet, Collection<RolesEnum> secondSet) {

@@ -25,22 +25,36 @@
 
                     <p:tab title="Действия">
 
-                        <p:commandLink ajax="true"
-                                       styleClass="addOrderItemButton"
-                                       rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}"
-                                       value="Добавить позицию"
-                                       icon="ui-icon-circle-plus"
-                                       oncomplete="hideError(); PF('addOrderDialog').show();"
-                                       update=":addOrderDialog"
-                                       action="#{orderCreationMB.initForAddingOrderItem}"
-                                       process="@this"
-                                       partialSubmit="true"/>
-
                         <h:panelGroup
                                 rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}">
+
+                            <p:commandLink ajax="true"
+                                           styleClass="addOrderItemButton"
+                                           value="Добавить позицию"
+                                           icon="ui-icon-circle-plus"
+                                           oncomplete="hideError(); PF('addOrderDialog').show();"
+                                           update=":addOrderDialog"
+                                           action="#{orderCreationMB.initForAddingOrderItem}"
+                                           process="@this"
+                                           partialSubmit="true"/>
                             <br/>
                             <br/>
                         </h:panelGroup>
+
+                        <p:commandLink ajax="true"
+                                       partialSubmit="true"
+                                       process="@this"
+                                       update="@(.orderHistory)"
+                                       value="История"
+                                       type="button"
+                                       icon="ui-icon-close"
+                                       iconPos="right">
+                            <f:setPropertyActionListener value="#{orderCreationMB.order}"
+                                                         target="#{orderStatusTimelineBean.order}"/>
+                        </p:commandLink>
+
+                        <br/>
+                        <br/>
 
                         <p:commandLink ajax="true"
                                        process="@this"
@@ -168,6 +182,28 @@
                         </p:summaryRow>
 
                     </p:dataTable>
+
+                    <p:outputPanel styleClass="orderHistory">
+
+                        <p:outputPanel rendered="#{not empty orderStatusTimelineBean.order}">
+
+                            <br/>
+
+                            <pe:timeline value="#{orderStatusTimelineBean.orderItemTimeline}"
+                                         width="1000px"
+                                         selectable="false"
+                                         zoomable="true"
+                                         moveable="true"
+                                         stackEvents="true"
+                                         axisOnTop="true"
+                                         zoomMin="60000"
+                                         eventStyle="box"
+                                         showCurrentTime="true"
+                                         showNavigation="false"
+                                         locale="ru"/>
+                        </p:outputPanel>
+
+                    </p:outputPanel>
 
                 </p:panel>
 

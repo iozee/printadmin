@@ -77,7 +77,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return (Entity) createCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
   }
 
-  private Session getSession() {
+  protected Session getSession() {
     return sessionFactory.getCurrentSession();
   }
 

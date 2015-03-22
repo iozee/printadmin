@@ -2,9 +2,13 @@ package ru.iozee.easprint.service;
 
 import org.springframework.security.access.prepost.PreAuthorize;
 import ru.iozee.common.security.SPELSecurityExpressions;
+import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.model.OrderItemStatusLink;
+import ru.iozee.easprint.view.beans.TimelineEntry;
+
+import java.util.List;
 
 /**
  * @author izerenev
@@ -31,5 +35,9 @@ public interface OrderItemService {
   void update(OrderItem orderItem);
 
   boolean isStatusChangeAllowed(OrderItemStatusLink statusLink);
+
+  List<TimelineEntry> getTimelineEntries();
+
+  List<TimelineEntry> getTimelineEntriesByOrder(Order order);
 
 }

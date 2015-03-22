@@ -8,11 +8,14 @@ import ru.iozee.common.security.SecurityUtils;
 import ru.iozee.easprint.dao.OrderItemDao;
 import ru.iozee.easprint.dao.OrderItemStatusDao;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
+import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.model.OrderItemStatus;
 import ru.iozee.easprint.model.OrderItemStatusLink;
+import ru.iozee.easprint.view.beans.TimelineEntry;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * @author izerenev
@@ -51,6 +54,16 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   @Override
   public boolean isStatusChangeAllowed(OrderItemStatusLink statusLink) {
     return SecurityUtils.isSA() || SecurityUtils.hasAnyRole(RolesEnum.toRoleSet(statusLink.getRoles()));
+  }
+
+  @Override
+  public List<TimelineEntry> getTimelineEntries() {
+    return orderItemDao.getTimelineEntries();
+  }
+
+  @Override
+  public List<TimelineEntry> getTimelineEntriesByOrder(Order order) {
+    return orderItemDao.getTimelineEntriesByOrder(order);
   }
 
   @Override

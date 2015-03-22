@@ -240,7 +240,7 @@
     </dependency>
     <dependency>
       <groupId>org.primefaces.themes</groupId>
-      <artifactId>bootstrap</artifactId>
+      <artifactId>cupertino</artifactId>
       <version>${primefaces-theme}</version>
     </dependency>
     <dependency>

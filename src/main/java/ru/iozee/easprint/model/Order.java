@@ -1,15 +1,13 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.*;
-import org.hibernate.envers.Audited;
-import org.hibernate.envers.NotAudited;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.Formula;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SelectBeforeUpdate;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 
 import javax.persistence.*;
-import javax.persistence.AccessType;
-import javax.persistence.Entity;
-import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
@@ -22,7 +20,6 @@ import java.util.Set;
 @Table(name = "orders")
 @Access(AccessType.FIELD)
 
-@Audited
 @DynamicUpdate
 @SelectBeforeUpdate
 
@@ -37,7 +34,6 @@ public class Order extends CommonEntity {
   @OneToMany(fetch = FetchType.LAZY, mappedBy = "order")
   private Set<OrderItem> orderItems;
 
-  @NotAudited
   @Formula("(SELECT COUNT(*) FROM order_item oi WHERE oi.orderId = id and oi.deleted = 0)")
   private int itemCount;
 
@@ -47,7 +43,6 @@ public class Order extends CommonEntity {
   @Column(name = "timeCreated", nullable = false)
   private Date timeCreated;
 
-  @NotAudited
   @Formula("(SELECT IFNULL( (" +
       "SELECT CEILING( (" +
       "(" +
@@ -72,7 +67,6 @@ public class Order extends CommonEntity {
   @Transient
   private OrderStatusEnum status;
 
-  @NotAudited
   @Formula("(SELECT IFNULL((SELECT SUM(oi.cost) FROM order_item oi WHERE oi.orderId = id AND oi.deleted = 0), 0))")
   private BigDecimal cost;
 

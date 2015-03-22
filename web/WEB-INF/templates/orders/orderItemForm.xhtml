@@ -43,10 +43,27 @@
                         <br/>
 
                         <p:commandLink ajax="true"
+                                       partialSubmit="true"
+                                       process="@this"
+                                       update="@(.orderItemHistory)"
+                                       value="История"
+                                       type="button"
+                                       icon="ui-icon-close"
+                                       iconPos="right">
+                            <f:setPropertyActionListener value="#{orderCreationMB.orderItem}"
+                                                         target="#{orderItemStatusTimelineBean.orderItem}"/>
+                        </p:commandLink>
+
+                        <br/>
+                        <br/>
+
+                        <p:commandLink ajax="true"
                                        value="Закрыть"
                                        type="button"
                                        icon="ui-icon-close"
                                        iconPos="right"
+                                       partialSubmit="true"
+                                       process="@this"
                                        oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
 
                     </p:tab>
@@ -146,11 +163,29 @@
 
                         </p:outputPanel>
 
-                        <p:outputPanel>
-                            111
+                    </h:panelGrid>
+
+                    <p:outputPanel styleClass="orderItemHistory">
+
+                        <p:outputPanel rendered="#{not empty orderItemStatusTimelineBean.orderItem}">
+
+                            <br/>
+
+                            <pe:timeline value="#{orderItemStatusTimelineBean.orderItemTimeline}"
+                                         width="1000px"
+                                         selectable="false"
+                                         zoomable="true"
+                                         moveable="true"
+                                         stackEvents="true"
+                                         axisOnTop="true"
+                                         zoomMin="60000"
+                                         eventStyle="box"
+                                         showCurrentTime="true"
+                                         showNavigation="false"
+                                         locale="ru"/>
                         </p:outputPanel>
 
-                    </h:panelGrid>
+                    </p:outputPanel>
 
                 </p:panel>
 

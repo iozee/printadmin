@@ -1,15 +1,13 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.*;
+import org.hibernate.annotations.DynamicUpdate;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.SelectBeforeUpdate;
 import org.hibernate.envers.Audited;
-import org.hibernate.envers.NotAudited;
 import org.hibernate.envers.RelationTargetAuditMode;
 import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
-import javax.persistence.AccessType;
-import javax.persistence.Entity;
-import javax.persistence.Table;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -32,17 +30,17 @@ public abstract class OrderItem extends CommonEntity {
 
   @ManyToOne
   @JoinColumn(name = "orderId", nullable = false)
-  @NotAudited
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Order order;
 
   @ManyToOne
   @JoinColumn(name = "serviceId", nullable = false)
-  @NotAudited
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Service service;
 
   @ManyToOne
   @JoinColumn(name = "status", nullable = false)
-  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
+  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED, withModifiedFlag = true)
   private OrderItemStatus status;
 
   @Column(name = "amount", nullable = false)
