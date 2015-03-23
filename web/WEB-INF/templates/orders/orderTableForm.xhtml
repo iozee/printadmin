@@ -40,7 +40,7 @@
 
             <p:ajax event="rowSelect"
                     update=":orderForm"
-                    oncomplete="hideError(); jQuery('#orderListLayout').hide(); jQuery('#orderForm').show();"
+                    oncomplete="hideError(); jQuery('#orderListLayout').hide(); jQuery('#orderForm').fadeIn();"
                     process="@this"
                     partialSubmit="true"/>
 

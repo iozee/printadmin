@@ -6,11 +6,14 @@
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <h:form id="orderHistoryForm">
+    <h:form id="ordersHistoryForm">
+
         <p:dialog header="История заказов"
                   widgetVar="orderHistoryDialog"
-                  modal="true" resizable="false"
+                  modal="true"
+                  resizable="false"
                   dynamic="true">
+
             <pe:timeline value="#{orderCreationMB.allOrdersTimeline}"
                          width="1000px"
                          height="400px"
@@ -29,7 +32,9 @@
                         update=":orderForm"
                         process="@form"/>
             </pe:timeline>
+
         </p:dialog>
+
     </h:form>
 
 </ui:composition>

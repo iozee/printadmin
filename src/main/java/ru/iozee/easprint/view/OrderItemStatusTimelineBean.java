@@ -32,10 +32,6 @@ public class OrderItemStatusTimelineBean implements Serializable {
     return orderItemTimeline;
   }
 
-  public void setOrderItemTimeline(TimelineModel orderItemTimeline) {
-    this.orderItemTimeline = orderItemTimeline;
-  }
-
   public OrderItem getOrderItem() {
     return orderItem;
   }

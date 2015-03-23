@@ -1,0 +1,72 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:f="http://java.sun.com/jsf/core"
+        xmlns:h="http://java.sun.com/jsf/html"
+        xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:p="http://primefaces.org/ui"
+        xmlns:sec="http://iozee.ru/spring/security/tags"
+        xmlns:o="http://omnifaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:pe="http://primefaces.org/ui/extensions">
+
+    <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
+
+    <h:form id="orderHistoryForm">
+
+        <io:table rendered="#{not empty orderStatusTimelineBean.order}">
+
+            <f:facet name="left">
+
+                <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
+
+                    <p:tab title="Действия">
+
+                        <p:commandLink ajax="true"
+                                       process="@this"
+                                       partialSubmit="true"
+                                       value="Закрыть"
+                                       oncomplete="jQuery('#orderHistoryForm').hide(); jQuery('#orderForm').fadeIn();"
+                                       icon="ui-icon-close"/>
+                    </p:tab>
+
+                </p:accordionPanel>
+
+            </f:facet>
+
+            <f:facet name="center">
+
+                <p:panel styleClass="orderHistoryPanel">
+
+                    <p:breadCrumb homeDisplay="text">
+                        <p:menuitem value="Заказы" url="/orders"/>
+                        <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
+                                    ajax="true"
+                                    oncomplete="jQuery('#orderForm').show(); jQuery('#orderHistoryForm').hide();"/>
+                        <p:menuitem value="История" url="#" ajax="true"/>
+                    </p:breadCrumb>
+
+                    <br/>
+
+                    <pe:timeline value="#{orderStatusTimelineBean.orderItemTimeline}"
+                                 selectable="false"
+                                 zoomable="true"
+                                 moveable="true"
+                                 stackEvents="true"
+                                 height="500px"
+                                 axisOnTop="true"
+                                 zoomMin="60000"
+                                 eventStyle="dot"
+                                 showCurrentTime="true"
+                                 showNavigation="false"
+                                 locale="ru"/>
+
+                </p:panel>
+
+            </f:facet>
+
+        </io:table>
+
+    </h:form>
+
+</ui:composition>
+

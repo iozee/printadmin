@@ -43,25 +43,7 @@ public class Order extends CommonEntity {
   @Column(name = "timeCreated", nullable = false)
   private Date timeCreated;
 
-  @Formula("(SELECT IFNULL( (" +
-      "SELECT CEILING( (" +
-      "(" +
-      "SELECT COUNT(*)" +
-      "FROM order_item " +
-      "INNER JOIN order_item_status " +
-      "STATUS ON order_item.status = status.id " +
-      "WHERE order_item.orderId = id " +
-      "AND status.code AND order_item.deleted = 0 " +
-      "IN (" +
-      "'COMPLETE', 'GIVEN_TO_CLIENT'" +
-      ") ) / (" +
-      "SELECT COUNT( * ) " +
-      "FROM order_item " +
-      "WHERE order_item.orderId = id AND order_item.deleted = 0)" +
-      ") * 100" +
-      ")" +
-      "), 0" +
-      "))")
+  @Formula("(SELECT IFNULL( (SELECT CEILING( ((SELECT COUNT(*)FROM order_item INNER JOIN order_item_status STATUS ON order_item.status = status.id WHERE order_item.orderId = id AND status.code IN ('COMPLETE', 'GIVEN_TO_CLIENT') AND order_item.deleted = 0 ) / (SELECT COUNT( * ) FROM order_item WHERE order_item.orderId = id AND order_item.deleted = 0)) * 100)), 0))")
   private byte readiness;
 
   @Transient

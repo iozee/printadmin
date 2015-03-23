@@ -11,11 +11,13 @@
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
 
-    <io:blockUI target=":orderForm" trigger="@(.addOrderItemButton) @(.orderItemTable)"/>
-
     <h:form id="orderForm"
             styleClass="editMonitor"
             style="display: none;">
+
+        <io:blockUI target=":orderForm"
+                    trigger="@(.addOrderItemButton) @(.orderHistoryButton) @(.orderItemTable)"
+                    widgetVar="orderBlock"/>
 
         <io:table>
 
@@ -26,13 +28,13 @@
                     <p:tab title="Действия">
 
                         <h:panelGroup
-                                rendered="#{orderCreationMB.order.status eq OrderStatusEnum.NEW and sec:isManager()}">
+                                rendered="#{sec:isManager()}">
 
                             <p:commandLink ajax="true"
                                            styleClass="addOrderItemButton"
                                            value="Добавить позицию"
                                            icon="ui-icon-circle-plus"
-                                           oncomplete="hideError(); PF('addOrderDialog').show();"
+                                           oncomplete="PF('addOrderDialog').show();"
                                            update=":addOrderDialog"
                                            action="#{orderCreationMB.initForAddingOrderItem}"
                                            process="@this"
@@ -42,10 +44,12 @@
                         </h:panelGroup>
 
                         <p:commandLink ajax="true"
+                                       styleClass="orderHistoryButton"
                                        partialSubmit="true"
                                        process="@this"
-                                       update="@(.orderHistory)"
-                                       value="История"
+                                       update=":orderHistoryForm"
+                                       value="Трекинг обработки заказа"
+                                       oncomplete="jQuery('#orderForm').hide(); jQuery('#orderHistoryForm').fadeIn();"
                                        type="button"
                                        icon="ui-icon-close"
                                        iconPos="right">
@@ -61,8 +65,7 @@
                                        partialSubmit="true"
                                        value="Закрыть"
                                        icon="ui-icon-close"
-                                       oncomplete="jQuery('#orderListLayout').show();
-                                            jQuery('#orderForm').hide();"/>
+                                       oncomplete="jQuery('#orderForm').hide(); jQuery('#orderListLayout').fadeIn();"/>
                     </p:tab>
 
                 </p:accordionPanel>
@@ -75,7 +78,9 @@
                          rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
 
                     <p:breadCrumb homeDisplay="text">
-                        <p:menuitem value="Заказы" url="/orders"/>
+                        <p:menuitem value="Заказы"
+                                    ajax="true"
+                                    oncomplete="jQuery('#orderForm').hide(); jQuery('#orderListLayout').fadeIn();"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}" url="#"/>
                     </p:breadCrumb>
 
@@ -123,7 +128,7 @@
 
                         <p:ajax event="rowSelect"
                                 update=":orderItemForm"
-                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').show();"
+                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').show(); PF('orderBlock').hide();"
                                 process="@this"
                                 partialSubmit="true"/>
 
@@ -182,28 +187,6 @@
                         </p:summaryRow>
 
                     </p:dataTable>
-
-                    <p:outputPanel styleClass="orderHistory">
-
-                        <p:outputPanel rendered="#{not empty orderStatusTimelineBean.order}">
-
-                            <br/>
-
-                            <pe:timeline value="#{orderStatusTimelineBean.orderItemTimeline}"
-                                         width="1000px"
-                                         selectable="false"
-                                         zoomable="true"
-                                         moveable="true"
-                                         stackEvents="true"
-                                         axisOnTop="true"
-                                         zoomMin="60000"
-                                         eventStyle="box"
-                                         showCurrentTime="true"
-                                         showNavigation="false"
-                                         locale="ru"/>
-                        </p:outputPanel>
-
-                    </p:outputPanel>
 
                 </p:panel>
 

@@ -52,7 +52,7 @@ public class OrderItemDao extends CommonDaoImpl<OrderItem> {
     ArrayList<TimelineEntry> timelineEntries = new ArrayList<TimelineEntry>(resultList.size());
     for (Object result : resultList) {
       Object[] res = (Object[]) result;
-      timelineEntries.add(new TimelineEntry(((OrderItem) res[0]).getStatus().getName(), ((EnversEntity) res[1]).getRevisionDate(), ((OrderItem) res[0]).getService().getName(), ((EnversEntity) res[1]).getId()));
+      timelineEntries.add(new TimelineEntry(((OrderItem) res[0]).getStatus().getName(), ((EnversEntity) res[1]).getRevisionDate(), ((OrderItem) res[0]).getService().getName(), ((OrderItem) res[0]).getId()));
     }
     return timelineEntries;
   }

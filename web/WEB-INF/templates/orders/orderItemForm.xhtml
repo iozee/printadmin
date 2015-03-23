@@ -15,6 +15,9 @@
     <h:form id="orderItemForm"
             style="display: none">
 
+        <io:blockUI target=":orderItemForm"
+                    trigger="@(.saveOrderItemButton) @(.deleteOrderItemButton) @(.orderItemHistoryButton)"/>
+
         <io:table>
             <f:facet name="left">
 
@@ -23,6 +26,7 @@
                     <p:tab title="Действия">
 
                         <p:commandLink ajax="true"
+                                       styleClass="saveOrderItemButton"
                                        value="Сохранить"
                                        icon="ui-icon-check"
                                        action="#{orderCreationMB.updateOrderItem}"/>
@@ -31,6 +35,7 @@
                         <br/>
 
                         <p:commandLink ajax="true"
+                                       styleClass="deleteOrderItemButton"
                                        value="Удалить"
                                        icon="ui-icon-trash"
                                        update="@(.orderTableForm) @(.orderPanel)"
@@ -43,10 +48,11 @@
                         <br/>
 
                         <p:commandLink ajax="true"
+                                       styleClass="orderItemHistoryButton"
                                        partialSubmit="true"
                                        process="@this"
                                        update="@(.orderItemHistory)"
-                                       value="История"
+                                       value="Трекинг обработки"
                                        type="button"
                                        icon="ui-icon-close"
                                        iconPos="right">
@@ -83,7 +89,7 @@
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
                                     ajax="true"
                                     oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
-                        <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#" ajax="true"/>
+                        <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#"/>
                     </p:breadCrumb>
 
                     <h:panelGrid columns="2">
@@ -142,12 +148,14 @@
                             <br/>
 
                             <p:commandButton value="Сохранить"
+                                             styleClass="saveOrderItemButton"
                                              icon="ui-icon-check"
                                              action="#{orderCreationMB.updateOrderItem}"/>
 
                             <span class="ui-separator"/>
 
                             <p:commandButton value="Удалить"
+                                             styleClass=""
                                              icon="ui-icon-trash"
                                              update="@(.orderTableForm) @(.orderPanel)"
                                              oncomplete="PF('orderItemDialog').hide();"

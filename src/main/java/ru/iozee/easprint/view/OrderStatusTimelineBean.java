@@ -1,7 +1,7 @@
 package ru.iozee.easprint.view;
 
-import com.google.common.collect.HashBasedTable;
-import com.google.common.collect.Table;
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.Multimap;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineGroup;
 import org.primefaces.extensions.model.timeline.TimelineModel;
@@ -14,7 +14,7 @@ import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
 import java.io.Serializable;
-import java.util.Date;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
@@ -37,10 +37,6 @@ public class OrderStatusTimelineBean implements Serializable {
     return orderItemTimeline;
   }
 
-  public void setOrderItemTimeline(TimelineModel orderItemTimeline) {
-    this.orderItemTimeline = orderItemTimeline;
-  }
-
   public Order getOrder() {
     return order;
   }
@@ -57,18 +53,18 @@ public class OrderStatusTimelineBean implements Serializable {
     orderItemTimeline = new TimelineModel();
     List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrder(order);
 
-    Table<Integer, Date, String> table = HashBasedTable.create();
+    Multimap<TimelineEntry, TimelineEntry> timelineEntryMap = ArrayListMultimap.create();
 
     for (TimelineEntry entry : timelineEntries) {
-      table.put(entry.getGroupId(), entry.getDate(), entry.getTitle());
+      timelineEntryMap.get(entry).add(entry);
     }
 
-    Map<Integer, Map<Date, String>> rowMap = table.rowMap();
-    for (Map.Entry<Integer, Map<Date, String>> entry : rowMap.entrySet()) {
-      TimelineGroup group = new TimelineGroup(entry.getKey(), entry.getKey());
+    for (Map.Entry<TimelineEntry, Collection<TimelineEntry>> entry : timelineEntryMap.asMap().entrySet()) {
+      String groupId = String.valueOf(entry.getKey().getGroupId());
+      TimelineGroup group = new TimelineGroup(groupId, entry.getKey().getGroup());
       orderItemTimeline.addGroup(group);
-      for (Map.Entry<Date, String> eventEntry : entry.getValue().entrySet()) {
-        TimelineEvent event = new TimelineEvent(eventEntry.getValue(), eventEntry.getKey());
+      for (TimelineEntry timelineEntry : entry.getValue()) {
+        TimelineEvent event = new TimelineEvent(timelineEntry.getTitle(), timelineEntry.getDate());
         event.setGroup(groupId);
         orderItemTimeline.add(event);
       }

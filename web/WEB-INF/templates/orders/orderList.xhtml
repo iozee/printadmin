@@ -48,10 +48,10 @@
                         <br/>
 
                         <p:commandLink ajax="true"
-                                       value="История"
+                                       value="История заказов"
                                        id="orderHistoryButton"
                                        styleClass="orderHistoryButton"
-                                       update=":orderHistoryForm"
+                                       update=":ordersHistoryForm"
                                        action="#{orderCreationMB.resetOrderHistoryTimeline}"
                                        oncomplete="PF('orderHistoryDialog').show();"
                                        icon="ui-icon-script"/>
