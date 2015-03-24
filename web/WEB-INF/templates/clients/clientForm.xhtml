@@ -61,6 +61,7 @@
                 <p:tab title="История заказов (#{clientMB.client.ordersCount})">
 
                     <p:dataTable value="#{orderCreationMB.getOrdersByClient(clientMB.client)}"
+                                 reflow="true"
                                  var="order"
                                  selection="#{orderCreationMB.order}"
                                  selectionMode="single"

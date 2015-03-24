@@ -18,6 +18,7 @@
 
         <p:overlayPanel for="moreButton">
             <p:dataTable value="#{orderCreationMB.orderDataAggregator.preferableMaterials}"
+                         reflow="true"
                          var="material"
                          sortBy="#{material.totalWaste}"
                          style="width: 700px;"

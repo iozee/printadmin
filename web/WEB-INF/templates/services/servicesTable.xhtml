@@ -9,6 +9,7 @@
     <h:form id="serviceTableForm" onkeypress="if(event.keyCode == 13){event.preventDefault();}">
 
         <p:dataTable id="serviceTable"
+                     reflow="true"
                      var="service"
                      value="#{serviceMB.lazyDataModel}"
                      rows="20"

@@ -18,6 +18,7 @@
         <h:form id="addOrderStep3">
 
             <p:dataTable value="#{orderCreationMB.orderItemList}"
+                         reflow="true"
                          emptyMessage="Позиций не добавлено"
                          var="orderItem"
                          id="step3OrderItems"

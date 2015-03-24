@@ -116,6 +116,7 @@
                     </io:panelGrid>
 
                     <p:dataTable styleClass="orderItemTable"
+                                 reflow="true"
                                  value="#{orderCreationMB.getSortedOrderItems()}"
                                  var="item"
                                  emptyMessage="Позиций не добавлено"
