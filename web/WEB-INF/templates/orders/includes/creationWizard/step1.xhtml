@@ -4,11 +4,15 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:ioStep="http://java.sun.com/jsf/composite/iozee/steps"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 1}">
 
         <h:form id="addOrderStep1">
+
+            <ioStep:orderCreationStep activeIndex="0"/>
 
             <p:outputPanel rendered="#{orderCreationMB.order.client eq null}">
                 <h:panelGrid columns="2">
@@ -45,6 +49,7 @@
             <div class="formControlsBottom">
 
                 <p:commandButton value="Отмена"
+                                 type="button"
                                  rendered="#{orderCreationMB.isOrderEmpty()}"
                                  icon="ui-icon-close"
                                  iconPos="right"
@@ -52,7 +57,7 @@
                                          formEdited = false;"/>
 
                 <p:commandButton value="Отмена"
-                                 icon="ui-icon-close"
+                                 icon="fa fa-close"
                                  iconPos="right"
                                  rendered="#{not orderCreationMB.isOrderEmpty()}"
                                  process="@this"

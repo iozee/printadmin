@@ -57,8 +57,8 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   }
 
   @Override
-  public List<TimelineEntry> getTimelineEntries() {
-    return orderItemDao.getTimelineEntries();
+  public List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem) {
+    return orderItemDao.getTimelineEntriesByOrderItem(orderItem);
   }
 
   @Override

@@ -11,6 +11,7 @@ import ru.iozee.easprint.view.beans.TimelineEntry;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 
 /**
@@ -20,11 +21,12 @@ import java.util.List;
 @Repository
 public class OrderItemDao extends CommonDaoImpl<OrderItem> {
 
-  public List<TimelineEntry> getTimelineEntries() {
+  public List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem) {
     List resultList = AuditReaderFactory.get(getSession())
         .createQuery()
         .forRevisionsOfEntity(OrderItem.class, false, false)
         .add(AuditEntity.property("status").hasChanged())
+        .add(AuditEntity.id().eq(orderItem.getId()))
         .addOrder(AuditEntity.id().asc())
         .getResultList();
     if (resultList == null || resultList.isEmpty()) {
@@ -33,7 +35,9 @@ public class OrderItemDao extends CommonDaoImpl<OrderItem> {
     ArrayList<TimelineEntry> timelineEntries = new ArrayList<TimelineEntry>(resultList.size());
     for (Object result : resultList) {
       Object[] res = (Object[]) result;
-      timelineEntries.add(new TimelineEntry(((OrderItem) res[0]).getStatus().getName(), ((EnversEntity) res[1]).getRevisionDate()));
+      String title = ((OrderItem) res[0]).getStatus().getName();
+      Date date = ((EnversEntity) res[1]).getRevisionDate();
+      timelineEntries.add(new TimelineEntry(title, date));
     }
     return timelineEntries;
   }
@@ -52,7 +56,11 @@ public class OrderItemDao extends CommonDaoImpl<OrderItem> {
     ArrayList<TimelineEntry> timelineEntries = new ArrayList<TimelineEntry>(resultList.size());
     for (Object result : resultList) {
       Object[] res = (Object[]) result;
-      timelineEntries.add(new TimelineEntry(((OrderItem) res[0]).getStatus().getName(), ((EnversEntity) res[1]).getRevisionDate(), ((OrderItem) res[0]).getService().getName(), ((OrderItem) res[0]).getId()));
+      String title = ((OrderItem) res[0]).getStatus().getName();
+      Date date = ((EnversEntity) res[1]).getRevisionDate();
+      String group = ((OrderItem) res[0]).getService().getName();
+      int groupId = ((OrderItem) res[0]).getId();
+      timelineEntries.add(new TimelineEntry(title, date, group, groupId));
     }
     return timelineEntries;
   }

@@ -36,7 +36,7 @@ public interface OrderItemService {
 
   boolean isStatusChangeAllowed(OrderItemStatusLink statusLink);
 
-  List<TimelineEntry> getTimelineEntries();
+  List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem);
 
   List<TimelineEntry> getTimelineEntriesByOrder(Order order);
 

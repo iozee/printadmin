@@ -247,3 +247,7 @@ input.error, select.error, textarea.error {
 .ui-breadcrumb > ul > li:last-child > a {
   text-decoration: none;
 }
+
+h3 {
+  margin-left: 4px;
+}

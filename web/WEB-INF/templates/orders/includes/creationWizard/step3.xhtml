@@ -4,18 +4,22 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:ioStep="http://java.sun.com/jsf/composite/iozee/steps"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 3}">
 
-        <h:panelGrid columns="2" columnClasses="myColumn">
-            Клиент
-            <h:outputText value="#{orderCreationMB.order.client.name}"/>
-        </h:panelGrid>
-
-        <br/>
-
         <h:form id="addOrderStep3">
+
+            <ioStep:orderCreationStep activeIndex="2"/>
+
+            <h:panelGrid columns="2" columnClasses="myColumn">
+                Клиент
+                <h:outputText value="#{orderCreationMB.order.client.name}"/>
+            </h:panelGrid>
+
+            <br/>
 
             <p:dataTable value="#{orderCreationMB.orderItemList}"
                          reflow="true"
@@ -68,18 +72,18 @@
                 <p:commandButton value="Добавить позицию"
                                  action="#{orderCreationMB.wizardStep1}"
                                  update=":addOrderPanel"
-                                 icon="ui-icon-plus"/>
+                                 icon="fa fa-plus"/>
 
                 <p:commandButton value="Оформить заказ"
                                  action="#{orderCreationMB.createOrder}"
                                  disabled="#{empty orderCreationMB.orderItemList}"
                                  title="#{empty orderCreationMB.orderItemList ? 'Необходимо добавить позиции к заказу' : ''}"
                                  update="@(.orderTableForm)"
-                                 icon="ui-icon-circle-plus"/>
+                                 icon="fa fa-plus-circle"/>
 
                 <p:commandButton value="Отмена"
                                  type="button"
-                                 icon="ui-icon-close"
+                                 icon="fa fa-close"
                                  onclick="PF('addOrderDialog').hide();
                                          formEdited = false;"
                                  iconPos="right"/>

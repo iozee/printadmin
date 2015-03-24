@@ -7,6 +7,8 @@
         xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
+        xmlns:ioStep="http://java.sun.com/jsf/composite/iozee/steps"
         xmlns:o="http://omnifaces.org/ui">
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
@@ -14,6 +16,8 @@
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
 
         <h:form id="orderItemAddForm">
+
+            <ioStep:orderCreationStep activeIndex="1"/>
 
             <table style="width: 100%" class="top">
                 <tr>
@@ -38,26 +42,26 @@
 
                 <p:commandButton value="Проверить и создать заказ"
                                  rendered="#{orderCreationMB.order.id eq 0}"
-                                 icon="ui-icon-check"
+                                 icon="fa fa-check"
                                  update=":addOrderPanel"
                                  action="#{orderCreationMB.orderCheckout}"/>
 
                 <p:commandButton value="Добавить позицию к заказу"
                                  rendered="#{orderCreationMB.order.id ne 0}"
-                                 icon="ui-icon-check"
+                                 icon="fa fa-check"
                                  update="@(.orderPanel) @(.orderTableForm)"
                                  action="#{orderCreationMB.addOrderItem}"/>
 
                 <p:commandButton value="Отмена"
                                  rendered="#{orderCreationMB.isOrderEmpty()}"
                                  type="button"
-                                 icon="ui-icon-close"
+                                 icon="fa fa-close"
                                  iconPos="right"
                                  onclick="PF('addOrderDialog').hide();
                                          formEdited = false;"/>
 
                 <p:commandButton value="Отмена"
-                                 icon="ui-icon-close"
+                                 icon="fa fa-close"
                                  iconPos="right"
                                  rendered="#{not orderCreationMB.isOrderEmpty()}"
                                  process="@this"

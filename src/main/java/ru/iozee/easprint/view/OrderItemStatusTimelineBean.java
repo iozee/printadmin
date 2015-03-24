@@ -46,7 +46,7 @@ public class OrderItemStatusTimelineBean implements Serializable {
       return;
     }
     orderItemTimeline = new TimelineModel();
-    List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntries();
+    List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrderItem(orderItem);
     for (TimelineEntry entry : timelineEntries) {
       orderItemTimeline.add(new TimelineEvent(entry.getTitle(), entry.getDate()));
     }
