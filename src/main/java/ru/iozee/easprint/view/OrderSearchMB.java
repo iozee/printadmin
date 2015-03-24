@@ -19,10 +19,7 @@ import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Named
 @ViewScoped
@@ -134,12 +131,22 @@ public class OrderSearchMB implements Serializable {
 
   private void initDataModel() {
     lazyDataModel = new LazyDataModel<Order>() {
+
+      private Map<Integer, Order> orderMap;
+
+      @Override
+      public Order getRowData(String rowKey) {
+        return orderMap.get(Integer.valueOf(rowKey));
+      }
+
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-
         OrderCriteria myCriteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
-
         List<Order> result = orderService.getAllByCriteria(myCriteria);
+        orderMap = new HashMap<>(result.size());
+        for (Order order : result) {
+          orderMap.put(order.getId(), order);
+        }
         lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
         return result;
       }

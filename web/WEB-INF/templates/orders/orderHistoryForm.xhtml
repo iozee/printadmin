@@ -41,7 +41,7 @@
                         <p:menuitem value="Заказы" url="/orders"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderForm').show(); jQuery('#orderHistoryForm').hide();"/>
+                                    oncomplete="jQuery('#orderForm').fadeIn(); jQuery('#orderHistoryForm').hide();"/>
                         <p:menuitem value="История" url="#" ajax="true"/>
                     </p:breadCrumb>
 
@@ -55,7 +55,7 @@
                                  height="500px"
                                  axisOnTop="true"
                                  zoomMin="60000"
-                                 eventStyle="dot"
+                                 eventStyle="box"
                                  showCurrentTime="true"
                                  showNavigation="false"
                                  locale="ru"/>

@@ -51,7 +51,8 @@
                                        styleClass="orderItemHistoryButton"
                                        partialSubmit="true"
                                        process="@this"
-                                       update="@(.orderItemHistory)"
+                                       update=":orderItemHistoryForm"
+                                       oncomplete="jQuery('#orderItemForm').hide(); jQuery('#orderItemHistoryForm').fadeIn();"
                                        value="Трекинг обработки"
                                        type="button"
                                        icon="ui-icon-close"
@@ -70,7 +71,7 @@
                                        iconPos="right"
                                        partialSubmit="true"
                                        process="@this"
-                                       oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+                                       oncomplete="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
 
                     </p:tab>
 
@@ -88,7 +89,7 @@
                         <p:menuitem value="Заказы" url="/orders"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+                                    oncomplete="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
                         <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#"/>
                     </p:breadCrumb>
 
@@ -149,14 +150,14 @@
 
                             <p:commandButton value="Сохранить"
                                              styleClass="saveOrderItemButton"
-                                             icon="ui-icon-check"
+                                             icon="fa fa-check"
                                              action="#{orderCreationMB.updateOrderItem}"/>
 
                             <span class="ui-separator"/>
 
                             <p:commandButton value="Удалить"
                                              styleClass=""
-                                             icon="ui-icon-trash"
+                                             icon="fa fa-trash"
                                              update="@(.orderTableForm) @(.orderPanel)"
                                              oncomplete="PF('orderItemDialog').hide();"
                                              action="#{orderCreationMB.deleteOrderItem}"/>
@@ -165,9 +166,9 @@
 
                             <p:commandButton value="Закрыть"
                                              type="button"
-                                             icon="ui-icon-close"
+                                             icon="fa fa-close"
                                              iconPos="right"
-                                             onclick="jQuery('#orderForm').show(); jQuery('#orderItemForm').hide();"/>
+                                             onclick="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
 
                         </p:outputPanel>
 

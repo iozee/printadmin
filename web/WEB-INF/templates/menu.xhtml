@@ -14,48 +14,42 @@
 
             <p:menuitem value="Главная"
                         url="/"
-                        icon="ui-icon-home"/>
+                        icon="fa fa-home"/>
 
             <p:menuitem value="Заказы"
                         url="/orders"
-                        icon="ui-icon-cart"
+                        icon="fa fa-shopping-cart"
                         rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Клиенты"
                         url="/clients"
-                        icon="ui-icon-person"
+                        icon="fa fa-user"
                         rendered="#{sec:isManager()}"/>
 
             <p:menuitem value="Сотрудники"
                         url="/employees"
-                        icon="ui-icon-person"
+                        icon="fa fa-user-md"
                         rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Оборудование"
                         url="/machines"
-                        icon="ui-icon-print"
+                        icon="fa fa-print"
                         rendered="#{sec:isManager() or sec:isPrePress()}"/>
 
             <p:menuitem value="Настройки"
                         url="/settings"
-                        icon="ui-icon-gear"
+                        icon="fa fa-gear"
                         rendered="#{sec:isSA()}"/>
-
-            <p:menuitem value="log"
-                        url="/boneCPLog.xhtml"
-                        icon="ui-icon-script"
-                        rendered="#{sec:isSA()}"/>
-
 
             <f:facet name="options">
                 <p:menuButton value="#{userMB.currentUser.name}"
                               id="userButton"
                               readonly="true"
-                              icon="ui-icon-person"
+                              icon="fa fa-user"
                               rendered="#{sec:isAuthorized()}">
                     <p:menuitem value="Выход"
                                 url="j_spring_security_logout"
-                                icon="ui-icon-power"/>
+                                icon="fa fa-power-off"/>
                 </p:menuButton>
             </f:facet>
 

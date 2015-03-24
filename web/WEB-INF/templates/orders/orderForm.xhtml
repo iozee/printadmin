@@ -128,7 +128,7 @@
 
                         <p:ajax event="rowSelect"
                                 update=":orderItemForm"
-                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').show(); PF('orderBlock').hide();"
+                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').fadeIn(); PF('orderBlock').hide();"
                                 process="@this"
                                 partialSubmit="true"/>
 
