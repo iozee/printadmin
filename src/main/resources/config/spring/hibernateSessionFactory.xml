@@ -28,7 +28,7 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
         <prop key="hibernate.query.substitutions">true 1, false 0</prop>
 
-        <!--<prop key="hibernate.hbm2ddl.auto">update</prop>-->
+        <prop key="hibernate.hbm2ddl.auto">update</prop>
         <prop key="org.hibernate.envers.audit_strategy">org.hibernate.envers.strategy.ValidityAuditStrategy</prop>
         <prop key="org.hibernate.envers.store_data_at_delete">true</prop>
 

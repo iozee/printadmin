@@ -21,13 +21,12 @@
             <f:selectItem itemLabel="#{PrintOptionEnum.B_W.name}" itemValue="#{PrintOptionEnum.B_W}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.CMYK.name}" itemValue="#{PrintOptionEnum.CMYK}"/>
             <p:ajax event="change"
-                    update=":orderItemForm:faceCmyk_#{service}
-                            :orderItemAddForm:faceCmyk_#{service}"
+                    update="@(.faceCmyk_#{service})"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
 
-        <p:outputPanel id="faceCmyk_#{service}">
+        <p:outputPanel styleClass="faceCmyk_#{service}">
             <p:selectManyButton
                     value="#{faceLink.cmyk}"
                     required="true"
@@ -49,13 +48,12 @@
             <f:selectItem itemLabel="#{PrintOptionEnum.B_W.name}" itemValue="#{PrintOptionEnum.B_W}"/>
             <f:selectItem itemLabel="#{PrintOptionEnum.CMYK.name}" itemValue="#{PrintOptionEnum.CMYK}"/>
             <p:ajax event="change"
-                    update=":orderItemForm:backCmyk_#{service}
-                            :orderItemAddForm:backCmyk_#{service}"
+                    update="@(.backCmyk_#{service})"
                     process="@this"
                     partialSubmit="true"/>
         </p:selectOneMenu>
 
-        <p:outputPanel id="backCmyk_#{service}">
+        <p:outputPanel styleClass="backCmyk_#{service}">
             <p:selectManyButton
                     value="#{backLink.cmyk}"
                     required="true"
