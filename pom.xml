@@ -10,9 +10,8 @@
   <packaging>war</packaging>
 
   <properties>
-    <spring>4.1.5.RELEASE</spring>
-    <spring-security>3.2.6.RELEASE</spring-security>
-    <spring-faces>2.4.1.RELEASE</spring-faces>
+    <spring>4.1.6.RELEASE</spring>
+    <spring-security>4.0.0.RELEASE</spring-security>
     <hibernate>4.3.8.Final</hibernate>
     <jsf>2.2.10</jsf>
     <primefaces>5.2.RC1</primefaces>

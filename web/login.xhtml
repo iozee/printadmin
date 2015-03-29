@@ -30,7 +30,7 @@
             <p:dialog header="Войти в систему"
                       id="loginDialog"
                       resizable="false"
-                      dynamic="true"
+                      dynamic="false"
                       visible="true"
                       widgetVar="loginDialog"
                       modal="true"
@@ -40,10 +40,10 @@
                       draggable="false">
 
                 <h:panelGrid columns="2" cellpadding="5">
-                    <h:outputLabel for="j_username" value="логин:"/>
-                    <p:inputText name="j_username" id="j_username" required="true" label="username"/>
-                    <h:outputLabel for="j_password" value="пароль:"/>
-                    <p:password name="j_password" id="j_password" required="true" label="password"/>
+                    <h:outputLabel for="username" value="логин:"/>
+                    <p:inputText name="username" id="username" required="true" label="username"/>
+                    <h:outputLabel for="password" value="пароль:"/>
+                    <p:password name="password" id="password" required="true" label="password"/>
                 </h:panelGrid>
 
                 <div class="formControlsBottom">

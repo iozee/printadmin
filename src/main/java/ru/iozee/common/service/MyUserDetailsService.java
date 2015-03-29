@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.dao.UserDao;
@@ -22,15 +21,6 @@ public class MyUserDetailsService implements UserDetailsService, Serializable {
 
   @Autowired
   private UserDao dao;
-
-  @Autowired
-  private PasswordEncoder passwordEncoder;
-
-  @Transactional(readOnly = true)
-  protected final void setUserPassword(User user) {
-    user.setEnabled(true);
-    user.setPassword(passwordEncoder.encode(user.getPassword()));
-  }
 
   @Override
   @Transactional(readOnly = true)
