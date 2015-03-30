@@ -21,7 +21,8 @@ public class AjaxAwareAuthenticationEntryPoint extends LoginUrlAuthenticationEnt
   @Override
   public void commence(final HttpServletRequest request, final HttpServletResponse response, final AuthenticationException authException)
       throws IOException, ServletException {
-    if ("XMLHttpRequest".equals(request.getHeader("X-Requested-With"))) {
+    String jsfRequestHeader = request.getHeader("faces-request");
+    if ("XMLHttpRequest".equalsIgnoreCase(request.getHeader("X-Requested-With")) || (jsfRequestHeader != null && jsfRequestHeader.contains("ajax"))) {
       response.getWriter().print(xmlPartialRedirectToLogin(request));
       response.flushBuffer();
     } else {

@@ -13,9 +13,9 @@
   <http security='none' pattern="/templates/**"/>
   <http security='none' pattern="/javax.faces.resource/**"/>
 
-  <http use-expressions="true"
-        disable-url-rewriting="true"
-        entry-point-ref="authenticationEntryPoint">
+  <http entry-point-ref="authenticationEntryPoint">
+
+    <csrf disabled="true"/>
 
     <intercept-url pattern="/login*" access="permitAll"/>
     <intercept-url pattern="/error*" access="permitAll"/>
@@ -47,11 +47,10 @@
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
 
     <form-login login-page="/login.xhtml"
-                login-processing-url="/printAdminLogin"
                 default-target-url="/orders"
                 authentication-failure-url="/error"/>
 
-    <logout logout-success-url="/login"/>
+    <logout/>
 
     <session-management>
       <concurrency-control max-sessions="1"
@@ -75,7 +74,7 @@
 
   <global-method-security pre-post-annotations="enabled"/>
 
-  <authentication-manager alias="authenticationManager">
+  <authentication-manager>
     <authentication-provider ref="authenticationProvider"/>
   </authentication-manager>
 
