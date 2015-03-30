@@ -48,14 +48,7 @@ public class OrderSearchMB implements Serializable {
   @PostConstruct
   public void init() {
     orderService = MyBeansFactory.getInstance().getOrderService();
-  }
-
-  public OrderService getOrderService() {
-    return orderService;
-  }
-
-  public void setOrderService(OrderService orderService) {
-    this.orderService = orderService;
+    initDataModel();
   }
 
   public String getOrderId() {
@@ -123,47 +116,16 @@ public class OrderSearchMB implements Serializable {
   }
 
   public LazyDataModel<Order> getLazyDataModel() {
-    if (lazyDataModel == null) {
-      initDataModel();
-    }
     return lazyDataModel;
   }
 
   private void initDataModel() {
     lazyDataModel = new LazyDataModel<Order>() {
-
       @Override
       public Order getRowData(String rowKey) {
         return orderService.getById(Integer.valueOf(rowKey));
       }
 
-      @Override
-      public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        OrderCriteria myCriteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
-        List<Order> result = orderService.getAllByCriteria(myCriteria);
-        lazyDataModel.setRowCount(orderService.getObjectsCount(myCriteria));
-        return result;
-      }
-    };
-  }
-
-  private OrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-    OrderStatusEnum statusFilter = null;
-    if (filters.containsKey("status")) {
-      statusFilter = (OrderStatusEnum) filters.remove("status");
-    }
-    OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
-    if (statusFilter != null) {
-      addStatusCondition(statusFilter, myCriteria);
-    }
-    return myCriteria;
-  }
-
-  public void search() {
-    if (!isSearchOn()) {
-      return;
-    }
-    lazyDataModel = new LazyDataModel<Order>() {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
@@ -208,6 +170,18 @@ public class OrderSearchMB implements Serializable {
     };
   }
 
+  private OrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+    OrderStatusEnum statusFilter = null;
+    if (filters.containsKey("status")) {
+      statusFilter = (OrderStatusEnum) filters.remove("status");
+    }
+    OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+    if (statusFilter != null) {
+      addStatusCondition(statusFilter, myCriteria);
+    }
+    return myCriteria;
+  }
+
   private void addStatusCondition(OrderStatusEnum statusFilter, OrderCriteria criteria) {
     switch (statusFilter) {
       case NEW:
@@ -226,17 +200,14 @@ public class OrderSearchMB implements Serializable {
    * Reset search criteria
    */
   public void resetSearch() {
-    if (isSearchOn()) {
-      initDataModel();
-      orderId = null;
-      client = null;
-      startDate = null;
-      endDate = null;
-      costFrom = null;
-      costTo = null;
-      status = null;
-      services = null;
-    }
+    orderId = null;
+    client = null;
+    startDate = null;
+    endDate = null;
+    costFrom = null;
+    costTo = null;
+    status = null;
+    services = null;
   }
 
   public boolean isSearchOn() {

@@ -39,6 +39,7 @@ public class ClientSearchMB implements Serializable {
   @PostConstruct
   public void init() {
     clientService = MyBeansFactory.getInstance().getClientService();
+    initDataModel();
   }
 
   public String getName() {
@@ -90,25 +91,10 @@ public class ClientSearchMB implements Serializable {
   }
 
   public LazyDataModel<Client> getLazyDataModel() {
-    if (lazyDataModel == null) {
-      initDataModel();
-    }
     return lazyDataModel;
   }
 
   private void initDataModel() {
-    lazyDataModel = new LazyDataModel<Client>() {
-      @Override
-      public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        ClientCriteria myCriteria = new ClientCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
-        List<Client> result = clientService.getAllByCriteria(myCriteria);
-        lazyDataModel.setRowCount(clientService.getObjectsCount(myCriteria));
-        return result;
-      }
-    };
-  }
-
-  public void search() {
     lazyDataModel = new LazyDataModel<Client>() {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
@@ -152,23 +138,11 @@ public class ClientSearchMB implements Serializable {
    * Reset search criteria
    */
   public void resetSearch() {
-    if (isSearchOn()) {
-      initDataModel();
-      name = null;
-      mobileFirst = null;
-      phoneFirst = null;
-      email = null;
-      ordersCountFrom = null;
-      ordersCountTo = null;
-    }
-  }
-
-  private boolean isSearchOn() {
-    return !Strings.isNullOrEmpty(name) ||
-        !Strings.isNullOrEmpty(mobileFirst) ||
-        !Strings.isNullOrEmpty(phoneFirst) ||
-        !Strings.isNullOrEmpty(email) ||
-        ordersCountFrom != null ||
-        ordersCountTo != null;
+    name = null;
+    mobileFirst = null;
+    phoneFirst = null;
+    email = null;
+    ordersCountFrom = null;
+    ordersCountTo = null;
   }
 }
