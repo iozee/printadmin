@@ -1,6 +1,5 @@
 package ru.iozee.easprint.view;
 
-import org.primefaces.model.LazyDataModel;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.ServiceCriteria;
 import ru.iozee.easprint.model.Service;
@@ -19,8 +18,6 @@ public class ServiceMB implements Serializable {
   private Service service;
 
   private ServiceService serviceService;
-
-  private LazyDataModel<Service> lazyDataModel;
 
   @PostConstruct
   public void init() {
