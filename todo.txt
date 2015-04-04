@@ -31,3 +31,5 @@ http://www.primefaces.org/showcase/ui/multimedia/photoCam.xhtml
 process="@this" на p:ajax
 
 подряд
+
+test
