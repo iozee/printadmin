@@ -4,10 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.dao.LaminationDao;
-import ru.iozee.easprint.dao.MaterialDao;
-import ru.iozee.easprint.dao.OrderDao;
-import ru.iozee.easprint.dao.OrderStatusDao;
+import ru.iozee.easprint.repositories.LaminationDao;
+import ru.iozee.easprint.repositories.MaterialDao;
+import ru.iozee.easprint.repositories.OrderDao;
+import ru.iozee.easprint.repositories.OrderStatusDao;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 
@@ -113,12 +113,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public Order getFirstOrder() {
-    return orderDao.getFirstDESC("id");
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public int getOrdersCountByStatus(OrderStatusEnum status) {
     return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.toString()));
   }
@@ -127,8 +121,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Transactional(readOnly = true)
   public synchronized String getNewOrderId() {
     SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
-    Order firstOrder = getFirstOrder();
-    return dateFormat.format(new Date()) + ((firstOrder == null ? 0 : firstOrder.getId()) + 1);
+    return dateFormat.format(new Date());
   }
 
   @Override

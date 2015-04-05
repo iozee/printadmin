@@ -22,7 +22,7 @@ public class UserDaoImpl extends CommonDaoImpl<User> implements UserDao {
 
   @Override
   public User getUserByName(String name) {
-    return getByName(name);
+    return null;
   }
 
   @Override

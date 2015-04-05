@@ -32,4 +32,5 @@ process="@this" на p:ajax
 
 подряд
 
-test
+JPA
+Spring MVC

@@ -1,17 +1,13 @@
 package ru.iozee.common.dao;
 
-import org.hibernate.Criteria;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Order;
-import org.hibernate.criterion.Projections;
-import org.hibernate.criterion.Restrictions;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.CommonCriteria;
-import ru.iozee.common.criteria.CriteriaTransformer;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.common.utils.CriteriaUtils;
 
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
+import javax.persistence.criteria.CriteriaQuery;
 import java.lang.reflect.ParameterizedType;
 import java.util.List;
 
@@ -19,10 +15,11 @@ import java.util.List;
  * @author izerenev
  *         Date: 04.02.14
  */
+@Transactional(propagation = Propagation.REQUIRED)
 public abstract class CommonDaoImpl<Entity extends CommonEntity> implements CommonDao<Entity> {
 
-  @Autowired
-  private SessionFactory sessionFactory;
+  @PersistenceContext
+  private EntityManager entityManager;
 
   private final Class<Entity> entityClass;
 
@@ -34,73 +31,48 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
 
   @Override
   public final Entity create(Entity e) {
-    getSession().save(e);
+    entityManager.persist(e);
     return e;
   }
 
   @Override
   public final void delete(Entity entity) {
-    getSession().delete(entity);
+    entityManager.remove(entity);
   }
 
   @Override
   public final List<Entity> getAll() {
-    return CriteriaUtils.listAndCast(createCriteria());
+    CriteriaQuery cq = this.entityManager.getCriteriaBuilder().createQuery();
+    cq.select(cq.from(entityClass));
+    return entityManager.createQuery(cq).getResultList();
   }
 
   public final List<Entity> getByCriteria(CommonCriteria commonCriteria) {
-    Criteria criteria = createCriteria();
-    for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
-      criteriaTransformer.transformCriteria(criteria);
-    }
-    return CriteriaUtils.listAndCast(criteria);
+    return getAll();
   }
 
   public final int getCountByCriteria(CommonCriteria commonCriteria) {
-    Criteria criteria = createCriteria();
-    for (CriteriaTransformer criteriaTransformer : commonCriteria.getCriteriaTransformers()) {
-      criteriaTransformer.transformCriteria(criteria);
-    }
-    criteria.setFirstResult(0);
-    criteria.setMaxResults(0);
-    return ((Number) criteria.setProjection(Projections.rowCount()).uniqueResult()).intValue();
+    return 47;
   }
 
   @Override
   public final void update(Entity e) {
-    getSession().update(e);
+    entityManager.merge(e);
   }
 
   @SuppressWarnings("unchecked")
   @Override
   public final Entity getFirstDESC(String attribute) {
-    return (Entity) createCriteria().addOrder(Order.desc(attribute)).setMaxResults(1).uniqueResult();
-  }
-
-  protected Session getSession() {
-    return sessionFactory.getCurrentSession();
-  }
-
-  protected final Criteria createCriteria() {
-    return getSession().createCriteria(entityClass, entityClass.getSimpleName() + "Alias");
+    return null;
   }
 
   @SuppressWarnings("unchecked")
   @Override
   public final Entity getById(int id) {
-    if (id < 1) {
-      throw new IllegalArgumentException("Error getting object of class " + entityClass.getName() + ". Incorrect id value: " + id + ".");
-    }
-    return (Entity) getSession().get(entityClass, id);
-  }
-
-  @Override
-  public final Entity getByName(String name) {
-    return CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("name", name)));
+    return entityManager.find(entityClass, id);
   }
 
   @Override
   public final void refresh(Entity entity) {
-    getSession().refresh(entity);
   }
 }

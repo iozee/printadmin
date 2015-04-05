@@ -12,6 +12,7 @@
   <properties>
     <spring>4.1.6.RELEASE</spring>
     <spring-security>4.0.0.RELEASE</spring-security>
+    <spring-data-jpa>1.8.0.RELEASE</spring-data-jpa>
     <hibernate>4.3.8.Final</hibernate>
     <jsf>2.2.10</jsf>
     <primefaces>5.2.RC1</primefaces>
@@ -143,16 +144,17 @@
       <artifactId>spring-tx</artifactId>
       <version>${spring}</version>
     </dependency>
-    <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-orm</artifactId>
-      <version>${spring}</version>
-    </dependency>
+
     <!--for JSF-->
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-web</artifactId>
       <version>${spring}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jpa</artifactId>
+      <version>${spring-data-jpa}</version>
     </dependency>
 
     <!-- Spring Security -->
@@ -193,7 +195,7 @@
     <!-- hibernate -->
     <dependency>
       <groupId>org.hibernate</groupId>
-      <artifactId>hibernate-core</artifactId>
+      <artifactId>hibernate-entitymanager</artifactId>
       <version>${hibernate}</version>
     </dependency>
     <dependency>

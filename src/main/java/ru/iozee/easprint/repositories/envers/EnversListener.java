@@ -1,4 +1,4 @@
-package ru.iozee.easprint.dao.envers;
+package ru.iozee.easprint.repositories.envers;
 
 import org.hibernate.envers.RevisionListener;
 import ru.iozee.common.security.SecurityUtils;

@@ -24,8 +24,6 @@ public interface OrderService extends LazyViewService<Order> {
 
   List<OrderStatus> getAllStatuses();
 
-  Order getFirstOrder();
-
   int getOrdersCountByStatus(OrderStatusEnum status);
 
   String getNewOrderId();

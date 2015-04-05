@@ -1,4 +1,4 @@
-package ru.iozee.easprint.dao.envers;
+package ru.iozee.easprint.repositories.envers;
 
 import org.hibernate.envers.DefaultRevisionEntity;
 import org.hibernate.envers.RevisionEntity;

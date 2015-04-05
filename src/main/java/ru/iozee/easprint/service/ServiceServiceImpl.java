@@ -3,8 +3,8 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.CommonCriteria;
-import ru.iozee.easprint.dao.MaterialDao;
-import ru.iozee.easprint.dao.ServiceDao;
+import ru.iozee.easprint.repositories.MaterialDao;
+import ru.iozee.easprint.repositories.ServiceDao;
 import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.Service;
 

@@ -22,8 +22,6 @@ public interface CommonDao<Entity extends CommonEntity> {
 
   Entity getFirstDESC(String attribute);
 
-  Entity getByName(String name);
-
   void refresh(Entity entity);
 
 }

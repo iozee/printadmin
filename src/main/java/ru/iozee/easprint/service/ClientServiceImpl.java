@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.CommonCriteria;
-import ru.iozee.easprint.dao.ClientDao;
+import ru.iozee.easprint.repositories.ClientDao;
 import ru.iozee.easprint.model.Client;
 
 import java.io.Serializable;
