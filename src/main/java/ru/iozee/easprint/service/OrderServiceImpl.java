@@ -4,17 +4,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.CommonCriteria;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.repositories.LaminationDao;
-import ru.iozee.easprint.repositories.MaterialDao;
-import ru.iozee.easprint.repositories.OrderDao;
-import ru.iozee.easprint.repositories.OrderStatusDao;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
+import ru.iozee.easprint.repositories.OrderDao;
 
+import javax.persistence.EntityManager;
+import javax.persistence.PersistenceContext;
 import java.io.Serializable;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashSet;
 import java.util.List;
 
 /**
@@ -28,133 +24,96 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Autowired
   private OrderDao orderDao;
 
-  @Autowired
-  private OrderStatusDao orderStatusDao;
-
-  @Autowired
-  private MaterialDao materialDao;
-
-  @Autowired
-  private OrderItemService orderItemService;
-
-  @Autowired
-  private LaminationDao laminationDao;
-
-  @Autowired
-  private ClientService clientService;
+  @PersistenceContext
+  private EntityManager entityManager;
 
   @Override
-  @Transactional(readOnly = true)
-  public List<Order> getAllByCriteria(CommonCriteria criteria) {
-    return orderDao.getByCriteria(criteria);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getObjectsCount(CommonCriteria criteria) {
-    return orderDao.getCountByCriteria(criteria);
-  }
-
-  @Override
-  public Order create(Order order, List<OrderItem> orderItemList) {
-    order.setDateCreated(new Date());
-    order.setTimeCreated(new Date());
-    order.setOrderId(getNewOrderId());
-    order = orderDao.create(order);
-    order.setOrderItems(new HashSet<OrderItem>(orderItemList));
-    for (OrderItem orderItem : orderItemList) {
-      orderItemService.createOrderItem(orderItem);
-    }
-    return order;
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<Lamination> getAllLaminations() {
-    return laminationDao.getAll();
-  }
-
-  @Override
-  public void update(Order order) {
-    orderDao.update(order);
-  }
-
-  @Override
-  public void delete(Order order) {
-    for (OrderItem orderItem : order.getOrderItems()) {
-      orderItemService.deleteWithoutOrderUpdate(orderItem);
-    }
-    orderDao.delete(order);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
   public List<Order> getOrdersByClient(Client client) {
-    return orderDao.getOrdersByClient(client);
+    return null;
   }
 
   @Override
-  @Transactional(readOnly = true)
   public OrderStatus getStatusById(int id) {
-    return orderStatusDao.getById(id);
+    return null;
   }
 
   @Override
-  @Transactional(readOnly = true)
   public OrderStatus getStatusByCode(String code) {
-    return orderStatusDao.getStatusByCode(code);
+    return null;
   }
 
   @Override
-  @Transactional(readOnly = true)
   public List<OrderStatus> getAllStatuses() {
-    return orderStatusDao.getAll();
+    return null;
   }
 
   @Override
-  @Transactional(readOnly = true)
   public int getOrdersCountByStatus(OrderStatusEnum status) {
-    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.toString()));
+    return 0;
   }
 
   @Override
-  @Transactional(readOnly = true)
-  public synchronized String getNewOrderId() {
-    SimpleDateFormat dateFormat = new SimpleDateFormat("yyMM");
-    return dateFormat.format(new Date());
+  public String getNewOrderId() {
+    return null;
   }
 
   @Override
-  @Transactional(readOnly = true)
   public List<Material> getAllMaterials() {
-    return materialDao.getAll();
+    return null;
   }
 
-  @SuppressWarnings("unchecked")
   @Override
-  @Transactional(readOnly = true)
   public <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls) {
-    if (cls == Material.class) {
-      return (Entity) materialDao.getById(id);
-    }
-    if (cls == Lamination.class) {
-      return (Entity) laminationDao.getById(id);
-    }
-    throw new IllegalArgumentException();
+    return null;
   }
 
   @Override
   public int getAllCount() {
-    return orderDao.getAllCount();
+    return 0;
+  }
+
+  @Override
+  public List<Lamination> getAllLaminations() {
+    return null;
+  }
+
+  @Override
+  public Order create(Order order, List<OrderItem> orderItemList) {
+    return null;
+  }
+
+  @Override
+  public void update(Order entity) {
+
+  }
+
+  @Override
+  public void delete(Order entity) {
+
   }
 
   @Override
   public void refreshOrderInSession(Order order) {
-    orderDao.refresh(order);
+
   }
 
   @Override
   public Order getById(int id) {
-    return orderDao.getById(id);
+    return null;
+  }
+
+  @Override
+  public List<Order> getAllByCriteria(CommonCriteria criteria) {
+    return (List<Order>) orderDao.findAll();
+    /*
+    QOrder order = QOrder.order;
+    JPAQuery query = new JPAQuery(entityManager);
+    query.from(order).list(order);
+     */
+  }
+
+  @Override
+  public int getObjectsCount(CommonCriteria criteria) {
+    return 0;
   }
 }

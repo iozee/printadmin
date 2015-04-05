@@ -9,11 +9,7 @@ import ru.iozee.easprint.model.*;
 
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
-@PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
+//@PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface OrderService extends LazyViewService<Order> {
 
   List<Order> getOrdersByClient(Client client);

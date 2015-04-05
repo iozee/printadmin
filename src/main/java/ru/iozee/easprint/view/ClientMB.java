@@ -1,7 +1,6 @@
 package ru.iozee.easprint.view;
 
 import org.primefaces.context.RequestContext;
-import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
@@ -24,7 +23,7 @@ public class ClientMB implements Serializable {
 
   @PostConstruct
   public void init() {
-    clientService = MyBeansFactory.getInstance().getClientService();
+    //clientService = MyBeansFactory.getInstance().getClientService();
   }
 
   public void setClient(Client client) {

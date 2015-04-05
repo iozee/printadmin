@@ -7,7 +7,7 @@ http://www.springframework.org/schema/beans/spring-beans.xsd
 http://www.springframework.org/schema/tx
 http://www.springframework.org/schema/tx/spring-tx.xsd">
 
-  <bean id="entityMangerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+  <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
     <property name="dataSource" ref="pooledDataSource"/>
     <property name="packagesToScan" value="ru.iozee"/>
     <property name="jpaVendorAdapter">
@@ -34,7 +34,7 @@ http://www.springframework.org/schema/tx/spring-tx.xsd">
   </bean>
 
   <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
-    <property name="entityManagerFactory" ref="entityMangerFactory"/>
+    <property name="entityManagerFactory" ref="entityManagerFactory"/>
   </bean>
 
   <tx:annotation-driven transaction-manager="transactionManager"/>

@@ -12,7 +12,7 @@
   <http security='none' pattern="/scripts/**"/>
   <http security='none' pattern="/templates/**"/>
   <http security='none' pattern="/javax.faces.resource/**"/>
-
+  <!--
   <http entry-point-ref="authenticationEntryPoint">
 
     <csrf disabled="true"/>
@@ -58,6 +58,7 @@
     </session-management>
 
   </http>
+  -->
 
   <b:bean id="myUserService" class="ru.iozee.common.service.MyUserDetailsService"/>
 

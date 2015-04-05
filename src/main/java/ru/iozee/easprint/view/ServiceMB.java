@@ -1,6 +1,5 @@
 package ru.iozee.easprint.view;
 
-import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.ServiceCriteria;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.ServiceService;
@@ -21,7 +20,7 @@ public class ServiceMB implements Serializable {
 
   @PostConstruct
   public void init() {
-    serviceService = MyBeansFactory.getInstance().getServiceService();
+    //serviceService = MyBeansFactory.getInstance().getServiceService();
   }
 
   public Service getService() {

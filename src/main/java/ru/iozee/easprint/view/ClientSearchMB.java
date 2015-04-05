@@ -3,7 +3,6 @@ package ru.iozee.easprint.view;
 import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
-import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.ClientCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
@@ -38,7 +37,7 @@ public class ClientSearchMB implements Serializable {
 
   @PostConstruct
   public void init() {
-    clientService = MyBeansFactory.getInstance().getClientService();
+    //clientService = MyBeansFactory.getInstance().getClientService();
     initDataModel();
   }
 

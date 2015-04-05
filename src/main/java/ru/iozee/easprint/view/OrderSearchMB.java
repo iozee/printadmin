@@ -119,6 +119,10 @@ public class OrderSearchMB implements Serializable {
     return lazyDataModel;
   }
 
+  public List<Order> getAll() {
+    return orderService.getAllByCriteria(new OrderCriteria());
+  }
+
   private void initDataModel() {
     lazyDataModel = new LazyDataModel<Order>() {
       @Override

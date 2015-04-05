@@ -2,7 +2,6 @@ package ru.iozee.easprint.view;
 
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
-import ru.iozee.common.MyBeansFactory;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.view.beans.TimelineEntry;
@@ -25,7 +24,7 @@ public class OrderItemStatusTimelineBean implements Serializable {
 
   @PostConstruct
   public void init() {
-    orderItemService = MyBeansFactory.getInstance().getOrderItemService();
+    //orderItemService = MyBeansFactory.getInstance().getOrderItemService();
   }
 
   public TimelineModel getOrderItemTimeline() {

@@ -2,10 +2,7 @@ package ru.iozee.common;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-import ru.iozee.easprint.service.ClientService;
-import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.service.ServiceService;
 
 public class MyBeansFactory {
 
@@ -20,32 +17,11 @@ public class MyBeansFactory {
   @Lazy
   private OrderService orderService;
 
-  @Autowired
-  @Lazy
-  private OrderItemService orderItemService;
 
-  @Autowired
-  @Lazy
-  private ClientService clientService;
-
-  @Autowired
-  @Lazy
-  private ServiceService serviceService;
 
   public OrderService getOrderService() {
     return orderService;
   }
 
-  public OrderItemService getOrderItemService() {
-    return orderItemService;
-  }
-
-  public ClientService getClientService() {
-    return clientService;
-  }
-
-  public ServiceService getServiceService() {
-    return serviceService;
-  }
 
 }

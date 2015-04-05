@@ -5,7 +5,6 @@ import com.google.common.collect.Multimap;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineGroup;
 import org.primefaces.extensions.model.timeline.TimelineModel;
-import ru.iozee.common.MyBeansFactory;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.view.beans.TimelineEntry;
@@ -30,7 +29,7 @@ public class OrderStatusTimelineBean implements Serializable {
 
   @PostConstruct
   public void init() {
-    orderItemService = MyBeansFactory.getInstance().getOrderItemService();
+    //orderItemService = MyBeansFactory.getInstance().getOrderItemService();
   }
 
   public TimelineModel getOrderItemTimeline() {
