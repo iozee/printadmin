@@ -1,6 +1,9 @@
 package ru.iozee.common.criteria.hibernate;
 
 import ru.iozee.common.dao.MySortOrder;
+import ru.iozee.common.service.LazyViewService;
+import ru.iozee.easprint.model.Client;
+import ru.iozee.easprint.service.ClientService;
 
 import java.util.Map;
 
@@ -8,10 +11,14 @@ import java.util.Map;
  * @author izerenev
  *         Date: 12.02.2015
  */
-public final class ClientHibernateCriteria extends CommonHibernateCriteria {
+public final class ClientHibernateCriteria extends CommonHibernateCriteria<Client> {
 
-  public ClientHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
-    super(firstItemIndex, limit, sortField, sortOrder, conditions);
+  public ClientHibernateCriteria(LazyViewService<Client> service) {
+    super(service);
+  }
+
+  public ClientHibernateCriteria(ClientService service, int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+    super(service, firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 
   public void addNameCondition(String name) {

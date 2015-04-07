@@ -4,7 +4,10 @@ import com.google.common.base.Strings;
 import org.hibernate.Criteria;
 import org.hibernate.criterion.MatchMode;
 import org.hibernate.criterion.Restrictions;
+import ru.iozee.common.criteria.ICommonCriteria;
 import ru.iozee.common.dao.MySortOrder;
+import ru.iozee.common.model.CommonEntity;
+import ru.iozee.common.service.LazyViewService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,15 +17,18 @@ import java.util.Map;
  * @author izerenev
  *         Date: 02.06.2014
  */
-public abstract class CommonHibernateCriteria {
+public abstract class CommonHibernateCriteria<Entity extends CommonEntity> implements ICommonCriteria<Entity> {
 
   private List<HibernateCriteriaTransformer> criteriaTransformers;
 
-  public CommonHibernateCriteria() {
-    this(0, 0, null, null, null);
+  private LazyViewService<Entity> service;
+
+  public CommonHibernateCriteria(LazyViewService<Entity> service) {
+    this(service, 0, 0, null, null, null);
   }
 
-  public CommonHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public CommonHibernateCriteria(LazyViewService<Entity> service, int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+    this.service = service;
     setFirstResult(firstItemIndex);
     setMaxResult(limit);
     if (!Strings.isNullOrEmpty(sortField) && sortOrder != null) {
@@ -138,5 +144,15 @@ public abstract class CommonHibernateCriteria {
       criteriaTransformers = new ArrayList<HibernateCriteriaTransformer>();
     }
     return criteriaTransformers;
+  }
+
+  @Override
+  public final List<Entity> getAll() {
+    return service.getAllByCriteria(this);
+  }
+
+  @Override
+  public final int getObjectsCount() {
+    return service.getObjectsCount(this);
   }
 }

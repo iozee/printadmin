@@ -156,7 +156,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAllByCriteria(new OrderHibernateCriteria())) {
+      for (Order order : new OrderHibernateCriteria(orderService).getAll()) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -245,9 +245,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
-    OrderHibernateCriteria criteria = new OrderHibernateCriteria();
+    OrderHibernateCriteria criteria = new OrderHibernateCriteria(orderService);
     criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
-    order = orderService.getAllByCriteria(criteria).get(0);
+    order = criteria.getAll().get(0);
   }
 
   public BigDecimal getTotalOrderCost() {

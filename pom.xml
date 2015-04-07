@@ -124,6 +124,8 @@
         </executions>
       </plugin>
 
+      <!--
+      build queryDsl entities
       <plugin>
         <groupId>com.mysema.maven</groupId>
         <artifactId>maven-apt-plugin</artifactId>
@@ -140,6 +142,7 @@
           </execution>
         </executions>
       </plugin>
+      -->
 
     </plugins>
   </build>

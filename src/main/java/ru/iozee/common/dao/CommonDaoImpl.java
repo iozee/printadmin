@@ -1,7 +1,5 @@
 package ru.iozee.common.dao;
 
-import com.mysema.query.jpa.JPQLQuery;
-import com.mysema.query.jpa.hibernate.HibernateQuery;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -21,7 +19,7 @@ import java.util.List;
  * @author izerenev
  *         Date: 04.02.14
  */
-public abstract class CommonDaoImpl<Entity extends CommonEntity> implements CommonDao<Entity>, JpqlQueryConstructor {
+public abstract class CommonDaoImpl<Entity extends CommonEntity> implements CommonDao<Entity> {
 
   @Autowired
   private SessionFactory sessionFactory;
@@ -50,7 +48,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return CriteriaUtils.listAndCast(createCriteria());
   }
 
-  public final List<Entity> getByCriteria(CommonHibernateCriteria commonHibernateCriteria) {
+  public final List<Entity> getByCriteria(CommonHibernateCriteria<Entity> commonHibernateCriteria) {
     Criteria criteria = createCriteria();
     for (HibernateCriteriaTransformer criteriaTransformer : commonHibernateCriteria.getCriteriaTransformers()) {
       criteriaTransformer.transformCriteria(criteria);
@@ -58,7 +56,7 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     return CriteriaUtils.listAndCast(criteria);
   }
 
-  public final int getCountByCriteria(CommonHibernateCriteria commonHibernateCriteria) {
+  public final int getCountByCriteria(CommonHibernateCriteria<Entity> commonHibernateCriteria) {
     Criteria criteria = createCriteria();
     for (HibernateCriteriaTransformer criteriaTransformer : commonHibernateCriteria.getCriteriaTransformers()) {
       criteriaTransformer.transformCriteria(criteria);
@@ -106,8 +104,4 @@ public abstract class CommonDaoImpl<Entity extends CommonEntity> implements Comm
     getSession().refresh(entity);
   }
 
-  @Override
-  public final JPQLQuery getJpqlQuery() {
-    return new HibernateQuery(getSession());
-  }
 }

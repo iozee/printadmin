@@ -101,7 +101,7 @@ public class ClientSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Client>() {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        ClientHibernateCriteria criteria = new ClientHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        ClientHibernateCriteria criteria = new ClientHibernateCriteria(clientService, first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(name)) {
           criteria.addNameCondition(name);
@@ -130,8 +130,8 @@ public class ClientSearchMB implements Serializable {
           }
         }
 
-        List<Client> result = clientService.getAllByCriteria(criteria);
-        lazyDataModel.setRowCount(clientService.getObjectsCount(criteria));
+        List<Client> result = criteria.getAll();
+        lazyDataModel.setRowCount(criteria.getObjectsCount());
         return result;
       }
     };

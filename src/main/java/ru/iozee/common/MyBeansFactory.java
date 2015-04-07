@@ -1,9 +1,8 @@
 package ru.iozee.common;
 
-import com.mysema.query.jpa.JPQLQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-import ru.iozee.easprint.dao.OrderDao;
+import ru.iozee.common.criteria.jpqlfactory.IJPQLQueryFactory;
 import ru.iozee.easprint.service.ClientService;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
@@ -36,7 +35,7 @@ public class MyBeansFactory {
 
   @Autowired
   @Lazy
-  private OrderDao orderDao;
+  private IJPQLQueryFactory jpqlQueryFactory;
 
   public OrderService getOrderService() {
     return orderService;
@@ -54,8 +53,8 @@ public class MyBeansFactory {
     return serviceService;
   }
 
-  public JPQLQuery getJpqlQuery() {
-    return orderDao.getJpqlQuery();
+  public IJPQLQueryFactory getJpqlQueryFactory() {
+    return jpqlQueryFactory;
   }
 
 }

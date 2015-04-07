@@ -28,6 +28,8 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
   <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
+  <bean name="IJPQLQueryFactory" class="ru.iozee.common.criteria.jpqlfactory.HibernateJPQLQueryFactory"/>
+
   <import resource="dataSource.xml"/>
   <import resource="hibernateSessionFactory.xml"/>
   <import resource="services.xml"/>

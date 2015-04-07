@@ -33,6 +33,6 @@ public class ServiceMB implements Serializable {
   }
 
   public List<Service> getAllServices() {
-    return serviceService.getAllByCriteria(new ServiceHibernateCriteria());
+    return new ServiceHibernateCriteria(serviceService).getAll();
   }
 }

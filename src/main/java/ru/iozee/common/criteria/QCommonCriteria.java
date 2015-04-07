@@ -1,14 +1,47 @@
 package ru.iozee.common.criteria;
 
 import com.mysema.query.jpa.JPQLQuery;
+import com.mysema.query.types.Predicate;
+import com.mysema.query.types.expr.BooleanExpression;
+import com.mysema.query.types.path.EntityPathBase;
 import ru.iozee.common.MyBeansFactory;
+import ru.iozee.common.model.CommonEntity;
 
-public abstract class QCommonCriteria {
+import java.util.List;
 
-  JPQLQuery query;
+public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> implements ICommonCriteria<Entity> {
 
-  public QCommonCriteria() {
-    query = MyBeansFactory.getInstance().getJpqlQuery();
+  private JPQLQuery query;
+
+  private QEntity entity;
+
+  private Predicate expression;
+
+  public QCommonCriteria(QEntity entity) {
+    query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery();
+    query = query.from(entity);
+    this.entity = entity;
   }
 
+  protected QEntity getEntity() {
+    return entity;
+  }
+
+  protected void addCondition(BooleanExpression expression) {
+    if (this.expression == null) {
+      this.expression = expression;
+    } else {
+      expression.and(expression);
+    }
+  }
+
+  @Override
+  public List<Entity> getAll() {
+    return expression != null ? query.where(expression).list(entity) : query.list(entity);
+  }
+
+  @Override
+  public int getObjectsCount() {
+    return (int) (expression != null ? query.where(expression).count() : query.count());
+  }
 }
