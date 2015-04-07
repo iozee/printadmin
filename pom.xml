@@ -13,6 +13,7 @@
     <spring>4.1.6.RELEASE</spring>
     <spring-security>4.0.0.RELEASE</spring-security>
     <hibernate>4.3.8.Final</hibernate>
+    <querydsl>3.6.3</querydsl>
     <jsf>2.2.10</jsf>
     <primefaces>5.2.RC1</primefaces>
     <primefaces-theme>1.0.10</primefaces-theme>
@@ -119,6 +120,23 @@
           <execution>
             <id>default-deploy</id>
             <phase>none</phase>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>com.mysema.maven</groupId>
+        <artifactId>maven-apt-plugin</artifactId>
+        <version>1.0.4</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>process</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>target/generated-sources/java</outputDirectory>
+              <processor>com.mysema.query.apt.jpa.JPAAnnotationProcessor</processor>
+            </configuration>
           </execution>
         </executions>
       </plugin>
@@ -329,5 +347,18 @@
       <version>${spring}</version>
       <scope>test</scope>
     </dependency>
+
+    <dependency>
+      <groupId>com.mysema.querydsl</groupId>
+      <artifactId>querydsl-apt</artifactId>
+      <version>${querydsl}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.mysema.querydsl</groupId>
+      <artifactId>querydsl-jpa</artifactId>
+      <version>${querydsl}</version>
+    </dependency>
+
   </dependencies>
 </project>

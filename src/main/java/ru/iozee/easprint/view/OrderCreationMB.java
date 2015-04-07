@@ -8,7 +8,7 @@ import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.OrderCriteria;
+import ru.iozee.common.criteria.hibernate.OrderHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -156,7 +156,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAllByCriteria(new OrderCriteria())) {
+      for (Order order : orderService.getAllByCriteria(new OrderHibernateCriteria())) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -245,7 +245,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
-    OrderCriteria criteria = new OrderCriteria();
+    OrderHibernateCriteria criteria = new OrderHibernateCriteria();
     criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
     order = orderService.getAllByCriteria(criteria).get(0);
   }

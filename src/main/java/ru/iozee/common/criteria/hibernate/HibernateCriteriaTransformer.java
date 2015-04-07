@@ -1,4 +1,4 @@
-package ru.iozee.common.criteria;
+package ru.iozee.common.criteria.hibernate;
 
 import org.hibernate.Criteria;
 
@@ -6,7 +6,7 @@ import org.hibernate.Criteria;
  * @author izerenev
  *         Date: 12.02.2015
  */
-public interface CriteriaTransformer {
+public interface HibernateCriteriaTransformer {
 
   void transformCriteria(Criteria criteria);
 

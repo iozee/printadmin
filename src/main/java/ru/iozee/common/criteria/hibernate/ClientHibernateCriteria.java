@@ -1,6 +1,5 @@
-package ru.iozee.common.criteria;
+package ru.iozee.common.criteria.hibernate;
 
-import org.primefaces.model.SortOrder;
 import ru.iozee.common.dao.MySortOrder;
 
 import java.util.Map;
@@ -9,9 +8,9 @@ import java.util.Map;
  * @author izerenev
  *         Date: 12.02.2015
  */
-public final class ClientCriteria extends CommonCriteria {
+public final class ClientHibernateCriteria extends CommonHibernateCriteria {
 
-  public ClientCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public ClientHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 
