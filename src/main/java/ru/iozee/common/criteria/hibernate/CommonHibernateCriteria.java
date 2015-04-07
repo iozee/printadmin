@@ -1,4 +1,4 @@
-package ru.iozee.common.criteria;
+package ru.iozee.common.criteria.hibernate;
 
 import com.google.common.base.Strings;
 import org.hibernate.Criteria;
@@ -14,15 +14,15 @@ import java.util.Map;
  * @author izerenev
  *         Date: 02.06.2014
  */
-public abstract class CommonCriteria {
+public abstract class CommonHibernateCriteria {
 
-  private List<CriteriaTransformer> criteriaTransformers;
+  private List<HibernateCriteriaTransformer> criteriaTransformers;
 
-  public CommonCriteria() {
+  public CommonHibernateCriteria() {
     this(0, 0, null, null, null);
   }
 
-  public CommonCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public CommonHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     setFirstResult(firstItemIndex);
     setMaxResult(limit);
     if (!Strings.isNullOrEmpty(sortField) && sortOrder != null) {
@@ -40,7 +40,7 @@ public abstract class CommonCriteria {
   }
 
   private void setMaxResult(final int limit) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.setMaxResults(limit);
@@ -49,7 +49,7 @@ public abstract class CommonCriteria {
   }
 
   private void setFirstResult(final int firstItemIndex) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.setFirstResult(firstItemIndex);
@@ -58,7 +58,7 @@ public abstract class CommonCriteria {
   }
 
   protected void addOrderByCondition(final String sortField, final MySortOrder sortOrder) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.addOrder(sortOrder.getHibernateOrder(sortField));
@@ -66,12 +66,12 @@ public abstract class CommonCriteria {
     });
   }
 
-  protected void addCriteriaTransformer(CriteriaTransformer criteriaTransformer) {
+  protected void addCriteriaTransformer(HibernateCriteriaTransformer criteriaTransformer) {
     getCriteriaTransformers().add(criteriaTransformer);
   }
 
   protected final void addCondition(final String attribute, final Object value) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.eq(attribute, value));
@@ -80,7 +80,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addStartsWithCondition(final String attribute, final String value) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.ilike(attribute, value, MatchMode.START));
@@ -89,7 +89,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addContainsCondition(final String attribute, final String value) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.ilike(attribute, value, MatchMode.ANYWHERE));
@@ -98,7 +98,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addBetweenCondition(final String attribute, final Object value1, final Object value2) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.between(attribute, value1, value2));
@@ -107,7 +107,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addGreaterEqualCondition(final String attribute, final Object value) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.ge(attribute, value));
@@ -116,7 +116,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addLessEqualCondition(final String attribute, final Object value) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.le(attribute, value));
@@ -125,7 +125,7 @@ public abstract class CommonCriteria {
   }
 
   protected final void addIsNullCondition(final String attribute) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         criteria.add(Restrictions.isNull(attribute));
@@ -133,9 +133,9 @@ public abstract class CommonCriteria {
     });
   }
 
-  public final List<CriteriaTransformer> getCriteriaTransformers() {
+  public final List<HibernateCriteriaTransformer> getCriteriaTransformers() {
     if (criteriaTransformers == null) {
-      criteriaTransformers = new ArrayList<CriteriaTransformer>();
+      criteriaTransformers = new ArrayList<HibernateCriteriaTransformer>();
     }
     return criteriaTransformers;
   }

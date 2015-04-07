@@ -4,7 +4,7 @@ import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.OrderCriteria;
+import ru.iozee.common.criteria.hibernate.OrderHibernateCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.enums.ServiceEnum;
@@ -129,7 +129,7 @@ public class OrderSearchMB implements Serializable {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        OrderCriteria criteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
+        OrderHibernateCriteria criteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addOrderIdCondition(orderId);
@@ -170,19 +170,19 @@ public class OrderSearchMB implements Serializable {
     };
   }
 
-  private OrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+  private OrderHibernateCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
     OrderStatusEnum statusFilter = null;
     if (filters.containsKey("status")) {
       statusFilter = (OrderStatusEnum) filters.remove("status");
     }
-    OrderCriteria myCriteria = new OrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+    OrderHibernateCriteria myCriteria = new OrderHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
     if (statusFilter != null) {
       addStatusCondition(statusFilter, myCriteria);
     }
     return myCriteria;
   }
 
-  private void addStatusCondition(OrderStatusEnum statusFilter, OrderCriteria criteria) {
+  private void addStatusCondition(OrderStatusEnum statusFilter, OrderHibernateCriteria criteria) {
     switch (statusFilter) {
       case NEW:
         criteria.addNewStatusCondition();

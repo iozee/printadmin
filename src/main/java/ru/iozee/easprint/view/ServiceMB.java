@@ -1,7 +1,7 @@
 package ru.iozee.easprint.view;
 
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.ServiceCriteria;
+import ru.iozee.common.criteria.hibernate.ServiceHibernateCriteria;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.service.ServiceService;
 
@@ -33,6 +33,6 @@ public class ServiceMB implements Serializable {
   }
 
   public List<Service> getAllServices() {
-    return serviceService.getAllByCriteria(new ServiceCriteria());
+    return serviceService.getAllByCriteria(new ServiceHibernateCriteria());
   }
 }

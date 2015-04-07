@@ -2,7 +2,7 @@ package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.CommonCriteria;
+import ru.iozee.common.criteria.hibernate.CommonHibernateCriteria;
 import ru.iozee.easprint.dao.MaterialDao;
 import ru.iozee.easprint.dao.ServiceDao;
 import ru.iozee.easprint.model.Material;
@@ -29,13 +29,13 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Service> getAllByCriteria(CommonCriteria criteria) {
+  public List<Service> getAllByCriteria(CommonHibernateCriteria criteria) {
     return serviceDao.getByCriteria(criteria);
   }
 
   @Override
   @Transactional(readOnly = true)
-  public int getObjectsCount(CommonCriteria criteria) {
+  public int getObjectsCount(CommonHibernateCriteria criteria) {
     return serviceDao.getCountByCriteria(criteria);
   }
 

@@ -4,7 +4,8 @@ import com.google.common.base.Strings;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.ClientCriteria;
+import ru.iozee.common.criteria.hibernate.ClientHibernateCriteria;
+import ru.iozee.common.criteria.QCommonCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
@@ -35,6 +36,8 @@ public class ClientSearchMB implements Serializable {
   private Integer ordersCountFrom;
 
   private Integer ordersCountTo;
+
+  private QCommonCriteria clientCriteria;
 
   @PostConstruct
   public void init() {
@@ -98,7 +101,7 @@ public class ClientSearchMB implements Serializable {
     lazyDataModel = new LazyDataModel<Client>() {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        ClientCriteria criteria = new ClientCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        ClientHibernateCriteria criteria = new ClientHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(name)) {
           criteria.addNameCondition(name);

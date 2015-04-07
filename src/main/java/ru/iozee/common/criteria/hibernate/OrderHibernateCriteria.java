@@ -1,4 +1,4 @@
-package ru.iozee.common.criteria;
+package ru.iozee.common.criteria.hibernate;
 
 import org.hibernate.Criteria;
 import org.hibernate.criterion.DetachedCriteria;
@@ -14,20 +14,19 @@ import ru.iozee.easprint.model.Service;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
-import java.util.List;
 import java.util.Map;
 
 /**
  * @author izerenev
  *         Date: 02.06.2014
  */
-public final class OrderCriteria extends CommonCriteria {
+public final class OrderHibernateCriteria extends CommonHibernateCriteria {
 
-  public OrderCriteria() {
+  public OrderHibernateCriteria() {
     super();
   }
 
-  public OrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public OrderHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 
@@ -40,7 +39,7 @@ public final class OrderCriteria extends CommonCriteria {
   }
 
   public void addServicesCondition(final Collection<Service> services) {
-    addCriteriaTransformer(new CriteriaTransformer() {
+    addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
         DetachedCriteria detachedCriteria = DetachedCriteria.forClass(OrderItem.class, "orderItems");
