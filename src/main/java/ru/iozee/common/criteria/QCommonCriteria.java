@@ -23,11 +23,19 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
     this.entity = entity;
   }
 
-  protected QEntity getEntity() {
+  protected final QEntity getEntity() {
     return entity;
   }
 
-  protected void addCondition(BooleanExpression expression) {
+  protected final JPQLQuery getQuery() {
+    return query;
+  }
+
+  protected final void setQuery(JPQLQuery query) {
+    this.query = query;
+  }
+
+  protected final void addCondition(BooleanExpression expression) {
     if (this.expression == null) {
       this.expression = expression;
     } else {
@@ -36,12 +44,12 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
   }
 
   @Override
-  public List<Entity> getAll() {
+  public final List<Entity> getAll() {
     return expression != null ? query.where(expression).list(entity) : query.list(entity);
   }
 
   @Override
-  public int getObjectsCount() {
+  public final int getObjectsCount() {
     return (int) (expression != null ? query.where(expression).count() : query.count());
   }
 }

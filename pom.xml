@@ -15,7 +15,7 @@
     <hibernate>4.3.8.Final</hibernate>
     <querydsl>3.6.3</querydsl>
     <jsf>2.2.10</jsf>
-    <primefaces>5.2.RC1</primefaces>
+    <primefaces>5.2</primefaces>
     <primefaces-theme>1.0.10</primefaces-theme>
     <primefaces-extensions>3.0.0</primefaces-extensions>
     <omnifaces>2.0</omnifaces>

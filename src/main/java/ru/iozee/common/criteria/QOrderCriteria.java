@@ -23,7 +23,7 @@ public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IO
 
   @Override
   public void addClientCondition(Client client) {
-
+    addCondition(getEntity().client.eq(client));
   }
 
   @Override
