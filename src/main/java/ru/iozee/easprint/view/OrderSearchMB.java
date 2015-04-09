@@ -171,7 +171,7 @@ public class OrderSearchMB implements Serializable {
     };
   }
 
-  private OrderHibernateCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+  private IOrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
     OrderStatusEnum statusFilter = null;
     if (filters.containsKey("status")) {
       statusFilter = (OrderStatusEnum) filters.remove("status");

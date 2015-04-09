@@ -31,17 +31,19 @@ public final class OrderHibernateCriteria extends CommonHibernateCriteria<Order>
   }
 
   @Override
-  public void addOrderIdCondition(String orderId) {
+  public IOrderCriteria addOrderIdCondition(String orderId) {
     addContainsCondition("orderId", orderId);
+    return this;
   }
 
   @Override
-  public void addClientCondition(Client client) {
+  public IOrderCriteria addClientCondition(Client client) {
     addCondition("client", client);
+    return this;
   }
 
   @Override
-  public void addServicesCondition(final Collection<Service> services) {
+  public IOrderCriteria addServicesCondition(final Collection<Service> services) {
     addCriteriaTransformer(new HibernateCriteriaTransformer() {
       @Override
       public void transformCriteria(Criteria criteria) {
@@ -51,55 +53,60 @@ public final class OrderHibernateCriteria extends CommonHibernateCriteria<Order>
         criteria.add(Subqueries.exists(detachedCriteria.setProjection(Projections.property("orderItems.id"))));
       }
     });
+    return this;
   }
 
   @Override
-  public void addDateBetweenCondition(Date startDate, Date endDate) {
+  public IOrderCriteria addDateBetweenCondition(Date startDate, Date endDate) {
     addBetweenCondition("dateCreated", startDate, endDate);
+    return this;
   }
 
   @Override
-  public void addStartDateCondition(Date startDate) {
+  public IOrderCriteria addStartDateCondition(Date startDate) {
     addGreaterEqualCondition("dateCreated", startDate);
+    return this;
   }
 
   @Override
-  public void addEndDateCondition(Date endDate) {
+  public IOrderCriteria addEndDateCondition(Date endDate) {
     addLessEqualCondition("dateCreated", endDate);
+    return this;
   }
 
   @Override
-  public void addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
+  public IOrderCriteria addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
     addBetweenCondition("cost", costFrom, costTo);
+    return this;
   }
 
   @Override
-  public void addCostFromCondition(BigDecimal costFrom) {
+  public IOrderCriteria addCostFromCondition(BigDecimal costFrom) {
     addGreaterEqualCondition("cost", costFrom);
+    return this;
   }
 
   @Override
-  public void addCostToCondition(BigDecimal costTo) {
+  public IOrderCriteria addCostToCondition(BigDecimal costTo) {
     addLessEqualCondition("cost", costTo);
+    return this;
   }
 
   @Override
-  public void addStatusCondition(OrderStatus status) {
-    addCondition("status", status);
-  }
-
-  @Override
-  public void addNewStatusCondition() {
+  public IOrderCriteria addNewStatusCondition() {
     addCondition("readiness", (byte) 0);
+    return this;
   }
 
   @Override
-  public void addInWorkStatusCondition() {
+  public IOrderCriteria addInWorkStatusCondition() {
     addBetweenCondition("readiness", (byte) 1, (byte) 99);
+    return this;
   }
 
   @Override
-  public void addCompleteStatusCondition() {
+  public IOrderCriteria addCompleteStatusCondition() {
     addCondition("readiness", (byte) 100);
+    return this;
   }
 }

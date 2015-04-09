@@ -21,7 +21,7 @@ public abstract class CommonHibernateCriteria<Entity extends CommonEntity> imple
 
   private List<HibernateCriteriaTransformer> criteriaTransformers;
 
-  private LazyViewService<Entity> service;
+  private final LazyViewService<Entity> service;
 
   public CommonHibernateCriteria(LazyViewService<Entity> service) {
     this(service, 0, 0, null, null, null);

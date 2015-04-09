@@ -2,9 +2,9 @@ package ru.iozee.common.criteria;
 
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.querydsl.model.QOrder;
+import ru.iozee.easprint.querydsl.model.QOrderItem;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -12,72 +12,82 @@ import java.util.Date;
 
 public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IOrderCriteria {
 
-  public QOrderCriteria() {
-    super(QOrder.order);
+  @Override
+  public QOrder getEntity() {
+    return QOrder.order;
   }
 
   @Override
-  public void addOrderIdCondition(String orderId) {
-    addCondition(getEntity().orderId.contains(orderId));
+  public IOrderCriteria addOrderIdCondition(String orderId) {
+    setQuery(getQuery().where(getEntity().orderId.contains(orderId)));
+    return this;
   }
 
   @Override
-  public void addClientCondition(Client client) {
-    addCondition(getEntity().client.eq(client));
+  public IOrderCriteria addClientCondition(Client client) {
+    setQuery(getQuery().where(getEntity().client.eq(client)));
+    return this;
   }
 
   @Override
-  public void addServicesCondition(Collection<Service> services) {
-
+  public IOrderCriteria addServicesCondition(Collection<Service> services) {
+    setQuery(getQuery().innerJoin(getEntity().orderItems, QOrderItem.orderItem)
+        .where(QOrderItem.orderItem.service.in(services)));
+    return this;
   }
 
   @Override
-  public void addDateBetweenCondition(Date startDate, Date endDate) {
-
+  public IOrderCriteria addDateBetweenCondition(Date startDate, Date endDate) {
+    setQuery(getQuery().where(getEntity().dateCreated.between(startDate, endDate)));
+    return this;
   }
 
   @Override
-  public void addStartDateCondition(Date startDate) {
-
+  public IOrderCriteria addStartDateCondition(Date startDate) {
+    setQuery(getQuery().where(getEntity().dateCreated.goe(startDate)));
+    return this;
   }
 
   @Override
-  public void addEndDateCondition(Date endDate) {
-
+  public IOrderCriteria addEndDateCondition(Date endDate) {
+    setQuery(getQuery().where(getEntity().dateCreated.loe(endDate)));
+    return this;
   }
 
   @Override
-  public void addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
-
+  public IOrderCriteria addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
+    setQuery(getQuery().where(getEntity().cost.between(costFrom, costTo)));
+    return this;
   }
 
   @Override
-  public void addCostFromCondition(BigDecimal costFrom) {
-
+  public IOrderCriteria addCostFromCondition(BigDecimal costFrom) {
+    setQuery(getQuery().where(getEntity().cost.goe(costFrom)));
+    return this;
   }
 
   @Override
-  public void addCostToCondition(BigDecimal costTo) {
-
+  public IOrderCriteria addCostToCondition(BigDecimal costTo) {
+    setQuery(getQuery().where(getEntity().cost.loe(costTo)));
+    return this;
   }
 
   @Override
-  public void addStatusCondition(OrderStatus status) {
-
+  public IOrderCriteria addNewStatusCondition() {
+    setQuery(getQuery().where(getEntity().readiness.eq((byte) 0)));
+    return this;
   }
 
   @Override
-  public void addNewStatusCondition() {
-
+  public IOrderCriteria addInWorkStatusCondition() {
+    setQuery(getQuery().where(getEntity().readiness.between((byte) 1, (byte) 99)));
+    return this;
   }
 
   @Override
-  public void addInWorkStatusCondition() {
-
+  public IOrderCriteria addCompleteStatusCondition() {
+    setQuery(getQuery().where(getEntity().readiness.eq((byte) 100)));
+    return this;
   }
 
-  @Override
-  public void addCompleteStatusCondition() {
-
-  }
 }

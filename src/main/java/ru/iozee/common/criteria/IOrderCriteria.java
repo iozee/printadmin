@@ -2,7 +2,6 @@ package ru.iozee.common.criteria;
 
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.model.Service;
 
 import java.math.BigDecimal;
@@ -11,30 +10,28 @@ import java.util.Date;
 
 public interface IOrderCriteria extends ICommonCriteria<Order> {
 
-  void addOrderIdCondition(String orderId);
+  IOrderCriteria addOrderIdCondition(String orderId);
 
-  void addClientCondition(Client client);
+  IOrderCriteria addClientCondition(Client client);
 
-  void addServicesCondition(Collection<Service> services);
+  IOrderCriteria addServicesCondition(Collection<Service> services);
 
-  void addDateBetweenCondition(Date startDate, Date endDate);
+  IOrderCriteria addDateBetweenCondition(Date startDate, Date endDate);
 
-  void addStartDateCondition(Date startDate);
+  IOrderCriteria addStartDateCondition(Date startDate);
 
-  void addEndDateCondition(Date endDate);
+  IOrderCriteria addEndDateCondition(Date endDate);
 
-  void addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo);
+  IOrderCriteria addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo);
 
-  void addCostFromCondition(BigDecimal costFrom);
+  IOrderCriteria addCostFromCondition(BigDecimal costFrom);
 
-  void addCostToCondition(BigDecimal costTo);
+  IOrderCriteria addCostToCondition(BigDecimal costTo);
 
-  void addStatusCondition(OrderStatus status);
+  IOrderCriteria addNewStatusCondition();
 
-  void addNewStatusCondition();
+  IOrderCriteria addInWorkStatusCondition();
 
-  void addInWorkStatusCondition();
-
-  void addCompleteStatusCondition();
+  IOrderCriteria addCompleteStatusCondition();
 
 }
