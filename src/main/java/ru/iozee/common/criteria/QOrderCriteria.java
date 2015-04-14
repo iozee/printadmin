@@ -1,5 +1,6 @@
 package ru.iozee.common.criteria;
 
+import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
@@ -9,8 +10,16 @@ import ru.iozee.easprint.querydsl.model.QOrderItem;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
+import java.util.Map;
 
 public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IOrderCriteria {
+
+  public QOrderCriteria() {
+  }
+
+  public QOrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+    super(firstItemIndex, limit, sortField, sortOrder, conditions);
+  }
 
   @Override
   public QOrder getEntity() {

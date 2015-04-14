@@ -20,6 +20,7 @@ import java.util.Map;
  * @author izerenev
  *         Date: 02.06.2014
  */
+@Deprecated
 public final class OrderHibernateCriteria extends CommonHibernateCriteria<Order> implements IOrderCriteria {
 
   public OrderHibernateCriteria(LazyViewService<Order> service) {

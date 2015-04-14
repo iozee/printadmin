@@ -5,7 +5,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.IOrderCriteria;
-import ru.iozee.common.criteria.hibernate.OrderHibernateCriteria;
+import ru.iozee.common.criteria.QOrderCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.enums.ServiceEnum;
@@ -20,7 +20,10 @@ import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
-import java.util.*;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
 
 @Named
 @ViewScoped
@@ -176,7 +179,7 @@ public class OrderSearchMB implements Serializable {
     if (filters.containsKey("status")) {
       statusFilter = (OrderStatusEnum) filters.remove("status");
     }
-    OrderHibernateCriteria myCriteria = new OrderHibernateCriteria(orderService, first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+    IOrderCriteria myCriteria = new QOrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
     if (statusFilter != null) {
       addStatusCondition(statusFilter, myCriteria);
     }
