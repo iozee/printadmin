@@ -131,7 +131,7 @@ public class ClientSearchMB implements Serializable {
         }
 
         List<Client> result = criteria.getAll();
-        lazyDataModel.setRowCount(criteria.getObjectsCount());
+        lazyDataModel.setRowCount(criteria.getCount());
         return result;
       }
     };

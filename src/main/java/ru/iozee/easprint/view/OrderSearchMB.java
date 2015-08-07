@@ -168,7 +168,7 @@ public class OrderSearchMB implements Serializable {
         }
 
         List<Order> result = criteria.getAll();
-        lazyDataModel.setRowCount(criteria.getObjectsCount());
+        lazyDataModel.setRowCount(criteria.getCount());
         return result;
       }
     };

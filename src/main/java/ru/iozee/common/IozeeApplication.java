@@ -16,9 +16,9 @@ import javax.servlet.http.HttpSession;
  */
 public class IozeeApplication implements ApplicationContextAware, ServletContextAware {
 
-  private static ApplicationContext APPLICATION_CONTEXT;
+  private static ApplicationContext applicationContext;
 
-  private static ServletContext SERVLET_CONTEXT;
+  private static ServletContext servletContext;
 
   private IozeeApplication() {
     //Locale.setDefault(new Locale("ru"));
@@ -26,24 +26,24 @@ public class IozeeApplication implements ApplicationContextAware, ServletContext
 
   @Override
   public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-    APPLICATION_CONTEXT = applicationContext;
+    IozeeApplication.applicationContext = applicationContext;
   }
 
   public static ApplicationContext getApplicationContext() {
-    return APPLICATION_CONTEXT;
+    return applicationContext;
   }
 
   public static ServletContext getServletContext() {
-    return SERVLET_CONTEXT;
+    return servletContext;
   }
 
   @Override
   public void setServletContext(ServletContext servletContext) {
-    SERVLET_CONTEXT = servletContext;
+    IozeeApplication.servletContext = servletContext;
   }
 
   public static Object getBean(String beanName) {
-    return APPLICATION_CONTEXT.getBean(beanName);
+    return applicationContext.getBean(beanName);
   }
 
   public static HttpSession getSession() {

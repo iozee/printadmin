@@ -8,6 +8,6 @@ public interface ICommonCriteria<Entity extends CommonEntity> {
 
   List<Entity> getAll();
 
-  int getObjectsCount();
+  int getCount();
 
 }

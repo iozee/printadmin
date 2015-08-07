@@ -152,7 +152,7 @@ public abstract class CommonHibernateCriteria<Entity extends CommonEntity> imple
   }
 
   @Override
-  public final int getObjectsCount() {
+  public final int getCount() {
     return service.getObjectsCount(this);
   }
 }

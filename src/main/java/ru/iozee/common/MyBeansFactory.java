@@ -1,13 +1,16 @@
 package ru.iozee.common;
 
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.stereotype.Repository;
 import ru.iozee.common.criteria.jpqlfactory.IJPQLQueryFactory;
 import ru.iozee.easprint.service.ClientService;
 import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.ServiceService;
 
+@Repository
 public class MyBeansFactory {
 
   private MyBeansFactory() {
@@ -16,6 +19,9 @@ public class MyBeansFactory {
   public static MyBeansFactory getInstance() {
     return (MyBeansFactory) IozeeApplication.getApplicationContext().getBean("myBeansFactory");
   }
+
+  @Autowired
+  private SessionFactory sessionFactory;
 
   @Autowired
   @Lazy
@@ -57,4 +63,7 @@ public class MyBeansFactory {
     return jpqlQueryFactory;
   }
 
+  public SessionFactory getSessionFactory() {
+    return sessionFactory;
+  }
 }

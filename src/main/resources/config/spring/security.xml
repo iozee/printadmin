@@ -47,7 +47,7 @@
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
 
     <form-login login-page="/login.xhtml"
-                default-target-url="/orders"
+                default-target-url="/index"
                 authentication-failure-url="/error"/>
 
     <logout/>
@@ -74,7 +74,7 @@
 
   <global-method-security pre-post-annotations="enabled"/>
 
-  <authentication-manager>
+  <authentication-manager alias="authenticationManager">
     <authentication-provider ref="authenticationProvider"/>
   </authentication-manager>
 

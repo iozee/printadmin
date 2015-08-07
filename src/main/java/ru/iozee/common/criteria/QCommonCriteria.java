@@ -1,10 +1,12 @@
 package ru.iozee.common.criteria;
 
+import com.google.common.base.CaseFormat;
 import com.mysema.query.jpa.JPQLQuery;
 import com.mysema.query.types.path.EntityPathBase;
 import com.mysema.query.types.path.NumberPath;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.mysema.query.types.path.PathBuilder;
+import org.hibernate.Session;
+import org.hibernate.Transaction;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.common.model.CommonEntity;
@@ -20,18 +22,32 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
 
   private JPQLQuery query;
 
-  private static Logger log = LoggerFactory.getLogger(QCommonCriteria.class);
+  private Session session;
+
+  private Transaction transaction;
+
+  private boolean lazyDataModel;
 
   public QCommonCriteria() {
-    query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery();
+    session = MyBeansFactory.getInstance().getSessionFactory().openSession();
+    transaction = session.beginTransaction();
+    query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery(session);
     query = query.from(getEntity());
   }
 
   public QCommonCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
-    посмотреть в matadata
     this();
+    lazyDataModel = true;
+    String className = getEntity().getClass().getSimpleName().substring(1);
+    className = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_CAMEL, className);
+    PathBuilder pathBuilder = new PathBuilder(getEntity().getClass(), className);
+
     query.offset(firstItemIndex).limit(limit);
     for (Map.Entry<String, Object> condition : conditions.entrySet()) {
+
+      PathBuilder builder = pathBuilder.get(condition.getKey());
+      query.where(builder.eq(condition.getValue()));
+
       Object value = condition.getValue();
       if (value instanceof Number) {
         NumberPath numberPath = new NumberPath(value.getClass(), condition.getKey());
@@ -63,11 +79,23 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
 
   @Override
   public final List<Entity> getAll() {
-    return query.list(getEntity());
+    List<Entity> list = query.list(getEntity());
+    if (!lazyDataModel) {
+      commit();
+    }
+    return list;
   }
 
   @Override
-  public final int getObjectsCount() {
-    return (int) query.count();
+  public final int getCount() {
+    int count = (int) query.count();
+    commit();
+    return count;
+  }
+
+  private void commit() {
+    session.flush();
+    transaction.commit();
+    session.close();
   }
 }
