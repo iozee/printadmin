@@ -57,4 +57,15 @@
 
     </h:form>
 
+    <h:form>
+        <h:panelGroup id="menu" layout="block">
+            <h:form>
+                <ul>
+                    <li><p:commandLink value="orders" action="#{state.setPage('orders')}" update=":content"/></li>
+                    <li><p:commandLink value="clients" action="#{state.setPage('clients')}" update=":content"/></li>
+                </ul>
+            </h:form>
+        </h:panelGroup>
+    </h:form>
+
 </ui:composition>

@@ -8,5 +8,9 @@
     <ui:define name="title">PrintAdmin</ui:define>
     <ui:define name="content">
 
+        <h:panelGroup id="content" layout="block">
+            <ui:include src="/WEB-INF/templates/bunches/#{state.page}Bunch.xhtml"/>
+        </h:panelGroup>
+
     </ui:define>
 </ui:composition>

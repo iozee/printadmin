@@ -17,6 +17,7 @@
 
     <csrf disabled="true"/>
 
+    <intercept-url pattern="/onepager*" access="permitAll"/>
     <intercept-url pattern="/login*" access="permitAll"/>
     <intercept-url pattern="/error*" access="permitAll"/>
     <intercept-url pattern="/accessDenied*" access="permitAll"/>
