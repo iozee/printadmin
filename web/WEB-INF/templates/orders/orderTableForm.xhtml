@@ -5,7 +5,8 @@
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:pe="http://primefaces.org/ui/extensions"
-        xmlns:of="http://omnifaces.org/functions">
+        xmlns:of="http://omnifaces.org/functions"
+        xmlns:sec="http://iozee.ru/spring/security/tags">
 
     <h:form id="orderTableForm"
             prependId="false"
@@ -101,6 +102,10 @@
                                      label="Статус"
                                      var="status"
                                      onchange="PF('ordersTable').filter()">
+                        <p:ajax event="change"
+                                update=":orderListLayout:orderTable:ordersCount"
+                                process="@this"
+                                partialSubmit="true"/>
                         <f:selectItem itemLabel="все" itemValue=""/>
                         <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}"
                                       itemValue="#{OrderStatusEnum.NEW}"/>
@@ -135,7 +140,9 @@
             </p:column>
 
             <f:facet name="footer">
-                #{commonMB.getWordForm(orderSearchMB.lazyDataModel.rowCount, "заказ", "заказа", "заказов")}
+                <p:outputPanel id="ordersCount">
+                    #{commonMB.getWordForm(orderSearchMB.lazyDataModel.rowCount, "заказ", "заказа", "заказов")}
+                </p:outputPanel>
             </f:facet>
 
         </p:dataTable>
