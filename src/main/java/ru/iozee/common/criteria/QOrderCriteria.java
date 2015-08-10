@@ -1,6 +1,7 @@
 package ru.iozee.common.criteria;
 
 import ru.iozee.common.dao.MySortOrder;
+import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
@@ -19,6 +20,26 @@ public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IO
 
   public QOrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
+    processStatusCondition(conditions);
+  }
+
+  private void processStatusCondition(Map<String, Object> conditions) {
+    if (conditions.containsKey("status")) {
+      OrderStatusEnum statusFilter = (OrderStatusEnum) conditions.get("status");
+      if (statusFilter != null) {
+        switch (statusFilter) {
+          case NEW:
+            addNewStatusCondition();
+            break;
+          case IN_WORK:
+            addInWorkStatusCondition();
+            break;
+          case COMPLETE:
+            addCompleteStatusCondition();
+            break;
+        }
+      }
+    }
   }
 
   @Override

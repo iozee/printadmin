@@ -133,7 +133,7 @@ public class OrderSearchMB implements Serializable {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        IOrderCriteria criteria = getOrderCriteria(first, pageSize, sortField, sortOrder, filters);
+        IOrderCriteria criteria = new QOrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addOrderIdCondition(orderId);
@@ -174,30 +174,8 @@ public class OrderSearchMB implements Serializable {
     };
   }
 
-  private IOrderCriteria getOrderCriteria(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-    OrderStatusEnum statusFilter = null;
-    if (filters.containsKey("status")) {
-      statusFilter = (OrderStatusEnum) filters.remove("status");
-    }
-    IOrderCriteria myCriteria = new QOrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
-    if (statusFilter != null) {
-      addStatusCondition(statusFilter, myCriteria);
-    }
-    return myCriteria;
-  }
-
   private void addStatusCondition(OrderStatusEnum statusFilter, IOrderCriteria criteria) {
-    switch (statusFilter) {
-      case NEW:
-        criteria.addNewStatusCondition();
-        break;
-      case IN_WORK:
-        criteria.addInWorkStatusCondition();
-        break;
-      case COMPLETE:
-        criteria.addCompleteStatusCondition();
-        break;
-    }
+
   }
 
   /**

@@ -30,19 +30,23 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
 
   public QCommonCriteria() {
     session = MyBeansFactory.getInstance().getSessionFactory().openSession();
-    transaction = session.beginTransaction();
     query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery(session);
     query = query.from(getEntity());
+    transaction = session.beginTransaction();
   }
 
   public QCommonCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     this();
     lazyDataModel = true;
+    query.offset(firstItemIndex).limit(limit);
+  }
+
+  private void processConditions(Map<String, Object> conditions) {
+
     String className = getEntity().getClass().getSimpleName().substring(1);
     className = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_CAMEL, className);
     PathBuilder pathBuilder = new PathBuilder(getEntity().getClass(), className);
 
-    query.offset(firstItemIndex).limit(limit);
     for (Map.Entry<String, Object> condition : conditions.entrySet()) {
 
       PathBuilder builder = pathBuilder.get(condition.getKey());
