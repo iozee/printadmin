@@ -18,7 +18,7 @@
         <io:blockUI target=":orderItemForm"
                     trigger="@(.saveOrderItemButton) @(.deleteOrderItemButton) @(.orderItemHistoryButton)"/>
 
-        <io:table>
+        <io:table id="orderItemTable">
             <f:facet name="left">
 
                 <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
@@ -53,7 +53,7 @@
                                        process="@this"
                                        update=":orderItemHistoryForm"
                                        oncomplete="jQuery('#orderItemForm').hide(); jQuery('#orderItemHistoryForm').fadeIn();"
-                                       value="Трекинг обработки"
+                                       value="История обработки"
                                        type="button"
                                        icon="ui-icon-close"
                                        iconPos="right">

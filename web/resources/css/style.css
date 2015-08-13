@@ -190,7 +190,7 @@ input.error, select.error, textarea.error {
 }
 
 .myColumn {
-  width: 180px !important;
+  width: 200px !important;
 }
 
 /*
@@ -250,4 +250,12 @@ input.error, select.error, textarea.error {
 
 h3 {
   margin-left: 4px;
+}
+
+.ui-selectonemenu {
+  width: 160px !important;
+}
+
+.ui-selectonemenu-label {
+  width: 150px !important;
 }
