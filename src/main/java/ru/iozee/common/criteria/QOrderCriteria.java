@@ -1,5 +1,6 @@
 package ru.iozee.common.criteria;
 
+import com.google.common.base.Strings;
 import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
@@ -20,24 +21,38 @@ public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IO
 
   public QOrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
+    processOrderIdCondition(conditions);
+    processClientCondition(conditions);
     processStatusCondition(conditions);
   }
 
+  private void processOrderIdCondition(Map<String, Object> conditions) {
+    String orderIdFilter = (String) conditions.get("orderId");
+    if (!Strings.isNullOrEmpty(orderIdFilter)) {
+      addOrderIdCondition(orderIdFilter);
+    }
+  }
+
+  private void processClientCondition(Map<String, Object> conditions) {
+    Client clientFilter = (Client) conditions.get("client");
+    if (clientFilter != null) {
+      addClientCondition(clientFilter);
+    }
+  }
+
   private void processStatusCondition(Map<String, Object> conditions) {
-    if (conditions.containsKey("status")) {
-      OrderStatusEnum statusFilter = (OrderStatusEnum) conditions.get("status");
-      if (statusFilter != null) {
-        switch (statusFilter) {
-          case NEW:
-            addNewStatusCondition();
-            break;
-          case IN_WORK:
-            addInWorkStatusCondition();
-            break;
-          case COMPLETE:
-            addCompleteStatusCondition();
-            break;
-        }
+    OrderStatusEnum statusFilter = (OrderStatusEnum) conditions.get("status");
+    if (statusFilter != null) {
+      switch (statusFilter) {
+        case NEW:
+          addNewStatusCondition();
+          break;
+        case IN_WORK:
+          addInWorkStatusCondition();
+          break;
+        case COMPLETE:
+          addCompleteStatusCondition();
+          break;
       }
     }
   }

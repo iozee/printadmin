@@ -30,8 +30,8 @@
                      rowSelectMode=""
                      paginator="true"
                      paginatorPosition="bottom"
-                     paginatorAlwaysVisible="false"
-                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                     paginatorAlwaysVisible="true"
+                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown} {totalRecords}"
                      currentPageReportTemplate="{currentPage} из {totalPages}"
                      rowsPerPageTemplate="20,50,100"
                      rowsPerPageLabel="показывать по"
@@ -68,7 +68,7 @@
                                      filterMatchMode="contains"
                                      label="Клиент"
                                      onchange="PF('ordersTable').filter()">
-                        <f:selectItem itemLabel="" itemValue=""/>
+                        <f:selectItem itemLabel="все" itemValue=""/>
                         <f:selectItems value="#{clientMB.allClients}" var="client"
                                        itemLabel="#{client.name}"
                                        itemValue="#{client}"/>
@@ -102,10 +102,6 @@
                                      label="Статус"
                                      var="status"
                                      onchange="PF('ordersTable').filter()">
-                        <p:ajax event="change"
-                                update=":orderListLayout:orderTable:ordersCount"
-                                process="@this"
-                                partialSubmit="true"/>
                         <f:selectItem itemLabel="все" itemValue=""/>
                         <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}"
                                       itemValue="#{OrderStatusEnum.NEW}"/>
@@ -138,12 +134,6 @@
                     <f:setPropertyActionListener value="#{order}" target="#{orderCreationMB.order}"/>
                 </p:commandButton>
             </p:column>
-
-            <f:facet name="footer">
-                <p:outputPanel id="ordersCount">
-                    #{commonMB.getWordForm(orderSearchMB.lazyDataModel.rowCount, "заказ", "заказа", "заказов")}
-                </p:outputPanel>
-            </f:facet>
 
         </p:dataTable>
 

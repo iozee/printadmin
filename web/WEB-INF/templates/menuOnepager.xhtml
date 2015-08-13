@@ -4,6 +4,7 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:sec="http://iozee.ru/spring/security/tags">
 
     <h:form id="mainMenu" rendered="#{sec:isAuthorized()}">
@@ -12,35 +13,25 @@
 
         <p:menubar id="mainMenuBar" style="padding: 7px; margin: 0; z-index: 1" styleClass="noRoundCorners">
 
-            <p:menuitem value="Главная"
-                        icon="fa fa-home"/>
-
             <p:menuitem value="Заказы"
                         action="#{state.setPage('orders')}"
-                        update=":content"
+                        update=":mainContent"
                         icon="fa fa-shopping-cart"
-                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
+                        rendered="#{sec:isManager() or sec:isPrePress()}"
+                        ajax="true"
+                        partialSubmit="true"
+                        onstart="PF('mainContentBlock').block()"
+                        oncomplete="PF('mainContentBlock').unblock()"/>
 
             <p:menuitem value="Клиенты"
                         action="#{state.setPage('clients')}"
-                        update=":content"
+                        update=":mainContent"
                         icon="fa fa-user"
-                        rendered="#{sec:isManager()}"/>
-
-            <p:menuitem value="Сотрудники"
-                        url="/employees"
-                        icon="fa fa-user-md"
-                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
-
-            <p:menuitem value="Оборудование"
-                        url="/machines"
-                        icon="fa fa-print"
-                        rendered="#{sec:isManager() or sec:isPrePress()}"/>
-
-            <p:menuitem value="Настройки"
-                        url="/settings"
-                        icon="fa fa-gear"
-                        rendered="#{sec:isSA()}"/>
+                        rendered="#{sec:isManager()}"
+                        ajax="true"
+                        partialSubmit="true"
+                        onstart="PF('mainContentBlock').block()"
+                        oncomplete="PF('mainContentBlock').unblock()"/>
 
             <f:facet name="options">
                 <p:menuButton value="#{userMB.currentUser.name}"
@@ -55,6 +46,7 @@
             </f:facet>
 
         </p:menubar>
+
 
     </h:form>
 

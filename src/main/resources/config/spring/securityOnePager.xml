@@ -29,20 +29,6 @@
     <intercept-url pattern="/index*"
                    access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/clients*" access="hasAnyRole('ROLE_SA, ROLE_MANAGER')"/>
-
-    <intercept-url pattern="/orders*"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
-
-    <intercept-url pattern="/services*"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
-
-    <intercept-url pattern="/employees*"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
-
-    <intercept-url pattern="/machines*"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
-
     <intercept-url pattern="/**" access="denyAll"/>
 
     <anonymous granted-authority="ROLE_ANONYMOUS"/>
