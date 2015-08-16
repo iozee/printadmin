@@ -52,7 +52,7 @@
                                        partialSubmit="true"
                                        process="@this"
                                        update=":orderItemHistoryForm"
-                                       oncomplete="jQuery('#orderItemForm').hide(); jQuery('#orderItemHistoryForm').fadeIn();"
+                                       oncomplete="jQuery('#orderItemForm').hide(); myShow('orderItemHistoryForm');"
                                        value="История обработки"
                                        type="button"
                                        icon="ui-icon-close"
@@ -71,7 +71,7 @@
                                        iconPos="right"
                                        partialSubmit="true"
                                        process="@this"
-                                       oncomplete="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
+                                       oncomplete="myShow('orderForm'); jQuery('#orderItemForm').hide();"/>
 
                     </p:tab>
 
@@ -89,7 +89,7 @@
                         <p:menuitem value="Заказы" url="/orders"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
+                                    oncomplete="myShow('orderForm'); jQuery('#orderItemForm').hide();"/>
                         <p:menuitem value="#{orderCreationMB.orderItem.service.name}" url="#"/>
                     </p:breadCrumb>
 
@@ -168,7 +168,7 @@
                                              type="button"
                                              icon="fa fa-close"
                                              iconPos="right"
-                                             onclick="jQuery('#orderForm').fadeIn(); jQuery('#orderItemForm').hide();"/>
+                                             onclick="myShow('orderForm'); jQuery('#orderItemForm').hide();"/>
 
                         </p:outputPanel>
 

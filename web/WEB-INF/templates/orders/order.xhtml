@@ -49,7 +49,7 @@
                                        process="@this"
                                        update=":orderHistoryForm"
                                        value="История обработки"
-                                       oncomplete="jQuery('#orderForm').hide(); jQuery('#orderHistoryForm').fadeIn();"
+                                       oncomplete="jQuery('#orderForm').hide(); myShow('orderHistoryForm');"
                                        type="button"
                                        icon="ui-icon-close"
                                        iconPos="right">
@@ -65,7 +65,7 @@
                                        partialSubmit="true"
                                        value="Закрыть"
                                        icon="ui-icon-close"
-                                       oncomplete="jQuery('#orderForm').hide(); jQuery('#orderListLayout').fadeIn();"/>
+                                       oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
                     </p:tab>
 
                 </p:accordionPanel>
@@ -80,7 +80,7 @@
                     <p:breadCrumb homeDisplay="text">
                         <p:menuitem value="Заказы"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderForm').hide(); jQuery('#orderListLayout').fadeIn();"/>
+                                    oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}" url="#"/>
                     </p:breadCrumb>
 
@@ -129,7 +129,7 @@
 
                         <p:ajax event="rowSelect"
                                 update=":orderItemForm"
-                                oncomplete="hideError(); jQuery('#orderForm').hide(); jQuery('#orderItemForm').fadeIn(); PF('orderBlock').hide();"
+                                oncomplete="hideError(); jQuery('#orderForm').hide(); myShow('orderItemForm'); PF('orderBlock').hide();"
                                 process="@this"
                                 partialSubmit="true"/>
 

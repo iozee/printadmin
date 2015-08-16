@@ -231,7 +231,7 @@
 
                     <p:ajax event="rowSelect"
                             update=":orderForm"
-                            oncomplete="hideError(); jQuery('#orderListLayout').hide(); jQuery('#orderForm').fadeIn();"
+                            oncomplete="hideError(); jQuery('#orderListLayout').hide(); myShow('orderForm');"
                             process="@this"
                             partialSubmit="true"/>
 

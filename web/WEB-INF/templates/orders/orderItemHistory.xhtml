@@ -26,7 +26,7 @@
                                        process="@this"
                                        partialSubmit="true"
                                        value="Закрыть"
-                                       oncomplete="jQuery('#orderItemHistoryForm').hide(); jQuery('#orderItemForm').fadeIn();"
+                                       oncomplete="jQuery('#orderItemHistoryForm').hide(); myShow('orderItemForm');"
                                        icon="ui-icon-close"/>
                     </p:tab>
 
@@ -42,10 +42,10 @@
                         <p:menuitem value="Заказы" url="/orders"/>
                         <p:menuitem value="Заказ #{orderCreationMB.order.orderId}"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderItemHistoryForm').hide(); jQuery('#orderItemForm').hide(); jQuery('#orderForm').fadeIn();"/>
+                                    oncomplete="jQuery('#orderItemHistoryForm').hide(); jQuery('#orderItemForm').hide(); myShow('orderForm');"/>
                         <p:menuitem value="Позиция заказа: #{orderItemStatusTimelineBean.orderItem.service.name}"
                                     ajax="true"
-                                    oncomplete="jQuery('#orderItemHistoryForm').hide(); jQuery('#orderItemForm').fadeIn();"/>
+                                    oncomplete="jQuery('#orderItemHistoryForm').hide(); myShow('orderItemForm');"/>
                         <p:menuitem value="История обработки" url="#" ajax="true"/>
                     </p:breadCrumb>
 
