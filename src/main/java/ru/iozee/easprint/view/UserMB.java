@@ -83,9 +83,14 @@ public class UserMB implements Serializable {
   public String getErrorCode() {
     FacesContext context = FacesContext.getCurrentInstance();
     Map<String, Object> requestMap = context.getExternalContext().getRequestMap();
-    Object errorCode = requestMap.get("javax.servlet.error.status_code");
-    if (errorCode != null && !Strings.isNullOrEmpty(errorCode.toString())) {
-      return errorCode.toString();
+    Integer errorCode = (Integer) requestMap.get("javax.servlet.error.status_code");
+    if (errorCode != null) {
+      String errorText = String.valueOf(errorCode);
+      Object exception = requestMap.get("javax.servlet.error.exception");
+      if (exception != null) {
+        errorText += ": " + ((Exception) exception).getMessage();
+      }
+      return errorText;
     }
     return null;
   }

@@ -25,6 +25,7 @@ import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Named
@@ -104,6 +105,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public int getOrderWizardStep() {
+    if (orderWizardStep == 1 && order != null && order.getClient() != null) {
+      orderWizardStep = 2;
+    }
     return orderWizardStep;
   }
 
@@ -111,24 +115,28 @@ public class OrderCreationMB implements Serializable {
     orderWizardStep = 1;
   }
 
-  /**
-   * transition to step 2
-   */
-  public void wizardStep2(Service orderItemService) {
-    orderItem = OrderItemBuilderFactory.createOrderItemByService(order, orderItemService);
+  public void wizardStep2() {
     orderWizardStep = 2;
   }
 
   /**
    * transition to step 3
    */
-  private void wizardStep3() {
+  public void wizardStep3(Service orderItemService) {
+    orderItem = OrderItemBuilderFactory.createOrderItemByService(order, orderItemService);
     orderWizardStep = 3;
+  }
+
+  /**
+   * transition to step 4
+   */
+  private void wizardStep4() {
+    orderWizardStep = 4;
     orderItemList.add(orderItem);
   }
 
   public void orderCheckout() {
-    wizardStep3();
+    wizardStep4();
   }
 
   public void cancelItemAddition() {
@@ -169,7 +177,8 @@ public class OrderCreationMB implements Serializable {
   }
 
   public List<Order> getOrdersByClient(Client client) {
-    return orderService.getOrdersByClient(client);
+    return Collections.emptyList();
+    // return orderService.getOrdersByClient(client);
   }
 
   public int getAllOrdersCount() {
@@ -238,7 +247,7 @@ public class OrderCreationMB implements Serializable {
     if (newStatus.getCode().equals(OrderItemStatusEnum.COMPLETE.name())) {
       RequestContext.getCurrentInstance().update("orderTableForm");
     }
-    ViewUtils.showMessage("Статус позиции заказа изменен на " + newStatus.getName());
+    ViewUtils.showMessage("Статус позиции заказа изменен на \"" + newStatus.getName() + "\"");
   }
 
   public boolean isStatusChangeAllowed(OrderItemStatusLink statusLink) {

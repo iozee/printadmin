@@ -47,7 +47,7 @@
                 <p:commandButton value="Добавить клиента"
                                  icon="ui-icon-circle-plus"
                                  action="#{clientMB.createClient}"
-                                 update=":clientTableForm:clientTable"/>
+                                 update="@(.clientTable)"/>
 
                 <p:commandButton value="Отмена"
                                  type="button"

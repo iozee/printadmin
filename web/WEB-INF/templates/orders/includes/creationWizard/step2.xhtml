@@ -1,78 +1,65 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:c="http://java.sun.com/jsp/jstl/core"
         xmlns:f="http://java.sun.com/jsf/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
-        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:ioStep="http://java.sun.com/jsf/composite/iozee/steps"
-        xmlns:o="http://omnifaces.org/ui">
-
-    <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
+        xmlns:pe="http://primefaces.org/ui/extensions">
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 2}">
 
-        <h:form id="orderItemAddForm">
+        <h:form id="addOrderStep2">
+            <io:table>
 
-            <ioStep:orderCreationStep activeIndex="1"/>
+                <f:facet name="left">
 
-            <table style="width: 100%" class="top">
-                <tr>
-                    <td align="left">
+                    <ioStep:orderCreationStep activeIndex="1"/>
 
-                        <ui:include src="../attributesByService.xhtml"/>
+                </f:facet>
 
-                    </td>
-                    <td align="center" width="300">
-                        <h2>Сумма, р.</h2>
-                        <pe:inputNumber
-                                value="#{orderCreationMB.orderItem.cost}"
-                                minValue="0"
-                                label="Сумма"
-                                decimalPlaces="2"
-                                required="true"/>
-                    </td>
-                </tr>
-            </table>
+                <f:facet name="center">
 
-            <div class="formControls">
+                    <p:dataGrid value="#{serviceMB.allServices}"
+                                var="service"
+                                columns="4">
+                        <p:panel>
+                            <p:commandButton value="#{service.name}"
+                                             action="#{orderCreationMB.wizardStep3(service)}"
+                                             oncomplete="hideError(); myShow('addOrderPanel');"
+                                             update=":addOrderPanel"/>
+                        </p:panel>
+                    </p:dataGrid>
 
-                <p:commandButton value="Проверить и создать заказ"
-                                 rendered="#{orderCreationMB.order.id eq 0}"
-                                 icon="fa fa-check"
-                                 update=":addOrderPanel"
-                                 action="#{orderCreationMB.orderCheckout}"/>
+                    <div class="formControlsBottom">
 
-                <p:commandButton value="Добавить позицию к заказу"
-                                 rendered="#{orderCreationMB.order.id ne 0}"
-                                 icon="fa fa-check"
-                                 update="@(.orderPanel) @(.orderTableForm)"
-                                 action="#{orderCreationMB.addOrderItem}"/>
-
-                <p:commandButton value="Отмена"
-                                 rendered="#{orderCreationMB.isOrderEmpty()}"
-                                 type="button"
-                                 icon="fa fa-close"
-                                 iconPos="right"
-                                 onclick="PF('addOrderDialog').hide();
+                        <p:commandButton value="Отмена"
+                                         type="button"
+                                         rendered="#{orderCreationMB.isOrderEmpty()}"
+                                         icon="ui-icon-close"
+                                         iconPos="right"
+                                         onclick="jQuery('#addOrderPanel').hide();
+                                         myShow('orderListLayout');
                                          formEdited = false;"/>
 
-                <p:commandButton value="Отмена"
-                                 icon="fa fa-close"
-                                 iconPos="right"
-                                 rendered="#{not orderCreationMB.isOrderEmpty()}"
-                                 process="@this"
-                                 partialSubmit="true"
-                                 immediate="true"
-                                 update=":addOrderPanel"
-                                 action="#{orderCreationMB.cancelItemAddition}"/>
+                        <p:commandButton value="Отмена"
+                                         icon="fa fa-close"
+                                         iconPos="right"
+                                         rendered="#{not orderCreationMB.isOrderEmpty()}"
+                                         process="@this"
+                                         partialSubmit="true"
+                                         immediate="true"
+                                         update=":addOrderPanel"
+                                         action="#{orderCreationMB.cancelItemAddition}"/>
+                    </div>
 
-            </div>
 
+                </f:facet>
+
+
+            </io:table>
         </h:form>
-
     </p:outputPanel>
+
 </ui:composition>

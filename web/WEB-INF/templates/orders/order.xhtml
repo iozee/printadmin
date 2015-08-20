@@ -1,200 +1,126 @@
 <ui:composition
-        xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:f="http://java.sun.com/jsf/core"
-        xmlns:h="http://java.sun.com/jsf/html"
-        xmlns:ui="http://java.sun.com/jsf/facelets"
-        xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://iozee.ru/spring/security/tags"
-        xmlns:o="http://omnifaces.org/ui"
-        xmlns:io="http://java.sun.com/jsf/composite/iozee"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:sec="http://iozee.ru/spring/security/tags"
+    xmlns:o="http://omnifaces.org/ui"
+    xmlns:io="http://java.sun.com/jsf/composite/iozee"
+    xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
+  <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
 
-    <h:form id="orderForm"
-            styleClass="editMonitor"
-            style="display: none;">
+  <h:form id="orderForm"
+          styleClass="editMonitor"
+          style="display: none;">
 
-        <io:blockUI target=":orderForm"
-                    trigger="@(.addOrderItemButton) @(.orderHistoryButton) @(.orderItemTable)"
-                    widgetVar="orderBlock"/>
+    <io:blockUI target=":orderForm"
+                trigger="@(.addOrderItemButton) @(.orderHistoryButton) @(.orderItemTable)"
+                widgetVar="orderBlock"/>
 
-        <io:table>
+    <io:table rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
 
-            <f:facet name="left">
+      <f:facet name="left">
 
-                <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
+        <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
 
-                    <p:tab title="Действия">
+          <p:tab title="Действия">
 
-                        <h:panelGroup
-                                rendered="#{sec:isManager()}">
+            <h:panelGroup
+                rendered="#{sec:isManager()}">
 
-                            <p:commandLink ajax="true"
-                                           styleClass="addOrderItemButton"
-                                           value="Добавить позицию"
-                                           icon="ui-icon-circle-plus"
-                                           oncomplete="PF('addOrderDialog').show();"
-                                           update=":addOrderDialog"
-                                           action="#{orderCreationMB.initForAddingOrderItem}"
-                                           process="@this"
-                                           partialSubmit="true"/>
-                            <br/>
-                            <br/>
-                        </h:panelGroup>
+              <p:commandLink ajax="true"
+                             styleClass="addOrderItemButton"
+                             value="Добавить позицию"
+                             icon="ui-icon-circle-plus"
+                             oncomplete="alert(111)"
+                             update=":addOrderPanel"
+                             action="#{orderCreationMB.initForAddingOrderItem}"
+                             process="@this"
+                             partialSubmit="true"/>
+              <br/>
+              <br/>
+            </h:panelGroup>
 
-                        <p:commandLink ajax="true"
-                                       styleClass="orderHistoryButton"
-                                       partialSubmit="true"
-                                       process="@this"
-                                       update=":orderHistoryForm"
-                                       value="История обработки"
-                                       oncomplete="jQuery('#orderForm').hide(); myShow('orderHistoryForm');"
-                                       type="button"
-                                       icon="ui-icon-close"
-                                       iconPos="right">
-                            <f:setPropertyActionListener value="#{orderCreationMB.order}"
-                                                         target="#{orderStatusTimelineBean.order}"/>
-                        </p:commandLink>
+            <p:commandLink ajax="true"
+                           styleClass="orderHistoryButton"
+                           partialSubmit="true"
+                           process="@this"
+                           update=":orderHistoryForm"
+                           value="История обработки"
+                           oncomplete="jQuery('#orderForm').hide(); myShow('orderHistoryForm');"
+                           type="button"
+                           icon="ui-icon-close"
+                           iconPos="right">
+              <f:setPropertyActionListener value="#{orderCreationMB.order}"
+                                           target="#{orderStatusTimelineBean.order}"/>
+            </p:commandLink>
 
-                        <br/>
-                        <br/>
+            <br/>
+            <br/>
 
-                        <p:commandLink ajax="true"
-                                       process="@this"
-                                       partialSubmit="true"
-                                       value="Закрыть"
-                                       icon="ui-icon-close"
-                                       oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
-                    </p:tab>
+            <p:commandLink ajax="true"
+                           process="@this"
+                           partialSubmit="true"
+                           value="Закрыть"
+                           icon="ui-icon-close"
+                           oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
+          </p:tab>
 
-                </p:accordionPanel>
+        </p:accordionPanel>
 
-            </f:facet>
+      </f:facet>
 
-            <f:facet name="center">
-                <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
-                <p:panel styleClass="orderPanel"
-                         rendered="#{not empty orderCreationMB.order and orderCreationMB.order.id ne 0}">
+      <f:facet name="center">
+        <!-- this must not be rendered if OrderMB.order is null or is a new instance -->
+        <p:panel styleClass="orderPanel">
 
-                    <p:breadCrumb homeDisplay="text">
-                        <p:menuitem value="Заказы"
-                                    ajax="true"
-                                    oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
-                        <p:menuitem value="Заказ #{orderCreationMB.order.orderId}" url="#"/>
-                    </p:breadCrumb>
+          <p:breadCrumb homeDisplay="text">
+            <p:menuitem value="Заказы"
+                        ajax="true"
+                        oncomplete="jQuery('#orderForm').hide(); myShow('orderListLayout');"/>
+            <p:menuitem value="Заказ #{orderCreationMB.order.orderId}" url="#"/>
+          </p:breadCrumb>
 
-                    <h3>Заказ #{orderCreationMB.order.orderId}</h3>
+          <h3>Заказ #{orderCreationMB.order.orderId}</h3>
 
-                    <io:panelGrid>
+          <io:panelGrid>
 
-                        Клиент
-                        <h:outputText value="#{orderCreationMB.order.client}"/>
+            Клиент
+            <h:outputText value="#{orderCreationMB.order.client}"/>
 
-                        Дата создания
-                        <h:outputText value="#{orderCreationMB.order.timeCreated}">
-                            <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
-                        </h:outputText>
+            Дата создания
+            <h:outputText value="#{orderCreationMB.order.timeCreated}">
+              <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
+            </h:outputText>
 
-                        Номер заказа
-                        <h:outputText value="#{orderCreationMB.order.orderId}"/>
+            Номер заказа
+            <h:outputText value="#{orderCreationMB.order.orderId}"/>
 
-                        Сумма
-                        <h:outputText value="#{orderCreationMB.order.cost}">
-                            <f:convertNumber type="currency" currencySymbol="р."/>
-                        </h:outputText>
+            Сумма
+            <h:outputText value="#{orderCreationMB.order.cost}">
+              <f:convertNumber type="currency" currencySymbol="р."/>
+            </h:outputText>
 
-                        Статус
-                        <h:outputText value="#{orderCreationMB.order.status.name}"/>
+            Статус
+            <h:outputText value="#{orderCreationMB.order.status.name}"/>
 
-                        Готовность
-                        <p:progressBar value="#{orderCreationMB.order.readiness}"
-                                       labelTemplate="{value}%"
-                                       displayOnly="true"
-                                       id="orderProgress"/>
+            Готовность
+            <p:progressBar value="#{orderCreationMB.order.readiness}"
+                           labelTemplate="{value}%"
+                           displayOnly="true"
+                           id="orderProgress"/>
 
-                    </io:panelGrid>
+          </io:panelGrid>
 
-                    <p:dataTable styleClass="orderItemTable"
-                                 reflow="true"
-                                 value="#{orderCreationMB.getSortedOrderItems()}"
-                                 var="item"
-                                 emptyMessage="Позиций не добавлено"
-                                 selection="#{orderCreationMB.orderItem}"
-                                 selectionMode="single"
-                                 rowKey="#{item.id}"
-                                 scrollable="#{orderCreationMB.order.orderItems.size() > 6 ? 'true' : 'false'}"
-                                 scrollHeight="#{orderCreationMB.order.orderItems.size() > 6 ? '250' : '0'}"
-                                 sortBy="#{item.order.id}">
 
-                        <p:ajax event="rowSelect"
-                                update=":orderItemForm"
-                                oncomplete="hideError(); jQuery('#orderForm').hide(); myShow('orderItemForm'); PF('orderBlock').hide();"
-                                process="@this"
-                                partialSubmit="true"/>
+        </p:panel>
 
-                        <f:facet name="header">
-                            Позиции заказа
-                        </f:facet>
+      </f:facet>
 
-                        <p:column headerText="Дата создания"
-                                  rendered="#{not empty orderCreationMB.order.orderItems}">
-                            <h:outputText value="#{item.timeCreated}">
-                                <f:convertDateTime pattern="dd.MM.yyyy, HH:mm"/>
-                            </h:outputText>
-                        </p:column>
+    </io:table>
 
-                        <p:column headerText="Услуга" rendered="#{not empty orderCreationMB.order.orderItems}">
-                            #{item.service.name}
-                        </p:column>
-
-                        <p:column headerText="Статус" rendered="#{not empty orderCreationMB.order.orderItems}">
-                            #{item.status}
-                        </p:column>
-
-                        <p:column headerText="Количество" rendered="#{not empty orderCreationMB.order.orderItems}">
-                            #{item.amount}
-                        </p:column>
-
-                        <p:column headerText="Сумма" rendered="#{not empty orderCreationMB.order.orderItems}">
-                            <h:outputText value="#{item.cost}">
-                                <f:convertNumber type="currency" currencySymbol="р."/>
-                            </h:outputText>
-                        </p:column>
-
-                        <p:column styleClass="transparentButton"
-                                  rendered="#{sec:isManager() and not empty orderCreationMB.order.orderItems}">
-                            <p:commandButton value="Удалить"
-                                             oncomplete="PF('confirmOrderItemDelete').show();"
-                                             update=":confirmOrderItemDelete"
-                                             process="@this"
-                                             partialSubmit="true">
-                                <f:setPropertyActionListener value="#{item}" target="#{orderCreationMB.orderItem}"/>
-                            </p:commandButton>
-                        </p:column>
-
-                        <p:summaryRow rendered="#{orderCreationMB.order.orderItems.size() > 1}">
-                            <p:column style="border-right: none !important;">
-                                #{commonMB.getWordForm(orderCreationMB.order.orderItems.size(), "позиция", "позиции", "позиций")}
-                            </p:column>
-                            <p:column colspan="2" style="text-align: right; border-left: none; border-right: none">
-                                Итого:
-                            </p:column>
-                            <p:column colspan="3" style="border-left: none">
-                                <h:outputText value="#{orderCreationMB.order.cost}">
-                                    <f:convertNumber type="currency" currencySymbol="р."/>
-                                </h:outputText>
-                            </p:column>
-                        </p:summaryRow>
-
-                    </p:dataTable>
-
-                </p:panel>
-
-            </f:facet>
-
-        </io:table>
-
-    </h:form>
+  </h:form>
 
 </ui:composition>

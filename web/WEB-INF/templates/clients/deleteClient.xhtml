@@ -14,7 +14,7 @@
                 <p:commandButton action="#{clientMB.deleteClient}"
                                  process="@this"
                                  partialSubmit="true"
-                                 update=":clientTableForm:clientTable"
+                                 update="@(.clientTable)"
                                  value="Да"
                                  icon="ui-icon-check"
                                  oncomplete="PF('confirmClientDelete').hide();"/>

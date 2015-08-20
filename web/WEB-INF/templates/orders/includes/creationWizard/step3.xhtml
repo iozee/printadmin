@@ -1,95 +1,89 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:c="http://java.sun.com/jsp/jstl/core"
         xmlns:f="http://java.sun.com/jsf/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
+        xmlns:fn="http://java.sun.com/jsp/jstl/functions"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:ioStep="http://java.sun.com/jsf/composite/iozee/steps"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+        xmlns:o="http://omnifaces.org/ui">
+
+    <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 3}">
 
-        <h:form id="addOrderStep3">
+        <h:form id="orderItemAddForm">
 
-            <ioStep:orderCreationStep activeIndex="2"/>
+            <io:table>
 
-            <h:panelGrid columns="2" columnClasses="myColumn">
-                Клиент
-                <h:outputText value="#{orderCreationMB.order.client.name}"/>
-            </h:panelGrid>
+                <f:facet name="left">
+                    <ioStep:orderCreationStep activeIndex="2"/>
+                </f:facet>
 
-            <br/>
+                <f:facet name="center">
 
-            <p:dataTable value="#{orderCreationMB.orderItemList}"
-                         reflow="true"
-                         emptyMessage="Позиций не добавлено"
-                         var="orderItem"
-                         id="step3OrderItems"
-                         sortBy="#{orderItem.order.id}">
+                    <table style="width: 100%" class="top">
+                        <tr>
+                            <td align="left">
 
-                <p:column headerText="Наименование">
-                    #{orderItem.service.name}
-                </p:column>
+                                <ui:include src="../attributesByService.xhtml"/>
 
-                <p:column headerText="Количество">
-                    #{orderItem.amount}
-                </p:column>
+                            </td>
+                            <td align="center" width="300">
+                                <h2>Сумма, р.</h2>
+                                <pe:inputNumber
+                                        value="#{orderCreationMB.orderItem.cost}"
+                                        minValue="0"
+                                        label="Сумма"
+                                        decimalPlaces="2"
+                                        required="true"/>
+                            </td>
+                        </tr>
+                    </table>
 
-                <p:column headerText="Стоимость">
-                    <h:outputText value="#{orderItem.cost}">
-                        <f:convertNumber type="currency" currencySymbol="р."/>
-                    </h:outputText>
-                </p:column>
+                    <div class="formControls">
 
-                <p:column styleClass="transparentButton">
-                    <p:commandLink value="Удалить"
-                                   action="#{orderCreationMB.deleteOrderItem}"
-                                   partialSubmit="true"
-                                   process="@this"
-                                   update=":addOrderStep3">
+                        <p:commandButton value="Проверить и создать заказ"
+                                         rendered="#{orderCreationMB.order.id eq 0}"
+                                         icon="fa fa-check"
+                                         update=":addOrderPanel"
+                                         action="#{orderCreationMB.orderCheckout}"/>
 
-                    </p:commandLink>
-                </p:column>
+                        <p:commandButton value="Добавить позицию к заказу"
+                                         rendered="#{orderCreationMB.order.id ne 0}"
+                                         icon="fa fa-check"
+                                         update="@(.orderPanel) @(.orderTableForm)"
+                                         action="#{orderCreationMB.addOrderItem}"/>
 
-                <p:summaryRow rendered="#{not orderCreationMB.isOrderEmpty()}">
-                    <p:column style="border-right: none">
-                        #{commonMB.getWordForm(orderCreationMB.orderItemList.size(), "позиция", "позиции", "позиций")}
-                    </p:column>
-                    <p:column style="text-align: right; border-left: none; border-right: none">
-                        Итого:
-                    </p:column>
-                    <p:column colspan="2" style="border-left: none">
-                        <h:outputText value="#{orderCreationMB.totalOrderCost}">
-                            <f:convertNumber type="currency" currencySymbol="р."/>
-                        </h:outputText>
-                    </p:column>
-                </p:summaryRow>
+                        <p:commandButton value="Отмена"
+                                         rendered="#{orderCreationMB.isOrderEmpty()}"
+                                         type="button"
+                                         icon="fa fa-close"
+                                         iconPos="right"
+                                         onclick="jQuery('#addOrderPanel').hide();
+                                         myShow('orderListLayout');
+                                         formEdited = false;"/>
 
-            </p:dataTable>
+                        <p:commandButton value="Отмена"
+                                         icon="fa fa-close"
+                                         iconPos="right"
+                                         rendered="#{not orderCreationMB.isOrderEmpty()}"
+                                         process="@this"
+                                         partialSubmit="true"
+                                         immediate="true"
+                                         update=":addOrderPanel"
+                                         action="#{orderCreationMB.cancelItemAddition}"/>
 
-            <div class="formControlsBottom">
-                <p:commandButton value="Добавить позицию"
-                                 action="#{orderCreationMB.wizardStep1}"
-                                 update=":addOrderPanel"
-                                 icon="fa fa-plus"/>
+                    </div>
 
-                <p:commandButton value="Оформить заказ"
-                                 action="#{orderCreationMB.createOrder}"
-                                 disabled="#{empty orderCreationMB.orderItemList}"
-                                 title="#{empty orderCreationMB.orderItemList ? 'Необходимо добавить позиции к заказу' : ''}"
-                                 update="@(.orderTableForm)"
-                                 icon="fa fa-plus-circle"/>
 
-                <p:commandButton value="Отмена"
-                                 type="button"
-                                 icon="fa fa-close"
-                                 onclick="PF('addOrderDialog').hide();
-                                         formEdited = false;"
-                                 iconPos="right"/>
-            </div>
+                </f:facet>
+            </io:table>
 
         </h:form>
-    </p:outputPanel>
 
+    </p:outputPanel>
 </ui:composition>

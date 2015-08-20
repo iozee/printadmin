@@ -1,96 +1,12 @@
 <ui:composition
-        xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:f="http://java.sun.com/jsf/core"
-        xmlns:h="http://java.sun.com/jsf/html"
-        xmlns:ui="http://java.sun.com/jsf/facelets"
-        xmlns:p="http://primefaces.org/ui"
-        xmlns:io="http://java.sun.com/jsf/composite/iozee"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:f="http://java.sun.com/jsf/core"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:ui="http://java.sun.com/jsf/facelets"
+    xmlns:p="http://primefaces.org/ui"
+    xmlns:io="http://java.sun.com/jsf/composite/iozee"
+    xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <io:blockUI target=":clientTableForm" trigger=":clientTableForm:addOrderButton
-                                                        :clientTableForm:clientTable"/>
-
-    <h:form id="clientTableForm"
-            onkeypress="if(event.keyCode == 13){event.preventDefault();}">
-
-        <p:toolbar>
-            <f:facet name="left">
-
-                <p:commandButton value="Добавить"
-                                 icon="ui-icon-circle-plus"
-                                 id="addOrderButton"
-                                 oncomplete="PF('addClientDialog').show();"
-                                 action="#{clientMB.resetEntity}"
-                                 update=":addClientForm"
-                                 process="@this"
-                                 partialSubmit="true"/>
-
-                <span class="ui-separator"/>
-
-                <p:commandButton value="Поиск"
-                                 process="@this"
-                                 partialSubmit="true"
-                                 oncomplete="PF('clientSearchDialog').show();"
-                                 icon="ui-icon-search"
-                                 update=":clientSearchForm:clientSearchTable"/>
-
-            </f:facet>
-        </p:toolbar>
-
-        <p:dataTable id="clientTable"
-                     reflow="true"
-                     widgetVar="clientTable"
-                     var="client"
-                     value="#{clientSearchMB.lazyDataModel}"
-                     rows="20"
-                     selection="#{clientMB.client}"
-                     selectionMode="single"
-                     rowKey="#{client.id}"
-                     paginator="true"
-                     paginatorPosition="bottom"
-                     paginatorAlwaysVisible="false"
-                     paginatorTemplate="{FirstPageLink} {PreviousPageLink} {CurrentPageReport} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-                     currentPageReportTemplate="{currentPage} из {totalPages}"
-                     rowsPerPageTemplate="20,50,100"
-                     rowsPerPageLabel="показывать по"
-                     lazy="true"
-                     emptyMessage="Список клиентов пуст">
-
-            <p:ajax event="rowSelect"
-                    update=":clientForm:clientDialog"
-                    process="@this"
-                    partialSubmit="true"
-                    oncomplete="PF('clientDialog').show();"/>
-
-            <p:column headerText="Имя" sortBy="#{client.name}" filterBy="#{client.name}" filterMatchMode="contains">
-                #{client.name}
-            </p:column>
-
-            <p:column headerText="Телефон (моб.)">
-                #{client.mobileFirst}
-            </p:column>
-
-            <p:column headerText="Телефон">
-                #{client.phoneFirst}
-            </p:column>
-
-            <p:column headerText="Количество заказов" sortBy="#{client.ordersCount}">
-                #{client.ordersCount}
-            </p:column>
-
-            <p:column headerText="Email" sortBy="#{client.email}" filterBy="#{client.email}" id="email">
-                #{client.email}
-            </p:column>
-
-            <p:column styleClass="transparentButton" width="55">
-                <p:commandButton value="Удалить"
-                                 oncomplete="PF('confirmClientDelete').show();"
-                                 process="@this"
-                                 partialSubmit="true">
-                    <f:setPropertyActionListener value="#{client}" target="#{clientMB.client}"/>
-                </p:commandButton>
-            </p:column>
-        </p:dataTable>
-    </h:form>
+  <io:clientsTable update="@(.clientDialog)" onComplete=""/>
 
 </ui:composition>

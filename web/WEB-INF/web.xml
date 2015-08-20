@@ -75,6 +75,7 @@
     <param-value>Development</param-value>
   </context-param>
 
+  <!--
   <filter>
     <filter-name>Charset Filter</filter-name>
     <filter-class>ru.iozee.common.filters.CharsetFilter</filter-class>
@@ -83,6 +84,7 @@
     <filter-name>Charset Filter</filter-name>
     <url-pattern>/*</url-pattern>
   </filter-mapping>
+  -->
 
   <filter>
     <filter-name>PrimeFaces FileUpload Filter</filter-name>

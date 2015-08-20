@@ -10,64 +10,62 @@
 
     <p:outputPanel rendered="#{orderCreationMB.orderWizardStep == 1}">
 
-        <h:form id="addOrderStep1">
+        <io:table>
 
-            <ioStep:orderCreationStep activeIndex="0"/>
+            <f:facet name="left">
+                <ioStep:orderCreationStep activeIndex="0"/>
+            </f:facet>
 
-            <p:outputPanel rendered="#{orderCreationMB.order.client eq null}">
-                <h:panelGrid columns="2">
-                    <p:outputLabel for="orderClient" value="Клиент"/>
-                    <p:selectOneMenu value="#{orderCreationMB.order.client}"
-                                     id="orderClient"
-                                     converter="#{clientConverter}"
-                                     var="cl"
-                                     filter="true"
-                                     filterMatchMode="contains"
-                                     required="true"
-                                     label="Клиент">
-                        <f:selectItem itemLabel="" itemValue=""/>
-                        <f:selectItems value="#{clientMB.allClients}"/>
-                        <p:column>
-                            #{cl.name}
-                        </p:column>
-                    </p:selectOneMenu>
-                </h:panelGrid>
-                <br/>
-            </p:outputPanel>
+            <f:facet name="center">
 
-            <p:dataGrid value="#{serviceMB.allServices}"
-                        var="service"
-                        columns="4">
-                <p:panel>
-                    <p:commandButton value="#{service.name}"
-                                     action="#{orderCreationMB.wizardStep2(service)}"
-                                     oncomplete="hideError();"
-                                     update=":addOrderPanel"/>
-                </p:panel>
-            </p:dataGrid>
+                <p:toolbar>
+                    <f:facet name="left">
+                        <h:form>
+                            <p:commandButton type="button" value="Создать клиента" icon="fa fa-plus"/>
+                            <p:commandButton type="button" value="Расширенный поиск" icon="fa fa-search"/>
+                        </h:form>
+                    </f:facet>
+                </p:toolbar>
 
-            <div class="formControlsBottom">
+                <p:autoComplete value="#{orderCreationMB.order.client}"
+                                queryDelay="1000"
+                                completeMethod="#{clientSearchMB.}"
+                                var="theme"
+                                itemLabel="#{theme.displayName}"
+                                itemValue="#{theme}"
+                                converter="themeConverter"
+                                forceSelection="true"/>
 
-                <p:commandButton value="Отмена"
-                                 type="button"
-                                 rendered="#{orderCreationMB.isOrderEmpty()}"
-                                 icon="ui-icon-close"
-                                 iconPos="right"
-                                 onclick="PF('addOrderDialog').hide();
+                <io:clientsTable update=":addOrderPanel" selection="#{orderCreationMB.order.client}"
+                                 onComplete="myShow('addOrderPanel');"/>
+
+                <div class="formControlsBottom">
+
+                    <h:form>
+                        <p:commandButton value="Отмена"
+                                         type="button"
+                                         rendered="#{orderCreationMB.isOrderEmpty()}"
+                                         icon="ui-icon-close"
+                                         iconPos="right"
+                                         onclick="jQuery('#addOrderPanel').hide();
+                                         myShow('orderListLayout');
                                          formEdited = false;"/>
 
-                <p:commandButton value="Отмена"
-                                 icon="fa fa-close"
-                                 iconPos="right"
-                                 rendered="#{not orderCreationMB.isOrderEmpty()}"
-                                 process="@this"
-                                 partialSubmit="true"
-                                 immediate="true"
-                                 update=":addOrderPanel"
-                                 action="#{orderCreationMB.cancelItemAddition}"/>
-            </div>
+                        <p:commandButton value="Отмена"
+                                         icon="fa fa-close"
+                                         iconPos="right"
+                                         rendered="#{not orderCreationMB.isOrderEmpty()}"
+                                         process="@this"
+                                         partialSubmit="true"
+                                         immediate="true"
+                                         update=":addOrderPanel"
+                                         action="#{orderCreationMB.cancelItemAddition}"/>
+                    </h:form>
+                </div>
 
-        </h:form>
+            </f:facet>
+
+        </io:table>
 
     </p:outputPanel>
 

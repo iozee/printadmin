@@ -259,3 +259,12 @@ h3 {
 .ui-selectonemenu-label {
   width: 150px !important;
 }
+
+.ui-steps-item {
+  width: 268px !important;
+}
+
+.ui-panel-content {
+  text-align: center !important;
+  padding: 30px !important;
+}

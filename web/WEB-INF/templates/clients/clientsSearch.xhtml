@@ -57,7 +57,7 @@
             <div class="formControls">
                 <p:commandButton value="Поиск"
                                  id="clientSearchRunButton"
-                                 update=":clientTableForm:clientTable"
+                                 update="@(.clientTable)"
                                  oncomplete="PF('clientSearchDialog').hide()"
                                  icon="ui-icon-search"/>
 
@@ -68,7 +68,7 @@
                                  partialSubmit="true"
                                  id="clientSearchResetButton"
                                  action="#{clientSearchMB.resetSearch}"
-                                 update=":clientTableForm:clientTable"
+                                 update="@(.clientTable)"
                                  oncomplete="PF('clientSearchDialog').hide()"/>
 
                 <span class="ui-separator"/>

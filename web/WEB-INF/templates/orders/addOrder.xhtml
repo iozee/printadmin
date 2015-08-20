@@ -4,35 +4,21 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
+        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:pe="http://primefaces.org/ui/extensions">
 
-    <p:dialog
-            header="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
-                'Добавить заказ' :
-                'Добавить позицию к заказу '.concat(orderCreationMB.order.orderId)}"
-            widgetVar="addOrderDialog"
-            id="addOrderDialog"
-            modal="true"
-            resizable="false"
-            width="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
-                1000 :
-                900}"
-            height="#{orderCreationMB.order eq null || orderCreationMB.order.id eq 0 ?
-                500 :
-                450}"
-            dynamic="true"
-            onShow="hideError();">
 
-        <p:outputPanel id="addOrderPanel">
+    <p:outputPanel id="addOrderPanel" style="display: none">
 
-            <!-- wizard steps -->
-            <ui:include src="includes/creationWizard/step1.xhtml"/>
-            <ui:include src="includes/creationWizard/step2.xhtml"/>
-            <ui:include src="includes/creationWizard/step3.xhtml"/>
+        <!-- wizard steps -->
+        <ui:include src="includes/creationWizard/step1.xhtml"/>
+        <ui:include src="includes/creationWizard/step2.xhtml"/>
+        <ui:include src="includes/creationWizard/step3.xhtml"/>
+        <ui:include src="includes/creationWizard/step4.xhtml"/>
 
-        </p:outputPanel>
+    </p:outputPanel>
 
-    </p:dialog>
+
     <!--
     <p:dock position="bottom" itemWidth="38" maxWidth="38">
         <p:menuitem value="Home" icon="/resources/images/home.png" url="#" style="z-index: 9999 !important;"/>

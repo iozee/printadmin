@@ -31,15 +31,14 @@
 
                     <h:form id="orderMenuForm" prependId="false">
 
-                        <p:commandLink value="Добавить заказ"
+                        <p:commandLink value="Создать заказ"
                                        action="#{orderCreationMB.initForOrderCreation}"
-                                       update=":addOrderDialog"
+                                       update=":addOrderPanel"
                                        process="@this"
                                        partialSubmit="true"
                                        ajax="true"
                                        rendered="#{sec:isManager()}"
-                                       oncomplete="hideError();
-                                                    PF('addOrderDialog').show();"
+                                       oncomplete="hideError(); jQuery('#orderListLayout').hide(); myShow('addOrderPanel');"
                                        icon="ui-icon-circle-plus"
                                        id="addOrderButton"
                                        styleClass="addOrderButton"/>
@@ -58,6 +57,24 @@
 
                     </h:form>
 
+                </p:tab>
+
+                <p:tab title="Фильтры">
+                    <h:form>
+                        <p:commandLink value="Новые"
+                                       rendered="#{sec:isManager()}"
+                                       onstart="filterOrdersByStatus('#{OrderStatusEnum.NEW}', '#{OrderStatusEnum.NEW.name}')"/>
+                        <br/>
+                        <br/>
+                        <p:commandLink value="В работе"
+                                       rendered="#{sec:isManager()}"
+                                       onstart="filterOrdersByStatus('#{OrderStatusEnum.IN_WORK}', '#{OrderStatusEnum.IN_WORK.name}')"/>
+                        <br/>
+                        <br/>
+                        <p:commandLink value="Выполненные"
+                                       rendered="#{sec:isManager()}"
+                                       onstart="filterOrdersByStatus('#{OrderStatusEnum.COMPLETE}', '#{OrderStatusEnum.COMPLETE.name}')"/>
+                    </h:form>
                 </p:tab>
 
                 <p:tab title="Поиск">
@@ -215,7 +232,6 @@
                              selection="#{orderCreationMB.order}"
                              selectionMode="single"
                              rowKey="#{order.id}"
-                             rowSelectMode=""
                              paginator="true"
                              paginatorPosition="bottom"
                              paginatorAlwaysVisible="true"

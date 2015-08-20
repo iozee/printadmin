@@ -33,15 +33,17 @@ jQuery(document).ready(function () {
 
 });
 
+/*broken id*/
 function resetOrdersFilterByStatus() {
     jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val('');
     jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append('все');
     PF('ordersTable').filter()
 }
 
+/*broken id*/
 function filterOrdersByStatus(status, statusName) {
-    jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_input').val(status);
-    jQuery('#orderTableForm\\:orderTable\\:orderStatusMenu_label').html('').append(statusName);
+    jQuery('#orderListLayout\\:orderTable\\:orderStatusMenu_input').val(status);
+    jQuery('#orderListLayout\\:orderTable\\:orderStatusMenu_label').html('').append(statusName);
     PF('ordersTable').filter()
 }
 
