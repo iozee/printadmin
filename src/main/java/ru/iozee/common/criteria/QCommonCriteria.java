@@ -41,6 +41,10 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
     query.offset(firstItemIndex).limit(limit);
   }
 
+  public void setLimit(int limit) {
+    query.limit(limit);
+  }
+
   private void processConditions(Map<String, Object> conditions) {
 
     String className = getEntity().getClass().getSimpleName().substring(1);

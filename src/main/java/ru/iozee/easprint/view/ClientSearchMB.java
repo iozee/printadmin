@@ -145,6 +145,20 @@ public class ClientSearchMB implements Serializable {
     };
   }
 
+  public List<Client> completeClientByPhone(String phone){
+    QClientCriteria qClientCriteria = new QClientCriteria();
+    qClientCriteria.setLimit(20);
+    qClientCriteria.addMobileFirstCondition(phone);
+    return qClientCriteria.getAll();
+  }
+
+  public List<Client> completeClientByName(String name){
+    QClientCriteria qClientCriteria = new QClientCriteria();
+    qClientCriteria.setLimit(20);
+    qClientCriteria.addNameCondition(name);
+    return qClientCriteria.getAll();
+  }
+
   /**
    * Reset search criteria
    */

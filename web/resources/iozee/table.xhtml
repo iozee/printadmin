@@ -7,12 +7,13 @@
 
 <composite:interface>
     <composite:attribute name="hide" default="false" type="java.lang.Boolean"/>
+    <composite:attribute name="padded" default="false" type="java.lang.Boolean"/>
 </composite:interface>
 
 <composite:implementation>
 
     <table width="100%" border="0" cellspacing="0" cellpadding="0" id="#{cc.id}"
-           style="display:#{cc.attrs.hide eq true ? 'none' : ''}">
+           style="display:#{cc.attrs.hide ? 'none' : ''}">
 
         <tr>
 
@@ -20,7 +21,7 @@
                 <composite:renderFacet name="left" required="true"/>
             </td>
 
-            <td style="vertical-align: top">
+            <td style="vertical-align: top; #{cc.attrs.padded ? 'padding: 5px;' : ''}">
                 <composite:renderFacet name="center" required="true"/>
             </td>
 

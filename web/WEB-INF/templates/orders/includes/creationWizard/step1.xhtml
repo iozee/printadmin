@@ -18,6 +18,7 @@
 
             <f:facet name="center">
 
+
                 <p:toolbar>
                     <f:facet name="left">
                         <h:form>
@@ -27,46 +28,53 @@
                     </f:facet>
                 </p:toolbar>
 
-                <p:autoComplete value="#{orderCreationMB.order.client}"
-                                queryDelay="1000"
-                                completeMethod="#{clientSearchMB.}"
-                                var="theme"
-                                itemLabel="#{theme.displayName}"
-                                itemValue="#{theme}"
-                                converter="themeConverter"
-                                forceSelection="true"/>
+                <br/>
+
+                <h:form>
+                    Имя
+                    <p:autoComplete value="#{orderCreationMB.order.client}"
+                                    emptyMessage="ничего не найдено"
+                                    queryDelay="1000"
+                                    styleClass="myMega"
+                                    dropdown="true"
+                                    cache="true"
+                                    cacheTimeout="30000"
+                                    completeMethod="#{clientSearchMB.completeClientByName}"
+                                    var="client"
+                                    itemLabel="#{client.name} #{not empty client.phoneFirst ? '('.concat(client.phoneFirst).concat(')') : ''}"
+                                    itemValue="#{client}"
+                                    converter="#{clientConverter}"
+                                    forceSelection="true"/>
+                    или телефон
+                    <p:autoComplete value="#{orderCreationMB.order.client}"
+                                    emptyMessage="ничего не найдено"
+                                    queryDelay="1000"
+                                    styleClass="completeClientByPhone"
+                                    dropdown="true"
+                                    cache="true"
+                                    cacheTimeout="30000"
+                                    completeMethod="#{clientSearchMB.completeClientByPhone}"
+                                    var="client"
+                                    itemLabel="#{client.name}"
+                                    itemValue="#{client}"
+                                    converter="#{clientConverter}"
+                                    forceSelection="true"/>
+                </h:form>
 
                 <io:clientsTable update=":addOrderPanel" selection="#{orderCreationMB.order.client}"
-                                 onComplete="myShow('addOrderPanel');"/>
+                                 onComplete="myShow('addOrderPanel');" rendered="false"/>
 
-                <div class="formControlsBottom">
-
-                    <h:form>
-                        <p:commandButton value="Отмена"
-                                         type="button"
-                                         rendered="#{orderCreationMB.isOrderEmpty()}"
-                                         icon="ui-icon-close"
-                                         iconPos="right"
-                                         onclick="jQuery('#addOrderPanel').hide();
-                                         myShow('orderListLayout');
-                                         formEdited = false;"/>
-
-                        <p:commandButton value="Отмена"
-                                         icon="fa fa-close"
-                                         iconPos="right"
-                                         rendered="#{not orderCreationMB.isOrderEmpty()}"
-                                         process="@this"
-                                         partialSubmit="true"
-                                         immediate="true"
-                                         update=":addOrderPanel"
-                                         action="#{orderCreationMB.cancelItemAddition}"/>
-                    </h:form>
-                </div>
 
             </f:facet>
 
         </io:table>
 
     </p:outputPanel>
+
+    <script>
+        // ломает автокомплит
+        //jQuery(".completeClientByPhone > input").mask("+7 (999) 999-9999");
+        jQuery(".completeClientByPhone > input").inputmask("mask", {"mask": "+7 (999) 999-9999"});
+    </script>
 
 </ui:composition>

@@ -23,7 +23,7 @@ public class QClientCriteria extends QCommonCriteria<Client, QClient> implements
 
   @Override
   public void addNameCondition(String name) {
-    setQuery(getQuery().where(getEntity().name.contains(name)));
+    setQuery(getQuery().where(getEntity().name.containsIgnoreCase(name)));
   }
 
   @Override
@@ -38,7 +38,7 @@ public class QClientCriteria extends QCommonCriteria<Client, QClient> implements
 
   @Override
   public void addEmailCondition(String email) {
-    setQuery(getQuery().where(getEntity().email.contains(email)));
+    setQuery(getQuery().where(getEntity().email.containsIgnoreCase(email)));
   }
 
   @Override
