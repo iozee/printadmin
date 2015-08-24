@@ -18,47 +18,38 @@
 
             <f:facet name="center">
 
-
-                <p:toolbar>
-                    <f:facet name="left">
-                        <h:form>
-                            <p:commandButton type="button" value="Создать клиента" icon="fa fa-plus"/>
-                            <p:commandButton type="button" value="Расширенный поиск" icon="fa fa-search"/>
-                        </h:form>
-                    </f:facet>
-                </p:toolbar>
-
-                <br/>
+                <h:form>
+                    <p:autoComplete forceSelection="true"
+                                    value="#{orderCreationMB.client}"
+                                    completeMethod="#{clientSearchMB.completeClientByName}"
+                                    converter="#{clientConverter}"
+                                    var="client"
+                                    itemLabel="#{client}"
+                                    itemValue="#{client}">
+                        <p:ajax event="itemSelect" listener="#{clientSearchMB.onClientSelect}"/>
+                    </p:autoComplete>
+                </h:form>
 
                 <h:form>
-                    Имя
-                    <p:autoComplete value="#{orderCreationMB.order.client}"
-                                    emptyMessage="ничего не найдено"
-                                    queryDelay="1000"
-                                    styleClass="myMega"
-                                    dropdown="true"
-                                    cache="true"
-                                    cacheTimeout="30000"
-                                    completeMethod="#{clientSearchMB.completeClientByName}"
-                                    var="client"
-                                    itemLabel="#{client.name} #{not empty client.phoneFirst ? '('.concat(client.phoneFirst).concat(')') : ''}"
-                                    itemValue="#{client}"
-                                    converter="#{clientConverter}"
-                                    forceSelection="true"/>
-                    или телефон
-                    <p:autoComplete value="#{orderCreationMB.order.client}"
-                                    emptyMessage="ничего не найдено"
-                                    queryDelay="1000"
-                                    styleClass="completeClientByPhone"
-                                    dropdown="true"
-                                    cache="true"
-                                    cacheTimeout="30000"
-                                    completeMethod="#{clientSearchMB.completeClientByPhone}"
-                                    var="client"
-                                    itemLabel="#{client.name}"
-                                    itemValue="#{client}"
-                                    converter="#{clientConverter}"
-                                    forceSelection="true"/>
+                    <p:toolbar>
+                        <f:facet name="left">
+                            <h:form>
+                                <p:commandButton type="button" value="Создать клиента" icon="fa fa-plus"/>
+                                <p:commandButton type="button" value="Расширенный поиск" icon="fa fa-search"/>
+                            </h:form>
+                        </f:facet>
+                    </p:toolbar>
+
+                    <p:outputPanel style="padding: 10px">
+
+                        <h:panelGrid columns="2">
+                            Имя
+
+
+                        </h:panelGrid>
+
+                    </p:outputPanel>
+
                 </h:form>
 
                 <io:clientsTable update=":addOrderPanel" selection="#{orderCreationMB.order.client}"

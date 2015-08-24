@@ -2,6 +2,7 @@ package ru.iozee.easprint.view;
 
 import org.jboss.weld.exceptions.UnsupportedOperationException;
 import org.primefaces.context.RequestContext;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
 import org.primefaces.extensions.model.timeline.TimelineEvent;
 import org.primefaces.extensions.model.timeline.TimelineModel;
@@ -40,7 +41,7 @@ public class OrderCreationMB implements Serializable {
 
   private TimelineModel allOrdersTimeline;
 
-  private int orderWizardStep = 1;
+  private int orderWizardStep;
 
   private Order order;
 
@@ -49,6 +50,16 @@ public class OrderCreationMB implements Serializable {
   private List<OrderItem> orderItemList;
 
   private boolean orderUnionMode;
+
+  private Client client;
+
+  public Client getClient() {
+    return client;
+  }
+
+  public void setClient(Client client) {
+    this.client = client;
+  }
 
   @PostConstruct
   public void init() {
@@ -276,5 +287,8 @@ public class OrderCreationMB implements Serializable {
     this.orderUnionMode = orderUnionMode;
   }
 
-
+  public void onClientSelect(SelectEvent event) {
+    order.setClient((Client) event.getObject());
+    ViewUtils.showMessage(event.getObject().toString());
+  }
 }
