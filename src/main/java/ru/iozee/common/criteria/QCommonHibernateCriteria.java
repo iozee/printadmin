@@ -18,7 +18,7 @@ import ru.iozee.easprint.querydsl.model.QOrder;
 import java.util.List;
 import java.util.Map;
 
-public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> implements ICommonCriteria<Entity> {
+public abstract class QCommonHibernateCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> implements ICommonCriteria<Entity> {
 
   private JPQLQuery query;
 
@@ -28,14 +28,14 @@ public abstract class QCommonCriteria<Entity extends CommonEntity, QEntity exten
 
   private boolean lazyDataModel;
 
-  public QCommonCriteria() {
+  public QCommonHibernateCriteria() {
     session = MyBeansFactory.getInstance().getSessionFactory().openSession();
     query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery(session);
     query = query.from(getEntity());
     transaction = session.beginTransaction();
   }
 
-  public QCommonCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public QCommonHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     this();
     lazyDataModel = true;
     query.offset(firstItemIndex).limit(limit);

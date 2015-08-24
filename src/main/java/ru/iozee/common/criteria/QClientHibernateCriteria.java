@@ -3,16 +3,15 @@ package ru.iozee.common.criteria;
 import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.querydsl.model.QClient;
-import ru.iozee.easprint.service.ClientService;
 
 import java.util.Map;
 
-public class QClientCriteria extends QCommonCriteria<Client, QClient> implements IClientCriteria {
+public class QClientHibernateCriteria extends QCommonHibernateCriteria<Client, QClient> implements IClientCriteria {
 
-  public QClientCriteria() {
+  public QClientHibernateCriteria() {
   }
 
-  public QClientCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public QClientHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
   }
 

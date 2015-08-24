@@ -5,7 +5,7 @@ import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.IOrderCriteria;
-import ru.iozee.common.criteria.QOrderCriteria;
+import ru.iozee.common.criteria.QOrderHibernateCriteria;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.enums.ServiceEnum;
@@ -133,7 +133,7 @@ public class OrderSearchMB implements Serializable {
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        IOrderCriteria criteria = new QOrderCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        IOrderCriteria criteria = new QOrderHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(orderId)) {
           criteria.addOrderIdCondition(orderId);

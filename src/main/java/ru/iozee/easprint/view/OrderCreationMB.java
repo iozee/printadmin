@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.IOrderCriteria;
-import ru.iozee.common.criteria.QOrderCriteria;
+import ru.iozee.common.criteria.QOrderHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -176,7 +176,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : new QOrderCriteria().getAll()) {
+      for (Order order : new QOrderHibernateCriteria().getAll()) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -266,7 +266,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
-    IOrderCriteria criteria = new QOrderCriteria();
+    IOrderCriteria criteria = new QOrderHibernateCriteria();
     criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
     order = criteria.getAll().get(0);
   }

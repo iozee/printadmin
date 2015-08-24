@@ -5,23 +5,16 @@ import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.IClientCriteria;
-import ru.iozee.common.criteria.QClientCriteria;
-import ru.iozee.common.criteria.QOrderCriteria;
-import ru.iozee.common.criteria.hibernate.ClientHibernateCriteria;
-import ru.iozee.common.criteria.QCommonCriteria;
+import ru.iozee.common.criteria.QClientHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
 import javax.annotation.PostConstruct;
-import javax.faces.application.FacesMessage;
-import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -114,7 +107,7 @@ public class ClientSearchMB implements Serializable {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        QClientCriteria criteria = new QClientCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        QClientHibernateCriteria criteria = new QClientHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
 
         if (!Strings.isNullOrEmpty(name)) {
           criteria.addNameCondition(name);
@@ -151,7 +144,7 @@ public class ClientSearchMB implements Serializable {
   }
 
   public List<Client> completeClientByPhone(String phone) {
-    QClientCriteria qClientCriteria = new QClientCriteria();
+    QClientHibernateCriteria qClientCriteria = new QClientHibernateCriteria();
     qClientCriteria.setLimit(10);
     if (!Strings.isNullOrEmpty(phone)) {
       qClientCriteria.addMobileFirstCondition(phone);
@@ -160,7 +153,7 @@ public class ClientSearchMB implements Serializable {
   }
 
   public List<Client> completeClientByName(String name) {
-    QClientCriteria qClientCriteria = new QClientCriteria();
+    QClientHibernateCriteria qClientCriteria = new QClientHibernateCriteria();
     qClientCriteria.setLimit(10);
     if (!Strings.isNullOrEmpty(name)) {
       qClientCriteria.addNameCondition(name);

@@ -30,7 +30,7 @@ public class TestTest {
 
   @org.junit.Test
   public void testMeFirst() {
-//    System.out.println(new QOrderCriteria().getAll().size());
+//    System.out.println(new QOrderHibernateCriteria().getAll().size());
 //    assertEquals(1, 1);
   }
 

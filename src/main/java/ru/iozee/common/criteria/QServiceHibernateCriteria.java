@@ -3,7 +3,7 @@ package ru.iozee.common.criteria;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.querydsl.model.QService;
 
-public class QServiceCriteria extends QCommonCriteria<Service, QService> implements IServiceCriteria {
+public class QServiceHibernateCriteria extends QCommonHibernateCriteria<Service, QService> implements IServiceCriteria {
 
   @Override
   public IServiceCriteria addOrderByOrderItemsCountCondition() {

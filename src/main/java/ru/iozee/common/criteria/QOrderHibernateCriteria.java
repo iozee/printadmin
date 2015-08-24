@@ -14,12 +14,12 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
 
-public class QOrderCriteria extends QCommonCriteria<Order, QOrder> implements IOrderCriteria {
+public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOrder> implements IOrderCriteria {
 
-  public QOrderCriteria() {
+  public QOrderHibernateCriteria() {
   }
 
-  public QOrderCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public QOrderHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit, sortField, sortOrder, conditions);
     processOrderIdCondition(conditions);
     processClientCondition(conditions);
