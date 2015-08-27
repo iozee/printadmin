@@ -1,37 +1,14 @@
 package ru.iozee.common.criteria;
 
-import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.Service;
+import ru.iozee.easprint.service.OrderSearchBean;
 
-import java.math.BigDecimal;
-import java.util.Collection;
-import java.util.Date;
+import java.util.List;
 
-public interface IOrderCriteria extends ICommonCriteria<Order> {
+public interface IOrderCriteria {
 
-  IOrderCriteria addOrderIdCondition(String orderId);
+  List<Order> getAllByCriteria(OrderSearchBean searchBean);
 
-  IOrderCriteria addClientCondition(Client client);
-
-  IOrderCriteria addServicesCondition(Collection<Service> services);
-
-  IOrderCriteria addDateBetweenCondition(Date startDate, Date endDate);
-
-  IOrderCriteria addStartDateCondition(Date startDate);
-
-  IOrderCriteria addEndDateCondition(Date endDate);
-
-  IOrderCriteria addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo);
-
-  IOrderCriteria addCostFromCondition(BigDecimal costFrom);
-
-  IOrderCriteria addCostToCondition(BigDecimal costTo);
-
-  IOrderCriteria addNewStatusCondition();
-
-  IOrderCriteria addInWorkStatusCondition();
-
-  IOrderCriteria addCompleteStatusCondition();
+  int getCountByCriteria(OrderSearchBean searchBean);
 
 }

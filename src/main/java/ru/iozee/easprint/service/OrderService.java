@@ -9,10 +9,6 @@ import ru.iozee.easprint.model.*;
 
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface OrderService extends LazyViewService<Order> {
 
@@ -50,4 +46,7 @@ public interface OrderService extends LazyViewService<Order> {
   void refreshOrderInSession(Order order);
 
   Order getById(int id);
+
+  List<Order> getAllByCriteria(OrderSearchBean searchBean);
+
 }

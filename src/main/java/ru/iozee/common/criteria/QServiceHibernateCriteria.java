@@ -1,18 +1,18 @@
 package ru.iozee.common.criteria;
 
 import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.querydsl.model.QService;
+import ru.iozee.easprint.querydsl.QService;
 
 public class QServiceHibernateCriteria extends QCommonHibernateCriteria<Service, QService> implements IServiceCriteria {
 
   @Override
   public IServiceCriteria addOrderByOrderItemsCountCondition() {
-    setQuery(getQuery().orderBy(QService.service.orderItemsCount.desc()));
+    getQuery().orderBy(QService.service.orderItemsCount.desc());
     return this;
   }
 
   @Override
-  public QService getEntity() {
+  protected QService getEntity() {
     return QService.service;
   }
 }

@@ -9,13 +9,12 @@ import org.primefaces.extensions.model.timeline.TimelineModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.IOrderCriteria;
-import ru.iozee.common.criteria.QOrderHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
+import ru.iozee.easprint.service.OrderSearchBean;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
@@ -176,7 +175,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : new QOrderHibernateCriteria().getAll()) {
+      for (Order order : orderService.getAllByCriteria(new OrderSearchBean())) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -266,9 +265,9 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
-    IOrderCriteria criteria = new QOrderHibernateCriteria();
-    criteria.addOrderIdCondition(e.getTimelineEvent().getData().toString());
-    order = criteria.getAll().get(0);
+    OrderSearchBean searchBean = new OrderSearchBean();
+    searchBean.setOrderId(e.getTimelineEvent().getData().toString());
+    order = orderService.getAllByCriteria(searchBean).get(0);
   }
 
   public BigDecimal getTotalOrderCost() {

@@ -1,109 +1,47 @@
 package ru.iozee.common.criteria;
 
-import com.google.common.base.CaseFormat;
-import com.mysema.query.jpa.JPQLQuery;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
-import com.mysema.query.types.path.PathBuilder;
-import org.hibernate.Session;
-import org.hibernate.Transaction;
-import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.dao.MySortOrder;
+import com.querydsl.core.types.dsl.EntityPathBase;
+import com.querydsl.jpa.JPQLQuery;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.common.criteria.jpqlfactory.IJPQLQueryFactory;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.querydsl.model.QClient;
-import ru.iozee.easprint.querydsl.model.QOrder;
 
+import javax.annotation.PostConstruct;
 import java.util.List;
-import java.util.Map;
 
-public abstract class QCommonHibernateCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> implements ICommonCriteria<Entity> {
+@Scope(value = "prototype")
+public abstract class QCommonHibernateCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> {
 
-  private JPQLQuery query;
+  @Autowired
+  private IJPQLQueryFactory queryFactory;
 
-  private Session session;
+  private JPQLQuery<Entity> query;
 
-  private Transaction transaction;
-
-  private boolean lazyDataModel;
-
-  public QCommonHibernateCriteria() {
-    session = MyBeansFactory.getInstance().getSessionFactory().openSession();
-    query = MyBeansFactory.getInstance().getJpqlQueryFactory().getJPQLQuery(session);
-    query = query.from(getEntity());
-    transaction = session.beginTransaction();
-  }
-
-  public QCommonHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
-    this();
-    lazyDataModel = true;
-    query.offset(firstItemIndex).limit(limit);
+  @PostConstruct
+  public void init() {
+    query = queryFactory.getJPQLQueryFactory().selectFrom(getEntity());
   }
 
   public void setLimit(int limit) {
     query.limit(limit);
   }
 
-  private void processConditions(Map<String, Object> conditions) {
+  protected abstract QEntity getEntity();
 
-    String className = getEntity().getClass().getSimpleName().substring(1);
-    className = CaseFormat.UPPER_CAMEL.to(CaseFormat.LOWER_CAMEL, className);
-    PathBuilder pathBuilder = new PathBuilder(getEntity().getClass(), className);
-
-    for (Map.Entry<String, Object> condition : conditions.entrySet()) {
-
-      PathBuilder builder = pathBuilder.get(condition.getKey());
-      query.where(builder.eq(condition.getValue()));
-
-      Object value = condition.getValue();
-      if (value instanceof Number) {
-        NumberPath numberPath = new NumberPath(value.getClass(), condition.getKey());
-        query.where(numberPath.eq(value));
-      } else if (value instanceof CommonEntity) {
-        EntityPathBase path = null;
-        if (value instanceof Order) {
-          path = QOrder.order;
-        } else if (value instanceof Client) {
-          path = QClient.client;
-        }
-        if (path == null) {
-          throw new IllegalArgumentException("Failed to process condition by object of class " + value.getClass().getCanonicalName());
-        }
-        query.where(path.eq(value));
-      }
-    }
-  }
-
-  public abstract QEntity getEntity();
-
-  protected final JPQLQuery getQuery() {
+  protected final JPQLQuery<Entity> getQuery() {
     return query;
   }
 
-  protected final void setQuery(JPQLQuery query) {
-    this.query = query;
-  }
-
-  @Override
+  @Transactional(readOnly = true)
   public final List<Entity> getAll() {
-    List<Entity> list = query.list(getEntity());
-    if (!lazyDataModel) {
-      commit();
-    }
-    return list;
+    return query.fetch();
   }
 
-  @Override
+  @Transactional(readOnly = true)
   public final int getCount() {
-    int count = (int) query.count();
-    commit();
-    return count;
+    return (int) query.fetchCount();
   }
 
-  private void commit() {
-    session.flush();
-    transaction.commit();
-    session.close();
-  }
 }

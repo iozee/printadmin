@@ -1,10 +1,9 @@
 package ru.iozee.common.criteria.jpqlfactory;
 
-import com.mysema.query.jpa.JPQLQuery;
-import org.hibernate.Session;
+import com.querydsl.jpa.JPQLQueryFactory;
 
 public interface IJPQLQueryFactory {
 
-  JPQLQuery getJPQLQuery(Session session);
+  JPQLQueryFactory getJPQLQueryFactory();
 
 }

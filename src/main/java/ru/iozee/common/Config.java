@@ -3,10 +3,6 @@ package ru.iozee.common;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;
 
-/**
- * @author izerenev
- *         Date: 28.11.2014
- */
 public class Config implements ServletContextListener {
 
   @Override

@@ -1,7 +1,9 @@
 package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.common.criteria.IOrderCriteria;
 import ru.iozee.common.criteria.hibernate.CommonHibernateCriteria;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.dao.LaminationDao;
@@ -42,6 +44,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Autowired
   private ClientService clientService;
+
+  @Autowired
+  @Lazy
+  private IOrderCriteria orderCriteria;
 
   @Override
   @Transactional(readOnly = true)
@@ -164,4 +170,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
   public Order getById(int id) {
     return orderDao.getById(id);
   }
+
+  @Override
+  public List<Order> getAllByCriteria(OrderSearchBean searchBean) {
+    return orderCriteria.getAllByCriteria(searchBean);
+  }
+
 }

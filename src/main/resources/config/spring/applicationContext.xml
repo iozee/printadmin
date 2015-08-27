@@ -20,6 +20,11 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
   <context:component-scan base-package="ru.iozee.easprint.dao"/>
   <context:component-scan base-package="ru.iozee.easprint.view.converters"/>
 
+  <!-- criteria-->
+  <bean class="ru.iozee.common.criteria.QOrderHibernateCriteria" id="orderCriteria" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QClientHibernateCriteria" id="clientCriteria" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QServiceHibernateCriteria" id="serviceCriteria" scope="prototype"/>
+
   <!-- To enable @Autowired -->
   <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
   <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor"/>
@@ -28,7 +33,7 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
   <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
-  <bean name="IJPQLQueryFactory" class="ru.iozee.common.criteria.jpqlfactory.HibernateJPQLQueryFactory"/>
+  <bean name="JPQLQueryFactory" class="ru.iozee.common.criteria.jpqlfactory.HibernateJPQLQueryFactory"/>
 
   <import resource="dataSource.xml"/>
   <import resource="hibernateSessionFactory.xml"/>

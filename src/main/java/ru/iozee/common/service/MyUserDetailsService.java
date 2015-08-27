@@ -16,14 +16,13 @@ import java.io.Serializable;
  *         Date: 26.02.14
  */
 @Service
-@Transactional
+@Transactional(readOnly = true)
 public class MyUserDetailsService implements UserDetailsService, Serializable {
 
   @Autowired
   private UserDao dao;
 
   @Override
-  @Transactional(readOnly = true)
   public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
     User user = dao.getUserByName(name);
     if (user != null) {

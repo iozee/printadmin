@@ -12,10 +12,6 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.Set;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
 @Entity
 @Table(name = "orders")
 @Access(AccessType.FIELD)

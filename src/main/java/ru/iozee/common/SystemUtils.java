@@ -12,10 +12,6 @@ import java.io.InputStream;
 import java.math.BigInteger;
 import java.util.*;
 
-/**
- * @author izerenev
- *         Date: 03.03.14
- */
 @Deprecated
 public class SystemUtils {
   private static final Logger LOG = LoggerFactory.getLogger(SystemUtils.class);

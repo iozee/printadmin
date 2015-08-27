@@ -1,30 +1,60 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
-import ru.iozee.common.dao.MySortOrder;
+import org.springframework.context.annotation.Scope;
+import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.querydsl.model.QOrder;
-import ru.iozee.easprint.querydsl.model.QOrderItem;
+import ru.iozee.easprint.querydsl.QOrder;
+import ru.iozee.easprint.querydsl.QOrderItem;
+import ru.iozee.easprint.service.OrderSearchBean;
 
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
+@Scope(value = "prototype")
 public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOrder> implements IOrderCriteria {
 
-  public QOrderHibernateCriteria() {
+  @Transactional(readOnly = true)
+  @Override
+  public List<Order> getAllByCriteria(OrderSearchBean searchBean) {
+    addOrderIdCondition(searchBean.getOrderId());
+    addStartDateCondition(searchBean.getStartDate());
+    addEndDateCondition(searchBean.getEndDate());
+    addDateBetweenCondition(searchBean.getStartDate(), searchBean.getEndDate());
+    addCostFromCondition(searchBean.getCostFrom());
+    addCostToCondition(searchBean.getCostTo());
+    addCostBetweenCondition(searchBean.getCostFrom(), searchBean.getCostTo());
+    addClientCondition(searchBean.getClient());
+    addStatusCondition(searchBean.getStatus());
+    addServicesCondition(searchBean.getServices());
+    return getAll();
   }
 
+  @Transactional(readOnly = true)
+  @Override
+  public int getCountByCriteria(OrderSearchBean searchBean) {
+    return getCount();
+  }
+
+  @Override
+  protected QOrder getEntity() {
+    return QOrder.order;
+  }
+
+  /*
   public QOrderHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
-    super(firstItemIndex, limit, sortField, sortOrder, conditions);
+    super(firstItemIndex, limit);
     processOrderIdCondition(conditions);
     processClientCondition(conditions);
     processStatusCondition(conditions);
   }
+  */
 
   private void processOrderIdCondition(Map<String, Object> conditions) {
     String orderIdFilter = (String) conditions.get("orderId");
@@ -57,82 +87,87 @@ public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOr
     }
   }
 
-  @Override
-  public QOrder getEntity() {
-    return QOrder.order;
+  private void addStatusCondition(OrderStatusEnum status) {
+    if (status == null) {
+      return;
+    }
+    switch (status) {
+      case NEW:
+        addNewStatusCondition();
+        break;
+      case IN_WORK:
+        addInWorkStatusCondition();
+        break;
+      case COMPLETE:
+        addCompleteStatusCondition();
+        break;
+    }
   }
 
-  @Override
-  public IOrderCriteria addOrderIdCondition(String orderId) {
-    setQuery(getQuery().where(getEntity().orderId.contains(orderId)));
-    return this;
+  private void addOrderIdCondition(String orderId) {
+    if (!Strings.isNullOrEmpty(orderId)) {
+      getQuery().where(getEntity().orderId.contains(orderId));
+    }
   }
 
-  @Override
-  public IOrderCriteria addClientCondition(Client client) {
-    setQuery(getQuery().where(getEntity().client.eq(client)));
-    return this;
+  private void addClientCondition(Client client) {
+    if (client != null) {
+      getQuery().where(getEntity().client.eq(client));
+    }
   }
 
-  @Override
-  public IOrderCriteria addServicesCondition(Collection<Service> services) {
-    setQuery(getQuery().innerJoin(getEntity().orderItems, QOrderItem.orderItem)
-        .where(QOrderItem.orderItem.service.in(services)));
-    return this;
+  private void addServicesCondition(Collection<Service> services) {
+    if (services != null && !services.isEmpty()) {
+      getQuery().innerJoin(getEntity().orderItems, QOrderItem.orderItem)
+          .where(QOrderItem.orderItem.service.in(services));
+    }
   }
 
-  @Override
-  public IOrderCriteria addDateBetweenCondition(Date startDate, Date endDate) {
-    setQuery(getQuery().where(getEntity().dateCreated.between(startDate, endDate)));
-    return this;
+  private void addDateBetweenCondition(Date startDate, Date endDate) {
+    if (startDate != null && endDate != null) {
+      getQuery().where(getEntity().dateCreated.between(startDate, endDate));
+    }
   }
 
-  @Override
-  public IOrderCriteria addStartDateCondition(Date startDate) {
-    setQuery(getQuery().where(getEntity().dateCreated.goe(startDate)));
-    return this;
+  private void addStartDateCondition(Date startDate) {
+    if (startDate != null) {
+      getQuery().where(getEntity().dateCreated.goe(startDate));
+    }
   }
 
-  @Override
-  public IOrderCriteria addEndDateCondition(Date endDate) {
-    setQuery(getQuery().where(getEntity().dateCreated.loe(endDate)));
-    return this;
+  private void addEndDateCondition(Date endDate) {
+    if (endDate != null) {
+      getQuery().where(getEntity().dateCreated.loe(endDate));
+    }
   }
 
-  @Override
-  public IOrderCriteria addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
-    setQuery(getQuery().where(getEntity().cost.between(costFrom, costTo)));
-    return this;
+  private void addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
+    if (costFrom != null && costTo != null) {
+      getQuery().where(getEntity().cost.between(costFrom, costTo));
+    }
   }
 
-  @Override
-  public IOrderCriteria addCostFromCondition(BigDecimal costFrom) {
-    setQuery(getQuery().where(getEntity().cost.goe(costFrom)));
-    return this;
+  private void addCostFromCondition(BigDecimal costFrom) {
+    if (costFrom != null) {
+      getQuery().where(getEntity().cost.goe(costFrom));
+    }
   }
 
-  @Override
-  public IOrderCriteria addCostToCondition(BigDecimal costTo) {
-    setQuery(getQuery().where(getEntity().cost.loe(costTo)));
-    return this;
+  private void addCostToCondition(BigDecimal costTo) {
+    if (costTo != null) {
+      getQuery().where(getEntity().cost.loe(costTo));
+    }
   }
 
-  @Override
-  public IOrderCriteria addNewStatusCondition() {
-    setQuery(getQuery().where(getEntity().readiness.eq((byte) 0)));
-    return this;
+  private void addNewStatusCondition() {
+    getQuery().where(getEntity().readiness.eq((byte) 0));
   }
 
-  @Override
-  public IOrderCriteria addInWorkStatusCondition() {
-    setQuery(getQuery().where(getEntity().readiness.between((byte) 1, (byte) 99)));
-    return this;
+  private void addInWorkStatusCondition() {
+    getQuery().where(getEntity().readiness.between((byte) 1, (byte) 99));
   }
 
-  @Override
-  public IOrderCriteria addCompleteStatusCondition() {
-    setQuery(getQuery().where(getEntity().readiness.eq((byte) 100)));
-    return this;
+  private void addCompleteStatusCondition() {
+    getQuery().where(getEntity().readiness.eq((byte) 100));
   }
-
 }

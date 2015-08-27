@@ -8,10 +8,6 @@ import ru.iozee.easprint.service.ClientService;
 
 import java.util.Map;
 
-/**
- * @author izerenev
- *         Date: 12.02.2015
- */
 @Deprecated
 public final class ClientHibernateCriteria extends CommonHibernateCriteria<Client> implements IClientCriteria {
 

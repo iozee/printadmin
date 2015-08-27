@@ -10,10 +10,6 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpSession;
 
-/**
- * @author izerenev
- *         Date: 10.04.2014
- */
 public class IozeeApplication implements ApplicationContextAware, ServletContextAware {
 
   private static ApplicationContext applicationContext;

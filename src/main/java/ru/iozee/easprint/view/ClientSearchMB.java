@@ -7,7 +7,6 @@ import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.criteria.QClientHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
-import ru.iozee.common.view.PFSortOrderConverter;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
@@ -107,7 +106,8 @@ public class ClientSearchMB implements Serializable {
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        QClientHibernateCriteria criteria = new QClientHibernateCriteria(first, pageSize, sortField, PFSortOrderConverter.getMySortOrder(sortOrder), filters);
+        // todo
+        QClientHibernateCriteria criteria = new QClientHibernateCriteria();
 
         if (!Strings.isNullOrEmpty(name)) {
           criteria.addNameCondition(name);

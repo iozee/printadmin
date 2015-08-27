@@ -13,10 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
+@Deprecated
 public abstract class CommonHibernateCriteria<Entity extends CommonEntity> implements ICommonCriteria<Entity> {
 
   private List<HibernateCriteriaTransformer> criteriaTransformers;
