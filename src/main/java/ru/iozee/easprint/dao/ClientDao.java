@@ -1,13 +1,9 @@
 package ru.iozee.easprint.dao;
 
-import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.CommonDaoImpl;
+import ru.iozee.common.dao.CommonDao;
+import ru.iozee.common.dao.CriteriaDao;
 import ru.iozee.easprint.model.Client;
+import ru.iozee.easprint.service.ClientCriteria;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
-@Repository
-public class ClientDao extends CommonDaoImpl<Client> {
+public interface ClientDao extends CommonDao<Client>, CriteriaDao<Client, ClientCriteria> {
 }

@@ -3,7 +3,7 @@ package ru.iozee.easprint.dao;
 import org.hibernate.envers.AuditReaderFactory;
 import org.hibernate.envers.query.AuditEntity;
 import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.CommonDaoImpl;
+import ru.iozee.common.dao.HibernateDaoImpl;
 import ru.iozee.easprint.dao.envers.EnversEntity;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
@@ -19,7 +19,7 @@ import java.util.List;
  *         Date: 05.06.2014
  */
 @Repository
-public class OrderItemDao extends CommonDaoImpl<OrderItem> {
+public class OrderItemDao extends HibernateDaoImpl<OrderItem> {
 
   public List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem) {
     List resultList = AuditReaderFactory.get(getSession())

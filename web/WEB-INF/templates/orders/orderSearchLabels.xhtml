@@ -12,33 +12,33 @@
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
-    <myLabel:orderSearchLabel label="Номер заказа содержит #{orderSearchMB.orderSearchBean.orderId}"
-                              clearField="#{orderSearchMB.orderSearchBean.orderId}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.orderId}"/>
+    <myLabel:orderSearchLabel label="Номер заказа содержит #{orderSearchMB.orderCriteria.orderId}"
+                              clearField="#{orderSearchMB.orderCriteria.orderId}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.orderId}"/>
 
-    <myLabel:orderSearchLabel label="Клиент #{orderSearchMB.orderSearchBean.client.name}"
-                              clearField="#{orderSearchMB.orderSearchBean.client}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.client}"/>
+    <myLabel:orderSearchLabel label="Клиент #{orderSearchMB.orderCriteria.client.name}"
+                              clearField="#{orderSearchMB.orderCriteria.client}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.client}"/>
 
-    <myLabel:orderSearchLabel label="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.orderSearchBean.startDate)}"
-                              clearField="#{orderSearchMB.orderSearchBean.startDate}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.startDate}"/>
+    <myLabel:orderSearchLabel label="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.orderCriteria.startDate)}"
+                              clearField="#{orderSearchMB.orderCriteria.startDate}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.startDate}"/>
 
-    <myLabel:orderSearchLabel label="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.orderSearchBean.endDate)}"
-                              clearField="#{orderSearchMB.orderSearchBean.endDate}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.endDate}"/>
+    <myLabel:orderSearchLabel label="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.orderCriteria.endDate)}"
+                              clearField="#{orderSearchMB.orderCriteria.endDate}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.endDate}"/>
 
-    <myLabel:orderSearchLabel label="Сумма от #{orderSearchMB.orderSearchBean.costFrom}"
-                              clearField="#{orderSearchMB.orderSearchBean.costFrom}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.costFrom}"/>
+    <myLabel:orderSearchLabel label="Сумма от #{orderSearchMB.orderCriteria.costFrom}"
+                              clearField="#{orderSearchMB.orderCriteria.costFrom}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.costFrom}"/>
 
-    <myLabel:orderSearchLabel label="Сумма до #{orderSearchMB.orderSearchBean.costTo}"
-                              clearField="#{orderSearchMB.orderSearchBean.costTo}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.costTo}"/>
+    <myLabel:orderSearchLabel label="Сумма до #{orderSearchMB.orderCriteria.costTo}"
+                              clearField="#{orderSearchMB.orderCriteria.costTo}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.costTo}"/>
 
-    <myLabel:orderSearchLabel label="Статус #{orderSearchMB.orderSearchBean.status.name}"
-                              clearField="#{orderSearchMB.orderSearchBean.status}"
-                              rendered="#{not empty orderSearchMB.orderSearchBean.status}"/>
+    <myLabel:orderSearchLabel label="Статус #{orderSearchMB.orderCriteria.status.name}"
+                              clearField="#{orderSearchMB.orderCriteria.status}"
+                              rendered="#{not empty orderSearchMB.orderCriteria.status}"/>
 
     <myLabel:orderSearchByServiceLabel serviceEnum="#{ServiceEnum.NOTEBOOK}"/>
 

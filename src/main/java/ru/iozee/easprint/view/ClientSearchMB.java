@@ -1,13 +1,12 @@
 package ru.iozee.easprint.view;
 
-import com.google.common.base.Strings;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.criteria.QClientHibernateCriteria;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
+import ru.iozee.easprint.service.ClientCriteria;
 import ru.iozee.easprint.service.ClientService;
 
 import javax.annotation.PostConstruct;
@@ -25,70 +24,17 @@ public class ClientSearchMB implements Serializable {
 
   private LazyDataModel<Client> lazyDataModel;
 
-  private String name;
-
-  private String mobileFirst;
-
-  private String phoneFirst;
-
-  private String email;
-
-  private Integer ordersCountFrom;
-
-  private Integer ordersCountTo;
+  private ClientCriteria clientCriteria;
 
   @PostConstruct
   public void init() {
     clientService = MyBeansFactory.getInstance().getClientService();
+    clientCriteria = new ClientCriteria();
     initDataModel();
   }
 
-  public String getName() {
-    return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
-  }
-
-  public String getMobileFirst() {
-    return mobileFirst;
-  }
-
-  public void setMobileFirst(String mobileFirst) {
-    this.mobileFirst = mobileFirst;
-  }
-
-  public String getPhoneFirst() {
-    return phoneFirst;
-  }
-
-  public void setPhoneFirst(String phoneFirst) {
-    this.phoneFirst = phoneFirst;
-  }
-
-  public Integer getOrdersCountFrom() {
-    return ordersCountFrom;
-  }
-
-  public void setOrdersCountFrom(Integer ordersCountFrom) {
-    this.ordersCountFrom = ordersCountFrom;
-  }
-
-  public void setOrdersCountTo(Integer ordersCountTo) {
-    this.ordersCountTo = ordersCountTo;
-  }
-
-  public String getEmail() {
-    return email;
-  }
-
-  public void setEmail(String email) {
-    this.email = email;
-  }
-
-  public Integer getOrdersCountTo() {
-    return ordersCountTo;
+  public ClientCriteria getClientCriteria() {
+    return clientCriteria;
   }
 
   public LazyDataModel<Client> getLazyDataModel() {
@@ -105,72 +51,17 @@ public class ClientSearchMB implements Serializable {
 
       @Override
       public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-
-        // todo
-        QClientHibernateCriteria criteria = new QClientHibernateCriteria();
-
-        if (!Strings.isNullOrEmpty(name)) {
-          criteria.addNameCondition(name);
-        }
-
-        if (!Strings.isNullOrEmpty(mobileFirst)) {
-          criteria.addMobileFirstCondition(mobileFirst);
-        }
-
-        if (!Strings.isNullOrEmpty(phoneFirst)) {
-          criteria.addPhoneFirstCondition(phoneFirst);
-        }
-
-        if (!Strings.isNullOrEmpty(email)) {
-          criteria.addEmailCondition(email);
-        }
-
-        if (ordersCountFrom != null && ordersCountTo != null) {
-          criteria.addOrdersCountBetweenCondition(ordersCountFrom, ordersCountTo);
-        } else {
-          if (ordersCountFrom != null) {
-            criteria.addOrdersCountFromCondition(ordersCountFrom);
-          }
-          if (ordersCountTo != null) {
-            criteria.addOrdersCountToCondition(ordersCountTo);
-          }
-        }
-
-        List<Client> result = criteria.getAll();
-        lazyDataModel.setRowCount(criteria.getCount());
+        List<Client> result = clientService.getAllByCriteria(clientCriteria);
+        lazyDataModel.setRowCount(clientService.getCountByCriteria(clientCriteria));
         return result;
       }
     };
   }
 
-  public List<Client> completeClientByPhone(String phone) {
-    QClientHibernateCriteria qClientCriteria = new QClientHibernateCriteria();
-    qClientCriteria.setLimit(10);
-    if (!Strings.isNullOrEmpty(phone)) {
-      qClientCriteria.addMobileFirstCondition(phone);
-    }
-    return qClientCriteria.getAll();
-  }
-
   public List<Client> completeClientByName(String name) {
-    QClientHibernateCriteria qClientCriteria = new QClientHibernateCriteria();
-    qClientCriteria.setLimit(10);
-    if (!Strings.isNullOrEmpty(name)) {
-      qClientCriteria.addNameCondition(name);
-    }
-    return qClientCriteria.getAll();
-  }
-
-  /**
-   * Reset search criteria
-   */
-  public void resetSearch() {
-    name = null;
-    mobileFirst = null;
-    phoneFirst = null;
-    email = null;
-    ordersCountFrom = null;
-    ordersCountTo = null;
+    ClientCriteria clientCriteria = new ClientCriteria();
+    clientCriteria.setName(name);
+    return clientService.getAllByCriteria(clientCriteria);
   }
 
   public void onClientSelect(SelectEvent event) {

@@ -3,14 +3,13 @@ package ru.iozee.easprint.service;
 import org.springframework.security.access.prepost.PreAuthorize;
 import ru.iozee.common.model.CommonEntity;
 import ru.iozee.common.security.SPELSecurityExpressions;
-import ru.iozee.common.service.LazyViewService;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 
 import java.util.List;
 
 @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
-public interface OrderService extends LazyViewService<Order> {
+public interface OrderService {
 
   List<Order> getOrdersByClient(Client client);
 
@@ -30,8 +29,6 @@ public interface OrderService extends LazyViewService<Order> {
 
   <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls);
 
-  int getAllCount();
-
   List<Lamination> getAllLaminations();
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
@@ -43,10 +40,12 @@ public interface OrderService extends LazyViewService<Order> {
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   void delete(Order entity);
 
-  void refreshOrderInSession(Order order);
-
   Order getById(int id);
 
-  List<Order> getAllByCriteria(OrderSearchBean searchBean);
+  List<Order> getAllByCriteria(OrderCriteria criteria);
+
+  int getCountByCriteria(OrderCriteria criteria);
+
+  List<Order> getAll();
 
 }

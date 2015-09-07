@@ -2,7 +2,7 @@ package ru.iozee.easprint.dao;
 
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.CommonDaoImpl;
+import ru.iozee.common.dao.HibernateDaoImpl;
 import ru.iozee.common.utils.CriteriaUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.model.OrderItemStatus;
@@ -12,7 +12,7 @@ import ru.iozee.easprint.model.OrderItemStatus;
  *         Date: 10.06.2014
  */
 @Repository
-public class OrderItemStatusDao extends CommonDaoImpl<OrderItemStatus> {
+public class OrderItemStatusDao extends HibernateDaoImpl<OrderItemStatus> {
 
   public OrderItemStatus getStatusByCode(OrderItemStatusEnum status) {
     OrderItemStatus result = CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("code", status.toString())));

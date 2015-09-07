@@ -1,12 +1,9 @@
 package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.IOrderCriteria;
-import ru.iozee.common.criteria.hibernate.CommonHibernateCriteria;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.dao.LaminationDao;
+import ru.iozee.easprint.dao.LaminationHibernateDao;
 import ru.iozee.easprint.dao.MaterialDao;
 import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
@@ -19,10 +16,6 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @org.springframework.stereotype.Service
 @Transactional
 public class OrderServiceImpl implements OrderService, Serializable {
@@ -40,26 +33,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
   private OrderItemService orderItemService;
 
   @Autowired
-  private LaminationDao laminationDao;
+  private LaminationHibernateDao laminationDao;
 
   @Autowired
   private ClientService clientService;
-
-  @Autowired
-  @Lazy
-  private IOrderCriteria orderCriteria;
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<Order> getAllByCriteria(CommonHibernateCriteria criteria) {
-    return orderDao.getByCriteria(criteria);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getObjectsCount(CommonHibernateCriteria criteria) {
-    return orderDao.getCountByCriteria(criteria);
-  }
 
   @Override
   public Order create(Order order, List<OrderItem> orderItemList) {
@@ -96,7 +73,9 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public List<Order> getOrdersByClient(Client client) {
-    return orderDao.getOrdersByClient(client);
+    OrderCriteria criteria = new OrderCriteria();
+    criteria.setClient(client);
+    return orderDao.getAllByCriteria(criteria);
   }
 
   @Override
@@ -120,13 +99,15 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public Order getFirstOrder() {
-    return orderDao.getFirstDESC("id");
+    throw new UnsupportedOperationException();
   }
 
   @Override
   @Transactional(readOnly = true)
   public int getOrdersCountByStatus(OrderStatusEnum status) {
-    return orderDao.getOrdersCountByStatus(orderStatusDao.getStatusByCode(status.toString()));
+    OrderCriteria criteria = new OrderCriteria();
+    criteria.setStatus(status);
+    return orderDao.getCountByCriteria(criteria);
   }
 
   @Override
@@ -157,23 +138,27 @@ public class OrderServiceImpl implements OrderService, Serializable {
   }
 
   @Override
-  public int getAllCount() {
-    return orderDao.getAllCount();
-  }
-
-  @Override
-  public void refreshOrderInSession(Order order) {
-    orderDao.refresh(order);
-  }
-
-  @Override
+  @Transactional(readOnly = true)
   public Order getById(int id) {
     return orderDao.getById(id);
   }
 
   @Override
-  public List<Order> getAllByCriteria(OrderSearchBean searchBean) {
-    return orderCriteria.getAllByCriteria(searchBean);
+  @Transactional(readOnly = true)
+  public List<Order> getAllByCriteria(OrderCriteria criteria) {
+    return orderDao.getAllByCriteria(criteria);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public int getCountByCriteria(OrderCriteria criteria) {
+    return orderDao.getCountByCriteria(criteria);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
+  public List<Order> getAll() {
+    return orderDao.getAll();
   }
 
 }

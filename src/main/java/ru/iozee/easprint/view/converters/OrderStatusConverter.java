@@ -1,5 +1,6 @@
 package ru.iozee.easprint.view.converters;
 
+import com.google.common.base.Strings;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -17,7 +18,7 @@ import javax.faces.convert.Converter;
 public class OrderStatusConverter implements Converter {
 
   public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (submittedValue == null || submittedValue.equals("")) {
+    if (Strings.isNullOrEmpty(submittedValue)) {
       return null;
     }
     return OrderStatusEnum.valueOf(submittedValue);

@@ -3,7 +3,6 @@ package ru.iozee.common.criteria;
 import com.querydsl.core.types.dsl.EntityPathBase;
 import com.querydsl.jpa.JPQLQuery;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.criteria.jpqlfactory.IJPQLQueryFactory;
 import ru.iozee.common.model.CommonEntity;
@@ -11,8 +10,7 @@ import ru.iozee.common.model.CommonEntity;
 import javax.annotation.PostConstruct;
 import java.util.List;
 
-@Scope(value = "prototype")
-public abstract class QCommonHibernateCriteria<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> {
+public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> {
 
   @Autowired
   private IJPQLQueryFactory queryFactory;
@@ -20,11 +18,12 @@ public abstract class QCommonHibernateCriteria<Entity extends CommonEntity, QEnt
   private JPQLQuery<Entity> query;
 
   @PostConstruct
-  public void init() {
+  public void init1() {
     query = queryFactory.getJPQLQueryFactory().selectFrom(getEntity());
+    System.out.println(1);
   }
 
-  public void setLimit(int limit) {
+  public final void setLimit(int limit) {
     query.limit(limit);
   }
 

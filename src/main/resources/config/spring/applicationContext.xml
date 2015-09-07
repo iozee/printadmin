@@ -10,20 +10,23 @@ http://www.springframework.org/schema/context/spring-context.xsd
 http://www.springframework.org/schema/aop
 http://www.springframework.org/schema/aop/spring-aop.xsd">
 
-  <bean id="applicationContext" class="ru.iozee.common.IozeeApplication"/>
+  <bean class="ru.iozee.common.IozeeApplication"/>
 
-  <bean id="myBeansFactory" class="ru.iozee.common.MyBeansFactory"/>
+  <bean class="ru.iozee.common.MyBeansFactory"/>
 
   <context:annotation-config/>
 
-  <context:component-scan base-package="ru.iozee.common.dao"/>
-  <context:component-scan base-package="ru.iozee.easprint.dao"/>
   <context:component-scan base-package="ru.iozee.easprint.view.converters"/>
 
+  <!-- dao -->
+  <context:component-scan base-package="ru.iozee.common.dao"/>
+  <context:component-scan base-package="ru.iozee.easprint.dao"/>
+
   <!-- criteria-->
-  <bean class="ru.iozee.common.criteria.QOrderHibernateCriteria" id="orderCriteria" scope="prototype"/>
-  <bean class="ru.iozee.common.criteria.QClientHibernateCriteria" id="clientCriteria" scope="prototype"/>
-  <bean class="ru.iozee.common.criteria.QServiceHibernateCriteria" id="serviceCriteria" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QOrderRepository" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QClientRepository" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QServiceRepository" scope="prototype"/>
+  <bean class="ru.iozee.common.criteria.QUserRepository" scope="prototype"/>
 
   <!-- To enable @Autowired -->
   <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
@@ -33,7 +36,7 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
   <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
-  <bean name="JPQLQueryFactory" class="ru.iozee.common.criteria.jpqlfactory.HibernateJPQLQueryFactory"/>
+  <bean class="ru.iozee.common.criteria.jpqlfactory.HibernateJPQLQueryFactory"/>
 
   <import resource="dataSource.xml"/>
   <import resource="hibernateSessionFactory.xml"/>

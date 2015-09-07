@@ -1,7 +1,7 @@
 package ru.iozee.easprint.dao;
 
 import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.CommonDaoImpl;
+import ru.iozee.common.dao.HibernateDaoImpl;
 import ru.iozee.easprint.model.Machine;
 
 /**
@@ -9,5 +9,5 @@ import ru.iozee.easprint.model.Machine;
  *         Date: 08.05.2014
  */
 @Repository
-public class MachineDao extends CommonDaoImpl<Machine> {
+public class MachineDao extends HibernateDaoImpl<Machine> {
 }

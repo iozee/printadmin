@@ -5,7 +5,7 @@ import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.service.OrderSearchBean;
+import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
 
 import javax.annotation.PostConstruct;
@@ -25,12 +25,12 @@ public class OrderSearchMB implements Serializable {
 
   private LazyDataModel<Order> lazyDataModel;
 
-  private OrderSearchBean orderSearchBean;
+  private OrderCriteria orderCriteria;
 
   @PostConstruct
   public void init() {
     orderService = MyBeansFactory.getInstance().getOrderService();
-    orderSearchBean = new OrderSearchBean();
+    orderCriteria = new OrderCriteria();
     initDataModel();
   }
 
@@ -47,15 +47,15 @@ public class OrderSearchMB implements Serializable {
 
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        List<Order> result = orderService.getAllByCriteria(orderSearchBean);
-        lazyDataModel.setRowCount(0);
+        List<Order> result = orderService.getAllByCriteria(orderCriteria);
+        lazyDataModel.setRowCount(orderService.getCountByCriteria(orderCriteria));
         return result;
       }
     };
   }
 
-  public OrderSearchBean getOrderSearchBean() {
-    return orderSearchBean;
+  public OrderCriteria getOrderCriteria() {
+    return orderCriteria;
   }
 
   public String convertDate(Date date) {
@@ -63,10 +63,10 @@ public class OrderSearchMB implements Serializable {
   }
 
   public boolean containsService(ServiceEnum serviceEnum) {
-    return orderSearchBean.containsService(serviceEnum);
+    return orderCriteria.containsService(serviceEnum);
   }
 
   public void removeService(ServiceEnum serviceEnum) {
-    orderSearchBean.removeService(serviceEnum);
+    orderCriteria.removeService(serviceEnum);
   }
 }

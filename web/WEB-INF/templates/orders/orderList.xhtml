@@ -88,11 +88,11 @@
                                 <h:panelGrid columns="1">
 
                                     Номер заказа содержит
-                                    <p:inputText value="#{orderSearchMB.orderSearchBean.orderId}" id="orderId"/>
+                                    <p:inputText value="#{orderSearchMB.orderCriteria.orderId}" id="orderId"/>
 
                                     <br/>
 
-                                    <p:selectOneMenu value="#{orderSearchMB.orderSearchBean.client}"
+                                    <p:selectOneMenu value="#{orderSearchMB.orderCriteria.client}"
                                                      id="orderClient"
                                                      converter="#{clientConverter}"
                                                      var="cl"
@@ -110,7 +110,7 @@
 
                                         <!-- not masked: stale values even after update with null value (browser cache) -->
                                         <p:calendar id="startDate"
-                                                    value="#{orderSearchMB.orderSearchBean.startDate}"
+                                                    value="#{orderSearchMB.orderCriteria.startDate}"
                                                     maxdate="#{of:formatDate(now, 'dd.MM.yyyy')}"
                                                     pattern="dd.MM.yyyy"
                                                     readonlyInput="true"
@@ -124,8 +124,8 @@
                                         <p:watermark for="startDate" value="с"/>
 
                                         <p:calendar id="endDate"
-                                                    value="#{orderSearchMB.orderSearchBean.endDate}"
-                                                    mindate="#{orderSearchMB.orderSearchBean.startDate != null ? orderSearchMB.orderSearchBean.startDate : ''}"
+                                                    value="#{orderSearchMB.orderCriteria.endDate}"
+                                                    mindate="#{orderSearchMB.orderCriteria.startDate != null ? orderSearchMB.orderCriteria.startDate : ''}"
                                                     maxdate="#{of:formatDate(now, 'dd.MM.yyyy')}"
                                                     pattern="dd.MM.yyyy"
                                                     readonlyInput="true"
@@ -137,18 +137,18 @@
                                     </p:fieldset>
 
                                     <p:fieldset legend="Сумма">
-                                        <pe:inputNumber value="#{orderSearchMB.orderSearchBean.costFrom}" id="costFrom"
+                                        <pe:inputNumber value="#{orderSearchMB.orderCriteria.costFrom}" id="costFrom"
                                                         decimalPlaces="0"/>
                                         <p:watermark for="costFrom" value="от"/>
 
-                                        <pe:inputNumber value="#{orderSearchMB.orderSearchBean.costTo}" id="costTo" decimalPlaces="0"/>
+                                        <pe:inputNumber value="#{orderSearchMB.orderCriteria.costTo}" id="costTo" decimalPlaces="0"/>
                                         <p:watermark for="costTo" value="до"/>
 
                                     </p:fieldset>
 
                                     <br/>
 
-                                    <p:selectOneMenu value="#{orderSearchMB.orderSearchBean.status}"
+                                    <p:selectOneMenu value="#{orderSearchMB.orderCriteria.status}"
                                                      converter="#{orderStatusConverter}">
                                         <f:selectItem itemLabel="Статус"
                                                       itemValue="#{null}"/>
@@ -162,7 +162,7 @@
 
                                     <br/>
 
-                                    <p:selectManyMenu value="#{orderSearchMB.orderSearchBean.services}"
+                                    <p:selectManyMenu value="#{orderSearchMB.orderCriteria.services}"
                                                       scrollHeight="100"
                                                       converter="#{serviceConverter}"
                                                       var="service"
@@ -219,7 +219,7 @@
                     styleClass="orderTableForm">
 
                 <p:outputPanel styleClass="searchLabels"
-                               rendered="#{orderSearchMB.orderSearchBean.isSearchOn()}">
+                               rendered="#{orderSearchMB.orderCriteria.isSearchOn()}">
                     <ui:include src="orderSearchLabels.xhtml"/>
                 </p:outputPanel>
 

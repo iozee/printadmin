@@ -14,7 +14,7 @@ import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderItemService;
-import ru.iozee.easprint.service.OrderSearchBean;
+import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
@@ -175,7 +175,7 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAllByCriteria(new OrderSearchBean())) {
+      for (Order order : orderService.getAllByCriteria(new OrderCriteria())) {
         allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
       }
     }
@@ -189,10 +189,6 @@ public class OrderCreationMB implements Serializable {
   public List<Order> getOrdersByClient(Client client) {
     return Collections.emptyList();
     // return orderService.getOrdersByClient(client);
-  }
-
-  public int getAllOrdersCount() {
-    return orderService.getAllCount();
   }
 
   public int getNewOrdersCount() {
@@ -224,7 +220,7 @@ public class OrderCreationMB implements Serializable {
 
   public void addOrderItem() {
     orderItemService.createOrderItem(orderItem);
-    orderService.refreshOrderInSession(order);
+    //orderService.refreshOrderInSession(order);
     ViewUtils.showMessage("Позиция успешно добавлена к заказу " + order.getOrderId());
     RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
   }
@@ -236,7 +232,7 @@ public class OrderCreationMB implements Serializable {
     if (order.getId() == 0) {
       orderItemList.remove(orderItem);
     } else {
-      orderService.refreshOrderInSession(order);
+      //orderService.refreshOrderInSession(order);
       message += " " + order.getOrderId();
     }
     ViewUtils.showMessage(message);
@@ -253,7 +249,7 @@ public class OrderCreationMB implements Serializable {
     }
     OrderItemStatus newStatus = statusLink.getNextStatus();
     orderItemService.setStatus(newStatus, orderItem);
-    orderService.refreshOrderInSession(order);
+    //orderService.refreshOrderInSession(order);
     if (newStatus.getCode().equals(OrderItemStatusEnum.COMPLETE.name())) {
       RequestContext.getCurrentInstance().update("orderTableForm");
     }
@@ -265,7 +261,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
-    OrderSearchBean searchBean = new OrderSearchBean();
+    OrderCriteria searchBean = new OrderCriteria();
     searchBean.setOrderId(e.getTimelineEvent().getData().toString());
     order = orderService.getAllByCriteria(searchBean).get(0);
   }

@@ -1,7 +1,7 @@
 package ru.iozee.easprint.dao;
 
 import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.CommonDaoImpl;
+import ru.iozee.common.dao.HibernateDaoImpl;
 import ru.iozee.easprint.model.OrderMaterial;
 
 /**
@@ -9,5 +9,5 @@ import ru.iozee.easprint.model.OrderMaterial;
  *         Date: 28.09.2014
  */
 @Repository
-public class OrderMaterialDao extends CommonDaoImpl<OrderMaterial> {
+public class OrderMaterialDao extends HibernateDaoImpl<OrderMaterial> {
 }

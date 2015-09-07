@@ -1,20 +1,24 @@
 package ru.iozee.common.dao;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Repository;
+import ru.iozee.common.criteria.QUserRepository;
 import ru.iozee.common.model.Role;
 import ru.iozee.common.model.User;
 
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * @author izerenev
- *         Date: 26.02.14
- */
 @Repository
-public class UserDaoImpl extends CommonDaoImpl<User> implements UserDao {
+public class UserDaoImpl extends HibernateDaoImpl<User> implements UserDao {
+
+  @Autowired
+  @Lazy
+  private QUserRepository userRepository;
+
   @Override
   public void register(User user) {
     create(user);
@@ -22,7 +26,7 @@ public class UserDaoImpl extends CommonDaoImpl<User> implements UserDao {
 
   @Override
   public User getUserByName(String name) {
-    return getByName(name);
+    return userRepository.getUserByName(name);
   }
 
   @Override
@@ -34,4 +38,5 @@ public class UserDaoImpl extends CommonDaoImpl<User> implements UserDao {
     }
     return authorities;
   }
+
 }

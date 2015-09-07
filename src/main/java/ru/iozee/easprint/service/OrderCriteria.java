@@ -11,7 +11,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-public class OrderSearchBean {
+public class OrderCriteria implements ICriteria {
 
   private String orderId;
 
@@ -96,7 +96,7 @@ public class OrderSearchBean {
   /**
    * Reset search criteria
    */
-  public void resetSearch() {
+  public void reset() {
     orderId = null;
     client = null;
     startDate = null;

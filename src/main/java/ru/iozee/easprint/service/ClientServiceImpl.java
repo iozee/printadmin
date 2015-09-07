@@ -3,8 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.criteria.hibernate.CommonHibernateCriteria;
-import ru.iozee.easprint.dao.ClientDao;
+import ru.iozee.easprint.dao.ClientDaoImpl;
 import ru.iozee.easprint.model.Client;
 
 import java.io.Serializable;
@@ -15,7 +14,7 @@ import java.util.List;
 public class ClientServiceImpl implements ClientService, Serializable {
 
   @Autowired
-  private ClientDao dao;
+  private ClientDaoImpl dao;
 
   @Override
   public Client getById(int id) {
@@ -29,20 +28,18 @@ public class ClientServiceImpl implements ClientService, Serializable {
   }
 
   @Override
-  @Transactional(readOnly = true)
-  public List<Client> getAllByCriteria(CommonHibernateCriteria criteria) {
-    return dao.getByCriteria(criteria);
+  public List<Client> getAllByCriteria(ClientCriteria criteria) {
+    return dao.getAllByCriteria(criteria);
+  }
+
+  @Override
+  public int getCountByCriteria(ClientCriteria criteria) {
+    return dao.getCountByCriteria(criteria);
   }
 
   @Override
   public Client create(Client client) {
     return dao.create(client);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public int getObjectsCount(CommonHibernateCriteria сriteria) {
-    return dao.getCountByCriteria(сriteria);
   }
 
   @Override

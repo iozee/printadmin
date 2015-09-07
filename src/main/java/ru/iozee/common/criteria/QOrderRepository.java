@@ -1,45 +1,38 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
-import org.springframework.context.annotation.Scope;
-import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.Service;
 import ru.iozee.easprint.querydsl.QOrder;
 import ru.iozee.easprint.querydsl.QOrderItem;
-import ru.iozee.easprint.service.OrderSearchBean;
+import ru.iozee.easprint.service.OrderCriteria;
 
+import javax.annotation.PostConstruct;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
-import java.util.List;
 import java.util.Map;
 
-@Scope(value = "prototype")
-public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOrder> implements IOrderCriteria {
+public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder, OrderCriteria> {
 
-  @Transactional(readOnly = true)
-  @Override
-  public List<Order> getAllByCriteria(OrderSearchBean searchBean) {
-    addOrderIdCondition(searchBean.getOrderId());
-    addStartDateCondition(searchBean.getStartDate());
-    addEndDateCondition(searchBean.getEndDate());
-    addDateBetweenCondition(searchBean.getStartDate(), searchBean.getEndDate());
-    addCostFromCondition(searchBean.getCostFrom());
-    addCostToCondition(searchBean.getCostTo());
-    addCostBetweenCondition(searchBean.getCostFrom(), searchBean.getCostTo());
-    addClientCondition(searchBean.getClient());
-    addStatusCondition(searchBean.getStatus());
-    addServicesCondition(searchBean.getServices());
-    return getAll();
+  @PostConstruct
+  public void init3() {
+    System.out.println(3);
   }
 
-  @Transactional(readOnly = true)
-  @Override
-  public int getCountByCriteria(OrderSearchBean searchBean) {
-    return getCount();
+  protected void applyCriteria(OrderCriteria criteria) {
+    addOrderIdCondition(criteria.getOrderId());
+    addStartDateCondition(criteria.getStartDate());
+    addEndDateCondition(criteria.getEndDate());
+    addDateBetweenCondition(criteria.getStartDate(), criteria.getEndDate());
+    addCostFromCondition(criteria.getCostFrom());
+    addCostToCondition(criteria.getCostTo());
+    addCostBetweenCondition(criteria.getCostFrom(), criteria.getCostTo());
+    addClientCondition(criteria.getClient());
+    addStatusCondition(criteria.getStatus());
+    addServicesCondition(criteria.getServices());
   }
 
   @Override
@@ -48,7 +41,7 @@ public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOr
   }
 
   /*
-  public QOrderHibernateCriteria(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
+  public QOrderRepository(int firstItemIndex, int limit, String sortField, MySortOrder sortOrder, Map<String, Object> conditions) {
     super(firstItemIndex, limit);
     processOrderIdCondition(conditions);
     processClientCondition(conditions);
@@ -110,7 +103,7 @@ public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOr
     }
   }
 
-  private void addClientCondition(Client client) {
+  public void addClientCondition(Client client) {
     if (client != null) {
       getQuery().where(getEntity().client.eq(client));
     }
@@ -170,4 +163,5 @@ public class QOrderHibernateCriteria extends QCommonHibernateCriteria<Order, QOr
   private void addCompleteStatusCondition() {
     getQuery().where(getEntity().readiness.eq((byte) 100));
   }
+
 }
