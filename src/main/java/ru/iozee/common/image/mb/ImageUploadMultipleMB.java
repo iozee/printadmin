@@ -9,10 +9,6 @@ import javax.faces.bean.RequestScoped;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 19.03.2014
- */
 @ManagedBean
 @RequestScoped
 @Component

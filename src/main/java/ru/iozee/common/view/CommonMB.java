@@ -4,10 +4,6 @@ import javax.faces.bean.ApplicationScoped;
 import javax.inject.Named;
 import java.io.Serializable;
 
-/**
- * @author izerenev
- *         Date: 05.02.2015
- */
 @Named
 @ApplicationScoped
 public class CommonMB implements Serializable {

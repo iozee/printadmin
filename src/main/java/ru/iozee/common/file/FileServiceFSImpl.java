@@ -7,10 +7,6 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 
-/**
- * @author izerenev
- *         Date: 24.03.2014
- */
 public class FileServiceFSImpl implements FileService {
   @Override
   public File getFileById(String id) {

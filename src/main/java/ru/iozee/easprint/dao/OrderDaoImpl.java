@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.criteria.QOrderRepository;
 import ru.iozee.common.dao.CriteriaDao;
-import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.service.OrderCriteria;
 
@@ -17,12 +16,6 @@ public class OrderDaoImpl implements CriteriaDao<Order, OrderCriteria>  {
   @Autowired
   @Lazy
   protected QOrderRepository orderRepository;
-
-  public int getOrdersCountByStatus(OrderStatusEnum status) {
-    OrderCriteria criteria = new OrderCriteria();
-    criteria.setStatus(status);
-    return orderRepository.getCountByCriteria(criteria);
-  }
 
   @Override
   public List<Order> getAllByCriteria(OrderCriteria criteria) {

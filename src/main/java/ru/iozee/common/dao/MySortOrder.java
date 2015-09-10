@@ -2,10 +2,6 @@ package ru.iozee.common.dao;
 
 import org.hibernate.criterion.Order;
 
-/**
- * @author izerenev
- *         Date: 15.05.2014
- */
 public enum MySortOrder {
 
   ASCENDING, DESCENDING, UNSORTED;

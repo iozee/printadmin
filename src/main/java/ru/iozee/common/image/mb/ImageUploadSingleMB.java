@@ -12,10 +12,6 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.RequestScoped;
 import java.io.IOException;
 
-/**
- * @author izerenev
- *         Date: 19.03.2014
- */
 @ManagedBean
 @RequestScoped
 @Component

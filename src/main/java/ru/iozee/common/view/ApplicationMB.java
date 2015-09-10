@@ -4,10 +4,6 @@ import javax.faces.bean.ApplicationScoped;
 import javax.inject.Named;
 import java.util.Date;
 
-/**
- * @author izerenev
- *         Date: 18.12.2014
- */
 @Named
 @ApplicationScoped
 public class ApplicationMB {

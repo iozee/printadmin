@@ -8,10 +8,6 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.*;
 
-/**
- * @author izerenev
- *         Date: 22.03.2014
- */
 public class ImageResizer {
 
   public InputStream resize(InputStream image, String thumbRelativePath, int width, int height) throws IOException {
