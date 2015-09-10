@@ -3,7 +3,7 @@ package ru.iozee.easprint.service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.easprint.dao.LaminationHibernateDao;
+import ru.iozee.easprint.dao.LaminationDao;
 import ru.iozee.easprint.dao.MaterialDao;
 import ru.iozee.easprint.dao.OrderDao;
 import ru.iozee.easprint.dao.OrderStatusDao;
@@ -33,7 +33,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   private OrderItemService orderItemService;
 
   @Autowired
-  private LaminationHibernateDao laminationDao;
+  private LaminationDao laminationDao;
 
   @Autowired
   private ClientService clientService;
@@ -43,8 +43,8 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setDateCreated(new Date());
     order.setTimeCreated(new Date());
     order.setOrderId(getNewOrderId());
-    order = orderDao.create(order);
-    order.setOrderItems(new HashSet<OrderItem>(orderItemList));
+    order = orderDao.save(order);
+    order.setOrderItems(new HashSet<>(orderItemList));
     for (OrderItem orderItem : orderItemList) {
       orderItemService.createOrderItem(orderItem);
     }
@@ -53,13 +53,13 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Lamination> getAllLaminations() {
-    return laminationDao.getAll();
+  public Iterable<Lamination> getAllLaminations() {
+    return laminationDao.findAll();
   }
 
   @Override
   public void update(Order order) {
-    orderDao.update(order);
+    orderDao.save(order);
   }
 
   @Override
@@ -81,19 +81,19 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public OrderStatus getStatusById(int id) {
-    return orderStatusDao.getById(id);
+    return orderStatusDao.findOne(id);
   }
 
   @Override
   @Transactional(readOnly = true)
   public OrderStatus getStatusByCode(String code) {
-    return orderStatusDao.getStatusByCode(code);
+    return orderStatusDao.findByCode(code);
   }
 
   @Override
   @Transactional(readOnly = true)
-  public List<OrderStatus> getAllStatuses() {
-    return orderStatusDao.getAll();
+  public Iterable<OrderStatus> getAllStatuses() {
+    return orderStatusDao.findAll();
   }
 
   @Override
@@ -120,8 +120,8 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Material> getAllMaterials() {
-    return materialDao.getAll();
+  public Iterable<Material> getAllMaterials() {
+    return materialDao.findAll();
   }
 
   @SuppressWarnings("unchecked")
@@ -129,10 +129,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Transactional(readOnly = true)
   public <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls) {
     if (cls == Material.class) {
-      return (Entity) materialDao.getById(id);
+      return (Entity) materialDao.findOne(id);
     }
     if (cls == Lamination.class) {
-      return (Entity) laminationDao.getById(id);
+      return (Entity) laminationDao.findOne(id);
     }
     throw new IllegalArgumentException();
   }
@@ -140,7 +140,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public Order getById(int id) {
-    return orderDao.getById(id);
+    return orderDao.findOne(id);
   }
 
   @Override
@@ -153,12 +153,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Transactional(readOnly = true)
   public int getCountByCriteria(OrderCriteria criteria) {
     return orderDao.getCountByCriteria(criteria);
-  }
-
-  @Override
-  @Transactional(readOnly = true)
-  public List<Order> getAll() {
-    return orderDao.getAll();
   }
 
 }

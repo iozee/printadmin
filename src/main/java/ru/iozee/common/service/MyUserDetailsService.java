@@ -11,10 +11,6 @@ import ru.iozee.common.model.User;
 
 import java.io.Serializable;
 
-/**
- * @author izerenev
- *         Date: 26.02.14
- */
 @Service
 @Transactional(readOnly = true)
 public class MyUserDetailsService implements UserDetailsService, Serializable {
@@ -24,7 +20,7 @@ public class MyUserDetailsService implements UserDetailsService, Serializable {
 
   @Override
   public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
-    User user = dao.getUserByName(name);
+    User user = dao.findByName(name);
     if (user != null) {
       return new UserData(user, true, true, true, dao.getUserAuthorities(user));
     }

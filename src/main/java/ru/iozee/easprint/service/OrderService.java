@@ -17,7 +17,7 @@ public interface OrderService {
 
   OrderStatus getStatusByCode(String code);
 
-  List<OrderStatus> getAllStatuses();
+  Iterable<OrderStatus> getAllStatuses();
 
   Order getFirstOrder();
 
@@ -25,11 +25,11 @@ public interface OrderService {
 
   String getNewOrderId();
 
-  List<Material> getAllMaterials();
+  Iterable<Material> getAllMaterials();
 
   <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls);
 
-  List<Lamination> getAllLaminations();
+  Iterable<Lamination> getAllLaminations();
 
   @PreAuthorize(SPELSecurityExpressions.MANAGER)
   Order create(Order order, List<OrderItem> orderItemList);
@@ -45,7 +45,5 @@ public interface OrderService {
   List<Order> getAllByCriteria(OrderCriteria criteria);
 
   int getCountByCriteria(OrderCriteria criteria);
-
-  List<Order> getAll();
 
 }

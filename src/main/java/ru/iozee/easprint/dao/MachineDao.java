@@ -1,13 +1,7 @@
 package ru.iozee.easprint.dao;
 
-import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.HibernateDaoImpl;
+import org.springframework.data.repository.CrudRepository;
 import ru.iozee.easprint.model.Machine;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
-@Repository
-public class MachineDao extends HibernateDaoImpl<Machine> {
+public interface MachineDao extends CrudRepository<Machine, Integer> {
 }

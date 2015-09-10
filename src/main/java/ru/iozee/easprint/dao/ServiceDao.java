@@ -1,13 +1,7 @@
 package ru.iozee.easprint.dao;
 
-import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.HibernateDaoImpl;
+import org.springframework.data.repository.CrudRepository;
 import ru.iozee.easprint.model.Service;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
-@Repository
-public class ServiceDao extends HibernateDaoImpl<Service> {
+public interface ServiceDao extends CrudRepository<Service, Integer> {
 }

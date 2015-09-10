@@ -98,11 +98,11 @@ public class OrderCreationMB implements Serializable {
     this.orderItem = orderItem;
   }
 
-  public List<Material> getAllMaterials() {
+  public Iterable<Material> getAllMaterials() {
     return orderService.getAllMaterials();
   }
 
-  public List<Lamination> getAllLaminations() {
+  public Iterable<Lamination> getAllLaminations() {
     return orderService.getAllLaminations();
   }
 
@@ -168,7 +168,7 @@ public class OrderCreationMB implements Serializable {
     return orderItemList == null || orderItemList.isEmpty();
   }
 
-  public List<OrderStatus> getAllOrderStatuses() {
+  public Iterable<OrderStatus> getAllOrderStatuses() {
     return orderService.getAllStatuses();
   }
 

@@ -12,6 +12,7 @@
   <properties>
     <spring>4.1.6.RELEASE</spring>
     <spring-security>4.0.0.RELEASE</spring-security>
+    <spring-data>1.9.0.RELEASE</spring-data>
     <hibernate>4.3.8.Final</hibernate>
     <querydsl>4.0.3</querydsl>
     <jsf>2.2.12</jsf>
@@ -177,6 +178,13 @@
       <artifactId>spring-orm</artifactId>
       <version>${spring}</version>
     </dependency>
+
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-jpa</artifactId>
+      <version>${spring-data}</version>
+    </dependency>
+
     <!--for JSF-->
     <dependency>
       <groupId>org.springframework</groupId>
@@ -233,6 +241,11 @@
     <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-envers</artifactId>
+      <version>${hibernate}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.hibernate</groupId>
+      <artifactId>hibernate-entitymanager</artifactId>
       <version>${hibernate}</version>
     </dependency>
 
@@ -375,6 +388,13 @@
       <groupId>com.querydsl</groupId>
       <artifactId>querydsl-collections</artifactId>
       <version>${querydsl}</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+      <version>1.16.6</version>
+      <scope>provided</scope>
     </dependency>
 
   </dependencies>

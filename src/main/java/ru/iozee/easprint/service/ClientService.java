@@ -22,8 +22,7 @@ public interface ClientService {
   Client getById(int id);
 
   @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
-  List<Client> getAll();
-
+  Iterable<Client> getAll();
 
   List<Client> getAllByCriteria(ClientCriteria criteria);
 

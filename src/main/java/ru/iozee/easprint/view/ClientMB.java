@@ -10,7 +10,6 @@ import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
 import java.io.Serializable;
-import java.util.List;
 
 @Named
 @ViewScoped
@@ -78,7 +77,7 @@ public class ClientMB implements Serializable {
     ViewUtils.showMessage("Информация о клиенте удалена");
   }
 
-  public List<Client> getAllClients() {
+  public Iterable<Client> getAllClients() {
     return clientService.getAll();
   }
 }

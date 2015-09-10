@@ -8,7 +8,6 @@ import javax.annotation.PostConstruct;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
 import java.io.Serializable;
-import java.util.List;
 
 @Named
 @ViewScoped
@@ -31,7 +30,7 @@ public class ServiceMB implements Serializable {
     this.service = service;
   }
 
-  public List<Service> getAllServices() {
+  public Iterable<Service> getAllServices() {
     return serviceService.getAllServices();
   }
 }

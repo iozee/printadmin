@@ -4,14 +4,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.criteria.QClientRepository;
-import ru.iozee.common.dao.HibernateDaoImpl;
+import ru.iozee.common.dao.CriteriaDao;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientCriteria;
 
 import java.util.List;
 
 @Repository
-public class ClientDaoImpl extends HibernateDaoImpl<Client> implements ClientDao {
+public class ClientDaoImpl implements CriteriaDao<Client, ClientCriteria> {
 
   @Autowired
   @Lazy

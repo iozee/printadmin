@@ -7,16 +7,12 @@ import ru.iozee.easprint.model.Service;
 
 import java.util.List;
 
-/**
- * @author izerenev
- *         Date: 02.06.2014
- */
 @PreAuthorize(SPELSecurityExpressions.IS_AUTHENTICATED)
 public interface ServiceService {
 
-  List<Material> getAllMaterials();
+  Iterable<Material> getAllMaterials();
 
-  List<Service> getAllServices();
+  Iterable<Service> getAllServices();
 
   Service getById(int id);
 

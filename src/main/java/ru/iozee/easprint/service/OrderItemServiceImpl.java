@@ -33,8 +33,8 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
 
   @Override
   public OrderItem createOrderItem(OrderItem orderItem) {
-    orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW));
-    orderItem = orderItemDao.create(orderItem);
+    orderItem.setStatus(orderItemStatusDao.getStatusByCode(OrderItemStatusEnum.NEW.toString()));
+    orderItem = orderItemDao.save(orderItem);
     return orderItem;
   }
 
@@ -48,7 +48,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
 
   @Override
   public void update(OrderItem orderItem) {
-    orderItemDao.update(orderItem);
+    orderItemDao.save(orderItem);
   }
 
   @Override
@@ -74,7 +74,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public OrderItemStatus getItemStatusById(int id) {
-    OrderItemStatus status = orderItemStatusDao.getById(id);
+    OrderItemStatus status = orderItemStatusDao.findOne(id);
     if (status == null) {
       throw new IllegalArgumentException("Error getting order item status by id: " + id);
     }
@@ -84,6 +84,6 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
   @Override
   public void setStatus(OrderItemStatus status, OrderItem orderItem) {
     orderItem.setStatus(status);
-    orderItemDao.update(orderItem);
+    orderItemDao.save(orderItem);
   }
 }

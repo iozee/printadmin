@@ -1,16 +1,10 @@
 package ru.iozee.easprint.dao;
 
-import org.hibernate.criterion.Restrictions;
-import org.springframework.stereotype.Repository;
-import ru.iozee.common.dao.HibernateDaoImpl;
-import ru.iozee.common.utils.CriteriaUtils;
+import org.springframework.data.repository.CrudRepository;
 import ru.iozee.easprint.model.OrderStatus;
 
-@Repository
-public class OrderStatusDao extends HibernateDaoImpl<OrderStatus> {
+public interface OrderStatusDao extends CrudRepository<OrderStatus, Integer> {
 
-  public OrderStatus getStatusByCode(String code) {
-    return CriteriaUtils.getAndCast(createCriteria().add(Restrictions.eq("code", code)));
-  }
+  OrderStatus findByCode(String code);
 
 }

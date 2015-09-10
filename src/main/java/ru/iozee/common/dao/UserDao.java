@@ -1,16 +1,10 @@
 package ru.iozee.common.dao;
 
-import org.springframework.security.core.GrantedAuthority;
+import org.springframework.data.repository.CrudRepository;
 import ru.iozee.common.model.User;
 
-import java.util.Set;
+public interface UserDao extends CrudRepository<User, Integer>, UserDaoSpec {
 
-public interface UserDao extends CommonDao<User> {
-
-  void register(User user);
-
-  User getUserByName(String name);
-
-  Set<GrantedAuthority> getUserAuthorities(User user);
+  User findByName(String name);
 
 }

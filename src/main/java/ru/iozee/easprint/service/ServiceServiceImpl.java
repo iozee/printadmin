@@ -8,7 +8,6 @@ import ru.iozee.easprint.model.Material;
 import ru.iozee.easprint.model.Service;
 
 import java.io.Serializable;
-import java.util.List;
 
 @org.springframework.stereotype.Service
 @Transactional
@@ -23,15 +22,15 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public Service getById(int id) {
-    return serviceDao.getById(id);
+    return serviceDao.findOne(id);
   }
 
   public Service create(Service service) {
-    return serviceDao.create(service);
+    return serviceDao.save(service);
   }
 
   public void update(Service service) {
-    serviceDao.update(service);
+    serviceDao.save(service);
   }
 
   public void delete(Service service) {
@@ -40,13 +39,13 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
 
   @Override
   @Transactional(readOnly = true)
-  public List<Material> getAllMaterials() {
-    return materialDao.getAll();
+  public Iterable<Material> getAllMaterials() {
+    return materialDao.findAll();
   }
 
   @Override
   @Transactional(readOnly = true)
-  public List<Service> getAllServices() {
-    return serviceDao.getAll();
+  public Iterable<Service> getAllServices() {
+    return serviceDao.findAll();
   }
 }

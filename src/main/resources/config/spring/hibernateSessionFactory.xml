@@ -37,8 +37,34 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
   </bean>
 
-  <bean id="transactionManager" class="org.springframework.orm.hibernate4.HibernateTransactionManager">
-    <property name="sessionFactory" ref="sessionFactory"/>
+  <bean class="org.springframework.orm.jpa.JpaTransactionManager"
+        id="transactionManager">
+    <property name="entityManagerFactory" ref="entityManagerFactory"/>
+    <property name="jpaDialect">
+      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaDialect"/>
+    </property>
+  </bean>
+
+  <bean id="entityManagerFactory"
+        class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+    <property name="dataSource" ref="pooledDataSource"/>
+    <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
+    <property name="jpaVendorAdapter">
+      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+        <property name="generateDdl" value="true"/>
+        <property name="showSql" value="false"/>
+        <property name="databasePlatform" value="org.hibernate.dialect.MySQLDialect"/>
+        <property name="database" value="MYSQL"/>
+      </bean>
+    </property>
+    <property name="jpaProperties">
+      <value>
+        hibernate.cache.use_second_level_cache = true
+        hibernate.cache.region.factory_class = org.hibernate.cache.ehcache.EhCacheRegionFactory
+        hibernate.cache.use_query_cache = true
+        hibernate.generate_statistics = true
+      </value>
+    </property>
   </bean>
 
   <tx:annotation-driven transaction-manager="transactionManager"/>
