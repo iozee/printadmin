@@ -6,10 +6,6 @@ import javax.persistence.Column;
 import javax.persistence.MappedSuperclass;
 import java.io.Serializable;
 
-/**
- * @author izerenev
- *         Date: 17.02.14
- */
 @MappedSuperclass
 public abstract class NamedCommonEntity extends CommonEntity implements Serializable, Comparable {
   private String name;

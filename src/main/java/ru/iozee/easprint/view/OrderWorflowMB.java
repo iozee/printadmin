@@ -6,16 +6,12 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
+import javax.faces.bean.ManagedBean;
 import javax.faces.view.ViewScoped;
 import javax.inject.Inject;
-import javax.inject.Named;
 import java.io.Serializable;
 
-/**
- * @author izerenev
- *         Date: 20.11.2014
- */
-@Named
+@ManagedBean
 @ViewScoped
 public class OrderWorflowMB implements Serializable {
 

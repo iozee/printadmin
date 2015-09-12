@@ -1,11 +1,12 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
+import com.mysema.query.jpa.JPQLQuery;
 import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.querydsl.QClient;
+import ru.iozee.easprint.model.QClient;
 import ru.iozee.easprint.service.ClientCriteria;
 
-public class QClientRepository extends QCriteriaHibernateRepository<Client, QClient, ClientCriteria> {
+public class QClientRepository extends QCommonHibernateRepository<Client, QClient, ClientCriteria> {
 
   @Override
   protected QClient getEntity() {
@@ -55,7 +56,7 @@ public class QClientRepository extends QCriteriaHibernateRepository<Client, QCli
   }
 
   @Override
-  protected void applyCriteria(ClientCriteria criteria) {
+  protected JPQLQuery applyCriteria(ClientCriteria criteria) {
     addNameCondition(criteria.getName());
     addMobileFirstCondition(criteria.getMobileFirst());
     addPhoneFirstCondition(criteria.getPhoneFirst());
@@ -63,6 +64,7 @@ public class QClientRepository extends QCriteriaHibernateRepository<Client, QCli
     addOrdersCountFromCondition(criteria.getOrdersCountFrom());
     addOrdersCountToCondition(criteria.getOrdersCountTo());
     addOrdersCountBetweenCondition(criteria.getOrdersCountFrom(), criteria.getOrdersCountTo());
+    return getQuery();
   }
 
 }

@@ -7,11 +7,11 @@ import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientService;
 
 import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
 import javax.faces.view.ViewScoped;
-import javax.inject.Named;
 import java.io.Serializable;
 
-@Named
+@ManagedBean
 @ViewScoped
 public class ClientMB implements Serializable {
 

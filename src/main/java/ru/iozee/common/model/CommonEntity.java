@@ -3,10 +3,6 @@ package ru.iozee.common.model;
 import javax.persistence.*;
 import java.io.Serializable;
 
-/**
- * @author izerenev
- *         Date: 04.02.14
- */
 @MappedSuperclass
 public abstract class CommonEntity implements Serializable {
 

@@ -1,10 +1,10 @@
 package ru.iozee.common.view;
 
 import javax.faces.bean.ApplicationScoped;
-import javax.inject.Named;
+import javax.faces.bean.ManagedBean;
 import java.io.Serializable;
 
-@Named
+@ManagedBean
 @ApplicationScoped
 public class CommonMB implements Serializable {
 

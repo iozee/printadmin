@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * @author izerenev
  *         Date: 24.06.2014
- * @Named
+ * @ManagedBean
  * @ViewScoped
  */
 @Deprecated

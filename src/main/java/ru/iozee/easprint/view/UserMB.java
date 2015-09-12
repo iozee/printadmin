@@ -1,23 +1,18 @@
 package ru.iozee.easprint.view;
 
-import com.google.common.base.Strings;
 import org.springframework.security.core.context.SecurityContextHolder;
 import ru.iozee.common.model.User;
 import ru.iozee.common.security.SecurityUtils;
 import ru.iozee.common.utils.ViewUtils;
 
+import javax.faces.bean.ManagedBean;
 import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
-import javax.inject.Named;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.Map;
 
-/**
- * @author izerenev
- *         Date: 25.11.2014
- */
-@Named
+@ManagedBean
 @ViewScoped
 public class UserMB implements Serializable {
 

@@ -1,7 +1,6 @@
 package ru.iozee.common.criteria.jpqlfactory;
 
-import com.querydsl.jpa.JPQLQueryFactory;
-import com.querydsl.jpa.hibernate.HibernateQueryFactory;
+import com.mysema.query.jpa.JPQLQueryFactory;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +15,7 @@ public class HibernateJPQLQueryFactory implements IJPQLQueryFactory {
   @Override
   public JPQLQueryFactory getJPQLQueryFactory() {
     Session currentSession = sessionFactory.getCurrentSession();
-    return new HibernateQueryFactory(currentSession);
+    return null;
   }
 
 }

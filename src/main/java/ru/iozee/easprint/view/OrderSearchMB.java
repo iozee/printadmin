@@ -9,15 +9,15 @@ import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
 
 import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
 import javax.faces.view.ViewScoped;
-import javax.inject.Named;
 import java.io.Serializable;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-@Named
+@ManagedBean
 @ViewScoped
 public class OrderSearchMB implements Serializable {
 

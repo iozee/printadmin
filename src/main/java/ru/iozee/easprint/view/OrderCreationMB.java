@@ -13,22 +13,22 @@ import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.enums.OrderItemStatusEnum;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
-import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderCriteria;
+import ru.iozee.easprint.service.OrderItemService;
 import ru.iozee.easprint.service.OrderService;
 import ru.iozee.easprint.service.orders.utils.OrderItemBuilderFactory;
 import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
 import javax.faces.view.ViewScoped;
-import javax.inject.Named;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-@Named
+@ManagedBean
 @ViewScoped
 public class OrderCreationMB implements Serializable {
 
@@ -263,7 +263,7 @@ public class OrderCreationMB implements Serializable {
   public void onHistoryEntrySelect(TimelineSelectEvent e) {
     OrderCriteria searchBean = new OrderCriteria();
     searchBean.setOrderId(e.getTimelineEvent().getData().toString());
-    order = orderService.getAllByCriteria(searchBean).get(0);
+    order = orderService.getAllByCriteria(searchBean).iterator().next();
   }
 
   public BigDecimal getTotalOrderCost() {

@@ -14,7 +14,7 @@
     <spring-security>4.0.0.RELEASE</spring-security>
     <spring-data>1.9.0.RELEASE</spring-data>
     <hibernate>4.3.8.Final</hibernate>
-    <querydsl>4.0.3</querydsl>
+    <querydsl>3.6.7</querydsl>
     <jsf>2.2.12</jsf>
     <primefaces>5.2</primefaces>
     <primefaces-theme>1.0.10</primefaces-theme>
@@ -127,7 +127,7 @@
       </plugin>
 
       <!--
-      build queryDsl entities -->
+      build queryDsl entities
       <plugin>
         <groupId>com.mysema.maven</groupId>
         <artifactId>apt-maven-plugin</artifactId>
@@ -139,19 +139,12 @@
             </goals>
             <configuration>
               <outputDirectory>target/generated-sources/java</outputDirectory>
-              <processor>com.querydsl.apt.jpa.JPAAnnotationProcessor</processor>
+              <processor>com.mysema.query.apt.jpa.JPAAnnotationProcessor</processor>
             </configuration>
           </execution>
         </executions>
-        <dependencies>
-          <dependency>
-            <groupId>com.querydsl</groupId>
-            <artifactId>querydsl-apt</artifactId>
-            <version>${querydsl}</version>
-          </dependency>
-        </dependencies>
       </plugin>
-
+-->
 
     </plugins>
   </build>
@@ -373,19 +366,19 @@
     </dependency>
 
     <dependency>
-      <groupId>com.querydsl</groupId>
+      <groupId>com.mysema.querydsl</groupId>
       <artifactId>querydsl-apt</artifactId>
       <version>${querydsl}</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>com.querydsl</groupId>
+      <groupId>com.mysema.querydsl</groupId>
       <artifactId>querydsl-jpa</artifactId>
       <version>${querydsl}</version>
     </dependency>
 
     <dependency>
-      <groupId>com.querydsl</groupId>
+      <groupId>com.mysema.querydsl</groupId>
       <artifactId>querydsl-collections</artifactId>
       <version>${querydsl}</version>
     </dependency>

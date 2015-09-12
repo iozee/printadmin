@@ -10,13 +10,13 @@ import ru.iozee.easprint.service.ClientCriteria;
 import ru.iozee.easprint.service.ClientService;
 
 import javax.annotation.PostConstruct;
+import javax.faces.bean.ManagedBean;
 import javax.faces.view.ViewScoped;
-import javax.inject.Named;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 
-@Named
+@ManagedBean
 @ViewScoped
 public class ClientSearchMB implements Serializable {
 

@@ -75,7 +75,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   public List<Order> getOrdersByClient(Client client) {
     OrderCriteria criteria = new OrderCriteria();
     criteria.setClient(client);
-    return orderDao.getAllByCriteria(criteria);
+    return (List<Order>) orderDao.findAll(new QOrderPredicateBuilder(criteria).getPredicate());
   }
 
   @Override
@@ -107,7 +107,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   public int getOrdersCountByStatus(OrderStatusEnum status) {
     OrderCriteria criteria = new OrderCriteria();
     criteria.setStatus(status);
-    return orderDao.getCountByCriteria(criteria);
+    return (int) orderDao.count(new QOrderPredicateBuilder(criteria).getPredicate());
   }
 
   @Override
@@ -146,13 +146,13 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public List<Order> getAllByCriteria(OrderCriteria criteria) {
-    return orderDao.getAllByCriteria(criteria);
+    return (List<Order>) orderDao.findAll(new QOrderPredicateBuilder(criteria).getPredicate());
   }
 
   @Override
   @Transactional(readOnly = true)
   public int getCountByCriteria(OrderCriteria criteria) {
-    return orderDao.getCountByCriteria(criteria);
+    return (int) orderDao.count(new QOrderPredicateBuilder(criteria).getPredicate());
   }
 
 }

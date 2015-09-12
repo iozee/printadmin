@@ -1,6 +1,6 @@
 package ru.iozee.common.criteria.jpqlfactory;
 
-import com.querydsl.jpa.JPQLQueryFactory;
+import com.mysema.query.jpa.JPQLQueryFactory;
 
 public interface IJPQLQueryFactory {
 

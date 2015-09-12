@@ -13,10 +13,6 @@ import javax.persistence.AccessType;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
-/**
- * @author izerenev
- *         Date: 25.12.2014
- */
 @Entity
 @Table(name = "order_banner")
 @Access(AccessType.FIELD)

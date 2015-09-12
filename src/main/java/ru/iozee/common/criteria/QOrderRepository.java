@@ -1,28 +1,19 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
+import com.mysema.query.jpa.JPQLQuery;
 import ru.iozee.easprint.enums.OrderStatusEnum;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.Service;
-import ru.iozee.easprint.querydsl.QOrder;
-import ru.iozee.easprint.querydsl.QOrderItem;
+import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderCriteria;
 
-import javax.annotation.PostConstruct;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
 
-public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder, OrderCriteria> {
+public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, OrderCriteria> {
 
-  @PostConstruct
-  public void init3() {
-    System.out.println(3);
-  }
-
-  protected void applyCriteria(OrderCriteria criteria) {
+  protected JPQLQuery applyCriteria(OrderCriteria criteria) {
     addOrderIdCondition(criteria.getOrderId());
     addStartDateCondition(criteria.getStartDate());
     addEndDateCondition(criteria.getEndDate());
@@ -33,6 +24,7 @@ public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder
     addClientCondition(criteria.getClient());
     addStatusCondition(criteria.getStatus());
     addServicesCondition(criteria.getServices());
+    return getQuery();
   }
 
   @Override
@@ -103,7 +95,7 @@ public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder
     }
   }
 
-  public void addClientCondition(Client client) {
+  private void addClientCondition(Client client) {
     if (client != null) {
       getQuery().where(getEntity().client.eq(client));
     }
