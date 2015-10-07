@@ -1,20 +1,18 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.BooleanPath;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
 
 
 /**
  * QOrderPrintWork is a Querydsl query type for OrderPrintWork
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderPrintWork extends EntityPathBase<OrderPrintWork> {
 
     private static final long serialVersionUID = -1674252408L;
@@ -48,7 +46,7 @@ public class QOrderPrintWork extends EntityPathBase<OrderPrintWork> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QOrderPrintWork(PathMetadata<?> metadata) {
+    public QOrderPrintWork(PathMetadata metadata) {
         super(OrderPrintWork.class, metadata);
     }
 

@@ -1,20 +1,18 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
-import com.mysema.query.types.path.StringPath;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
 
 
 /**
  * QWork is a Querydsl query type for Work
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QWork extends EntityPathBase<Work> {
 
     private static final long serialVersionUID = -1368955671L;
@@ -39,7 +37,7 @@ public class QWork extends EntityPathBase<Work> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QWork(PathMetadata<?> metadata) {
+    public QWork(PathMetadata metadata) {
         super(Work.class, metadata);
     }
 

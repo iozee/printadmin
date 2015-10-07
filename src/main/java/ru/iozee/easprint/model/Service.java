@@ -1,18 +1,16 @@
 package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.Formula;
+import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
 @Entity
 @Table(name = "service")
 @Access(AccessType.FIELD)
+@Audited
 public class Service extends NamedCommonEntity {
 
   @NotAudited
@@ -33,4 +31,5 @@ public class Service extends NamedCommonEntity {
   public int getOrderItemsCount() {
     return orderItemsCount;
   }
+
 }

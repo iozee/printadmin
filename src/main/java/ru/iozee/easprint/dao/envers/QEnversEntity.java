@@ -1,19 +1,19 @@
 package ru.iozee.easprint.dao.envers;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.PathInits;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.PathMetadata;
+import com.querydsl.core.types.dsl.EntityPathBase;
+import com.querydsl.core.types.dsl.PathInits;
 
 import javax.annotation.Generated;
 
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import static com.querydsl.core.types.PathMetadataFactory.forVariable;
 
 
 /**
  * QEnversEntity is a Querydsl query type for EnversEntity
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QEnversEntity extends EntityPathBase<EnversEntity> {
 
   private static final long serialVersionUID = 1110755746L;
@@ -32,15 +32,15 @@ public class QEnversEntity extends EntityPathBase<EnversEntity> {
     this(path.getType(), path.getMetadata(), path.getMetadata().isRoot() ? INITS : PathInits.DEFAULT);
   }
 
-  public QEnversEntity(PathMetadata<?> metadata) {
+  public QEnversEntity(PathMetadata metadata) {
     this(metadata, metadata.isRoot() ? INITS : PathInits.DEFAULT);
   }
 
-  public QEnversEntity(PathMetadata<?> metadata, PathInits inits) {
+  public QEnversEntity(PathMetadata metadata, PathInits inits) {
     this(EnversEntity.class, metadata, inits);
   }
 
-  public QEnversEntity(Class<? extends EnversEntity> type, PathMetadata<?> metadata, PathInits inits) {
+  public QEnversEntity(Class<? extends EnversEntity> type, PathMetadata metadata, PathInits inits) {
     super(type, metadata, inits);
     this.user = inits.isInitialized("user") ? new ru.iozee.common.model.QUser(forProperty("user")) : null;
   }

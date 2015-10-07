@@ -1,19 +1,19 @@
 package ru.iozee.common.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.PathMetadata;
+import com.querydsl.core.types.dsl.EntityPathBase;
+import com.querydsl.core.types.dsl.NumberPath;
 
 import javax.annotation.Generated;
 
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import static com.querydsl.core.types.PathMetadataFactory.forVariable;
 
 
 /**
  * QCommonEntity is a Querydsl query type for CommonEntity
  */
-@Generated("com.mysema.query.codegen.SupertypeSerializer")
+@Generated("com.querydsl.codegen.SupertypeSerializer")
 public class QCommonEntity extends EntityPathBase<CommonEntity> {
 
     private static final long serialVersionUID = 1162379249L;
@@ -30,7 +30,7 @@ public class QCommonEntity extends EntityPathBase<CommonEntity> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QCommonEntity(PathMetadata<?> metadata) {
+    public QCommonEntity(PathMetadata metadata) {
         super(CommonEntity.class, metadata);
     }
 

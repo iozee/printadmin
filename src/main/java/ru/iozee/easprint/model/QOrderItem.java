@@ -1,18 +1,19 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.*;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
  * QOrderItem is a Querydsl query type for OrderItem
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderItem extends EntityPathBase<OrderItem> {
 
     private static final long serialVersionUID = 423979177L;
@@ -52,15 +53,15 @@ public class QOrderItem extends EntityPathBase<OrderItem> {
         this(path.getType(), path.getMetadata(), path.getMetadata().isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderItem(PathMetadata<?> metadata) {
+    public QOrderItem(PathMetadata metadata) {
         this(metadata, metadata.isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderItem(PathMetadata<?> metadata, PathInits inits) {
+    public QOrderItem(PathMetadata metadata, PathInits inits) {
         this(OrderItem.class, metadata, inits);
     }
 
-    public QOrderItem(Class<? extends OrderItem> type, PathMetadata<?> metadata, PathInits inits) {
+    public QOrderItem(Class<? extends OrderItem> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.order = inits.isInitialized("order") ? new QOrder(forProperty("order"), inits.get("order")) : null;
         this.service = inits.isInitialized("service") ? new QService(forProperty("service")) : null;

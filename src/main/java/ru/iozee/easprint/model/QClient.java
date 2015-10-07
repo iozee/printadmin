@@ -1,20 +1,18 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
-import com.mysema.query.types.path.StringPath;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
 
 
 /**
  * QClient is a Querydsl query type for Client
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QClient extends EntityPathBase<Client> {
 
     private static final long serialVersionUID = -1882031197L;
@@ -49,7 +47,7 @@ public class QClient extends EntityPathBase<Client> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QClient(PathMetadata<?> metadata) {
+    public QClient(PathMetadata metadata) {
         super(Client.class, metadata);
     }
 

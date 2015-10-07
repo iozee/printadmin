@@ -1,18 +1,18 @@
 package ru.iozee.common.model;
 
-import static com.mysema.query.types.PathMetadataFactory.*;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
-import com.mysema.query.types.path.*;
+import com.querydsl.core.types.dsl.*;
 
-import com.mysema.query.types.PathMetadata;
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-import com.mysema.query.types.Path;
+import com.querydsl.core.types.Path;
 
 
 /**
  * QRole is a Querydsl query type for Role
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QRole extends EntityPathBase<Role> {
 
     private static final long serialVersionUID = -2073930311L;
@@ -35,7 +35,7 @@ public class QRole extends EntityPathBase<Role> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QRole(PathMetadata<?> metadata) {
+    public QRole(PathMetadata metadata) {
         super(Role.class, metadata);
     }
 

@@ -29,12 +29,12 @@ public class ClientServiceImpl implements ClientService, Serializable {
 
   @Override
   public List<Client> getAllByCriteria(ClientCriteria criteria) {
-    return (List<Client>) dao.findAll(new QClientPredicateBuilder(criteria).getPredicate());
+    return dao.getAllByCriteria(criteria);
   }
 
   @Override
   public int getCountByCriteria(ClientCriteria criteria) {
-    return (int) dao.count(new QClientPredicateBuilder(criteria).getPredicate());
+    return dao.getCountByCriteria(criteria);
   }
 
   @Override

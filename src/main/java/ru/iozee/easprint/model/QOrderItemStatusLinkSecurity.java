@@ -1,20 +1,19 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
-import com.mysema.query.types.path.PathInits;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
  * QOrderItemStatusLinkSecurity is a Querydsl query type for OrderItemStatusLinkSecurity
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderItemStatusLinkSecurity extends EntityPathBase<OrderItemStatusLinkSecurity> {
 
     private static final long serialVersionUID = -1920637195L;
@@ -40,15 +39,15 @@ public class QOrderItemStatusLinkSecurity extends EntityPathBase<OrderItemStatus
         this(path.getType(), path.getMetadata(), path.getMetadata().isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderItemStatusLinkSecurity(PathMetadata<?> metadata) {
+    public QOrderItemStatusLinkSecurity(PathMetadata metadata) {
         this(metadata, metadata.isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderItemStatusLinkSecurity(PathMetadata<?> metadata, PathInits inits) {
+    public QOrderItemStatusLinkSecurity(PathMetadata metadata, PathInits inits) {
         this(OrderItemStatusLinkSecurity.class, metadata, inits);
     }
 
-    public QOrderItemStatusLinkSecurity(Class<? extends OrderItemStatusLinkSecurity> type, PathMetadata<?> metadata, PathInits inits) {
+    public QOrderItemStatusLinkSecurity(Class<? extends OrderItemStatusLinkSecurity> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.orderItemStatusLink = inits.isInitialized("orderItemStatusLink") ? new QOrderItemStatusLink(forProperty("orderItemStatusLink"), inits.get("orderItemStatusLink")) : null;
         this.role = inits.isInitialized("role") ? new ru.iozee.common.model.QRole(forProperty("role")) : null;

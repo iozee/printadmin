@@ -1,19 +1,19 @@
 package ru.iozee.easprint.model.orders;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.*;
-import ru.iozee.easprint.model.*;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
  * QOrderVisitingCard is a Querydsl query type for OrderVisitingCard
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderVisitingCard extends EntityPathBase<OrderVisitingCard> {
 
     private static final long serialVersionUID = -568612956L;
@@ -22,12 +22,12 @@ public class QOrderVisitingCard extends EntityPathBase<OrderVisitingCard> {
 
     public static final QOrderVisitingCard orderVisitingCard = new QOrderVisitingCard("orderVisitingCard");
 
-    public final QOrderItem _super;
+    public final ru.iozee.easprint.model.QOrderItem _super;
 
     //inherited
     public final NumberPath<Integer> amount;
 
-    public final QOrderPrintWork backPrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork backPrint;
 
     //inherited
     public final StringPath comment;
@@ -41,25 +41,25 @@ public class QOrderVisitingCard extends EntityPathBase<OrderVisitingCard> {
     //inherited
     public final BooleanPath deleted;
 
-    public final QOrderPrintWork facePrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork facePrint;
 
     public final NumberPath<Integer> height = createNumber("height", Integer.class);
 
     //inherited
     public final NumberPath<Integer> id;
 
-    public final QOrderLaminationWork lamination;
+    public final ru.iozee.easprint.model.QOrderLaminationWork lamination;
 
-    public final QMaterial material;
-
-    // inherited
-    public final QOrder order;
+    public final ru.iozee.easprint.model.QMaterial material;
 
     // inherited
-    public final QService service;
+    public final ru.iozee.easprint.model.QOrder order;
 
     // inherited
-    public final QOrderItemStatus status;
+    public final ru.iozee.easprint.model.QService service;
+
+    // inherited
+    public final ru.iozee.easprint.model.QOrderItemStatus status;
 
     //inherited
     public final DateTimePath<java.util.Date> timeCreated;
@@ -74,27 +74,27 @@ public class QOrderVisitingCard extends EntityPathBase<OrderVisitingCard> {
         this(path.getType(), path.getMetadata(), path.getMetadata().isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderVisitingCard(PathMetadata<?> metadata) {
+    public QOrderVisitingCard(PathMetadata metadata) {
         this(metadata, metadata.isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderVisitingCard(PathMetadata<?> metadata, PathInits inits) {
+    public QOrderVisitingCard(PathMetadata metadata, PathInits inits) {
         this(OrderVisitingCard.class, metadata, inits);
     }
 
-    public QOrderVisitingCard(Class<? extends OrderVisitingCard> type, PathMetadata<?> metadata, PathInits inits) {
+    public QOrderVisitingCard(Class<? extends OrderVisitingCard> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
-        this._super = new QOrderItem(type, metadata, inits);
+        this._super = new ru.iozee.easprint.model.QOrderItem(type, metadata, inits);
         this.amount = _super.amount;
-        this.backPrint = inits.isInitialized("backPrint") ? new QOrderPrintWork(forProperty("backPrint")) : null;
+        this.backPrint = inits.isInitialized("backPrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("backPrint")) : null;
         this.comment = _super.comment;
         this.cost = _super.cost;
         this.dateCreated = _super.dateCreated;
         this.deleted = _super.deleted;
-        this.facePrint = inits.isInitialized("facePrint") ? new QOrderPrintWork(forProperty("facePrint")) : null;
+        this.facePrint = inits.isInitialized("facePrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("facePrint")) : null;
         this.id = _super.id;
-        this.lamination = inits.isInitialized("lamination") ? new QOrderLaminationWork(forProperty("lamination"), inits.get("lamination")) : null;
-        this.material = inits.isInitialized("material") ? new QMaterial(forProperty("material")) : null;
+        this.lamination = inits.isInitialized("lamination") ? new ru.iozee.easprint.model.QOrderLaminationWork(forProperty("lamination"), inits.get("lamination")) : null;
+        this.material = inits.isInitialized("material") ? new ru.iozee.easprint.model.QMaterial(forProperty("material")) : null;
         this.order = _super.order;
         this.service = _super.service;
         this.status = _super.status;

@@ -7,10 +7,6 @@ import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
 
-/**
- * @author izerenev
- *         Date: 08.05.2014
- */
 @Entity
 @Table(name = "client")
 @Access(AccessType.FIELD)

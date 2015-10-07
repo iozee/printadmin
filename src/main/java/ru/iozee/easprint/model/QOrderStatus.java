@@ -1,20 +1,18 @@
 package ru.iozee.easprint.model;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.EntityPathBase;
-import com.mysema.query.types.path.NumberPath;
-import com.mysema.query.types.path.StringPath;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
 
 
 /**
  * QOrderStatus is a Querydsl query type for OrderStatus
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderStatus extends EntityPathBase<OrderStatus> {
 
     private static final long serialVersionUID = -291721208L;
@@ -39,7 +37,7 @@ public class QOrderStatus extends EntityPathBase<OrderStatus> {
         super(path.getType(), path.getMetadata());
     }
 
-    public QOrderStatus(PathMetadata<?> metadata) {
+    public QOrderStatus(PathMetadata metadata) {
         super(OrderStatus.class, metadata);
     }
 

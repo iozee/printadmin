@@ -1,19 +1,19 @@
 package ru.iozee.easprint.model.orders;
 
-import com.mysema.query.types.Path;
-import com.mysema.query.types.PathMetadata;
-import com.mysema.query.types.path.*;
-import ru.iozee.easprint.model.*;
+import static com.querydsl.core.types.PathMetadataFactory.*;
 
+import com.querydsl.core.types.dsl.*;
+
+import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
-
-import static com.mysema.query.types.PathMetadataFactory.forVariable;
+import com.querydsl.core.types.Path;
+import com.querydsl.core.types.dsl.PathInits;
 
 
 /**
  * QOrderCalendar is a Querydsl query type for OrderCalendar
  */
-@Generated("com.mysema.query.codegen.EntitySerializer")
+@Generated("com.querydsl.codegen.EntitySerializer")
 public class QOrderCalendar extends EntityPathBase<OrderCalendar> {
 
     private static final long serialVersionUID = 970771195L;
@@ -22,12 +22,12 @@ public class QOrderCalendar extends EntityPathBase<OrderCalendar> {
 
     public static final QOrderCalendar orderCalendar = new QOrderCalendar("orderCalendar");
 
-    public final QOrderItem _super;
+    public final ru.iozee.easprint.model.QOrderItem _super;
 
     //inherited
     public final NumberPath<Integer> amount;
 
-    public final QMaterial blockMaterial;
+    public final ru.iozee.easprint.model.QMaterial blockMaterial;
 
     //inherited
     public final StringPath comment;
@@ -35,21 +35,21 @@ public class QOrderCalendar extends EntityPathBase<OrderCalendar> {
     //inherited
     public final NumberPath<java.math.BigDecimal> cost;
 
-    public final QOrderPrintWork coverBackBackPrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork coverBackBackPrint;
 
-    public final QOrderPrintWork coverBackFacePrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork coverBackFacePrint;
 
-    public final QLamination coverBackLamination;
+    public final ru.iozee.easprint.model.QLamination coverBackLamination;
 
-    public final QMaterial coverBackMaterial;
+    public final ru.iozee.easprint.model.QMaterial coverBackMaterial;
 
-    public final QOrderPrintWork coverBackPrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork coverBackPrint;
 
-    public final QOrderPrintWork coverFacePrint;
+    public final ru.iozee.easprint.model.QOrderPrintWork coverFacePrint;
 
-    public final QLamination coverLamination;
+    public final ru.iozee.easprint.model.QLamination coverLamination;
 
-    public final QMaterial coverMaterial;
+    public final ru.iozee.easprint.model.QMaterial coverMaterial;
 
     //inherited
     public final DateTimePath<java.util.Date> dateCreated;
@@ -63,15 +63,15 @@ public class QOrderCalendar extends EntityPathBase<OrderCalendar> {
     public final NumberPath<Integer> id;
 
     // inherited
-    public final QOrder order;
+    public final ru.iozee.easprint.model.QOrder order;
 
     public final NumberPath<Integer> pageCount = createNumber("pageCount", Integer.class);
 
     // inherited
-    public final QService service;
+    public final ru.iozee.easprint.model.QService service;
 
     // inherited
-    public final QOrderItemStatus status;
+    public final ru.iozee.easprint.model.QOrderItemStatus status;
 
     //inherited
     public final DateTimePath<java.util.Date> timeCreated;
@@ -86,29 +86,29 @@ public class QOrderCalendar extends EntityPathBase<OrderCalendar> {
         this(path.getType(), path.getMetadata(), path.getMetadata().isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderCalendar(PathMetadata<?> metadata) {
+    public QOrderCalendar(PathMetadata metadata) {
         this(metadata, metadata.isRoot() ? INITS : PathInits.DEFAULT);
     }
 
-    public QOrderCalendar(PathMetadata<?> metadata, PathInits inits) {
+    public QOrderCalendar(PathMetadata metadata, PathInits inits) {
         this(OrderCalendar.class, metadata, inits);
     }
 
-    public QOrderCalendar(Class<? extends OrderCalendar> type, PathMetadata<?> metadata, PathInits inits) {
+    public QOrderCalendar(Class<? extends OrderCalendar> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
-        this._super = new QOrderItem(type, metadata, inits);
+        this._super = new ru.iozee.easprint.model.QOrderItem(type, metadata, inits);
         this.amount = _super.amount;
-        this.blockMaterial = inits.isInitialized("blockMaterial") ? new QMaterial(forProperty("blockMaterial")) : null;
+        this.blockMaterial = inits.isInitialized("blockMaterial") ? new ru.iozee.easprint.model.QMaterial(forProperty("blockMaterial")) : null;
         this.comment = _super.comment;
         this.cost = _super.cost;
-        this.coverBackBackPrint = inits.isInitialized("coverBackBackPrint") ? new QOrderPrintWork(forProperty("coverBackBackPrint")) : null;
-        this.coverBackFacePrint = inits.isInitialized("coverBackFacePrint") ? new QOrderPrintWork(forProperty("coverBackFacePrint")) : null;
-        this.coverBackLamination = inits.isInitialized("coverBackLamination") ? new QLamination(forProperty("coverBackLamination")) : null;
-        this.coverBackMaterial = inits.isInitialized("coverBackMaterial") ? new QMaterial(forProperty("coverBackMaterial")) : null;
-        this.coverBackPrint = inits.isInitialized("coverBackPrint") ? new QOrderPrintWork(forProperty("coverBackPrint")) : null;
-        this.coverFacePrint = inits.isInitialized("coverFacePrint") ? new QOrderPrintWork(forProperty("coverFacePrint")) : null;
-        this.coverLamination = inits.isInitialized("coverLamination") ? new QLamination(forProperty("coverLamination")) : null;
-        this.coverMaterial = inits.isInitialized("coverMaterial") ? new QMaterial(forProperty("coverMaterial")) : null;
+        this.coverBackBackPrint = inits.isInitialized("coverBackBackPrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("coverBackBackPrint")) : null;
+        this.coverBackFacePrint = inits.isInitialized("coverBackFacePrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("coverBackFacePrint")) : null;
+        this.coverBackLamination = inits.isInitialized("coverBackLamination") ? new ru.iozee.easprint.model.QLamination(forProperty("coverBackLamination")) : null;
+        this.coverBackMaterial = inits.isInitialized("coverBackMaterial") ? new ru.iozee.easprint.model.QMaterial(forProperty("coverBackMaterial")) : null;
+        this.coverBackPrint = inits.isInitialized("coverBackPrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("coverBackPrint")) : null;
+        this.coverFacePrint = inits.isInitialized("coverFacePrint") ? new ru.iozee.easprint.model.QOrderPrintWork(forProperty("coverFacePrint")) : null;
+        this.coverLamination = inits.isInitialized("coverLamination") ? new ru.iozee.easprint.model.QLamination(forProperty("coverLamination")) : null;
+        this.coverMaterial = inits.isInitialized("coverMaterial") ? new ru.iozee.easprint.model.QMaterial(forProperty("coverMaterial")) : null;
         this.dateCreated = _super.dateCreated;
         this.deleted = _super.deleted;
         this.id = _super.id;
