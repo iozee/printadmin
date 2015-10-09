@@ -12,10 +12,6 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * @author izerenev
- *         Date: 27.11.2014
- */
 public class SecurityUtils {
 
   public static User getCurrentUser() {

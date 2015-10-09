@@ -23,15 +23,10 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
   <context:component-scan base-package="ru.iozee.common.criteria"/>
   <context:component-scan base-package="ru.iozee.easprint.dao"/>
 
-  <!-- criteria-->
-  <bean class="ru.iozee.common.criteria.QOrderRepository"/>
-  <bean class="ru.iozee.common.criteria.QClientRepository"/>
-  <bean class="ru.iozee.common.criteria.QServiceRepository"/>
-  <bean class="ru.iozee.common.criteria.QUserRepository"/>
 
   <!-- To enable @Autowired -->
   <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
-  <bean class="org.springframework.context.annotation.CommonAnnotationBeanPostProcessor"/>
+
 
   <aop:config proxy-target-class="true"/>
 

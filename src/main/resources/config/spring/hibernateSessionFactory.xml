@@ -10,29 +10,12 @@ http://www.springframework.org/schema/tx/spring-tx.xsd
 http://www.springframework.org/schema/data/jpa
 http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
 
-  <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao, ru.iozee.common.criteria"/>
+  <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao"/>
 
-  <bean class="org.springframework.orm.jpa.JpaTransactionManager"
-        id="transactionManager">
-    <property name="entityManagerFactory" ref="entityManagerFactory"/>
-    <property name="jpaDialect">
-      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaDialect"/>
-    </property>
-  </bean>
-
-  <bean id="entityManagerFactory"
-        class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+  <bean id="sessionFactory" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
     <property name="dataSource" ref="pooledDataSource"/>
-    <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
-    <property name="jpaVendorAdapter">
-      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-        <property name="generateDdl" value="true"/>
-        <property name="showSql" value="false"/>
-        <property name="databasePlatform" value="org.hibernate.dialect.MySQLDialect"/>
-        <property name="database" value="MYSQL"/>
-      </bean>
-    </property>
-    <property name="jpaProperties">
+    <property name="packagesToScan" value="ru.iozee"/>
+    <property name="hibernateProperties">
       <props>
         <prop key="hibernate.dialect">${hibernate.dialect}</prop>
         <prop key="hibernate.show_sql">${hibernate.show_sql}</prop>
@@ -47,9 +30,28 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
         <prop key="hibernate.query.substitutions">true 1, false 0</prop>
         <prop key="hibernate.hbm2ddl.auto">update</prop>
         <prop key="org.hibernate.envers.audit_strategy">org.hibernate.envers.strategy.DefaultAuditStrategy</prop>
+        <prop key="org.hibernate.envers.audit_table_prefix">aud_</prop>
+        <prop key="org.hibernate.envers.audit_table_suffix"/>
         <prop key="org.hibernate.envers.store_data_at_delete">true</prop>
       </props>
     </property>
+  </bean>
+
+  <bean id="entityManagerFactory"
+        class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+    <property name="dataSource" ref="pooledDataSource"/>
+    <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
+    <property name="jpaVendorAdapter">
+      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+        <property name="generateDdl" value="true"/>
+        <property name="showSql" value="false"/>
+        <property name="database" value="MYSQL"/>
+      </bean>
+    </property>
+  </bean>
+
+  <bean id="transactionManager" class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+    <property name="sessionFactory" ref="sessionFactory"/>
   </bean>
 
   <tx:annotation-driven transaction-manager="transactionManager"/>

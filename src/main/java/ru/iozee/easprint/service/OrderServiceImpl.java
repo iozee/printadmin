@@ -73,9 +73,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public List<Order> getOrdersByClient(Client client) {
-    OrderCriteria criteria = new OrderCriteria();
-    criteria.setClient(client);
-    return orderDao.getAllByCriteria(criteria);
+    return orderDao.findByClient(client);
   }
 
   @Override
@@ -105,9 +103,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
   @Override
   @Transactional(readOnly = true)
   public int getOrdersCountByStatus(OrderStatusEnum status) {
-    OrderCriteria criteria = new OrderCriteria();
-    criteria.setStatus(status);
-    return orderDao.getCountByCriteria(criteria);
+    return orderDao.getCountByCriteria(OrderCriteria.builder().status(status).build());
   }
 
   @Override

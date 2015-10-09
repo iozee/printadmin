@@ -1,6 +1,8 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
+import com.querydsl.jpa.JPQLQuery;
+import org.springframework.stereotype.Repository;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderCriteria;
@@ -10,19 +12,22 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
 
-public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder, OrderCriteria> {
+@Repository
+public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, OrderCriteria> {
 
-  protected void applyCriteria(OrderCriteria criteria) {
-    addOrderIdCondition(criteria.getOrderId());
-    addStartDateCondition(criteria.getStartDate());
-    addEndDateCondition(criteria.getEndDate());
-    addDateBetweenCondition(criteria.getStartDate(), criteria.getEndDate());
-    addCostFromCondition(criteria.getCostFrom());
-    addCostToCondition(criteria.getCostTo());
-    addCostBetweenCondition(criteria.getCostFrom(), criteria.getCostTo());
-    addClientCondition(criteria.getClient());
-    addStatusCondition(criteria.getStatus());
-    addServicesCondition(criteria.getServices());
+  protected JPQLQuery<Order> applyCriteria(OrderCriteria criteria) {
+    JPQLQuery<Order> query = getNewQuery();
+    addOrderIdCondition(query, criteria.getOrderId());
+    addStartDateCondition(query, criteria.getStartDate());
+    addEndDateCondition(query, criteria.getEndDate());
+    addDateBetweenCondition(query, criteria.getStartDate(), criteria.getEndDate());
+    addCostFromCondition(query, criteria.getCostFrom());
+    addCostToCondition(query, criteria.getCostTo());
+    addCostBetweenCondition(query, criteria.getCostFrom(), criteria.getCostTo());
+    addClientCondition(query, criteria.getClient());
+    addStatusCondition(query, criteria.getStatus());
+    addServicesCondition(query, criteria.getServices());
+    return query;
   }
 
   @Override
@@ -42,14 +47,14 @@ public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder
   private void processOrderIdCondition(Map<String, Object> conditions) {
     String orderIdFilter = (String) conditions.get("orderId");
     if (!Strings.isNullOrEmpty(orderIdFilter)) {
-      addOrderIdCondition(orderIdFilter);
+      //addOrderIdCondition(query, orderIdFilter);
     }
   }
 
   private void processClientCondition(Map<String, Object> conditions) {
     Client clientFilter = (Client) conditions.get("client");
     if (clientFilter != null) {
-      addClientCondition(clientFilter);
+     // addClientCondition(query, clientFilter);
     }
   }
 
@@ -58,100 +63,100 @@ public class QOrderRepository extends QCriteriaHibernateRepository<Order, QOrder
     if (statusFilter != null) {
       switch (statusFilter) {
         case NEW:
-          addNewStatusCondition();
+          //addNewStatusCondition(query);
           break;
         case IN_WORK:
-          addInWorkStatusCondition();
+          //addInWorkStatusCondition(query);
           break;
         case COMPLETE:
-          addCompleteStatusCondition();
+          //addCompleteStatusCondition(query);
           break;
       }
     }
   }
 
-  private void addStatusCondition(OrderStatusEnum status) {
+  private void addStatusCondition(JPQLQuery<Order> query, OrderStatusEnum status) {
     if (status == null) {
       return;
     }
     switch (status) {
       case NEW:
-        addNewStatusCondition();
+        addNewStatusCondition(query);
         break;
       case IN_WORK:
-        addInWorkStatusCondition();
+        addInWorkStatusCondition(query);
         break;
       case COMPLETE:
-        addCompleteStatusCondition();
+        addCompleteStatusCondition(query);
         break;
     }
   }
 
-  private void addOrderIdCondition(String orderId) {
+  private void addOrderIdCondition(JPQLQuery<Order> query, String orderId) {
     if (!Strings.isNullOrEmpty(orderId)) {
-      getQuery().where(getEntity().orderId.contains(orderId));
+      query.where(getEntity().orderId.contains(orderId));
     }
   }
 
-  public void addClientCondition(Client client) {
+  public void addClientCondition(JPQLQuery<Order> query, Client client) {
     if (client != null) {
-      getQuery().where(getEntity().client.eq(client));
+      query.where(getEntity().client.eq(client));
     }
   }
 
-  private void addServicesCondition(Collection<Service> services) {
+  private void addServicesCondition(JPQLQuery<Order> query, Collection<Service> services) {
     if (services != null && !services.isEmpty()) {
-      getQuery().innerJoin(getEntity().orderItems, QOrderItem.orderItem)
+      query.innerJoin(getEntity().orderItems, QOrderItem.orderItem)
           .where(QOrderItem.orderItem.service.in(services));
     }
   }
 
-  private void addDateBetweenCondition(Date startDate, Date endDate) {
+  private void addDateBetweenCondition(JPQLQuery<Order> query, Date startDate, Date endDate) {
     if (startDate != null && endDate != null) {
-      getQuery().where(getEntity().dateCreated.between(startDate, endDate));
+      query.where(getEntity().dateCreated.between(startDate, endDate));
     }
   }
 
-  private void addStartDateCondition(Date startDate) {
+  private void addStartDateCondition(JPQLQuery<Order> query, Date startDate) {
     if (startDate != null) {
-      getQuery().where(getEntity().dateCreated.goe(startDate));
+      query.where(getEntity().dateCreated.goe(startDate));
     }
   }
 
-  private void addEndDateCondition(Date endDate) {
+  private void addEndDateCondition(JPQLQuery<Order> query, Date endDate) {
     if (endDate != null) {
-      getQuery().where(getEntity().dateCreated.loe(endDate));
+      query.where(getEntity().dateCreated.loe(endDate));
     }
   }
 
-  private void addCostBetweenCondition(BigDecimal costFrom, BigDecimal costTo) {
+  private void addCostBetweenCondition(JPQLQuery<Order> query, BigDecimal costFrom, BigDecimal costTo) {
     if (costFrom != null && costTo != null) {
-      getQuery().where(getEntity().cost.between(costFrom, costTo));
+      query.where(getEntity().cost.between(costFrom, costTo));
     }
   }
 
-  private void addCostFromCondition(BigDecimal costFrom) {
+  private void addCostFromCondition(JPQLQuery<Order> query, BigDecimal costFrom) {
     if (costFrom != null) {
-      getQuery().where(getEntity().cost.goe(costFrom));
+      query.where(getEntity().cost.goe(costFrom));
     }
   }
 
-  private void addCostToCondition(BigDecimal costTo) {
+  private void addCostToCondition(JPQLQuery<Order> query, BigDecimal costTo) {
     if (costTo != null) {
-      getQuery().where(getEntity().cost.loe(costTo));
+      query.where(getEntity().cost.loe(costTo));
     }
   }
 
-  private void addNewStatusCondition() {
-    getQuery().where(getEntity().readiness.eq((byte) 0));
+  private void addNewStatusCondition(JPQLQuery<Order> query) {
+    query.where(getEntity().readiness.eq((byte) 0));
   }
 
-  private void addInWorkStatusCondition() {
-    getQuery().where(getEntity().readiness.between((byte) 1, (byte) 99));
+  private void addInWorkStatusCondition(JPQLQuery<Order> query) {
+    query.where(getEntity().readiness.between((byte) 1, (byte) 99));
   }
 
-  private void addCompleteStatusCondition() {
-    getQuery().where(getEntity().readiness.eq((byte) 100));
+  private void addCompleteStatusCondition(JPQLQuery<Order> query) {
+    query.where(getEntity().readiness.eq((byte) 100));
   }
 
 }

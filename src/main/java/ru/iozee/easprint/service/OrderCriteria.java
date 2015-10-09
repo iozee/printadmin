@@ -1,7 +1,7 @@
 package ru.iozee.easprint.service;
 
 import com.google.common.base.Strings;
-import lombok.Data;
+import lombok.*;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Client;
@@ -12,7 +12,11 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-public @Data class OrderCriteria implements ICriteria {
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public final class OrderCriteria implements ICriteria {
 
   private String orderId;
 
@@ -30,10 +34,10 @@ public @Data class OrderCriteria implements ICriteria {
 
   private List<Service> services;
 
-   /**
+  /**
    * Reset search criteria
    */
-  public void reset() {
+  public void clear() {
     orderId = null;
     client = null;
     startDate = null;
@@ -44,6 +48,7 @@ public @Data class OrderCriteria implements ICriteria {
     services = null;
   }
 
+  @Override
   public boolean isSearchOn() {
     return !Strings.isNullOrEmpty(orderId) ||
         client != null ||

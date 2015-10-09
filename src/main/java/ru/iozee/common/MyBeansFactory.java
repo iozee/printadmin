@@ -1,5 +1,7 @@
 package ru.iozee.common;
 
+import lombok.Getter;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import ru.iozee.easprint.service.ClientService;
@@ -10,6 +12,7 @@ import ru.iozee.easprint.service.ServiceService;
 /**
  * Needed for @Autowired injections to work with WELD
  */
+@Getter
 public class MyBeansFactory {
 
   public MyBeansFactory() {
@@ -35,19 +38,8 @@ public class MyBeansFactory {
   @Lazy
   private ServiceService serviceService;
 
-  public OrderService getOrderService() {
-    return orderService;
-  }
+  @Autowired
+  @Lazy
+  private SessionFactory sessionFactory;
 
-  public OrderItemService getOrderItemService() {
-    return orderItemService;
-  }
-
-  public ClientService getClientService() {
-    return clientService;
-  }
-
-  public ServiceService getServiceService() {
-    return serviceService;
-  }
 }

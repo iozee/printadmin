@@ -4,10 +4,6 @@ import javax.persistence.*;
 import java.util.Date;
 import java.util.Set;
 
-/**
- * Class representing common user.
- * Project specific attributes should be added in subclasses.
- */
 @Entity
 @Table(name = "user", uniqueConstraints = {@UniqueConstraint(columnNames = "name")})
 @Access(AccessType.FIELD)

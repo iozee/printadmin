@@ -1,6 +1,7 @@
 package ru.iozee;
 
 import org.junit.After;
+import org.junit.Assert;
 import org.junit.Before;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,8 +14,14 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.easprint.enums.OrderStatusEnum;
+import ru.iozee.easprint.model.Client;
+import ru.iozee.easprint.model.Order;
+import ru.iozee.easprint.service.ClientService;
 import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
+
+import java.util.List;
 
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration({"classpath:/config/spring/applicationContext.xml", "classpath:/config/spring/security.xml"})
@@ -30,6 +37,10 @@ public class TestTest {
   @Lazy
   private OrderService orderService;
 
+  @Autowired
+  @Lazy
+  private ClientService clientService;
+
   @Before
   public void setUp() {
     login("igor", "qqqq");
@@ -42,10 +53,11 @@ public class TestTest {
 
   @org.junit.Test
   public void testMeFirst() {
-//    System.out.println(new QOrderRepository().getAll().size());
-//    assertEquals(1, 1);
-    orderService.getAllByCriteria(new OrderCriteria());
-    orderService.getCountByCriteria(new OrderCriteria());
+    List<Order> filtered = orderService.getAllByCriteria(OrderCriteria.builder().status(OrderStatusEnum.IN_WORK).orderId("11").build());
+    List<Order> unfiltered = orderService.getAllByCriteria(new OrderCriteria());
+    Assert.assertTrue(filtered.size() < unfiltered.size());
+    Client client = clientService.getAll().iterator().next();
+    orderService.getOrdersByClient(client);
   }
 
   private void login(String name, String password) {

@@ -10,10 +10,10 @@
   <packaging>war</packaging>
 
   <properties>
-    <spring>4.1.6.RELEASE</spring>
-    <spring-security>4.0.0.RELEASE</spring-security>
+    <spring>4.2.1.RELEASE</spring>
+    <spring-security>4.0.2.RELEASE</spring-security>
     <spring-data>1.9.0.RELEASE</spring-data>
-    <hibernate>5.0.1.Final</hibernate>
+    <hibernate>5.0.2.Final</hibernate>
     <querydsl>4.0.3</querydsl>
     <jsf>2.2.12</jsf>
     <primefaces>5.2</primefaces>
@@ -169,6 +169,11 @@
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-orm</artifactId>
+      <version>${spring}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-context</artifactId>
       <version>${spring}</version>
     </dependency>
 

@@ -2,41 +2,47 @@ package ru.iozee.common.criteria;
 
 import com.querydsl.core.types.dsl.EntityPathBase;
 import com.querydsl.jpa.JPQLQuery;
-import com.querydsl.jpa.impl.JPAQueryFactory;
+import com.querydsl.jpa.hibernate.HibernateQueryFactory;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 import ru.iozee.common.model.CommonEntity;
+import ru.iozee.easprint.service.ICriteria;
 
-import javax.persistence.EntityManagerFactory;
+import javax.annotation.PostConstruct;
 import java.util.List;
 
-public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>> {
+@Repository
+public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>, Criteria extends ICriteria> {
 
   @Autowired
-  private EntityManagerFactory entityManagerFactory;
+  private SessionFactory sessionFactory;
 
-  private ThreadLocal<JPQLQuery<Entity>> query;
+  SessionFactory getSessionFactory() {
+    return sessionFactory;
+  }
 
   protected abstract QEntity getEntity();
 
-  protected final JPQLQuery<Entity> getQuery() {
-    if (query == null) {
-      query = new ThreadLocal<>();
-    }
-    if (query.get() == null) {
-      query.set(new JPAQueryFactory(entityManagerFactory.createEntityManager()).selectFrom(getEntity()));
-    }
-    return query.get();
+  protected final JPQLQuery<Entity> getNewQuery() {
+    return new HibernateQueryFactory(getSessionFactory().getCurrentSession()).selectFrom(getEntity());
+  }
+
+  @PostConstruct
+  public void init() {
+    getSessionFactory();
   }
 
   @Transactional(readOnly = true)
-  public final List<Entity> getAll() {
-    return getQuery().fetch();
+  public final List<Entity> getAllByCriteria(Criteria criteria) {
+    return applyCriteria(criteria).fetch();
   }
 
   @Transactional(readOnly = true)
-  public final int getCount() {
-    return (int) getQuery().fetchCount();
+  public final int getCountByCriteria(Criteria criteria) {
+    return (int) applyCriteria(criteria).fetchCount();
   }
 
+  protected abstract JPQLQuery<Entity> applyCriteria(Criteria criteria);
 }

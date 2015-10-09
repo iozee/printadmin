@@ -1,5 +1,6 @@
 package ru.iozee.easprint.dao;
 
+import org.hibernate.SessionFactory;
 import org.hibernate.envers.AuditReaderFactory;
 import org.hibernate.envers.query.AuditEntity;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +10,6 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
 import ru.iozee.easprint.view.beans.TimelineEntry;
 
-import javax.persistence.EntityManagerFactory;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -19,11 +19,11 @@ import java.util.List;
 public class OrderItemDaoImpl implements OrderItemDaoSpec {
 
   @Autowired
-  private EntityManagerFactory entityManagerFactory;
+  private SessionFactory sessionFactory;
 
   @Override
   public List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem) {
-    List resultList = AuditReaderFactory.get(entityManagerFactory.createEntityManager())
+    List resultList = AuditReaderFactory.get(sessionFactory.getCurrentSession())
         .createQuery()
         .forRevisionsOfEntity(OrderItem.class, false, false)
         .add(AuditEntity.property("status").hasChanged())
@@ -45,7 +45,7 @@ public class OrderItemDaoImpl implements OrderItemDaoSpec {
 
   @Override
   public List<TimelineEntry> getTimelineEntriesByOrder(Order order) {
-    List resultList = AuditReaderFactory.get(entityManagerFactory.createEntityManager())
+    List resultList = AuditReaderFactory.get(sessionFactory.getCurrentSession())
         .createQuery()
         .forRevisionsOfEntity(OrderItem.class, false, false)
         .add(AuditEntity.property("order").eq(order))

@@ -1,9 +1,5 @@
 package ru.iozee.common.security;
 
-/**
- * @author izerenev
- *         Date: 04.12.2014
- */
 public enum SPELSecurityExpressions {
 
   ;
