@@ -20,6 +20,7 @@
     <primefaces-theme>1.0.10</primefaces-theme>
     <primefaces-extensions>3.2.0</primefaces-extensions>
     <omnifaces>1.8.3</omnifaces>
+    <hikariCP>2.4.1</hikariCP>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -320,9 +321,10 @@
 
     <!-- connection pool -->
     <dependency>
-      <groupId>com.jolbox</groupId>
-      <artifactId>bonecp</artifactId>
-      <version>0.8.0.RELEASE</version>
+      <groupId>com.zaxxer</groupId>
+      <artifactId>HikariCP</artifactId>
+      <version>${hikariCP}</version>
+      <scope>compile</scope>
     </dependency>
 
     <!-- file upload -->
