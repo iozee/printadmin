@@ -2,10 +2,12 @@ package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
 import com.querydsl.jpa.JPQLQuery;
+import org.springframework.stereotype.Repository;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.QClient;
 import ru.iozee.easprint.service.ClientCriteria;
 
+@Repository
 public class QClientRepository extends QCommonHibernateRepository<Client, QClient, ClientCriteria> {
 
   @Override

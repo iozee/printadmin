@@ -3,10 +3,6 @@ package ru.iozee.common.view;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.dao.MySortOrder;
 
-/**
- * @author izerenev
- *         Date: 15.05.2014
- */
 public class PFSortOrderConverter {
 
   public static MySortOrder getMySortOrder(SortOrder sortOrder) {

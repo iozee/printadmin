@@ -18,7 +18,7 @@ public class ServiceMB implements Serializable {
   private ServiceService serviceService;
 
   @PostConstruct
-  public void init() {
+  private void init() {
     serviceService = MyBeansFactory.getInstance().getServiceService();
   }
 

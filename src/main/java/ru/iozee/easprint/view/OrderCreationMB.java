@@ -61,7 +61,7 @@ public class OrderCreationMB implements Serializable {
   }
 
   @PostConstruct
-  public void init() {
+  private void init() {
     orderService = MyBeansFactory.getInstance().getOrderService();
     orderItemService = MyBeansFactory.getInstance().getOrderItemService();
   }

@@ -27,7 +27,7 @@ public class ClientSearchMB implements Serializable {
   private ClientCriteria clientCriteria;
 
   @PostConstruct
-  public void init() {
+  private void init() {
     clientService = MyBeansFactory.getInstance().getClientService();
     clientCriteria = new ClientCriteria();
     initDataModel();

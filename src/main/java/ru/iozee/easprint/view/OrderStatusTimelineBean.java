@@ -29,7 +29,7 @@ public class OrderStatusTimelineBean implements Serializable {
   private OrderItemService orderItemService;
 
   @PostConstruct
-  public void init() {
+  private void init() {
     orderItemService = MyBeansFactory.getInstance().getOrderItemService();
   }
 

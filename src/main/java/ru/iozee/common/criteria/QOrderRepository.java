@@ -1,8 +1,11 @@
 package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
+import com.querydsl.core.types.OrderSpecifier;
+import com.querydsl.core.types.dsl.ComparableExpressionBase;
 import com.querydsl.jpa.JPQLQuery;
 import org.springframework.stereotype.Repository;
+import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderCriteria;
@@ -27,7 +30,40 @@ public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, 
     addClientCondition(query, criteria.getClient());
     addStatusCondition(query, criteria.getStatus());
     addServicesCondition(query, criteria.getServices());
+    addSort(query, criteria);
     return query;
+  }
+
+  private void addSort(JPQLQuery<Order> query, OrderCriteria orderCriteria) {
+    MySortOrder sortOrder = orderCriteria.getSortOrder();
+    switch (orderCriteria.getSortField()) {
+      case "dateCreated":
+        applyOrderByField(query, sortOrder, getEntity().dateCreated);
+        break;
+      case "itemCount":
+        applyOrderByField(query, sortOrder, getEntity().itemCount);
+        break;
+      case "cost":
+        applyOrderByField(query, sortOrder, getEntity().cost);
+        break;
+      case "readiness":
+        applyOrderByField(query, sortOrder, getEntity().readiness);
+        break;
+    }
+  }
+
+  private void applyOrderByField(JPQLQuery<Order> query, MySortOrder sortOrder, ComparableExpressionBase<? extends Comparable> dateCreated) {
+    OrderSpecifier orderSpecifier;
+    switch (sortOrder) {
+      case ASCENDING:
+        orderSpecifier = dateCreated.asc();
+        break;
+      case DESCENDING:
+      default:
+        orderSpecifier = dateCreated.desc();
+        break;
+    }
+    query.orderBy(orderSpecifier);
   }
 
   @Override
@@ -54,7 +90,7 @@ public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, 
   private void processClientCondition(Map<String, Object> conditions) {
     Client clientFilter = (Client) conditions.get("client");
     if (clientFilter != null) {
-     // addClientCondition(query, clientFilter);
+      // addClientCondition(query, clientFilter);
     }
   }
 

@@ -29,7 +29,7 @@ public class LogMB {
   private int newEntryCount;
 
   @PostConstruct
-  public void updateLog() {
+  private void updateLog() {
     try {
       logList = new ArrayList<String>();
       File file = getLogFile();

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import ru.iozee.easprint.dao.envers.EnversEntity;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.model.OrderItem;
+import ru.iozee.easprint.model.QOrderItem;
 import ru.iozee.easprint.view.beans.TimelineEntry;
 
 import java.util.ArrayList;
@@ -26,7 +27,7 @@ public class OrderItemDaoImpl implements OrderItemDaoSpec {
     List resultList = AuditReaderFactory.get(sessionFactory.getCurrentSession())
         .createQuery()
         .forRevisionsOfEntity(OrderItem.class, false, false)
-        .add(AuditEntity.property("status").hasChanged())
+        .add(AuditEntity.property(QOrderItem.orderItem.order.getMetadata().getName()).hasChanged())
         .add(AuditEntity.id().eq(orderItem.getId()))
         .addOrder(AuditEntity.id().asc())
         .getResultList();
@@ -48,8 +49,8 @@ public class OrderItemDaoImpl implements OrderItemDaoSpec {
     List resultList = AuditReaderFactory.get(sessionFactory.getCurrentSession())
         .createQuery()
         .forRevisionsOfEntity(OrderItem.class, false, false)
-        .add(AuditEntity.property("order").eq(order))
-        .add(AuditEntity.property("status").hasChanged())
+        .add(AuditEntity.property(QOrderItem.orderItem.order.getMetadata().getName()).eq(order))
+        .add(AuditEntity.property(QOrderItem.orderItem.status.getMetadata().getName()).hasChanged())
         .addOrder(AuditEntity.id().asc())
         .getResultList();
     if (resultList == null || resultList.isEmpty()) {

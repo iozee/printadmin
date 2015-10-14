@@ -1,7 +1,11 @@
 package ru.iozee.easprint.service;
 
 import com.google.common.base.Strings;
-import lombok.*;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Client;
@@ -13,10 +17,9 @@ import java.util.Iterator;
 import java.util.List;
 
 @Data
-@Builder
+@EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
-@AllArgsConstructor
-public final class OrderCriteria implements ICriteria {
+public final class OrderCriteria extends CommonCriteria implements ICriteria {
 
   private String orderId;
 
@@ -33,6 +36,19 @@ public final class OrderCriteria implements ICriteria {
   private OrderStatusEnum status;
 
   private List<Service> services;
+
+  @Builder
+  private OrderCriteria(int limit, int offset, String sortField, MySortOrder sortOrder, String orderId, Date startDate, Date endDate, BigDecimal costFrom, BigDecimal costTo, Client client, OrderStatusEnum status, List<Service> services) {
+    super(limit, offset, sortField, sortOrder);
+    this.orderId = orderId;
+    this.startDate = startDate;
+    this.endDate = endDate;
+    this.costFrom = costFrom;
+    this.costTo = costTo;
+    this.client = client;
+    this.status = status;
+    this.services = services;
+  }
 
   /**
    * Reset search criteria

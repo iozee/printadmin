@@ -30,7 +30,7 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
   }
 
   @PostConstruct
-  public void init() {
+  private void init() {
     getSessionFactory();
   }
 
@@ -45,4 +45,5 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
   }
 
   protected abstract JPQLQuery<Entity> applyCriteria(Criteria criteria);
+
 }

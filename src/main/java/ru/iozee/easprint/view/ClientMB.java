@@ -22,7 +22,7 @@ public class ClientMB implements Serializable {
   private ClientService clientService;
 
   @PostConstruct
-  public void init() {
+  private void init() {
     clientService = MyBeansFactory.getInstance().getClientService();
   }
 

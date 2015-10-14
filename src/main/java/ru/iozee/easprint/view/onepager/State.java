@@ -14,7 +14,7 @@ public class State implements Serializable {
   }
 
   @PostConstruct
-  public void init() {
+  private void init() {
     page = "orders";
   }
 
