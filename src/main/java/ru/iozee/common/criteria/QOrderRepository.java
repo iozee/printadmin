@@ -35,8 +35,12 @@ public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, 
   }
 
   private void addSort(JPQLQuery<Order> query, OrderCriteria orderCriteria) {
-    MySortOrder sortOrder = orderCriteria.getSortOrder();
-    switch (orderCriteria.getSortField()) {
+    String sortField = orderCriteria.getSortField();
+    if (Strings.isNullOrEmpty(sortField)) {
+      return;
+    }
+    MySortOrder sortOrder = orderCriteria.getSortOrder() == null ? MySortOrder.ASCENDING : orderCriteria.getSortOrder();
+    switch (sortField) {
       case "dateCreated":
         applyOrderByField(query, sortOrder, getEntity().dateCreated);
         break;

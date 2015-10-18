@@ -28,7 +28,7 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
         <prop key="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</prop>
         <prop key="hibernate.temp.use_jdbc_metadata_defaults">false</prop>
         <prop key="hibernate.query.substitutions">true 1, false 0</prop>
-        <prop key="hibernate.hbm2ddl.auto">update</prop>
+        <!--<prop key="hibernate.hbm2ddl.auto">update</prop>-->
         <prop key="org.hibernate.envers.audit_strategy">org.hibernate.envers.strategy.DefaultAuditStrategy</prop>
         <prop key="org.hibernate.envers.audit_table_prefix">aud_</prop>
         <prop key="org.hibernate.envers.audit_table_suffix"/>
