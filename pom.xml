@@ -16,10 +16,11 @@
     <hibernate>5.0.2.Final</hibernate>
     <querydsl>4.0.3</querydsl>
     <jsf>2.2.12</jsf>
-    <primefaces>5.2</primefaces>
+    <primefaces>5.3</primefaces>
     <primefaces-theme>1.0.10</primefaces-theme>
     <primefaces-extensions>3.2.0</primefaces-extensions>
     <omnifaces>1.8.3</omnifaces>
+    <hikariCP>2.4.1</hikariCP>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -237,6 +238,11 @@
       <version>${hibernate}</version>
     </dependency>
     <dependency>
+      <groupId>net.sf.ehcache</groupId>
+      <artifactId>ehcache-core</artifactId>
+      <version>2.6.11</version>
+    </dependency>
+    <dependency>
       <groupId>org.hibernate</groupId>
       <artifactId>hibernate-envers</artifactId>
       <version>${hibernate}</version>
@@ -320,9 +326,10 @@
 
     <!-- connection pool -->
     <dependency>
-      <groupId>com.jolbox</groupId>
-      <artifactId>bonecp</artifactId>
-      <version>0.8.0.RELEASE</version>
+      <groupId>com.zaxxer</groupId>
+      <artifactId>HikariCP</artifactId>
+      <version>${hikariCP}</version>
+      <scope>compile</scope>
     </dependency>
 
     <!-- file upload -->

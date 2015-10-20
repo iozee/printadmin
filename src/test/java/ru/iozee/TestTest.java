@@ -1,5 +1,6 @@
 package ru.iozee;
 
+import lombok.extern.java.Log;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.junit.After;
@@ -17,6 +18,7 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.transaction.annotation.Transactional;
+import ru.iozee.common.model.Role;
 import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.Order;
@@ -30,6 +32,7 @@ import java.util.List;
 @ContextConfiguration({"classpath:/config/spring/applicationContext.xml", "classpath:/config/spring/security.xml"})
 @WebAppConfiguration
 @Transactional(readOnly = true)
+@Log
 public class TestTest {
 
   @Autowired
@@ -74,7 +77,21 @@ public class TestTest {
   @Test
   public void test1LevelCache() {
     Session session = sessionFactory.getCurrentSession();
-    Order order = session.get(Order.class, 46);
+    Order order1 = session.get(Order.class, 46);
+    Order order2 = session.get(Order.class, 46);
+    Assert.assertEquals(order1, order2);
+  }
+
+  public void test2LevelCache1() {
+    log.info("Testing 2 level cache (1)...");
+    Session session = sessionFactory.getCurrentSession();
+    session.get(Role.class, 1);
+  }
+
+  public void test2LevelCache2() {
+    log.info("Testing 2 level cache (2)...");
+    Session session = sessionFactory.getCurrentSession();
+    session.get(Role.class, 1);
   }
 
   private void login(String name, String password) {

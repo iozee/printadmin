@@ -18,8 +18,8 @@
     </layout>
   </appender>
 
-  <appender name="boneCPFileAppender" class="org.apache.log4j.RollingFileAppender">
-    <param name="File" value="${app-root}/WEB-INF/logs/boneCP.log"/>
+  <appender name="hikariCPFileAppender" class="org.apache.log4j.RollingFileAppender">
+    <param name="File" value="${app-root}/WEB-INF/logs/hikariCP.log"/>
     <param name="Encoding" value="UTF-8"/>
     <param name="MaxFileSize" value="5MB"/>
     <param name="MaxBackupIndex" value="20"/>
@@ -29,13 +29,13 @@
   </appender>
 
   <logger name="org.hibernate" additivity="false">
-    <level value="WARN"/>
+    <level value="DEBUG"/>
     <appender-ref ref="hibernateFileAppender"/>
   </logger>
 
-  <logger name="com.jolbox" additivity="false">
-    <level value="DEBUG"/>
-    <appender-ref ref="boneCPFileAppender"/>
+  <logger name="com.zaxxer.hikari" additivity="false">
+    <level value="WARN"/>
+    <appender-ref ref="hikariCPFileAppender"/>
   </logger>
 
   <logger name="org.springframework" additivity="false">
