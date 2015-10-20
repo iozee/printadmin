@@ -3,10 +3,8 @@ package ru.iozee;
 import lombok.extern.java.Log;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.hibernate.Transaction;
+import org.junit.*;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -27,6 +25,8 @@ import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
 
 import java.util.List;
+
+import static org.junit.Assert.assertEquals;
 
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration({"classpath:/config/spring/applicationContext.xml", "classpath:/config/spring/security.xml"})
@@ -79,19 +79,30 @@ public class TestTest {
     Session session = sessionFactory.getCurrentSession();
     Order order1 = session.get(Order.class, 46);
     Order order2 = session.get(Order.class, 46);
-    Assert.assertEquals(order1, order2);
+    assertEquals(order1, order2);
   }
 
-  public void test2LevelCache1() {
-    log.info("Testing 2 level cache (1)...");
+  @Test
+  public void test2LevelCache() {
+    log.info("Testing 2 level cache...");
+    sessionFactory.getStatistics().clear();
     Session session = sessionFactory.getCurrentSession();
-    session.get(Role.class, 1);
+    session.getTransaction().commit();
+    session.close();
+    int timesToRead = 3;
+    getRole(timesToRead);
+    assertEquals(sessionFactory.getStatistics().getSecondLevelCacheHitCount(), 2);
+    assertEquals(sessionFactory.getStatistics().getSecondLevelCacheMissCount(), 1);
   }
 
-  public void test2LevelCache2() {
-    log.info("Testing 2 level cache (2)...");
-    Session session = sessionFactory.getCurrentSession();
-    session.get(Role.class, 1);
+  private void getRole(int times) {
+    for (int i = 0; i < times; i++) {
+      Session session = sessionFactory.openSession();
+      Transaction tr = session.beginTransaction();
+      session.get(Role.class, 1); // should hit cache
+      tr.commit();
+      session.close();
+    }
   }
 
   private void login(String name, String password) {

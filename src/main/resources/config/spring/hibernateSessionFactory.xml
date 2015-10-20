@@ -12,33 +12,8 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
 
   <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao"/>
 
-  <bean id="sessionFactory" class="org.springframework.orm.hibernate5.LocalSessionFactoryBean">
-    <property name="dataSource" ref="pooledDataSource"/>
-    <property name="packagesToScan" value="ru.iozee"/>
-    <property name="hibernateProperties">
-      <props>
-        <prop key="hibernate.dialect">${hibernate.dialect}</prop>
-        <prop key="hibernate.show_sql">${hibernate.show_sql}</prop>
-        <prop key="hibernate.format_sql">${hibernate.format_sql}</prop>
-        <prop key="hibernate.use_sql_comments">${hibernate.use_sql_comments}</prop>
-        <prop key="hibernate.enable_lazy_load_no_trans">true</prop>
-
-        <prop key="hibernate.cache.use_second_level_cache">true</prop>
-        <prop key="hibernate.cache.use_query_cache">true</prop>
-        <prop key="hibernate.cache.provider_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</prop>
-        <prop key="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.EhCacheRegionFactory</prop>
-
-        <prop key="hibernate.temp.use_jdbc_metadata_defaults">false</prop>
-        <prop key="hibernate.query.substitutions">true 1, false 0</prop>
-        <prop key="hibernate.generate_statistics">true</prop>
-        <!--<prop key="hibernate.hbm2ddl.auto">update</prop>-->
-        <prop key="org.hibernate.envers.audit_strategy">org.hibernate.envers.strategy.DefaultAuditStrategy</prop>
-        <prop key="org.hibernate.envers.audit_table_prefix">aud_</prop>
-        <prop key="org.hibernate.envers.audit_table_suffix"/>
-        <prop key="org.hibernate.envers.store_data_at_delete">true</prop>
-
-      </props>
-    </property>
+  <bean id="sessionFactory" class="org.springframework.orm.jpa.vendor.HibernateJpaSessionFactoryBean">
+    <property name="entityManagerFactory" ref="entityManagerFactory"/>
   </bean>
 
   <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
@@ -47,9 +22,40 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
     <property name="jpaVendorAdapter">
       <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
         <property name="generateDdl" value="true"/>
-        <property name="showSql" value="false"/>
+        <property name="showSql" value="true"/>
         <property name="database" value="MYSQL"/>
       </bean>
+    </property>
+    <property name="jpaProperties">
+      <map>
+        <entry key="hibernate.cache.use_query_cache" value="true"/>
+        <entry key="hibernate.cache.use_second_level_cache" value="true"/>
+        <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+
+        <entry key="hibernate.dialect" value="${hibernate.dialect}"/>
+        <entry key="hibernate.show_sql" value="${hibernate.show_sql}"/>
+        <entry key="hibernate.format_sql" value="${hibernate.format_sql}"/>
+        <entry key="hibernate.use_sql_comments" value="${hibernate.use_sql_comments}"/>
+        <entry key="hibernate.enable_lazy_load_no_trans" value="true"/>
+
+        <entry key="hibernate.cache.use_second_level_cache" value="true"/>
+        <entry key="hibernate.cache.use_query_cache" value="true"/>
+        <entry key="hibernate.cache.provider_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+        <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+
+        <entry key="hibernate.temp.use_jdbc_metadata_defaults" value="false"/>
+        <entry key="hibernate.query.substitutions" value="true 1, false 0"/>
+        <entry key="hibernate.generate_statistics" value="true"/>
+        <!--<entry key="hibernate.hbm2ddl.auto" value="update/>-->
+        <entry key="org.hibernate.envers.audit_strategy" value="org.hibernate.envers.strategy.DefaultAuditStrategy"/>
+        <entry key="org.hibernate.envers.audit_table_prefix" value="aud_"/>
+        <entry key="org.hibernate.envers.audit_table_suffix" value=""/>
+        <entry key="org.hibernate.envers.store_data_at_delete" value="true"/>
+
+        <entry key="hibernate.current_session_context_class"
+               value="org.springframework.orm.hibernate5.SpringSessionContext"/>
+
+      </map>
     </property>
   </bean>
 
