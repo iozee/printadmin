@@ -1,16 +1,21 @@
 package ru.iozee.easprint.model;
 
-import org.hibernate.annotations.Formula;
+import org.hibernate.annotations.*;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
+import javax.persistence.AccessType;
+import javax.persistence.Entity;
+import javax.persistence.Table;
 
 @Entity
 @Table(name = "client")
 @Access(AccessType.FIELD)
 @Audited
+@Cacheable
+@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Client extends NamedCommonEntity {
 
   @Column(name = "phoneFirst")

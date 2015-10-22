@@ -12,7 +12,7 @@ import javax.persistence.*;
 @Access(AccessType.FIELD)
 public class EnversEntity extends DefaultRevisionEntity {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "user", nullable = false)
   private User user;
 

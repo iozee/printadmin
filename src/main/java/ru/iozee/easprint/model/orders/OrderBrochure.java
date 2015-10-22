@@ -14,10 +14,6 @@ import javax.persistence.AccessType;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 
-/**
- * @author izerenev
- *         Date: 07.10.2014
- */
 @Entity
 @Table(name = "order_brochure")
 @Access(AccessType.FIELD)
@@ -51,7 +47,7 @@ public class OrderBrochure extends OrderItem {
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackPrint;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "coverLamination")
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination coverLamination;
@@ -80,7 +76,7 @@ public class OrderBrochure extends OrderItem {
   @Cascade(CascadeType.SAVE_UPDATE)
   private OrderPrintWork coverBackBackPrint;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "coverBackLamination")
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination coverBackLamination;

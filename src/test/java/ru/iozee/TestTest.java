@@ -54,11 +54,23 @@ public class TestTest {
   @Before
   public void setUp() {
     login("igor", "qqqq");
+    log.info("------- Test setup finished -------");
   }
 
   @After
   public void tearDown() {
     SecurityContextHolder.clearContext();
+  }
+
+  @Test
+  public void getAllOrdersQDSL() {
+    orderService.getAllByCriteria(new OrderCriteria());
+    log.info("cache hit count " + sessionFactory.getStatistics().getSecondLevelCacheHitCount());
+  }
+
+  @Test
+  public void getAllOrdersSession() {
+    sessionFactory.getCurrentSession().createCriteria(Order.class).list();
   }
 
   @Test
@@ -91,6 +103,7 @@ public class TestTest {
     session.close();
     int timesToRead = 3;
     getRole(timesToRead);
+    assertEquals(sessionFactory.getStatistics().getSecondLevelCachePutCount(), 1);
     assertEquals(sessionFactory.getStatistics().getSecondLevelCacheHitCount(), 2);
     assertEquals(sessionFactory.getStatistics().getSecondLevelCacheMissCount(), 1);
   }

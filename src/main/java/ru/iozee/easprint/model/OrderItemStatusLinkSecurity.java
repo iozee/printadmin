@@ -6,21 +6,17 @@ import ru.iozee.common.model.Role;
 
 import javax.persistence.*;
 
-/**
- * @author izerenev
- *         Date: 16.12.2014
- */
 @Entity
 @Table(name = "order_item_status_link_security")
 @Access(AccessType.FIELD)
 @Immutable
 public class OrderItemStatusLinkSecurity extends CommonEntity {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "orderItemStatusLinkId", nullable = false)
   private OrderItemStatusLink orderItemStatusLink;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "roleId", nullable = false)
   private Role role;
 

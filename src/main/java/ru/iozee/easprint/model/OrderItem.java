@@ -11,10 +11,6 @@ import javax.persistence.*;
 import java.math.BigDecimal;
 import java.util.Date;
 
-/**
- * @author izerenev
- *         Date: 16.05.2014
- */
 @Entity
 @Table(name = "order_item")
 @Access(AccessType.FIELD)
@@ -28,17 +24,17 @@ import java.util.Date;
 @SQLDelete(sql = "UPDATE order_item SET deleted = 1 WHERE id = ?")
 public abstract class OrderItem extends CommonEntity {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "orderId", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Order order;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "serviceId", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Service service;
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "status", nullable = false)
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED, withModifiedFlag = true)
   private OrderItemStatus status;

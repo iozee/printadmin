@@ -23,7 +23,7 @@ import java.util.Set;
 @SQLDelete(sql = "UPDATE orders SET deleted = 1 WHERE id = ?")
 public class Order extends CommonEntity {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "clientId", nullable = false)
   private Client client;
 

@@ -8,10 +8,6 @@ import ru.iozee.common.model.CommonEntity;
 
 import javax.persistence.*;
 
-/**
- * @author izerenev
- *         Date: 13.10.2014
- */
 @Entity
 @Table(name = "order_lamination_work")
 @Access(AccessType.FIELD)
@@ -29,7 +25,7 @@ public class OrderLaminationWork extends CommonEntity implements IWork {
   /**
    * Ссылка на вид ламинации
    */
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "lamination")
   @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
   private Lamination lamination;

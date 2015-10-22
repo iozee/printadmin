@@ -12,9 +12,6 @@ import java.util.Set;
 
 /**
  * Order item status transition
- *
- * @author izerenev
- *         Date: 15.12.2014
  */
 @Entity
 @Table(name = "order_item_status_link")
@@ -22,14 +19,14 @@ import java.util.Set;
 @Immutable
 public class OrderItemStatusLink extends NamedCommonEntity {
 
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "orderItemStatusId", nullable = false)
   private OrderItemStatus orderItemStatus;
 
   /**
    * Next order item status
    */
-  @ManyToOne
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "nextOrderItemStatusId", nullable = false)
   private OrderItemStatus nextStatus;
 

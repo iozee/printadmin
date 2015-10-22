@@ -67,7 +67,7 @@ public class QClientRepository extends QCommonHibernateRepository<Client, QClien
     addOrdersCountFromCondition(query, criteria.getOrdersCountFrom());
     addOrdersCountToCondition(query, criteria.getOrdersCountTo());
     addOrdersCountBetweenCondition(query, criteria.getOrdersCountFrom(), criteria.getOrdersCountTo());
-    return null;
+    return query;
   }
 
 }
