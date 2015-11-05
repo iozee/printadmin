@@ -3,12 +3,15 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xmlns:tx="http://www.springframework.org/schema/tx"
        xmlns:jpa="http://www.springframework.org/schema/data/jpa"
+       xmlns:cache="http://www.springframework.org/schema/cache"
        xsi:schemaLocation="http://www.springframework.org/schema/beans
 http://www.springframework.org/schema/beans/spring-beans.xsd
 http://www.springframework.org/schema/tx
 http://www.springframework.org/schema/tx/spring-tx.xsd
 http://www.springframework.org/schema/data/jpa
-http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
+http://www.springframework.org/schema/data/jpa/spring-jpa.xsd
+http://www.springframework.org/schema/cache
+http://www.springframework.org/schema/cache/spring-cache.xsd">
 
   <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao"/>
 
@@ -28,6 +31,8 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
     </property>
     <property name="jpaProperties">
       <map>
+        <entry key="javax.persistence.sharedCache.mode" value="ENABLE_SELECTIVE"/>
+
         <entry key="hibernate.cache.use_query_cache" value="true"/>
         <entry key="hibernate.cache.use_second_level_cache" value="true"/>
         <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
@@ -64,6 +69,16 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd">
   </bean>
 
   <tx:annotation-driven transaction-manager="transactionManager"/>
+  <cache:annotation-driven/>
+
+  <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager">
+    <property name="cacheManager" ref="ehcache"/>
+  </bean>
+
+  <bean id="ehcache" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
+    <property name="configLocation" value="classpath:ehcache.xml"/>
+    <property name="shared" value="true"/>
+  </bean>
 
   <bean id="jmxExporter" class="org.springframework.jmx.export.MBeanExporter">
     <property name="beans">

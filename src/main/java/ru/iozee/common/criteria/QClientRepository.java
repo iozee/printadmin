@@ -2,6 +2,7 @@ package ru.iozee.common.criteria;
 
 import com.google.common.base.Strings;
 import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.hibernate.HibernateQuery;
 import org.springframework.stereotype.Repository;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.QClient;
@@ -58,8 +59,8 @@ public class QClientRepository extends QCommonHibernateRepository<Client, QClien
   }
 
   @Override
-  protected JPQLQuery<Client> applyCriteria(ClientCriteria criteria) {
-    JPQLQuery<Client> query = getNewQuery();
+  protected HibernateQuery<Client> applyCriteria(ClientCriteria criteria) {
+    HibernateQuery<Client> query = getNewQuery();
     addNameCondition(query, criteria.getName());
     addMobileFirstCondition(query, criteria.getMobileFirst());
     addPhoneFirstCondition(query, criteria.getPhoneFirst());

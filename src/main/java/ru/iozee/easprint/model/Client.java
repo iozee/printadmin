@@ -14,8 +14,6 @@ import javax.persistence.Table;
 @Table(name = "client")
 @Access(AccessType.FIELD)
 @Audited
-@Cacheable
-@org.hibernate.annotations.Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
 public class Client extends NamedCommonEntity {
 
   @Column(name = "phoneFirst")

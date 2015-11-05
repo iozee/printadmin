@@ -65,15 +65,15 @@ public final class OrderCriteria extends CommonCriteria implements ICriteria {
   }
 
   @Override
-  public boolean isSearchOn() {
-    return !Strings.isNullOrEmpty(orderId) ||
-        client != null ||
-        startDate != null ||
-        endDate != null ||
-        costFrom != null ||
-        costTo != null ||
-        status != null ||
-        (services != null && !services.isEmpty());
+  public boolean isEmpty() {
+    return Strings.isNullOrEmpty(orderId) &&
+        client == null &&
+        startDate == null &&
+        endDate == null &&
+        costFrom == null &&
+        costTo == null &&
+        status == null &&
+        (services == null || services.isEmpty());
   }
 
   public boolean containsService(ServiceEnum serviceEnum) {

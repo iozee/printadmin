@@ -4,6 +4,7 @@ import com.google.common.base.Strings;
 import com.querydsl.core.types.OrderSpecifier;
 import com.querydsl.core.types.dsl.ComparableExpressionBase;
 import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.hibernate.HibernateQuery;
 import org.springframework.stereotype.Repository;
 import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.enums.OrderStatusEnum;
@@ -18,8 +19,8 @@ import java.util.Map;
 @Repository
 public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, OrderCriteria> {
 
-  protected JPQLQuery<Order> applyCriteria(OrderCriteria criteria) {
-    JPQLQuery<Order> query = getNewQuery();
+  protected HibernateQuery<Order> applyCriteria(OrderCriteria criteria) {
+    HibernateQuery<Order> query = getNewQuery();
     addOrderIdCondition(query, criteria.getOrderId());
     addStartDateCondition(query, criteria.getStartDate());
     addEndDateCondition(query, criteria.getEndDate());

@@ -4,6 +4,6 @@ public interface ICriteria {
 
   void clear();
 
-  boolean isSearchOn();
+  boolean isEmpty();
 
 }

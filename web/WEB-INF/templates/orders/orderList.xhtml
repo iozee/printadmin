@@ -141,7 +141,8 @@
                                                         decimalPlaces="0"/>
                                         <p:watermark for="costFrom" value="от"/>
 
-                                        <pe:inputNumber value="#{orderSearchMB.orderCriteria.costTo}" id="costTo" decimalPlaces="0"/>
+                                        <pe:inputNumber value="#{orderSearchMB.orderCriteria.costTo}" id="costTo"
+                                                        decimalPlaces="0"/>
                                         <p:watermark for="costTo" value="до"/>
 
                                     </p:fieldset>
@@ -219,7 +220,7 @@
                     styleClass="orderTableForm">
 
                 <p:outputPanel styleClass="searchLabels"
-                               rendered="#{orderSearchMB.orderCriteria.isSearchOn()}">
+                               rendered="#{not orderSearchMB.orderCriteria.isEmpty()}">
                     <ui:include src="orderSearchLabels.xhtml"/>
                 </p:outputPanel>
 

@@ -1,7 +1,7 @@
 package ru.iozee.common.criteria;
 
 import com.querydsl.core.types.dsl.EntityPathBase;
-import com.querydsl.jpa.JPQLQuery;
+import com.querydsl.jpa.hibernate.HibernateQuery;
 import com.querydsl.jpa.hibernate.HibernateQueryFactory;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,7 +25,7 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
 
   protected abstract QEntity getEntity();
 
-  protected final JPQLQuery<Entity> getNewQuery() {
+  protected final HibernateQuery<Entity> getNewQuery() {
     return new HibernateQueryFactory(getSessionFactory().getCurrentSession()).selectFrom(getEntity());
   }
 
@@ -44,6 +44,6 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
     return (int) applyCriteria(criteria).fetchCount();
   }
 
-  protected abstract JPQLQuery<Entity> applyCriteria(Criteria criteria);
+  protected abstract HibernateQuery<Entity> applyCriteria(Criteria criteria);
 
 }

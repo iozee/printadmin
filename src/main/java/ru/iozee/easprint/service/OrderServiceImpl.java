@@ -120,7 +120,6 @@ public class OrderServiceImpl implements OrderService, Serializable {
     return materialDao.findAll();
   }
 
-  @SuppressWarnings("unchecked")
   @Override
   @Transactional(readOnly = true)
   public <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls) {

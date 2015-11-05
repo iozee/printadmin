@@ -4,7 +4,10 @@ import lombok.extern.java.Log;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.junit.*;
+import org.junit.After;
+import org.junit.Assert;
+import org.junit.Before;
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
@@ -23,10 +26,12 @@ import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.service.ClientService;
 import ru.iozee.easprint.service.OrderCriteria;
 import ru.iozee.easprint.service.OrderService;
+import ru.iozee.easprint.service.ServiceService;
 
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 @RunWith(SpringJUnit4ClassRunner.class)
 @ContextConfiguration({"classpath:/config/spring/applicationContext.xml", "classpath:/config/spring/security.xml"})
@@ -46,6 +51,10 @@ public class TestTest {
   @Autowired
   @Lazy
   private ClientService clientService;
+
+  @Autowired
+  @Lazy
+  private ServiceService serviceService;
 
   @Autowired
   @Lazy
@@ -91,7 +100,7 @@ public class TestTest {
     Session session = sessionFactory.getCurrentSession();
     Order order1 = session.get(Order.class, 46);
     Order order2 = session.get(Order.class, 46);
-    assertEquals(order1, order2);
+    assertTrue(order1 == order2);
   }
 
   @Test
@@ -106,6 +115,19 @@ public class TestTest {
     assertEquals(sessionFactory.getStatistics().getSecondLevelCachePutCount(), 1);
     assertEquals(sessionFactory.getStatistics().getSecondLevelCacheHitCount(), 2);
     assertEquals(sessionFactory.getStatistics().getSecondLevelCacheMissCount(), 1);
+  }
+
+  @Test
+  public void testQueryCacheSpringData() {
+    serviceService.getAllServices();
+    serviceService.getAllServices();
+    serviceService.getAllServices();
+
+    serviceService.getAllMaterials();
+    serviceService.getAllMaterials();
+    serviceService.getAllMaterials();
+
+    assertEquals(sessionFactory.getStatistics().getQueryCacheHitCount(), 4);
   }
 
   private void getRole(int times) {

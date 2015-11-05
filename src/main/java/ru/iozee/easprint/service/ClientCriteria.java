@@ -1,5 +1,6 @@
 package ru.iozee.easprint.service;
 
+import com.google.common.base.Strings;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,8 +34,13 @@ public class ClientCriteria implements ICriteria {
   }
 
   @Override
-  public boolean isSearchOn() {
-    return false;
+  public boolean isEmpty() {
+    return Strings.isNullOrEmpty(name)
+        && Strings.isNullOrEmpty(mobileFirst)
+        && Strings.isNullOrEmpty(phoneFirst)
+        && Strings.isNullOrEmpty(email)
+        && ordersCountFrom == null
+        && ordersCountTo == null;
   }
 
 }
