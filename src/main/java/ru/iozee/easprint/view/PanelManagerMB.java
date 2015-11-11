@@ -99,12 +99,13 @@ public class PanelManagerMB implements Serializable {
    */
   private void hideAllButTargetPanel(String panelCode) {
     StringBuilder execute = new StringBuilder();
-    for (Panel panel : panels.values()) {
-      if (panel.isVisible() && !panel.getCode().equals(panelCode)) {
-        panel.setVisible(false);
-        execute.append("document.getElementById('").append(panel.getCode()).append("Inner').setAttribute('style', 'display:none !important');");
-      }
-    }
+    panels.values()
+        .stream()
+        .filter(panel -> panel.isVisible() && !panel.getCode().equals(panelCode))
+        .forEach(panel -> {
+          panel.setVisible(false);
+          execute.append("document.getElementById('").append(panel.getCode()).append("Inner').setAttribute('style', 'display:none !important');");
+        });
     if (!execute.toString().equals("")) {
       RequestContext.getCurrentInstance().execute(execute.toString());
     }

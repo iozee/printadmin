@@ -13,7 +13,6 @@ import ru.iozee.easprint.model.Service;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.Iterator;
 import java.util.List;
 
 @Data
@@ -80,23 +79,16 @@ public final class OrderCriteria extends CommonCriteria implements ICriteria {
     if (services == null) {
       return false;
     }
-    for (Service service : services) {
-      if (service.getCode().equals(serviceEnum.toString())) {
-        return true;
-      }
-    }
-    return false;
+    return services.stream()
+        .filter(service -> service.getCode().equals(serviceEnum.toString()))
+        .findAny()
+        .isPresent();
   }
 
   public void removeService(ServiceEnum serviceEnum) {
     if (services == null) {
       return;
     }
-    for (Iterator<Service> iterator = services.iterator(); iterator.hasNext(); ) {
-      if (iterator.next().getCode().equals(serviceEnum.toString())) {
-        iterator.remove();
-        return;
-      }
-    }
+    services.removeIf(service -> service.getCode().equals(serviceEnum.toString()));
   }
 }

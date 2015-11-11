@@ -175,9 +175,8 @@ public class OrderCreationMB implements Serializable {
   public TimelineModel getAllOrdersTimeline() {
     if (allOrdersTimeline == null) {
       allOrdersTimeline = new TimelineModel();
-      for (Order order : orderService.getAllByCriteria(OrderCriteria.builder().build())) {
-        allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated()));
-      }
+      List<Order> allOrders = orderService.getAllByCriteria(OrderCriteria.builder().build());
+      allOrders.forEach(order -> allOrdersTimeline.add(new TimelineEvent(order.getOrderId(), order.getTimeCreated())));
     }
     return allOrdersTimeline;
   }
@@ -266,9 +265,7 @@ public class OrderCreationMB implements Serializable {
 
   public BigDecimal getTotalOrderCost() {
     BigDecimal result = BigDecimal.ZERO;
-    for (OrderItem orderItem : getOrderItemList()) {
-      result = result.add(orderItem.getCost());
-    }
+    getOrderItemList().forEach(orderItem -> result.add(orderItem.getCost()));
     return result;
   }
 

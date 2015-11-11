@@ -45,9 +45,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
     order.setOrderId(getNewOrderId());
     order = orderDao.save(order);
     order.setOrderItems(new HashSet<>(orderItemList));
-    for (OrderItem orderItem : orderItemList) {
-      orderItemService.createOrderItem(orderItem);
-    }
+    orderItemList.forEach(orderItemService::createOrderItem);
     return order;
   }
 
@@ -64,9 +62,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
 
   @Override
   public void delete(Order order) {
-    for (OrderItem orderItem : order.getOrderItems()) {
-      orderItemService.deleteWithoutOrderUpdate(orderItem);
-    }
+    order.getOrderItems().forEach(orderItemService::deleteWithoutOrderUpdate);
     orderDao.delete(order);
   }
 

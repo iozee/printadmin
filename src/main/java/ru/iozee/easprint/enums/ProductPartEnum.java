@@ -1,5 +1,8 @@
 package ru.iozee.easprint.enums;
 
+import java.util.Arrays;
+import java.util.Optional;
+
 /**
  * @author izerenev
  *         Date: 06.10.2014
@@ -14,12 +17,9 @@ public enum ProductPartEnum {
 
   COVER_BACK;
 
-  public static ProductPartEnum getByValue(String value) {
-    for (ProductPartEnum type : ProductPartEnum.values()) {
-      if (type.name().equalsIgnoreCase(value)) {
-        return type;
-      }
-    }
-    return null;
+  public static Optional<ProductPartEnum> getByValue(String value) {
+    return Arrays.stream(ProductPartEnum.values())
+        .filter(type -> type.name().equalsIgnoreCase(value))
+        .findFirst();
   }
 }

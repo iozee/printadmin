@@ -147,7 +147,6 @@ public class OrderPrintWork extends CommonEntity implements IWork {
       }
       if ("k".equals(color)) {
         k = true;
-        continue;
       }
     }
   }

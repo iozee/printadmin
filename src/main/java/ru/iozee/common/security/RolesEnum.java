@@ -54,10 +54,8 @@ public enum RolesEnum {
   }
 
   public static Set<RolesEnum> toRoleSet(Collection<Role> roles) {
-    Set<RolesEnum> result = new HashSet<RolesEnum>(roles.size());
-    for (Role role : roles) {
-      result.add(RolesEnum.valueOf(role.getName()));
-    }
+    Set<RolesEnum> result = new HashSet<>(roles.size());
+    roles.forEach(role -> result.add(RolesEnum.valueOf(role.getName())));
     return Collections.unmodifiableSet(result);
   }
 }

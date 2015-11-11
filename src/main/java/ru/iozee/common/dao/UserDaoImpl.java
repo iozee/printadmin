@@ -15,10 +15,8 @@ public class UserDaoImpl implements UserDaoSpec {
   @Override
   public Set<GrantedAuthority> getUserAuthorities(User user) {
     Set<Role> roles = user.getRoles();
-    Set<GrantedAuthority> authorities = new HashSet<GrantedAuthority>(roles.size());
-    for (Role role : roles) {
-      authorities.add(new SimpleGrantedAuthority(role.getName()));
-    }
+    Set<GrantedAuthority> authorities = new HashSet<>(roles.size());
+    roles.forEach(role -> authorities.add(new SimpleGrantedAuthority(role.getName())));
     return authorities;
   }
 

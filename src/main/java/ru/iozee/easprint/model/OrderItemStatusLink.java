@@ -6,9 +6,8 @@ import ru.iozee.common.model.NamedCommonEntity;
 import ru.iozee.common.model.Role;
 
 import javax.persistence.*;
-import java.util.Collections;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * Order item status transition
@@ -46,13 +45,8 @@ public class OrderItemStatusLink extends NamedCommonEntity {
   }
 
   public Set<Role> getRoles() {
-    if (orderItemStatusLinkSecurities.isEmpty()) {
-      return Collections.emptySet();
-    }
-    Set<Role> roles = new HashSet<Role>(orderItemStatusLinkSecurities.size());
-    for (OrderItemStatusLinkSecurity orderItemStatusLinkSecurity : orderItemStatusLinkSecurities) {
-      roles.add(orderItemStatusLinkSecurity.getRole());
-    }
-    return roles;
+    return orderItemStatusLinkSecurities.stream()
+        .map(OrderItemStatusLinkSecurity::getRole)
+        .collect(Collectors.toCollection(HashSet::new));
   }
 }

@@ -55,9 +55,7 @@ public class OrderStatusTimelineBean implements Serializable {
 
     Multimap<TimelineEntry, TimelineEntry> timelineEntryMap = ArrayListMultimap.create();
 
-    for (TimelineEntry entry : timelineEntries) {
-      timelineEntryMap.get(entry).add(entry);
-    }
+    timelineEntries.forEach(entry -> timelineEntryMap.get(entry).add(entry));
 
     for (Map.Entry<TimelineEntry, Collection<TimelineEntry>> entry : timelineEntryMap.asMap().entrySet()) {
       String groupId = String.valueOf(entry.getKey().getGroupId());

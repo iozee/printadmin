@@ -43,11 +43,11 @@ public class SecurityUtils {
    * Used in custom security taglib
    */
   public static boolean isLoggedIn() {
-    return isRolesIntersect(getUserRoles(), RolesEnum.getAuthorizedRoles());
+    return !Collections.disjoint(RolesEnum.getAuthorizedRoles(), getUserRoles());
   }
 
   public static boolean hasAnyRole(Collection<RolesEnum> roles) {
-    return isRolesIntersect(roles, getUserRoles());
+    return !Collections.disjoint(roles, getUserRoles());
   }
 
   private static Set<RolesEnum> getUserRoles() {
@@ -63,10 +63,8 @@ public class SecurityUtils {
     if (authorities == null || authorities.isEmpty()) {
       return Collections.emptySet();
     }
-    Set<RolesEnum> roles = new HashSet<RolesEnum>(authorities.size());
-    for (GrantedAuthority authority : authorities) {
-      roles.add(RolesEnum.valueOf(authority.getAuthority()));
-    }
+    Set<RolesEnum> roles = new HashSet<>(authorities.size());
+    authorities.forEach(authority -> roles.add(RolesEnum.valueOf(authority.getAuthority())));
     return Collections.unmodifiableSet(roles);
   }
 
@@ -83,21 +81,4 @@ public class SecurityUtils {
     return false;
   }
 
-  private static boolean isRolesIntersect(Collection<RolesEnum> firstSet, Collection<RolesEnum> secondSet) {
-    Collection<RolesEnum> smallerSet;
-    Collection<RolesEnum> largerSet;
-    if (firstSet.size() <= secondSet.size()) {
-      smallerSet = firstSet;
-      largerSet = secondSet;
-    } else {
-      smallerSet = secondSet;
-      largerSet = firstSet;
-    }
-    for (RolesEnum value : largerSet) {
-      if (smallerSet.contains(value)) {
-        return true;
-      }
-    }
-    return false;
-  }
 }
