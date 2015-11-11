@@ -2,7 +2,6 @@ package ru.iozee.easprint.model;
 
 import org.hibernate.annotations.Immutable;
 import ru.iozee.common.model.CommonEntity;
-import ru.iozee.common.model.Role;
 
 import javax.persistence.*;
 

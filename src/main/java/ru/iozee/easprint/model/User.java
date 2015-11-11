@@ -1,4 +1,6 @@
-package ru.iozee.common.model;
+package ru.iozee.easprint.model;
+
+import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
 import java.util.Date;

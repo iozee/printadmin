@@ -6,8 +6,8 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.common.dao.UserDao;
-import ru.iozee.common.model.User;
+import ru.iozee.easprint.dao.UserDao;
+import ru.iozee.easprint.model.User;
 
 import java.io.Serializable;
 

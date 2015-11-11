@@ -1,6 +1,6 @@
 package ru.iozee.common.security;
 
-import ru.iozee.common.model.Role;
+import ru.iozee.easprint.model.Role;
 
 import java.util.*;
 

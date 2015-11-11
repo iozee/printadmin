@@ -29,7 +29,7 @@ public class QOrderItemStatusLinkSecurity extends EntityPathBase<OrderItemStatus
 
     public final QOrderItemStatusLink orderItemStatusLink;
 
-    public final ru.iozee.common.model.QRole role;
+    public final QRole role;
 
     public QOrderItemStatusLinkSecurity(String variable) {
         this(OrderItemStatusLinkSecurity.class, forVariable(variable), INITS);
@@ -50,7 +50,7 @@ public class QOrderItemStatusLinkSecurity extends EntityPathBase<OrderItemStatus
     public QOrderItemStatusLinkSecurity(Class<? extends OrderItemStatusLinkSecurity> type, PathMetadata metadata, PathInits inits) {
         super(type, metadata, inits);
         this.orderItemStatusLink = inits.isInitialized("orderItemStatusLink") ? new QOrderItemStatusLink(forProperty("orderItemStatusLink"), inits.get("orderItemStatusLink")) : null;
-        this.role = inits.isInitialized("role") ? new ru.iozee.common.model.QRole(forProperty("role")) : null;
+        this.role = inits.isInitialized("role") ? new QRole(forProperty("role")) : null;
     }
 
 }

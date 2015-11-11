@@ -1,7 +1,7 @@
-package ru.iozee.common.dao;
+package ru.iozee.easprint.dao;
 
 import org.springframework.security.core.GrantedAuthority;
-import ru.iozee.common.model.User;
+import ru.iozee.easprint.model.User;
 
 import java.util.Set;
 

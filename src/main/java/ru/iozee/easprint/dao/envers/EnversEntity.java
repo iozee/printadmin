@@ -2,7 +2,7 @@ package ru.iozee.easprint.dao.envers;
 
 import org.hibernate.envers.DefaultRevisionEntity;
 import org.hibernate.envers.RevisionEntity;
-import ru.iozee.common.model.User;
+import ru.iozee.easprint.model.User;
 
 import javax.persistence.*;
 

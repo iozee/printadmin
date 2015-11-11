@@ -1,7 +1,7 @@
 package ru.iozee.easprint.view;
 
 import org.springframework.security.core.context.SecurityContextHolder;
-import ru.iozee.common.model.User;
+import ru.iozee.easprint.model.User;
 import ru.iozee.common.security.SecurityUtils;
 import ru.iozee.common.utils.ViewUtils;
 

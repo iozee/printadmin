@@ -1,4 +1,4 @@
-package ru.iozee.common.model;
+package ru.iozee.easprint.model;
 
 import static com.querydsl.core.types.PathMetadataFactory.*;
 
@@ -8,6 +8,7 @@ import com.querydsl.core.types.PathMetadata;
 import javax.annotation.Generated;
 import com.querydsl.core.types.Path;
 import com.querydsl.core.types.dsl.PathInits;
+import ru.iozee.common.model.QNamedCommonEntity;
 
 
 /**

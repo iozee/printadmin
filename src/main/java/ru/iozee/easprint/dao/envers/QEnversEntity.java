@@ -4,6 +4,7 @@ import com.querydsl.core.types.Path;
 import com.querydsl.core.types.PathMetadata;
 import com.querydsl.core.types.dsl.EntityPathBase;
 import com.querydsl.core.types.dsl.PathInits;
+import ru.iozee.easprint.model.QUser;
 
 import javax.annotation.Generated;
 
@@ -22,7 +23,7 @@ public class QEnversEntity extends EntityPathBase<EnversEntity> {
 
   public static final QEnversEntity enversEntity = new QEnversEntity("enversEntity");
 
-  public final ru.iozee.common.model.QUser user;
+  public final QUser user;
 
   public QEnversEntity(String variable) {
     this(EnversEntity.class, forVariable(variable), INITS);
@@ -42,7 +43,7 @@ public class QEnversEntity extends EntityPathBase<EnversEntity> {
 
   public QEnversEntity(Class<? extends EnversEntity> type, PathMetadata metadata, PathInits inits) {
     super(type, metadata, inits);
-    this.user = inits.isInitialized("user") ? new ru.iozee.common.model.QUser(forProperty("user")) : null;
+    this.user = inits.isInitialized("user") ? new QUser(forProperty("user")) : null;
   }
 
 }
