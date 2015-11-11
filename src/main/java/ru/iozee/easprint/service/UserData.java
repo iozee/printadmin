@@ -1,4 +1,4 @@
-package ru.iozee.common.service;
+package ru.iozee.easprint.service;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -7,9 +7,6 @@ import java.util.Collection;
 
 /**
  * Class representing User entity
- *
- * @author izerenev
- *         Date: 28.02.14
  */
 public class UserData extends User {
 

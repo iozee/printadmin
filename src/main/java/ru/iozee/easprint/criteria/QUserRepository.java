@@ -1,4 +1,4 @@
-package ru.iozee.common.criteria;
+package ru.iozee.easprint.criteria;
 
 public class QUserRepository  {
 

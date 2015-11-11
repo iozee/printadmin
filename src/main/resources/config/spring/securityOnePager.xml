@@ -46,7 +46,7 @@
 
   </http>
 
-  <b:bean id="myUserService" class="ru.iozee.common.service.MyUserDetailsService"/>
+  <b:bean id="myUserService" class="ru.iozee.easprint.service.MyUserDetailsService"/>
 
   <b:bean id="springSHAPasswordEncoder"
           class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>

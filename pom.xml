@@ -408,4 +408,34 @@
     </dependency>
 
   </dependencies>
+
+  <profiles>
+    <profile>
+      <id>only-common-jar</id>
+      <build>
+        <plugins>
+
+          <plugin>
+            <artifactId>maven-jar-plugin</artifactId>
+            <configuration>
+              <finalName>iozee-common</finalName>
+              <includes>
+                <include>**/common/**/*</include>
+              </includes>
+            </configuration>
+            <executions>
+              <execution>
+                <id>iozee-common-jar</id>
+                <goals>
+                  <goal>jar</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
 </project>

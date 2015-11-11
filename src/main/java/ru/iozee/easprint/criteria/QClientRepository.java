@@ -1,9 +1,10 @@
-package ru.iozee.common.criteria;
+package ru.iozee.easprint.criteria;
 
 import com.google.common.base.Strings;
 import com.querydsl.jpa.JPQLQuery;
 import com.querydsl.jpa.hibernate.HibernateQuery;
 import org.springframework.stereotype.Repository;
+import ru.iozee.common.criteria.QCommonHibernateRepository;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.QClient;
 import ru.iozee.easprint.service.ClientCriteria;

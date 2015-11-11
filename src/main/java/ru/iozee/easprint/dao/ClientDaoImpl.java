@@ -3,7 +3,7 @@ package ru.iozee.easprint.dao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Repository;
-import ru.iozee.common.criteria.QClientRepository;
+import ru.iozee.easprint.criteria.QClientRepository;
 import ru.iozee.common.dao.CriteriaDao;
 import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.service.ClientCriteria;

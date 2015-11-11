@@ -1,4 +1,4 @@
-package ru.iozee.common.service;
+package ru.iozee.easprint.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;

@@ -1,0 +1,1 @@
+mvn install:install-file -Dfile=target\iozee-common.jar

@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.context.SecurityContextHolder;
 import ru.iozee.common.model.User;
-import ru.iozee.common.service.UserData;
+import ru.iozee.easprint.service.UserData;
 
 import javax.faces.context.FacesContext;
 import java.io.IOException;
