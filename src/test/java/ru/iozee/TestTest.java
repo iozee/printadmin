@@ -1,11 +1,12 @@
 package ru.iozee;
 
+import com.google.common.collect.Lists;
 import lombok.extern.java.Log;
+import lombok.val;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.junit.After;
-import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -86,7 +87,7 @@ public class TestTest {
   public void testOrderCriteria() {
     List<Order> filtered = orderService.getAllByCriteria(OrderCriteria.builder().status(OrderStatusEnum.IN_WORK).orderId("11").build());
     List<Order> unfiltered = orderService.getAllByCriteria(new OrderCriteria());
-    Assert.assertTrue(filtered.size() < unfiltered.size());
+    assertTrue(filtered.size() < unfiltered.size());
   }
 
   @Test
@@ -128,6 +129,13 @@ public class TestTest {
     serviceService.getAllMaterials();
 
     assertEquals(sessionFactory.getStatistics().getQueryCacheHitCount(), 4);
+  }
+
+  @Test
+  public void testOrdersByServices() {
+    val services = Lists.newArrayList(serviceService.getById(7));
+    OrderCriteria criteria = OrderCriteria.builder().services(services).build();
+    assertEquals(orderService.getCountByCriteria(criteria), 5);
   }
 
   private void getRole(int times) {

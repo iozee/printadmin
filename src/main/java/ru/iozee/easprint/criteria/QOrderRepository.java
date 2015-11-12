@@ -12,11 +12,13 @@ import ru.iozee.easprint.enums.OrderStatusEnum;
 import ru.iozee.easprint.model.*;
 import ru.iozee.easprint.service.OrderCriteria;
 
+import javax.annotation.concurrent.Immutable;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Map;
 
+@Immutable
 @Repository
 public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, OrderCriteria> {
 

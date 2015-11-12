@@ -9,6 +9,9 @@ import ru.iozee.easprint.model.Client;
 import ru.iozee.easprint.model.QClient;
 import ru.iozee.easprint.service.ClientCriteria;
 
+import javax.annotation.concurrent.Immutable;
+
+@Immutable
 @Repository
 public class QClientRepository extends QCommonHibernateRepository<Client, QClient, ClientCriteria> {
 

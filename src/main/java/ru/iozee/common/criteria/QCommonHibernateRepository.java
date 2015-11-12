@@ -11,8 +11,10 @@ import ru.iozee.common.model.CommonEntity;
 import ru.iozee.easprint.service.ICriteria;
 
 import javax.annotation.PostConstruct;
+import javax.annotation.concurrent.Immutable;
 import java.util.List;
 
+@Immutable
 @Repository
 public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>, Criteria extends ICriteria> {
 
