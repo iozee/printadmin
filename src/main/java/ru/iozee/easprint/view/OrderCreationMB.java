@@ -1,6 +1,5 @@
 package ru.iozee.easprint.view;
 
-import org.jboss.weld.exceptions.UnsupportedOperationException;
 import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.extensions.event.timeline.TimelineSelectEvent;
