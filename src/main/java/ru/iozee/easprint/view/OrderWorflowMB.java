@@ -7,7 +7,7 @@ import ru.iozee.easprint.model.OrderStatus;
 import ru.iozee.easprint.service.OrderService;
 
 import javax.faces.bean.ManagedBean;
-import javax.faces.view.ViewScoped;
+import javax.faces.bean.ViewScoped;
 import javax.inject.Inject;
 import java.io.Serializable;
 

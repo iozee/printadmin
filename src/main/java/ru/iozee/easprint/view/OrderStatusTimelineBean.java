@@ -12,7 +12,7 @@ import ru.iozee.easprint.view.beans.TimelineEntry;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
-import javax.faces.view.ViewScoped;
+import javax.faces.bean.ViewScoped;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.List;

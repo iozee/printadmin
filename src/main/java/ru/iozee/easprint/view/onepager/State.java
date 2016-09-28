@@ -2,7 +2,7 @@ package ru.iozee.easprint.view.onepager;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
-import javax.faces.view.ViewScoped;
+import javax.faces.bean.ViewScoped;
 import java.io.Serializable;
 
 @ManagedBean

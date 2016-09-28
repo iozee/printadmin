@@ -11,7 +11,7 @@ import ru.iozee.easprint.service.ClientService;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
-import javax.faces.view.ViewScoped;
+import javax.faces.bean.ViewScoped;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Map;

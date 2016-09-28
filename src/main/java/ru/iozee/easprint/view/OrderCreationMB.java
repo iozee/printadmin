@@ -21,7 +21,7 @@ import ru.iozee.easprint.service.orders.utils.OrderUtils;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
-import javax.faces.view.ViewScoped;
+import javax.faces.bean.ViewScoped;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
