@@ -2,9 +2,9 @@ package ru.iozee.easprint.view;
 
 import com.google.common.collect.ArrayListMultimap;
 import com.google.common.collect.Multimap;
-import org.primefaces.extensions.model.timeline.TimelineEvent;
-import org.primefaces.extensions.model.timeline.TimelineGroup;
-import org.primefaces.extensions.model.timeline.TimelineModel;
+import org.primefaces.model.timeline.TimelineEvent;
+import org.primefaces.model.timeline.TimelineGroup;
+import org.primefaces.model.timeline.TimelineModel;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.service.OrderItemService;

@@ -138,7 +138,7 @@
                             <ui:include src="includes/attributesByService.xhtml"/>
 
                             <h2>Сумма, р.</h2>
-                            <pe:inputNumber
+                            <p:inputNumber
                                     value="#{orderCreationMB.orderItem.cost}"
                                     minValue="0"
                                     label="Сумма"
@@ -180,7 +180,7 @@
 
                             <br/>
 
-                            <pe:timeline value="#{orderItemStatusTimelineBean.orderItemTimeline}"
+                            <p:timeline value="#{orderItemStatusTimelineBean.orderItemTimeline}"
                                          width="1000px"
                                          selectable="false"
                                          zoomable="true"

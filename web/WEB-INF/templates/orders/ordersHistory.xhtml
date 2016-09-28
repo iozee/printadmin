@@ -14,7 +14,7 @@
                   resizable="false"
                   dynamic="true">
 
-            <pe:timeline value="#{orderCreationMB.allOrdersTimeline}"
+            <p:timeline value="#{orderCreationMB.allOrdersTimeline}"
                          width="1000px"
                          height="400px"
                          selectable="true"
@@ -31,7 +31,7 @@
                         oncomplete="PF('orderDialog').show();"
                         update=":orderForm"
                         process="@form"/>
-            </pe:timeline>
+            </p:timeline>
 
         </p:dialog>
 
