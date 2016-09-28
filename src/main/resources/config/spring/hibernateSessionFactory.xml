@@ -24,7 +24,7 @@ http://www.springframework.org/schema/cache/spring-cache.xsd">
     <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
     <property name="jpaVendorAdapter">
       <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-        <property name="generateDdl" value="true"/>
+        <property name="generateDdl" value="false"/>
         <property name="showSql" value="true"/>
         <property name="database" value="MYSQL"/>
       </bean>
