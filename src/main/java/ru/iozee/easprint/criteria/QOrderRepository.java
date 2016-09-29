@@ -35,10 +35,15 @@ public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, 
     addStatusCondition(query, criteria.getStatus());
     addServicesCondition(query, criteria.getServices());
     addSort(query, criteria);
+    setLimit(query,criteria);
     return query;
   }
 
-  private void addSort(JPQLQuery<Order> query, OrderCriteria orderCriteria) {
+    private void setLimit(JPQLQuery<Order> query, OrderCriteria criteria) {
+        query.limit(criteria.getLimit());
+    }
+
+    private void addSort(JPQLQuery<Order> query, OrderCriteria orderCriteria) {
     String sortField = orderCriteria.getSortField();
     if (Strings.isNullOrEmpty(sortField)) {
       return;

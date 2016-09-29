@@ -117,7 +117,6 @@
                                                     mask="false"
                                                     locale="ru">
                                             <p:ajax event="dateSelect"
-
                                                     process="@this"
                                                     partialSubmit="true"/>
                                         </p:calendar>
@@ -268,15 +267,20 @@
                               filterMatchMode="exact">
 
                         <f:facet name="filter">
-                            <p:selectOneMenu converter="#{clientConverter}"
+                            <p:selectOneMenu value="#{orderSearchMB.orderCriteria.client}"
+                                             id="orderClient123"
+                                             converter="#{clientConverter}"
+                                             var="cl"
                                              filter="true"
-                                             filterMatchMode="contains"
-                                             label="Клиент"
-                                             onchange="PF('ordersTable').filter()">
-                                <f:selectItem itemLabel="все" itemValue=""/>
-                                <f:selectItems value="#{clientMB.allClients}" var="client"
-                                               itemLabel="#{client.name}"
-                                               itemValue="#{client}"/>
+                                             filterMatchMode="contains">
+                                <p:ajax event="change"
+                                        update="@(.orderTableForm) @(.orderSearchForm)"/>
+                                <f:selectItem itemLabel="Клиент"
+                                              itemValue=""/>
+                                <f:selectItems value="#{clientMB.allClients}"/>
+                                <p:column>
+                                    #{cl.name}
+                                </p:column>
                             </p:selectOneMenu>
                         </f:facet>
                         #{order.client.name}

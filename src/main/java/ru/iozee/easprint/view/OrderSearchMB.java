@@ -3,7 +3,7 @@ package ru.iozee.easprint.view;
 import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.SortOrder;
 import ru.iozee.common.MyBeansFactory;
-import ru.iozee.common.view.PFSortOrderConverter;
+import ru.iozee.common.dao.MySortOrder;
 import ru.iozee.easprint.enums.ServiceEnum;
 import ru.iozee.easprint.model.Order;
 import ru.iozee.easprint.service.OrderCriteria;
@@ -31,7 +31,13 @@ public class OrderSearchMB implements Serializable {
   @PostConstruct
   private void init() {
     orderService = MyBeansFactory.getInstance().getOrderService();
-    orderCriteria = new OrderCriteria();
+    orderCriteria = OrderCriteria
+            .builder()
+            .limit(20)
+            .offset(0)
+            .sortField("dateCreated")
+            .sortOrder(MySortOrder.DESCENDING)
+            .build();
     initDataModel();
   }
 
@@ -48,13 +54,7 @@ public class OrderSearchMB implements Serializable {
 
       @Override
       public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        orderCriteria = OrderCriteria
-            .builder()
-            .limit(5)
-            .offset(first)
-            .sortField(sortField)
-            .sortOrder(PFSortOrderConverter.getMySortOrder(sortOrder))
-            .build();
+
         List<Order> result = orderService.getAllByCriteria(orderCriteria);
         lazyDataModel.setRowCount(orderService.getCountByCriteria(orderCriteria));
         return result;
@@ -76,5 +76,9 @@ public class OrderSearchMB implements Serializable {
 
   public void removeService(ServiceEnum serviceEnum) {
     orderCriteria.removeService(serviceEnum);
+  }
+
+  public void resetSearch(){
+    orderCriteria.clear();
   }
 }
