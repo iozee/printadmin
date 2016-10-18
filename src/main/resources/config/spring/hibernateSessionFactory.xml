@@ -33,20 +33,16 @@ http://www.springframework.org/schema/cache/spring-cache.xsd">
       <map>
         <entry key="javax.persistence.sharedCache.mode" value="ENABLE_SELECTIVE"/>
 
-        <entry key="hibernate.cache.use_query_cache" value="true"/>
-        <entry key="hibernate.cache.use_second_level_cache" value="true"/>
+        <entry key="hibernate.cache.use_query_cache" value="false"/>
+        <entry key="hibernate.cache.use_second_level_cache" value="false"/>
         <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+        <entry key="hibernate.cache.provider_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
 
         <entry key="hibernate.dialect" value="${hibernate.dialect}"/>
         <entry key="hibernate.show_sql" value="${hibernate.show_sql}"/>
         <entry key="hibernate.format_sql" value="${hibernate.format_sql}"/>
         <entry key="hibernate.use_sql_comments" value="${hibernate.use_sql_comments}"/>
         <entry key="hibernate.enable_lazy_load_no_trans" value="true"/>
-
-        <entry key="hibernate.cache.use_second_level_cache" value="true"/>
-        <entry key="hibernate.cache.use_query_cache" value="true"/>
-        <entry key="hibernate.cache.provider_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
-        <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
 
         <entry key="hibernate.temp.use_jdbc_metadata_defaults" value="false"/>
         <entry key="hibernate.query.substitutions" value="true 1, false 0"/>

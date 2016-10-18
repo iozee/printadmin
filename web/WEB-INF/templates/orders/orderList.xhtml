@@ -25,7 +25,7 @@
 
         <f:facet name="left">
 
-            <p:accordionPanel prependId="false" styleClass="leftMenuAccordion">
+            <p:accordionPanel prependId="false" styleClass="leftMenuAccordion" widgetVar="orderMenuAccordion">
 
                 <p:tab title="Действия">
 
@@ -137,11 +137,11 @@
 
                                     <p:fieldset legend="Сумма">
                                         <p:inputNumber value="#{orderSearchMB.orderCriteria.costFrom}" id="costFrom"
-                                                        decimalPlaces="0"/>
+                                                       decimalPlaces="0"/>
                                         <p:watermark for="costFrom" value="от"/>
 
                                         <p:inputNumber value="#{orderSearchMB.orderCriteria.costTo}" id="costTo"
-                                                        decimalPlaces="0"/>
+                                                       decimalPlaces="0"/>
                                         <p:watermark for="costTo" value="до"/>
 
                                     </p:fieldset>
@@ -274,7 +274,8 @@
                                              filter="true"
                                              filterMatchMode="contains">
                                 <p:ajax event="change"
-                                        update="@(.orderTableForm) @(.orderSearchForm)"/>
+                                        update="@(.orderTableForm) @(.orderSearchForm)"
+                                        oncomplete="PF('orderMenuAccordion').select(2);"/>
                                 <f:selectItem itemLabel="Клиент"
                                               itemValue=""/>
                                 <f:selectItems value="#{clientMB.allClients}"/>
@@ -306,11 +307,13 @@
                               filterBy="#{order.status}"
                               filterMatchMode="exact">
                         <f:facet name="filter">
-                            <p:selectOneMenu converter="#{orderStatusConverter}"
+                            <p:selectOneMenu value="#{orderSearchMB.orderCriteria.status}"
+                                             converter="#{orderStatusConverter}"
                                              id="orderStatusMenu"
                                              label="Статус"
-                                             var="status"
-                                             onchange="PF('ordersTable').filter()">
+                                             var="status">
+                                <p:ajax event="change" update="@(.orderTableForm) @(.orderSearchForm)"
+                                        oncomplete="PF('orderMenuAccordion').select(2);"/>
                                 <f:selectItem itemLabel="все" itemValue=""/>
                                 <f:selectItem itemLabel="#{OrderStatusEnum.NEW.name}"
                                               itemValue="#{OrderStatusEnum.NEW}"/>
