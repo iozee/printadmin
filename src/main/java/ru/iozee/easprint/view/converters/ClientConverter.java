@@ -11,13 +11,13 @@ import javax.faces.context.FacesContext;
 @Component
 public class ClientConverter extends AbstractConverter {
 
-  @Autowired
-  private ClientService service;
+    @Autowired
+    private ClientService service;
 
-  public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (submittedValue == null || submittedValue.equals("")) {
-      return null;
+    public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
+        if (submittedValue == null || submittedValue.equals("")) {
+            return null;
+        }
+        return service.getById(Integer.parseInt(submittedValue));
     }
-    return service.getById(Integer.parseInt(submittedValue));
-  }
 }

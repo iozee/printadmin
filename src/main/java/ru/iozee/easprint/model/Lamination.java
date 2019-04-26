@@ -10,7 +10,7 @@ import javax.persistence.Table;
 
 /**
  * @author izerenev
- *         Date: 13.10.2014
+ * Date: 13.10.2014
  */
 @Entity
 @Table(name = "lamination")

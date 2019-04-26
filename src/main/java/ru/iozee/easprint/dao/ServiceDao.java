@@ -8,8 +8,8 @@ import javax.persistence.QueryHint;
 
 public interface ServiceDao extends CrudRepository<Service, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<Service> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<Service> findAll();
 
 }

@@ -17,37 +17,37 @@ import java.util.List;
 @ViewScoped
 public class OrderItemStatusTimelineBean implements Serializable {
 
-  private OrderItem orderItem;
+    private OrderItem orderItem;
 
-  private TimelineModel orderItemTimeline;
+    private TimelineModel orderItemTimeline;
 
-  private OrderItemService orderItemService;
+    private OrderItemService orderItemService;
 
-  @PostConstruct
-  private void init() {
-    orderItemService = MyBeansFactory.getInstance().getOrderItemService();
-  }
-
-  public TimelineModel getOrderItemTimeline() {
-    return orderItemTimeline;
-  }
-
-  public OrderItem getOrderItem() {
-    return orderItem;
-  }
-
-  public void setOrderItem(OrderItem orderItem) {
-    this.orderItem = orderItem;
-    initTimeline();
-  }
-
-  private void initTimeline() {
-    if (orderItem == null) {
-      return;
+    @PostConstruct
+    private void init() {
+        orderItemService = MyBeansFactory.getInstance().getOrderItemService();
     }
-    orderItemTimeline = new TimelineModel();
-    List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrderItem(orderItem);
-    timelineEntries.forEach(timelineEntry -> orderItemTimeline.add(new TimelineEvent(timelineEntry.getTitle(), timelineEntry.getDate())));
-  }
+
+    public TimelineModel getOrderItemTimeline() {
+        return orderItemTimeline;
+    }
+
+    public OrderItem getOrderItem() {
+        return orderItem;
+    }
+
+    public void setOrderItem(OrderItem orderItem) {
+        this.orderItem = orderItem;
+        initTimeline();
+    }
+
+    private void initTimeline() {
+        if (orderItem == null) {
+            return;
+        }
+        orderItemTimeline = new TimelineModel();
+        List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrderItem(orderItem);
+        timelineEntries.forEach(timelineEntry -> orderItemTimeline.add(new TimelineEvent(timelineEntry.getTitle(), timelineEntry.getDate())));
+    }
 
 }

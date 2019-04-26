@@ -18,34 +18,34 @@ import java.util.List;
 @Repository
 public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QEntity extends EntityPathBase<Entity>, Criteria extends ICriteria> {
 
-  @Autowired
-  private SessionFactory sessionFactory;
+    @Autowired
+    private SessionFactory sessionFactory;
 
-  SessionFactory getSessionFactory() {
-    return sessionFactory;
-  }
+    SessionFactory getSessionFactory() {
+        return sessionFactory;
+    }
 
-  protected abstract QEntity getEntity();
+    protected abstract QEntity getEntity();
 
-  protected final HibernateQuery<Entity> getNewQuery() {
-    return new HibernateQueryFactory(getSessionFactory().getCurrentSession()).selectFrom(getEntity());
-  }
+    protected final HibernateQuery<Entity> getNewQuery() {
+        return new HibernateQueryFactory(getSessionFactory().getCurrentSession()).selectFrom(getEntity());
+    }
 
-  @PostConstruct
-  private void init() {
-    getSessionFactory();
-  }
+    @PostConstruct
+    private void init() {
+        getSessionFactory();
+    }
 
-  @Transactional(readOnly = true)
-  public final List<Entity> getAllByCriteria(Criteria criteria) {
-    return applyCriteria(criteria).fetch();
-  }
+    @Transactional(readOnly = true)
+    public List<Entity> getAllByCriteria(Criteria criteria) {
+        return applyCriteria(criteria).fetch();
+    }
 
-  @Transactional(readOnly = true)
-  public final int getCountByCriteria(Criteria criteria) {
-    return (int) applyCriteria(criteria).fetchCount();
-  }
+    @Transactional(readOnly = true)
+    public int getCountByCriteria(Criteria criteria) {
+        return (int) applyCriteria(criteria).fetchCount();
+    }
 
-  protected abstract HibernateQuery<Entity> applyCriteria(Criteria criteria);
+    protected abstract HibernateQuery<Entity> applyCriteria(Criteria criteria);
 
 }

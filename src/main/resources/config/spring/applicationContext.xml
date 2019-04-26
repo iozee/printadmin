@@ -10,31 +10,31 @@ http://www.springframework.org/schema/context/spring-context.xsd
 http://www.springframework.org/schema/aop
 http://www.springframework.org/schema/aop/spring-aop.xsd">
 
-  <bean class="ru.iozee.common.IozeeApplication"/>
+    <bean class="ru.iozee.common.IozeeApplication"/>
 
-  <bean class="ru.iozee.common.MyBeansFactory"/>
+    <bean class="ru.iozee.common.MyBeansFactory"/>
 
-  <context:annotation-config/>
+    <context:annotation-config/>
 
-  <context:component-scan base-package="ru.iozee.easprint.view.converters"/>
+    <context:component-scan base-package="ru.iozee.easprint.view.converters"/>
 
-  <!-- dao -->
-  <context:component-scan base-package="ru.iozee.common.dao"/>
-  <context:component-scan base-package="ru.iozee.common.criteria"/>
-  <context:component-scan base-package="ru.iozee.easprint.criteria"/>
-  <context:component-scan base-package="ru.iozee.easprint.dao"/>
-
-
-  <!-- To enable @Autowired -->
-  <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
+    <!-- dao -->
+    <context:component-scan base-package="ru.iozee.common.dao"/>
+    <context:component-scan base-package="ru.iozee.common.criteria"/>
+    <context:component-scan base-package="ru.iozee.easprint.criteria"/>
+    <context:component-scan base-package="ru.iozee.easprint.dao"/>
 
 
-  <aop:config proxy-target-class="true"/>
+    <!-- To enable @Autowired -->
+    <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
 
-  <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
-  <import resource="dataSource.xml"/>
-  <import resource="hibernateSessionFactory.xml"/>
-  <import resource="services.xml"/>
+    <aop:config proxy-target-class="true"/>
+
+    <context:property-placeholder location="classpath:/config/database/db.properties"/>
+
+    <import resource="dataSource.xml"/>
+    <import resource="hibernateSessionFactory.xml"/>
+    <import resource="services.xml"/>
 
 </beans>

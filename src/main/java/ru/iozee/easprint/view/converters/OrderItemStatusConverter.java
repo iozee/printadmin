@@ -11,14 +11,14 @@ import javax.faces.context.FacesContext;
 @Component
 public class OrderItemStatusConverter extends AbstractConverter {
 
-  @Autowired
-  private OrderItemService orderItemService;
+    @Autowired
+    private OrderItemService orderItemService;
 
-  public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (submittedValue == null || submittedValue.equals("")) {
-      return null;
+    public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
+        if (submittedValue == null || submittedValue.equals("")) {
+            return null;
+        }
+        return orderItemService.getItemStatusById(Integer.parseInt(submittedValue));
     }
-    return orderItemService.getItemStatusById(Integer.parseInt(submittedValue));
-  }
 
 }

@@ -9,18 +9,18 @@ import java.util.List;
 @PreAuthorize(SPELSecurityExpressions.MANAGER)
 public interface ClientService {
 
-  Client create(Client entity);
+    Client create(Client entity);
 
-  void update(Client entity);
+    void update(Client entity);
 
-  void delete(Client entity);
+    void delete(Client entity);
 
-  Client getById(int id);
+    Client getById(int id);
 
-  Iterable<Client> getAll();
+    Iterable<Client> getAll();
 
-  List<Client> getAllByCriteria(ClientCriteria criteria);
+    List<Client> getAllByCriteria(ClientCriteria criteria);
 
-  int getCountByCriteria(ClientCriteria criteria);
+    int getCountByCriteria(ClientCriteria criteria);
 
 }

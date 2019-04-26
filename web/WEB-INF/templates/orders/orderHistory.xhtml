@@ -4,10 +4,9 @@
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:sec="http://iozee.ru/spring/security/tags"
         xmlns:o="http://omnifaces.org/ui"
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+>
 
     <o:importConstants type="ru.iozee.easprint.enums.OrderStatusEnum"/>
 
@@ -48,18 +47,18 @@
                     <br/>
 
                     <p:timeline value="#{orderStatusTimelineBean.orderItemTimeline}"
-                                 selectable="false"
-                                 zoomable="true"
-                                 moveable="true"
-                                 stackEvents="true"
-                                 height="500px"
-                                 width="1000px"
-                                 axisOnTop="true"
-                                 zoomMin="60000"
-                                 eventStyle="box"
-                                 showCurrentTime="true"
-                                 showNavigation="false"
-                                 locale="ru"/>
+                                selectable="false"
+                                zoomable="true"
+                                moveable="true"
+                                stackEvents="true"
+                                height="500px"
+                                width="1000px"
+                                axisOnTop="true"
+                                zoomMin="60000"
+                                eventStyle="box"
+                                showCurrentTime="true"
+                                showNavigation="false"
+                                locale="ru"/>
 
                 </p:panel>
 

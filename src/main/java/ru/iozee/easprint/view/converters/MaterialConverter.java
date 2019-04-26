@@ -12,13 +12,13 @@ import javax.faces.context.FacesContext;
 @Component
 public class MaterialConverter extends AbstractConverter {
 
-  @Autowired
-  private OrderService orderService;
+    @Autowired
+    private OrderService orderService;
 
-  public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (submittedValue == null || submittedValue.equals("")) {
-      return null;
+    public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
+        if (submittedValue == null || submittedValue.equals("")) {
+            return null;
+        }
+        return orderService.getEntityById(Integer.parseInt(submittedValue), Material.class);
     }
-    return orderService.getEntityById(Integer.parseInt(submittedValue), Material.class);
-  }
 }

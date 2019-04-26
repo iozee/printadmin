@@ -2,10 +2,10 @@ package ru.iozee.easprint.enums;
 
 public enum OrderItemStatusEnum {
 
-  NEW,
+    NEW,
 
-  COMPLETE,
+    COMPLETE,
 
-  GIVEN_TO_CLIENT;
+    GIVEN_TO_CLIENT;
 
 }

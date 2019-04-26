@@ -22,51 +22,51 @@ import java.util.Map;
 @ViewScoped
 public class OrderStatusTimelineBean implements Serializable {
 
-  private Order order;
+    private Order order;
 
-  private TimelineModel orderItemTimeline;
+    private TimelineModel orderItemTimeline;
 
-  private OrderItemService orderItemService;
+    private OrderItemService orderItemService;
 
-  @PostConstruct
-  private void init() {
-    orderItemService = MyBeansFactory.getInstance().getOrderItemService();
-  }
-
-  public TimelineModel getOrderItemTimeline() {
-    return orderItemTimeline;
-  }
-
-  public Order getOrder() {
-    return order;
-  }
-
-  public void setOrder(Order order) {
-    this.order = order;
-    initTimeline();
-  }
-
-  private void initTimeline() {
-    if (order == null) {
-      return;
+    @PostConstruct
+    private void init() {
+        orderItemService = MyBeansFactory.getInstance().getOrderItemService();
     }
-    orderItemTimeline = new TimelineModel();
-    List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrder(order);
 
-    Multimap<TimelineEntry, TimelineEntry> timelineEntryMap = ArrayListMultimap.create();
-
-    timelineEntries.forEach(entry -> timelineEntryMap.get(entry).add(entry));
-
-    for (Map.Entry<TimelineEntry, Collection<TimelineEntry>> entry : timelineEntryMap.asMap().entrySet()) {
-      String groupId = String.valueOf(entry.getKey().getGroupId());
-      TimelineGroup group = new TimelineGroup(groupId, entry.getKey().getGroup());
-      orderItemTimeline.addGroup(group);
-      for (TimelineEntry timelineEntry : entry.getValue()) {
-        TimelineEvent event = new TimelineEvent(timelineEntry.getTitle(), timelineEntry.getDate());
-        event.setGroup(groupId);
-        orderItemTimeline.add(event);
-      }
+    public TimelineModel getOrderItemTimeline() {
+        return orderItemTimeline;
     }
-  }
+
+    public Order getOrder() {
+        return order;
+    }
+
+    public void setOrder(Order order) {
+        this.order = order;
+        initTimeline();
+    }
+
+    private void initTimeline() {
+        if (order == null) {
+            return;
+        }
+        orderItemTimeline = new TimelineModel();
+        List<TimelineEntry> timelineEntries = orderItemService.getTimelineEntriesByOrder(order);
+
+        Multimap<TimelineEntry, TimelineEntry> timelineEntryMap = ArrayListMultimap.create();
+
+        timelineEntries.forEach(entry -> timelineEntryMap.get(entry).add(entry));
+
+        for (Map.Entry<TimelineEntry, Collection<TimelineEntry>> entry : timelineEntryMap.asMap().entrySet()) {
+            String groupId = String.valueOf(entry.getKey().getGroupId());
+            TimelineGroup group = new TimelineGroup(groupId, entry.getKey().getGroup());
+            orderItemTimeline.addGroup(group);
+            for (TimelineEntry timelineEntry : entry.getValue()) {
+                TimelineEvent event = new TimelineEvent(timelineEntry.getTitle(), timelineEntry.getDate());
+                event.setGroup(groupId);
+                orderItemTimeline.add(event);
+            }
+        }
+    }
 
 }

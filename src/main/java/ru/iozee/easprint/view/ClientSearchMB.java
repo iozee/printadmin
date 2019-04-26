@@ -20,51 +20,51 @@ import java.util.Map;
 @ViewScoped
 public class ClientSearchMB implements Serializable {
 
-  private ClientService clientService;
+    private ClientService clientService;
 
-  private LazyDataModel<Client> lazyDataModel;
+    private LazyDataModel<Client> lazyDataModel;
 
-  private ClientCriteria clientCriteria;
+    private ClientCriteria clientCriteria;
 
-  @PostConstruct
-  private void init() {
-    clientService = MyBeansFactory.getInstance().getClientService();
-    clientCriteria = new ClientCriteria();
-    initDataModel();
-  }
+    @PostConstruct
+    private void init() {
+        clientService = MyBeansFactory.getInstance().getClientService();
+        clientCriteria = new ClientCriteria();
+        initDataModel();
+    }
 
-  public ClientCriteria getClientCriteria() {
-    return clientCriteria;
-  }
+    public ClientCriteria getClientCriteria() {
+        return clientCriteria;
+    }
 
-  public LazyDataModel<Client> getLazyDataModel() {
-    return lazyDataModel;
-  }
+    public LazyDataModel<Client> getLazyDataModel() {
+        return lazyDataModel;
+    }
 
-  private void initDataModel() {
-    lazyDataModel = new LazyDataModel<Client>() {
+    private void initDataModel() {
+        lazyDataModel = new LazyDataModel<Client>() {
 
-      @Override
-      public Client getRowData(String rowKey) {
-        return clientService.getById(Integer.valueOf(rowKey));
-      }
+            @Override
+            public Client getRowData(String rowKey) {
+                return clientService.getById(Integer.valueOf(rowKey));
+            }
 
-      @Override
-      public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
-        List<Client> result = clientService.getAllByCriteria(clientCriteria);
-        lazyDataModel.setRowCount(clientService.getCountByCriteria(clientCriteria));
-        return result;
-      }
-    };
-  }
+            @Override
+            public List<Client> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+                List<Client> result = clientService.getAllByCriteria(clientCriteria);
+                lazyDataModel.setRowCount(clientService.getCountByCriteria(clientCriteria));
+                return result;
+            }
+        };
+    }
 
-  public List<Client> completeClientByName(String name) {
-    ClientCriteria clientCriteria = new ClientCriteria();
-    clientCriteria.setName(name);
-    return clientService.getAllByCriteria(clientCriteria);
-  }
+    public List<Client> completeClientByName(String name) {
+        ClientCriteria clientCriteria = new ClientCriteria();
+        clientCriteria.setName(name);
+        return clientService.getAllByCriteria(clientCriteria);
+    }
 
-  public void onClientSelect(SelectEvent event) {
-    ViewUtils.showMessage(event.getObject().toString());
-  }
+    public void onClientSelect(SelectEvent event) {
+        ViewUtils.showMessage(event.getObject().toString());
+    }
 }

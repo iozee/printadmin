@@ -1,11 +1,10 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:f="http://java.sun.com/jsf/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
         xmlns:io="http://java.sun.com/jsf/composite/iozee"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+>
 
 
     <io:panelGrid>
@@ -17,18 +16,18 @@
                 <tr>
                     <td style="text-align: right">
                         <p:inputNumber value="#{orderCreationMB.orderItem.width}"
-                                        required="true"
-                                        decimalPlaces="0"
-                                        label="Формат: ширина"/>
+                                       required="true"
+                                       decimalPlaces="0"
+                                       label="Формат: ширина"/>
                     </td>
                     <td style="width:20px; text-align: center; vertical-align: middle;">
                         X
                     </td>
                     <td>
                         <p:inputNumber value="#{orderCreationMB.orderItem.height}"
-                                        required="true"
-                                        decimalPlaces="0"
-                                        label="Формат: высота"/>
+                                       required="true"
+                                       decimalPlaces="0"
+                                       label="Формат: высота"/>
                     </td>
                 </tr>
             </table>

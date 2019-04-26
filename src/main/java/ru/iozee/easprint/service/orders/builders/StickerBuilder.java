@@ -5,14 +5,14 @@ import ru.iozee.easprint.model.orders.OrderSticker;
 
 /**
  * @author izerenev
- *         Date: 09.02.2015
+ * Date: 09.02.2015
  */
 public class StickerBuilder implements EntityBuilder<OrderSticker> {
-  @Override
-  public OrderSticker build() {
-    OrderSticker result = new OrderSticker();
-    result.setPrint(new OrderPrintWork());
-    return result;
-  }
+    @Override
+    public OrderSticker build() {
+        OrderSticker result = new OrderSticker();
+        result.setPrint(new OrderPrintWork());
+        return result;
+    }
 
 }

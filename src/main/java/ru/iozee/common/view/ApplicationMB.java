@@ -8,13 +8,13 @@ import java.util.Date;
 @ApplicationScoped
 public class ApplicationMB {
 
-  private long startupDate;
+    private long startupDate;
 
-  private ApplicationMB() {
-    startupDate = new Date().getTime();
-  }
+    private ApplicationMB() {
+        startupDate = new Date().getTime();
+    }
 
-  public long getStartupDate() {
-    return startupDate;
-  }
+    public long getStartupDate() {
+        return startupDate;
+    }
 }

@@ -11,14 +11,14 @@ import javax.faces.context.FacesContext;
 @Component
 public class ServiceConverter extends AbstractConverter {
 
-  @Autowired
-  private ServiceService service;
+    @Autowired
+    private ServiceService service;
 
-  @Override
-  public Object getAsObject(FacesContext facesContext, UIComponent uiComponent, String s) {
-    if (s == null || s.equals("")) {
-      return null;
+    @Override
+    public Object getAsObject(FacesContext facesContext, UIComponent uiComponent, String s) {
+        if (s == null || s.equals("")) {
+            return null;
+        }
+        return service.getById(Integer.parseInt(s));
     }
-    return service.getById(Integer.parseInt(s));
-  }
 }

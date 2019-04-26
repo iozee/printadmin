@@ -7,7 +7,7 @@ import java.util.Set;
 
 public interface UserDaoSpec {
 
-  Set<GrantedAuthority> getUserAuthorities(User user);
+    Set<GrantedAuthority> getUserAuthorities(User user);
 
 }
 

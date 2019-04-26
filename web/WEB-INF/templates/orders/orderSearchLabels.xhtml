@@ -1,14 +1,9 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:f="http://java.sun.com/jsf/core"
-        xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
-        xmlns:p="http://primefaces.org/ui"
-        xmlns:io="http://java.sun.com/jsf/composite/iozee"
         xmlns:myLabel="http://java.sun.com/jsf/composite/iozee/searchLabels"
-        xmlns:pe="http://primefaces.org/ui/extensions"
         xmlns:o="http://omnifaces.org/ui"
-        xmlns:of="http://omnifaces.org/functions">
+>
 
     <o:importConstants type="ru.iozee.easprint.enums.ServiceEnum"/>
 
@@ -20,9 +15,10 @@
                               clearField="#{orderSearchMB.orderCriteria.client}"
                               rendered="#{not empty orderSearchMB.orderCriteria.client}"/>
 
-    <myLabel:orderSearchLabel label="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.orderCriteria.startDate)}"
-                              clearField="#{orderSearchMB.orderCriteria.startDate}"
-                              rendered="#{not empty orderSearchMB.orderCriteria.startDate}"/>
+    <myLabel:orderSearchLabel
+            label="Дата создания с #{orderSearchMB.convertDate(orderSearchMB.orderCriteria.startDate)}"
+            clearField="#{orderSearchMB.orderCriteria.startDate}"
+            rendered="#{not empty orderSearchMB.orderCriteria.startDate}"/>
 
     <myLabel:orderSearchLabel label="Дата создания по #{orderSearchMB.convertDate(orderSearchMB.orderCriteria.endDate)}"
                               clearField="#{orderSearchMB.orderCriteria.endDate}"

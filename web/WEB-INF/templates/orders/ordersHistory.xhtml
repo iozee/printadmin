@@ -1,10 +1,9 @@
 <ui:composition
         xmlns="http://www.w3.org/1999/xhtml"
-        xmlns:f="http://java.sun.com/jsf/core"
         xmlns:h="http://java.sun.com/jsf/html"
         xmlns:ui="http://java.sun.com/jsf/facelets"
         xmlns:p="http://primefaces.org/ui"
-        xmlns:pe="http://primefaces.org/ui/extensions">
+>
 
     <h:form id="ordersHistoryForm">
 
@@ -15,17 +14,17 @@
                   dynamic="true">
 
             <p:timeline value="#{orderCreationMB.allOrdersTimeline}"
-                         width="1000px"
-                         height="400px"
-                         selectable="true"
-                         zoomable="true"
-                         moveable="true"
-                         stackEvents="true"
-                         axisOnTop="true"
-                         eventStyle="box"
-                         showCurrentTime="true"
-                         showNavigation="false"
-                         locale="ru">
+                        width="1000px"
+                        height="400px"
+                        selectable="true"
+                        zoomable="true"
+                        moveable="true"
+                        stackEvents="true"
+                        axisOnTop="true"
+                        eventStyle="box"
+                        showCurrentTime="true"
+                        showNavigation="false"
+                        locale="ru">
                 <p:ajax event="select"
                         listener="#{orderCreationMB.onHistoryEntrySelect}"
                         oncomplete="PF('orderDialog').show();"

@@ -12,6 +12,6 @@ import java.util.List;
 public interface OrderDao extends CrudRepository<Order, Integer>, CriteriaDao<Order, OrderCriteria>//, QueryDslPredicateExecutor<Order>
 {
 
-  List<Order> findByClient(Client client);
+    List<Order> findByClient(Client client);
 
 }

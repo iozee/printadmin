@@ -12,37 +12,37 @@ import javax.servlet.http.HttpSession;
 
 public class IozeeApplication implements ApplicationContextAware, ServletContextAware {
 
-  private static ApplicationContext applicationContext;
+    private static ApplicationContext applicationContext;
 
-  private static ServletContext servletContext;
+    private static ServletContext servletContext;
 
-  private IozeeApplication() {
-    //Locale.setDefault(new Locale("ru"));
-  }
+    private IozeeApplication() {
+        //Locale.setDefault(new Locale("ru"));
+    }
 
-  @Override
-  public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-    IozeeApplication.applicationContext = applicationContext;
-  }
+    @Override
+    public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
+        IozeeApplication.applicationContext = applicationContext;
+    }
 
-  public static ApplicationContext getApplicationContext() {
-    return applicationContext;
-  }
+    public static ApplicationContext getApplicationContext() {
+        return applicationContext;
+    }
 
-  public static ServletContext getServletContext() {
-    return servletContext;
-  }
+    public static ServletContext getServletContext() {
+        return servletContext;
+    }
 
-  @Override
-  public void setServletContext(ServletContext servletContext) {
-    IozeeApplication.servletContext = servletContext;
-  }
+    @Override
+    public void setServletContext(ServletContext servletContext) {
+        IozeeApplication.servletContext = servletContext;
+    }
 
-  public static Object getBean(String beanName) {
-    return applicationContext.getBean(beanName);
-  }
+    public static Object getBean(String beanName) {
+        return applicationContext.getBean(beanName);
+    }
 
-  public static HttpSession getSession() {
-    return ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest().getSession(true);
-  }
+    public static HttpSession getSession() {
+        return ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes()).getRequest().getSession(true);
+    }
 }

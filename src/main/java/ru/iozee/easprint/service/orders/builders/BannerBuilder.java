@@ -5,14 +5,14 @@ import ru.iozee.easprint.model.orders.OrderBanner;
 
 /**
  * @author izerenev
- *         Date: 09.02.2015
+ * Date: 09.02.2015
  */
 public class BannerBuilder implements EntityBuilder<OrderBanner> {
-  @Override
-  public OrderBanner build() {
-    OrderBanner result = new OrderBanner();
-    result.setPrint(new OrderPrintWork());
-    return result;
-  }
+    @Override
+    public OrderBanner build() {
+        OrderBanner result = new OrderBanner();
+        result.setPrint(new OrderPrintWork());
+        return result;
+    }
 
 }

@@ -13,23 +13,23 @@ import javax.persistence.*;
 @Audited
 public class Service extends NamedCommonEntity {
 
-  @NotAudited
-  @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.serviceId = id)")
-  private int orderItemsCount;
+    @NotAudited
+    @Formula("(SELECT COUNT(*) FROM order_item WHERE order_item.serviceId = id)")
+    private int orderItemsCount;
 
-  @Column(name = "code")
-  private String code;
+    @Column(name = "code")
+    private String code;
 
-  public String getCode() {
-    return code;
-  }
+    public String getCode() {
+        return code;
+    }
 
-  public void setCode(String code) {
-    this.code = code;
-  }
+    public void setCode(String code) {
+        this.code = code;
+    }
 
-  public int getOrderItemsCount() {
-    return orderItemsCount;
-  }
+    public int getOrderItemsCount() {
+        return orderItemsCount;
+    }
 
 }

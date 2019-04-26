@@ -6,18 +6,18 @@ import java.util.List;
 
 /**
  * @author izerenev
- *         Date: 13.05.2014
+ * Date: 13.05.2014
  */
 public interface CrudService<Entity extends CommonEntity> {
 
-  Entity getById(int id);
+    Entity getById(int id);
 
-  List<Entity> getAll();
+    List<Entity> getAll();
 
-  Entity create(Entity entity);
+    Entity create(Entity entity);
 
-  void update(Entity entity);
+    void update(Entity entity);
 
-  void delete(Entity entity);
+    void delete(Entity entity);
 
 }

@@ -12,35 +12,35 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ClientCriteria implements ICriteria {
 
-  private String name;
+    private String name;
 
-  private String mobileFirst;
+    private String mobileFirst;
 
-  private String phoneFirst;
+    private String phoneFirst;
 
-  private String email;
+    private String email;
 
-  private Integer ordersCountFrom;
+    private Integer ordersCountFrom;
 
-  private Integer ordersCountTo;
+    private Integer ordersCountTo;
 
-  public void clear() {
-    name = null;
-    mobileFirst = null;
-    phoneFirst = null;
-    email = null;
-    ordersCountFrom = null;
-    ordersCountTo = null;
-  }
+    public void clear() {
+        name = null;
+        mobileFirst = null;
+        phoneFirst = null;
+        email = null;
+        ordersCountFrom = null;
+        ordersCountTo = null;
+    }
 
-  @Override
-  public boolean isEmpty() {
-    return Strings.isNullOrEmpty(name)
-        && Strings.isNullOrEmpty(mobileFirst)
-        && Strings.isNullOrEmpty(phoneFirst)
-        && Strings.isNullOrEmpty(email)
-        && ordersCountFrom == null
-        && ordersCountTo == null;
-  }
+    @Override
+    public boolean isEmpty() {
+        return Strings.isNullOrEmpty(name)
+                && Strings.isNullOrEmpty(mobileFirst)
+                && Strings.isNullOrEmpty(phoneFirst)
+                && Strings.isNullOrEmpty(email)
+                && ordersCountFrom == null
+                && ordersCountTo == null;
+    }
 
 }

@@ -11,19 +11,19 @@ import javax.persistence.*;
 @Immutable
 public class OrderItemStatusLinkSecurity extends CommonEntity {
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "orderItemStatusLinkId", nullable = false)
-  private OrderItemStatusLink orderItemStatusLink;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "orderItemStatusLinkId", nullable = false)
+    private OrderItemStatusLink orderItemStatusLink;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "roleId", nullable = false)
-  private Role role;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "roleId", nullable = false)
+    private Role role;
 
-  public Role getRole() {
-    return role;
-  }
+    public Role getRole() {
+        return role;
+    }
 
-  public void setRole(Role role) {
-    this.role = role;
-  }
+    public void setRole(Role role) {
+        this.role = role;
+    }
 }

@@ -7,8 +7,8 @@ import java.util.List;
 
 public interface CriteriaDao<Entity extends CommonEntity, Criteria extends ICriteria> {
 
-  List<Entity> getAllByCriteria(Criteria criteria);
+    List<Entity> getAllByCriteria(Criteria criteria);
 
-  int getCountByCriteria(Criteria criteria);
+    int getCountByCriteria(Criteria criteria);
 
 }

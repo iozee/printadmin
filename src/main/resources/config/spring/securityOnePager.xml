@@ -6,86 +6,86 @@
                  http://www.springframework.org/schema/security
                  http://www.springframework.org/schema/security/spring-security.xsd">
 
-  <http security="none" pattern="/resources/**"/>
-  <http security='none' pattern="/css/**"/>
-  <http security='none' pattern="/images/**"/>
-  <http security='none' pattern="/scripts/**"/>
-  <http security='none' pattern="/templates/**"/>
-  <http security='none' pattern="/javax.faces.resource/**"/>
+    <http security="none" pattern="/resources/**"/>
+    <http security='none' pattern="/css/**"/>
+    <http security='none' pattern="/images/**"/>
+    <http security='none' pattern="/scripts/**"/>
+    <http security='none' pattern="/templates/**"/>
+    <http security='none' pattern="/javax.faces.resource/**"/>
 
-  <http entry-point-ref="authenticationEntryPoint">
+    <http entry-point-ref="authenticationEntryPoint">
 
-    <csrf disabled="true"/>
+        <csrf disabled="true"/>
 
-    <intercept-url pattern="/onepager*" access="permitAll"/>
-    <intercept-url pattern="/login*" access="permitAll"/>
-    <intercept-url pattern="/error*" access="permitAll"/>
-    <intercept-url pattern="/accessDenied*" access="permitAll"/>
-    <intercept-url pattern="/sessionTimeout*" access="permitAll"/>
+        <intercept-url pattern="/onepager*" access="permitAll"/>
+        <intercept-url pattern="/login*" access="permitAll"/>
+        <intercept-url pattern="/error*" access="permitAll"/>
+        <intercept-url pattern="/accessDenied*" access="permitAll"/>
+        <intercept-url pattern="/sessionTimeout*" access="permitAll"/>
 
-    <intercept-url pattern="/"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+        <intercept-url pattern="/"
+                       access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/index*"
-                   access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
+        <intercept-url pattern="/index*"
+                       access="hasAnyRole('ROLE_SA, ROLE_MANAGER, ROLE_PREPRESS, ROLE_PRESS, ROLE_POSTPRESS')"/>
 
-    <intercept-url pattern="/**" access="denyAll"/>
+        <intercept-url pattern="/**" access="denyAll"/>
 
-    <anonymous granted-authority="ROLE_ANONYMOUS"/>
+        <anonymous granted-authority="ROLE_ANONYMOUS"/>
 
-    <form-login login-page="/login.xhtml"
-                default-target-url="/"
-                authentication-failure-url="/error"/>
+        <form-login login-page="/login.xhtml"
+                    default-target-url="/"
+                    authentication-failure-url="/error"/>
 
-    <logout/>
+        <logout/>
 
-    <session-management>
-      <concurrency-control max-sessions="1"
-                           expired-url="/sessionTimeout"/>
-    </session-management>
+        <session-management>
+            <concurrency-control max-sessions="1"
+                                 expired-url="/sessionTimeout"/>
+        </session-management>
 
-  </http>
+    </http>
 
-  <b:bean id="myUserService" class="ru.iozee.easprint.service.MyUserDetailsService"/>
+    <b:bean id="myUserService" class="ru.iozee.easprint.service.MyUserDetailsService"/>
 
-  <b:bean id="springSHAPasswordEncoder"
-          class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+    <b:bean id="springSHAPasswordEncoder"
+            class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
 
-  <b:bean id="accessDeniedHandler" class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
-    <b:property name="errorPage" value="/accessDenied"/>
-  </b:bean>
+    <b:bean id="accessDeniedHandler" class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
+        <b:property name="errorPage" value="/accessDenied"/>
+    </b:bean>
 
-  <b:bean id="authenticationEntryPoint" class="ru.iozee.common.security.AjaxAwareAuthenticationEntryPoint">
-    <b:constructor-arg value="/login.xhtml"/>
-  </b:bean>
+    <b:bean id="authenticationEntryPoint" class="ru.iozee.common.security.AjaxAwareAuthenticationEntryPoint">
+        <b:constructor-arg value="/login.xhtml"/>
+    </b:bean>
 
-  <global-method-security pre-post-annotations="enabled"/>
+    <global-method-security pre-post-annotations="enabled"/>
 
-  <authentication-manager alias="authenticationManager">
-    <authentication-provider ref="authenticationProvider"/>
-  </authentication-manager>
+    <authentication-manager alias="authenticationManager">
+        <authentication-provider ref="authenticationProvider"/>
+    </authentication-manager>
 
-  <b:bean id="authenticationProvider"
-          class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
-    <b:property name="userDetailsService" ref="myUserService"/>
-    <b:property name="authoritiesMapper" ref="authoritiesMapper"/>
-    <b:property name="passwordEncoder" ref="springSHAPasswordEncoder"/>
-  </b:bean>
+    <b:bean id="authenticationProvider"
+            class="org.springframework.security.authentication.dao.DaoAuthenticationProvider">
+        <b:property name="userDetailsService" ref="myUserService"/>
+        <b:property name="authoritiesMapper" ref="authoritiesMapper"/>
+        <b:property name="passwordEncoder" ref="springSHAPasswordEncoder"/>
+    </b:bean>
 
-  <b:bean id="authoritiesMapper"
-          class="org.springframework.security.access.hierarchicalroles.RoleHierarchyAuthoritiesMapper">
-    <b:constructor-arg ref="roleHierarchy"/>
-  </b:bean>
+    <b:bean id="authoritiesMapper"
+            class="org.springframework.security.access.hierarchicalroles.RoleHierarchyAuthoritiesMapper">
+        <b:constructor-arg ref="roleHierarchy"/>
+    </b:bean>
 
-  <b:bean id="roleHierarchy" class="org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl">
-    <b:property name="hierarchy">
-      <b:value>
-        ROLE_SA > ROLE_MANAGER
-        ROLE_SA > ROLE_PREPRESS
-        ROLE_SA > ROLE_PRESS
-        ROLE_SA > ROLE_POSTPRESS
-      </b:value>
-    </b:property>
-  </b:bean>
+    <b:bean id="roleHierarchy" class="org.springframework.security.access.hierarchicalroles.RoleHierarchyImpl">
+        <b:property name="hierarchy">
+            <b:value>
+                ROLE_SA > ROLE_MANAGER
+                ROLE_SA > ROLE_PREPRESS
+                ROLE_SA > ROLE_PRESS
+                ROLE_SA > ROLE_POSTPRESS
+            </b:value>
+        </b:property>
+    </b:bean>
 
 </b:beans>

@@ -15,31 +15,31 @@ import ru.iozee.easprint.service.ServiceService;
 @Getter
 public class MyBeansFactory {
 
-  public MyBeansFactory() {
-  }
+    public MyBeansFactory() {
+    }
 
-  public static MyBeansFactory getInstance() {
-    return IozeeApplication.getApplicationContext().getBean(MyBeansFactory.class);
-  }
+    public static MyBeansFactory getInstance() {
+        return IozeeApplication.getApplicationContext().getBean(MyBeansFactory.class);
+    }
 
-  @Autowired
-  @Lazy
-  private OrderService orderService;
+    @Autowired
+    @Lazy
+    private OrderService orderService;
 
-  @Autowired
-  @Lazy
-  private OrderItemService orderItemService;
+    @Autowired
+    @Lazy
+    private OrderItemService orderItemService;
 
-  @Autowired
-  @Lazy
-  private ClientService clientService;
+    @Autowired
+    @Lazy
+    private ClientService clientService;
 
-  @Autowired
-  @Lazy
-  private ServiceService serviceService;
+    @Autowired
+    @Lazy
+    private ServiceService serviceService;
 
-  @Autowired
-  @Lazy
-  private SessionFactory sessionFactory;
+    @Autowired
+    @Lazy
+    private SessionFactory sessionFactory;
 
 }

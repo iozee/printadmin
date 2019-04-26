@@ -9,21 +9,21 @@ import org.springframework.stereotype.Component;
 @Component
 public class HibernateStatisticsFactoryBean implements FactoryBean<Statistics> {
 
-  @Autowired
-  private SessionFactory sessionFactory;
+    @Autowired
+    private SessionFactory sessionFactory;
 
-  @Override
-  public Statistics getObject() throws Exception {
-    return sessionFactory.getStatistics();
-  }
+    @Override
+    public Statistics getObject() throws Exception {
+        return sessionFactory.getStatistics();
+    }
 
-  @Override
-  public Class<?> getObjectType() {
-    return Statistics.class;
-  }
+    @Override
+    public Class<?> getObjectType() {
+        return Statistics.class;
+    }
 
-  @Override
-  public boolean isSingleton() {
-    return true;
-  }
+    @Override
+    public boolean isSingleton() {
+        return true;
+    }
 }

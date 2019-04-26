@@ -2,8 +2,8 @@ package ru.iozee.easprint.service;
 
 public interface ICriteria {
 
-  void clear();
+    void clear();
 
-  boolean isEmpty();
+    boolean isEmpty();
 
 }

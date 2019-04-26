@@ -57,7 +57,7 @@
                     this.isOptional = isOptional || false;
                     this.isQuantifier = isQuantifier || false;
                     this.isAlternator = isAlternator || false;
-                    this.quantifier = { min: 1, max: 1 };
+                    this.quantifier = {min: 1, max: 1};
                 };
 
                 //test definition => {fn: RegExp/function, cardinality: int, optionality: bool, newBlockMarker: bool, casing: null/upper/lower, def: definitionSymbol, placeholder: placeholder, mask: real maskDefinition}
@@ -67,14 +67,47 @@
                     position = position != undefined ? position : mtoken.matches.length;
                     if (maskdef && !escaped) {
                         maskdef["placeholder"] = $.isFunction(maskdef["placeholder"]) ? maskdef["placeholder"].call(this, opts) : maskdef["placeholder"];
-                        var prevalidators = maskdef["prevalidator"], prevalidatorsL = prevalidators ? prevalidators.length : 0;
+                        var prevalidators = maskdef["prevalidator"],
+                            prevalidatorsL = prevalidators ? prevalidators.length : 0;
                         for (var i = 1; i < maskdef.cardinality; i++) {
-                            var prevalidator = prevalidatorsL >= i ? prevalidators[i - 1] : [], validator = prevalidator["validator"], cardinality = prevalidator["cardinality"];
-                            mtoken.matches.splice(position++, 0, { fn: validator ? typeof validator == 'string' ? new RegExp(validator) : new function () { this.test = validator; } : new RegExp("."), cardinality: cardinality ? cardinality : 1, optionality: mtoken.isOptional, newBlockMarker: newBlockMarker, casing: maskdef["casing"], def: maskdef["definitionSymbol"] || element, placeholder: maskdef["placeholder"], mask: element });
+                            var prevalidator = prevalidatorsL >= i ? prevalidators[i - 1] : [],
+                                validator = prevalidator["validator"], cardinality = prevalidator["cardinality"];
+                            mtoken.matches.splice(position++, 0, {
+                                fn: validator ? typeof validator == 'string' ? new RegExp(validator) : new function () {
+                                    this.test = validator;
+                                } : new RegExp("."),
+                                cardinality: cardinality ? cardinality : 1,
+                                optionality: mtoken.isOptional,
+                                newBlockMarker: newBlockMarker,
+                                casing: maskdef["casing"],
+                                def: maskdef["definitionSymbol"] || element,
+                                placeholder: maskdef["placeholder"],
+                                mask: element
+                            });
                         }
-                        mtoken.matches.splice(position++, 0, { fn: maskdef.validator ? typeof maskdef.validator == 'string' ? new RegExp(maskdef.validator) : new function () { this.test = maskdef.validator; } : new RegExp("."), cardinality: maskdef.cardinality, optionality: mtoken.isOptional, newBlockMarker: newBlockMarker, casing: maskdef["casing"], def: maskdef["definitionSymbol"] || element, placeholder: maskdef["placeholder"], mask: element });
+                        mtoken.matches.splice(position++, 0, {
+                            fn: maskdef.validator ? typeof maskdef.validator == 'string' ? new RegExp(maskdef.validator) : new function () {
+                                this.test = maskdef.validator;
+                            } : new RegExp("."),
+                            cardinality: maskdef.cardinality,
+                            optionality: mtoken.isOptional,
+                            newBlockMarker: newBlockMarker,
+                            casing: maskdef["casing"],
+                            def: maskdef["definitionSymbol"] || element,
+                            placeholder: maskdef["placeholder"],
+                            mask: element
+                        });
                     } else {
-                        mtoken.matches.splice(position++, 0, { fn: null, cardinality: 0, optionality: mtoken.isOptional, newBlockMarker: newBlockMarker, casing: null, def: element, placeholder: undefined, mask: element });
+                        mtoken.matches.splice(position++, 0, {
+                            fn: null,
+                            cardinality: 0,
+                            optionality: mtoken.isOptional,
+                            newBlockMarker: newBlockMarker,
+                            casing: null,
+                            def: element,
+                            placeholder: undefined,
+                            mask: element
+                        });
                         escaped = false;
                     }
                 }
@@ -93,7 +126,7 @@
                     m = match[0];
                     switch (m.charAt(0)) {
                         case opts.optionalmarker.end:
-                            // optional closing
+                        // optional closing
                         case opts.groupmarker.end:
                             // Group closing
                             openingToken = openenings.pop();
@@ -135,7 +168,7 @@
                             if (mq1 == "*" || mq1 == "+") {
                                 mq0 = mq1 == "*" ? 0 : 1;
                             }
-                            quantifier.quantifier = { min: mq0, max: mq1 };
+                            quantifier.quantifier = {min: mq0, max: mq1};
                             if (openenings.length > 0) {
                                 var matches = openenings[openenings.length - 1]["matches"];
                                 match = matches.pop();
@@ -257,6 +290,7 @@
                     return masksetDefinition;
                 }
             }
+
             function preProcessMask(mask) {
                 mask = mask.toString();
                 if (opts.numericInput) { //TODO FIX FOR DYNAMIC MASKS WITH QUANTIFIERS
@@ -359,9 +393,11 @@
                 maskTemplate.pop(); //drop the last one which is empty
                 return maskTemplate;
             }
+
             function getMaskSet() {
                 return maskset;
             }
+
             function resetMaskSet(soft) {
                 var maskset = getMaskSet();
                 maskset["buffer"] = undefined;
@@ -372,6 +408,7 @@
                     maskset["p"] = 0;
                 }
             }
+
             function getLastValidPosition(closestTo, strict) {
                 var maskset = getMaskSet(), lastValidPosition = -1, valids = maskset["validPositions"];
                 if (closestTo == undefined) closestTo = -1;
@@ -386,16 +423,18 @@
                 lastValidPosition = (before != -1 && (closestTo - before) > 1) || after < closestTo ? before : after;
                 return lastValidPosition;
             }
+
             function setValidPosition(pos, validTest, fromSetValid) {
                 if (opts.insertMode && getMaskSet()["validPositions"][pos] != undefined && fromSetValid == undefined) {
                     //reposition & revalidate others
-                    var positionsClone = $.extend(true, {}, getMaskSet()["validPositions"]), lvp = getLastValidPosition(), i;
+                    var positionsClone = $.extend(true, {}, getMaskSet()["validPositions"]),
+                        lvp = getLastValidPosition(), i;
                     for (i = pos; i <= lvp; i++) { //clear selection
                         delete getMaskSet()["validPositions"][i];
                     }
                     getMaskSet()["validPositions"][pos] = validTest;
                     var valid = true, j, vps = getMaskSet()["validPositions"];
-                    for (i = (j = pos) ; i <= lvp ; i++) {
+                    for (i = (j = pos); i <= lvp; i++) {
                         var t = positionsClone[i];
                         if (t != undefined) {
                             var posMatch = j, prevPosMatch = -1;
@@ -430,6 +469,7 @@
 
                 return true;
             }
+
             function stripValidPositions(start, end, nocheck, strict) {
                 var i, startPos = start;
                 getMaskSet()["p"] = start; //needed for alternated position after overtype selection
@@ -446,7 +486,7 @@
                 }
 
                 resetMaskSet(true);
-                for (i = startPos + 1 ; i <= getLastValidPosition() ;) {
+                for (i = startPos + 1; i <= getLastValidPosition();) {
                     while (getMaskSet()["validPositions"][startPos] != undefined) startPos++;
                     var s = getMaskSet()["validPositions"][startPos];
                     if (i < startPos) i = startPos + 1;
@@ -471,6 +511,7 @@
 
                 resetMaskSet(true);
             }
+
             function getTestTemplate(pos, ndxIntlzr, tstPs) {
                 var testPos = getMaskSet()["validPositions"][pos];
                 if (testPos == undefined) {
@@ -482,10 +523,10 @@
                         testPos = testPositions[ndx];
 
                         if (testPos["match"] &&
-                        (((opts.greedy && testPos["match"].optionalQuantifier !== true)
-                            || (testPos["match"].optionality === false || testPos["match"].newBlockMarker === false) && testPos["match"].optionalQuantifier !== true) &&
-                        ((lvTest.alternation == undefined || lvTest.alternation != testPos.alternation) ||
-                        (testPos["locator"][lvTest.alternation] != undefined && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAltArr))))) {
+                            (((opts.greedy && testPos["match"].optionalQuantifier !== true)
+                                || (testPos["match"].optionality === false || testPos["match"].newBlockMarker === false) && testPos["match"].optionalQuantifier !== true) &&
+                                ((lvTest.alternation == undefined || lvTest.alternation != testPos.alternation) ||
+                                    (testPos["locator"][lvTest.alternation] != undefined && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAltArr))))) {
                             break;
                         }
                     }
@@ -493,12 +534,14 @@
 
                 return testPos;
             }
+
             function getTest(pos) {
                 if (getMaskSet()['validPositions'][pos]) {
                     return getMaskSet()['validPositions'][pos]["match"];
                 }
                 return getTests(pos)[0]["match"];
             }
+
             function positionCanMatchDefinition(pos, def) {
                 var valid = false, tests = getTests(pos);
                 for (var tndx = 0; tndx < tests.length; tndx++) {
@@ -509,8 +552,11 @@
                 }
                 return valid;
             };
+
             function getTests(pos, ndxIntlzr, tstPs, cacheable) {
-                var maskTokens = getMaskSet()["maskToken"], testPos = ndxIntlzr ? tstPs : 0, ndxInitializer = ndxIntlzr || [0], matches = [], insertStop = false;
+                var maskTokens = getMaskSet()["maskToken"], testPos = ndxIntlzr ? tstPs : 0,
+                    ndxInitializer = ndxIntlzr || [0], matches = [], insertStop = false;
+
                 function ResolveTestFromToken(maskToken, ndxInitializer, loopNdx, quantifierRecurse) { //ndxInitilizer contains a set of indexes to speedup searches in the mtokens
                     function handleMatch(match, loopNdx, quantifierRecurse) {
                         if (testPos > 10000) {
@@ -518,7 +564,7 @@
                             return true;
                         }
                         if (testPos == pos && match.matches == undefined) {
-                            matches.push({ "match": match, "locator": loopNdx.reverse() });
+                            matches.push({"match": match, "locator": loopNdx.reverse()});
                             return true;
                         } else if (match.matches != undefined) {
                             if (match.isGroup && quantifierRecurse !== true) { //when a group pass along to the quantifier
@@ -543,9 +589,10 @@
                                     loopNdxCnt = loopNdx.length;
                                 var altIndex = ndxInitializer.length > 0 ? ndxInitializer.shift() : -1;
                                 if (altIndex == -1 || typeof altIndex == "string") {
-                                    var currentPos = testPos, ndxInitializerClone = ndxInitializer.slice(), altIndexArr = [];
+                                    var currentPos = testPos, ndxInitializerClone = ndxInitializer.slice(),
+                                        altIndexArr = [];
                                     if (typeof altIndex == "string") altIndexArr = altIndex.split(",");
-                                    for (var amndx = 0; amndx < alternateToken.matches.length ; amndx++) {
+                                    for (var amndx = 0; amndx < alternateToken.matches.length; amndx++) {
                                         matches = [];
                                         match = handleMatch(alternateToken.matches[amndx], [amndx].concat(loopNdx), quantifierRecurse) || match;
                                         if (match !== true && match != undefined && (altIndexArr[altIndexArr.length - 1] < alternateToken.matches.length)) { //no match in the alternations (length mismatch) => look further
@@ -575,7 +622,8 @@
                                                 var altMatch2 = malternateMatches[ndx2];
                                                 //verify equality
                                                 if (altMatch.match.mask == altMatch2.match.mask && (typeof altIndex != "string" || $.inArray(altMatch.locator[altMatch.alternation].toString(), altIndexArr) != -1)) {
-                                                    maltMatches.splice(ndx1, 1); ndx1--;
+                                                    maltMatches.splice(ndx1, 1);
+                                                    ndx1--;
                                                     altMatch2.locator[altMatch.alternation] = altMatch2.locator[altMatch.alternation] + "," + altMatch.locator[altMatch.alternation];
                                                     altMatch2.alternation = altMatch.alternation; //we pass the alternation index => used in determineLastRequiredPosition
                                                     break;
@@ -589,8 +637,8 @@
                                         malternateMatches = $.map(malternateMatches, function (lmnt, ndx) {
                                             if (isFinite(ndx)) {
                                                 var mamatch,
-                                                alternation = lmnt.alternation,
-                                                altLocArr = lmnt.locator[alternation].toString().split(",");
+                                                    alternation = lmnt.alternation,
+                                                    altLocArr = lmnt.locator[alternation].toString().split(",");
                                                 lmnt.locator[alternation] = undefined;
                                                 lmnt.alternation = undefined;
                                                 for (var alndx = 0; alndx < altLocArr.length; alndx++) {
@@ -649,7 +697,7 @@
                         } else testPos++;
                     }
 
-                    for (var tndx = (ndxInitializer.length > 0 ? ndxInitializer.shift() : 0) ; tndx < maskToken.matches.length; tndx++) {
+                    for (var tndx = (ndxInitializer.length > 0 ? ndxInitializer.shift() : 0); tndx < maskToken.matches.length; tndx++) {
                         if (maskToken.matches[tndx]["isQuantifier"] !== true) {
                             var match = handleMatch(maskToken.matches[tndx], [tndx].concat(loopNdx), quantifierRecurse);
                             if (match && testPos == pos) {
@@ -677,20 +725,24 @@
                         ndxInitializer = test["locator"].slice();
                     }
                 }
-                for (var mtndx = ndxInitializer.shift() ; mtndx < maskTokens.length; mtndx++) {
+                for (var mtndx = ndxInitializer.shift(); mtndx < maskTokens.length; mtndx++) {
                     var match = ResolveTestFromToken(maskTokens[mtndx], ndxInitializer, [mtndx]);
                     if ((match && testPos == pos) || testPos > pos) {
                         break;
                     }
                 }
                 if (matches.length == 0 || insertStop)
-                    matches.push({ "match": { fn: null, cardinality: 0, optionality: true, casing: null, def: "" }, "locator": [] });
+                    matches.push({
+                        "match": {fn: null, cardinality: 0, optionality: true, casing: null, def: ""},
+                        "locator": []
+                    });
 
                 getMaskSet()['tests'][pos] = $.extend(true, [], matches); //set a clone to prevent overwriting some props
 
                 //console.log(pos + " - " + JSON.stringify(matches));
                 return getMaskSet()['tests'][pos];
             }
+
             function getBufferTemplate() {
                 if (getMaskSet()['_buffer'] == undefined) {
                     //generate template
@@ -698,12 +750,14 @@
                 }
                 return getMaskSet()['_buffer'];
             }
+
             function getBuffer() {
                 if (getMaskSet()['buffer'] == undefined) {
                     getMaskSet()['buffer'] = getMaskTemplate(true, getLastValidPosition(), true);
                 }
                 return getMaskSet()['buffer'];
             }
+
             function refreshFromBuffer(start, end, buffer) {
                 buffer = buffer || getBuffer().slice(); //pass or work on clone
                 if (start === true) {
@@ -723,6 +777,7 @@
                     }
                 }
             }
+
             function casing(elem, test) {
                 switch (test.casing) {
                     case "upper":
@@ -735,6 +790,7 @@
 
                 return elem;
             }
+
             function checkAlternationMatch(altArr1, altArr2) {
                 var altArrC = opts.greedy ? altArr2 : altArr2.slice(0, 1),
                     isMatch = false;
@@ -746,6 +802,7 @@
                 }
                 return isMatch;
             }
+
             function isValid(pos, c, strict, fromSetValid) { //strict true ~ no correction or autofill
                 strict = strict === true; //always set a value to strict to prevent possible strange behavior in the extensions 
 
@@ -766,8 +823,8 @@
                         rslt = test.fn != null ?
                             test.fn.test(chrs, getMaskSet(), position, strict, opts)
                             : (c == test["def"] || c == opts.skipOptionalPartCharacter) && test["def"] != "" ? //non mask
-                            { c: test["def"], pos: position }
-                            : false;
+                                {c: test["def"], pos: position}
+                                : false;
 
                         if (rslt !== false) {
                             var elem = rslt.c != undefined ? rslt.c : c;
@@ -778,13 +835,17 @@
 
                             if (rslt["remove"] != undefined) { //remove position(s)
                                 if (!$.isArray(rslt["remove"])) rslt["remove"] = [rslt["remove"]];
-                                $.each(rslt["remove"].sort(function (a, b) { return b - a; }), function (ndx, lmnt) {
+                                $.each(rslt["remove"].sort(function (a, b) {
+                                    return b - a;
+                                }), function (ndx, lmnt) {
                                     stripValidPositions(lmnt, lmnt + 1, true);
                                 });
                             }
                             if (rslt["insert"] != undefined) { //insert position(s)
                                 if (!$.isArray(rslt["insert"])) rslt["insert"] = [rslt["insert"]];
-                                $.each(rslt["insert"].sort(function (a, b) { return a - b; }), function (ndx, lmnt) {
+                                $.each(rslt["insert"].sort(function (a, b) {
+                                    return a - b;
+                                }), function (ndx, lmnt) {
                                     isValid(lmnt["pos"], lmnt["c"], true);
                                 });
                             }
@@ -820,7 +881,7 @@
                                 resetMaskSet(true);
                             }
 
-                            if (!setValidPosition(validatedPos, $.extend({}, tst, { "input": casing(elem, test) }), fromSetValid))
+                            if (!setValidPosition(validatedPos, $.extend({}, tst, {"input": casing(elem, test)}), fromSetValid))
                                 rslt = false;
                             return false; //break from $.each
                         }
@@ -828,6 +889,7 @@
 
                     return rslt;
                 }
+
                 function alternate(pos, c, strict, fromSetValid) {
                     var validPsClone = $.extend(true, {}, getMaskSet()["validPositions"]),
                         lastAlt,
@@ -835,7 +897,7 @@
                         isValidRslt,
                         altPos;
                     //find last modified alternation 
-                    for (var lAlt = getLastValidPosition() ; lAlt >= 0; lAlt--) {
+                    for (var lAlt = getLastValidPosition(); lAlt >= 0; lAlt--) {
                         altPos = getMaskSet()["validPositions"][lAlt];
                         if (altPos && altPos.alternation != undefined) {
                             lastAlt = lAlt;
@@ -918,13 +980,13 @@
                 //set alternator choice on previous skipped placeholder positions
                 function trackbackAlternations(originalPos, newPos) {
                     var vp = getMaskSet()["validPositions"][newPos],
-                         targetLocator = vp.locator,
-                         tll = targetLocator.length;
+                        targetLocator = vp.locator,
+                        tll = targetLocator.length;
 
                     for (var ps = originalPos; ps < newPos; ps++) {
                         if (!isMask(ps)) {
                             var tests = getTests(ps),
-                            bestMatch = tests[0], equality = -1;
+                                bestMatch = tests[0], equality = -1;
                             $.each(tests, function (ndx, tst) {
                                 for (var i = 0; i < tll; i++) {
                                     if (tst.locator[i] && checkAlternationMatch(tst.locator[i].toString().split(','), targetLocator[i].toString().split(',')) && equality < i) {
@@ -933,10 +995,11 @@
                                     }
                                 }
                             });
-                            setValidPosition(ps, $.extend({}, bestMatch, { "input": bestMatch["match"].def }), true)
+                            setValidPosition(ps, $.extend({}, bestMatch, {"input": bestMatch["match"].def}), true)
                         }
                     }
                 }
+
                 //Check for a nonmask before the pos
                 var buffer = getBuffer();
                 //find previous valid
@@ -949,10 +1012,10 @@
                 for (; pndx < pos; pndx++) {
                     //console.log("missing " + pndx + " " + buffer[pndx] + " ismask " + isMask(pndx) + " plchldr " + getPlaceholder(pndx) + " nrt " + getTests(pndx).len);
                     if (getMaskSet()["validPositions"][pndx] == undefined
-                           && (((!isMask(pndx)
-                           || buffer[pndx] != getPlaceholder(pndx))
-                           && getTests(pndx).length > 1)
-                           || (buffer[pndx] == opts.radixPoint || buffer[pndx] == "0" && $.inArray(opts.radixPoint, buffer) < pndx))) //special case for decimals ~ = placeholder but yet valid input
+                        && (((!isMask(pndx)
+                            || buffer[pndx] != getPlaceholder(pndx))
+                            && getTests(pndx).length > 1)
+                            || (buffer[pndx] == opts.radixPoint || buffer[pndx] == "0" && $.inArray(opts.radixPoint, buffer) < pndx))) //special case for decimals ~ = placeholder but yet valid input
                     {
                         //console.log("inject " + pndx + " " + buffer[pndx]);
                         _isValid(pndx, buffer[pndx], true);
@@ -971,9 +1034,9 @@
                     if ((!strict || fromSetValid) && result === false) {
                         var currentPosValid = getMaskSet()["validPositions"][maskPos];
                         if (currentPosValid && currentPosValid["match"].fn == null && (currentPosValid["match"].def == c || c == opts.skipOptionalPartCharacter)) {
-                            result = { "caret": seekNext(maskPos) };
+                            result = {"caret": seekNext(maskPos)};
                         } else if ((opts.insertMode || getMaskSet()["validPositions"][seekNext(maskPos)] == undefined) && !isMask(maskPos)) { //does the input match on a further position?
-                            for (var nPos = maskPos + 1, snPos = seekNext(maskPos) ; nPos <= snPos; nPos++) {
+                            for (var nPos = maskPos + 1, snPos = seekNext(maskPos); nPos <= snPos; nPos++) {
                                 result = _isValid(nPos, c, strict, fromSetValid);
                                 if (result !== false) {
                                     trackbackAlternations(maskPos, nPos);
@@ -987,7 +1050,7 @@
                 if (result === false && opts.keepStatic && isComplete(buffer)) { //try fuzzy alternator logic
                     result = alternate(pos, c, strict, fromSetValid);
                 }
-                if (result === true) result = { "pos": maskPos };
+                if (result === true) result = {"pos": maskPos};
 
                 if ($.isFunction(opts.postValidation) && result != false && !strict) {
                     resetMaskSet(true);
@@ -1001,6 +1064,7 @@
 
                 return result;
             }
+
             function isMask(pos) {
                 var test = getTest(pos);
                 if (test.fn != null)
@@ -1018,13 +1082,15 @@
 
                 return false;
             }
+
             function getMaskLength() {
                 var maskLength;
                 maxLength = $el.prop('maxLength');
-                if (maxLength == -1) maxLength = undefined; /* FF sets no defined max length to -1 */
+                if (maxLength == -1) maxLength = undefined;
+                /* FF sets no defined max length to -1 */
                 var pos, lvp = getLastValidPosition(), testPos = getMaskSet()["validPositions"][lvp],
                     ndxIntlzr = testPos != undefined ? testPos["locator"].slice() : undefined;
-                for (pos = lvp + 1; testPos == undefined || (testPos["match"]["fn"] != null || (testPos["match"]["fn"] == null && testPos["match"]["def"] != "")) ; pos++) {
+                for (pos = lvp + 1; testPos == undefined || (testPos["match"]["fn"] != null || (testPos["match"]["fn"] == null && testPos["match"]["def"] != "")); pos++) {
                     testPos = getTestTemplate(pos, ndxIntlzr, pos - 1);
                     ndxIntlzr = testPos["locator"].slice();
                 }
@@ -1033,6 +1099,7 @@
                 maskLength = (lastTest.def != "") ? pos : pos - 1;
                 return (maxLength == undefined || maskLength < maxLength) ? maskLength : maxLength;
             }
+
             function seekNext(pos) {
                 var maskL = getMaskLength();
                 if (pos >= maskL) return maskL;
@@ -1042,17 +1109,21 @@
 
                 return position;
             }
+
             function seekPrevious(pos) {
                 var position = pos;
                 if (position <= 0) return 0;
 
                 while (--position > 0 && !isMask(position)) {
-                };
+                }
+                ;
                 return position;
             }
+
             function getBufferElement(position) {
                 return getMaskSet()["validPositions"][position] == undefined ? getPlaceholder(position) : getMaskSet()["validPositions"][position]["input"];
             }
+
             function writeBuffer(input, buffer, caretPos, event, triggerInputEvent) {
                 if (event && $.isFunction(opts.onBeforeWrite)) {
                     var result = opts.onBeforeWrite.call(input, event, buffer, caretPos, opts);
@@ -1076,6 +1147,7 @@
                     $(input).trigger("input");
                 }
             }
+
             function getPlaceholder(pos, test) {
                 test = test || getTest(pos);
                 if (test["placeholder"] != undefined)
@@ -1098,6 +1170,7 @@
                     return opts.placeholder.charAt(pos % opts.placeholder.length);
                 }
             }
+
             function checkVal(input, writeOut, strict, nptvl) {
                 function isTemplateMatch() {
                     var isMatch = false;
@@ -1107,20 +1180,24 @@
                         var bufferTemplateArr = getBufferTemplate().slice(initialNdx, initialNdx + charCodeNdx);
                         for (var i = 0; i < bufferTemplateArr.length; i++) {
                             if (bufferTemplateArr[i] != " ") {
-                                isMatch = false; break;
+                                isMatch = false;
+                                break;
                             }
                         }
                     }
 
                     return isMatch;
                 }
-                var inputValue = nptvl != undefined ? nptvl.slice() : input._valueGet().split(''), charCodes = "", initialNdx = 0;
+
+                var inputValue = nptvl != undefined ? nptvl.slice() : input._valueGet().split(''), charCodes = "",
+                    initialNdx = 0;
                 resetMaskSet();
                 getMaskSet()["p"] = seekNext(-1);
                 if (writeOut) input._valueSet(""); //initial clear
 
                 if (!strict) {
-                    var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(''), matches = inputValue.join('').match(new RegExp("^" + escapeRegex(staticInput), "g"));
+                    var staticInput = getBufferTemplate().slice(0, seekNext(-1)).join(''),
+                        matches = inputValue.join('').match(new RegExp("^" + escapeRegex(staticInput), "g"));
                     if (matches && matches.length > 0) {
                         inputValue.splice(0, matches.length * staticInput.length);
                         initialNdx = seekNext(initialNdx);
@@ -1132,7 +1209,8 @@
                     var keypress = $.Event("keypress");
                     keypress.which = charCode.charCodeAt(0);
                     charCodes += charCode;
-                    var lvp = getLastValidPosition(undefined, true), lvTest = getMaskSet()["validPositions"][lvp], nextTest = getTestTemplate(lvp + 1, lvTest ? lvTest.locator.slice() : undefined, lvp);
+                    var lvp = getLastValidPosition(undefined, true), lvTest = getMaskSet()["validPositions"][lvp],
+                        nextTest = getTestTemplate(lvp + 1, lvTest ? lvTest.locator.slice() : undefined, lvp);
                     if (!isTemplateMatch() || strict) {
                         var pos = strict ? ndx : (nextTest["match"].fn == null && nextTest["match"].optionality && (lvp + 1) < getMaskSet()["p"] ? lvp + 1 : getMaskSet()["p"]);
                         keypressEvent.call(input, keypress, true, false, strict, pos);
@@ -1147,9 +1225,11 @@
                     writeBuffer(input, getBuffer(), $(input).is(":focus") ? seekNext(getLastValidPosition(0)) : undefined, $.Event("checkval"));
                 }
             }
+
             function escapeRegex(str) {
                 return $.inputmask.escapeRegex(str);
             }
+
             function unmaskedvalue($input) {
                 if ($input.data('_inputmask') && !$input.hasClass('hasDatepicker')) {
                     var umValue = [], vps = getMaskSet()["validPositions"];
@@ -1168,6 +1248,7 @@
                     return $input[0]._valueGet();
                 }
             }
+
             function TranslatePosition(pos) {
                 if (isRTL && typeof pos == 'number' && (!opts.greedy || opts.placeholder != "")) {
                     var bffrLght = getBuffer().length;
@@ -1228,13 +1309,14 @@
                         begin = 0 - range.duplicate().moveStart('character', -100000);
                         end = begin + range.text.length;
                     }
-                    return { "begin": TranslatePosition(begin), "end": TranslatePosition(end) };
+                    return {"begin": TranslatePosition(begin), "end": TranslatePosition(end)};
                 }
             }
+
             function determineLastRequiredPosition(returnDefinition) {
                 var buffer = getBuffer(), bl = buffer.length,
-                   pos, lvp = getLastValidPosition(), positions = {}, lvTest = getMaskSet()["validPositions"][lvp],
-                   ndxIntlzr = lvTest != undefined ? lvTest["locator"].slice() : undefined, testPos;
+                    pos, lvp = getLastValidPosition(), positions = {}, lvTest = getMaskSet()["validPositions"][lvp],
+                    ndxIntlzr = lvTest != undefined ? lvTest["locator"].slice() : undefined, testPos;
                 for (pos = lvp + 1; pos < buffer.length; pos++) {
                     testPos = getTestTemplate(pos, ndxIntlzr, pos - 1);
                     ndxIntlzr = testPos["locator"].slice();
@@ -1247,13 +1329,14 @@
                     if ((testPos.match.optionality ||
                         testPos.match.optionalQuantifier ||
                         (lvTestAlt && ((lvTestAlt != positions[pos]["locator"][lvTest.alternation] && testPos.match.fn != null) ||
-                        (testPos.match.fn == null && testPos.locator[lvTest.alternation] && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAlt.split(",")) && getTests(pos)[0].def != ""))))
+                            (testPos.match.fn == null && testPos.locator[lvTest.alternation] && checkAlternationMatch(testPos.locator[lvTest.alternation].toString().split(","), lvTestAlt.split(",")) && getTests(pos)[0].def != ""))))
                         && buffer[pos] == getPlaceholder(pos, testPos.match)) {
                         bl--;
                     } else break;
                 }
-                return returnDefinition ? { "l": bl, "def": positions[bl] ? positions[bl]["match"] : undefined } : bl;
+                return returnDefinition ? {"l": bl, "def": positions[bl] ? positions[bl]["match"] : undefined} : bl;
             }
+
             function clearOptionalTail(buffer) {
                 var rl = determineLastRequiredPosition(), lmib = buffer.length - 1;
                 for (; lmib > rl; lmib--) {
@@ -1263,10 +1346,12 @@
 
                 return buffer
             }
+
             function isComplete(buffer) { //return true / false / undefined (repeat *)
                 if ($.isFunction(opts.isComplete)) return opts.isComplete.call($el, buffer, opts);
                 if (opts.repeat == "*") return undefined;
-                var complete = false, lrp = determineLastRequiredPosition(true), aml = seekPrevious(lrp["l"]), lvp = getLastValidPosition();
+                var complete = false, lrp = determineLastRequiredPosition(true), aml = seekPrevious(lrp["l"]),
+                    lvp = getLastValidPosition();
 
                 if (lrp["def"] == undefined || lrp["def"].newBlockMarker || lrp["def"].optionality || lrp["def"].optionalQuantifier) {
                     complete = true;
@@ -1280,10 +1365,12 @@
                 }
                 return complete;
             }
+
             function isSelection(begin, end) {
                 return isRTL ? (begin - end) > 1 || ((begin - end) == 1 && opts.insertMode) :
-                (end - begin) > 1 || ((end - begin) == 1 && opts.insertMode);
+                    (end - begin) > 1 || ((end - begin) == 1 && opts.insertMode);
             }
+
             function installEventRuler(npt) {
                 var events = $._data(npt).events,
                     inComposition = false;
@@ -1335,12 +1422,16 @@
                     });
                 });
             }
+
             function patchValueProperty(npt) {
                 var valueGet;
                 var valueSet;
+
                 function PatchValhook(type) {
                     if ($.valHooks[type] == undefined || $.valHooks[type].inputmaskpatch != true) {
-                        var valhookGet = $.valHooks[type] && $.valHooks[type].get ? $.valHooks[type].get : function (elem) { return elem.value; };
+                        var valhookGet = $.valHooks[type] && $.valHooks[type].get ? $.valHooks[type].get : function (elem) {
+                            return elem.value;
+                        };
                         var valhookSet = $.valHooks[type] && $.valHooks[type].set ? $.valHooks[type].set : function (elem, value) {
                             elem.value = value;
                             return elem;
@@ -1373,18 +1464,21 @@
                         };
                     }
                 }
+
                 function getter() {
                     var $self = $(this), inputData = $(this).data('_inputmask');
                     if (inputData) {
                         return inputData['opts'].autoUnmask ? $self.inputmask('unmaskedvalue') : (valueGet.call(this) != getBufferTemplate().join('') ? valueGet.call(this) : '');
                     } else return valueGet.call(this);
                 }
+
                 function setter(value) {
                     var inputData = $(this).data('_inputmask');
                     valueSet.call(this, value);
                     if (inputData)
                         $(this).triggerHandler('setvalue.inputmask');
                 }
+
                 function InstallNativeValueSetFallback(npt) {
                     $(npt).bind("mouseenter.inputmask", function (event) {
                         var $input = $(this), input = this, value = input._valueGet();
@@ -1441,8 +1535,12 @@
                         npt.__defineGetter__("value", getter);
                         npt.__defineSetter__("value", setter);
                     } else { //jquery.val 
-                        valueGet = function () { return npt.value; }
-                        valueSet = function (value) { npt.value = value; }
+                        valueGet = function () {
+                            return npt.value;
+                        }
+                        valueSet = function (value) {
+                            npt.value = value;
+                        }
                         PatchValhook(npt.type);
                         InstallNativeValueSetFallback(npt);
                     }
@@ -1454,14 +1552,15 @@
                     };
                 }
             }
+
             function handleRemove(input, k, pos, strict) {
                 function generalize() {
                     if (opts.keepStatic) {
                         resetMaskSet(true);
                         var validInputs = [],
-                          lastAlt, positionsClone = $.extend(true, {}, getMaskSet()["validPositions"]);
+                            lastAlt, positionsClone = $.extend(true, {}, getMaskSet()["validPositions"]);
                         //find last alternation
-                        for (lastAlt = getLastValidPosition() ; lastAlt >= 0; lastAlt--) {
+                        for (lastAlt = getLastValidPosition(); lastAlt >= 0; lastAlt--) {
                             var validPos = getMaskSet()["validPositions"][lastAlt];
                             if (validPos) {
                                 if (validPos.alternation != undefined && validPos.locator[validPos.alternation] == getTestTemplate(lastAlt).locator[validPos.alternation]) {
@@ -1517,6 +1616,7 @@
                     }
                 }
             }
+
             //postprocessing of the validpositions according to the buffer manipulations
             function handleOnKeyResult(input, keyResult, caretPos) {
                 if (keyResult && keyResult["refreshFromBuffer"]) {
@@ -1530,6 +1630,7 @@
                     }
                 }
             }
+
             function keydownEvent(e) {
                 var input = this, $input = $(input), k = e.keyCode, pos = caret(input);
 
@@ -1576,6 +1677,7 @@
                 opts.onKeyDown.call(this, e, getBuffer(), caret(input).begin, opts);
                 ignorable = $.inArray(k, opts.ignorables) != -1;
             }
+
             function keypressEvent(e, checkval, writeOut, strict, ndx) {
                 var input = this, $input = $(input),
                     k = e.which || e.charCode || e.keyCode;
@@ -1586,7 +1688,8 @@
                     if (k) {
                         //special treat the decimal separator
                         if (k == 46 && e.shiftKey == false && opts.radixPoint == ",") k = 44;
-                        var pos = checkval ? { begin: ndx, end: ndx } : caret(input), forwardPosition, c = String.fromCharCode(k);
+                        var pos = checkval ? {begin: ndx, end: ndx} : caret(input), forwardPosition,
+                            c = String.fromCharCode(k);
 
                         //should we clear a possible selection??
                         var isSlctn = isSelection(pos.begin, pos.end);
@@ -1625,7 +1728,9 @@
 
                         if (writeOut !== false) {
                             var self = this;
-                            setTimeout(function () { opts.onKeyValidation.call(self, valResult, opts); }, 0);
+                            setTimeout(function () {
+                                opts.onKeyValidation.call(self, valResult, opts);
+                            }, 0);
                             if (getMaskSet()["writeOutBuffer"] && valResult !== false) {
                                 var buffer = getBuffer();
                                 writeBuffer(input, buffer, checkval ? undefined : opts.numericInput ? seekPrevious(forwardPosition) : forwardPosition, e, checkval !== true);
@@ -1664,6 +1769,7 @@
                     }
                 }
             }
+
             function pasteEvent(e) {
                 var input = this, $input = $(input), inputValue = input._valueGet(true), caretPos = caret(input);
                 //paste event for IE8 and lower I guess ;-)
@@ -1700,6 +1806,7 @@
 
                 return false;
             }
+
             //function mobileInputEvent(e) {
             //    var input = this;
 
@@ -1730,6 +1837,7 @@
 
                 e.preventDefault();
             }
+
             function compositionStartEvent(e) {
                 var input = this;
                 undoValue = getBuffer().join('');
@@ -1737,11 +1845,12 @@
                     compositionCaretPos = caret(input);
                 }
             }
+
             function compositionUpdateEvent(e) {
                 var input = this, caretPos = compositionCaretPos || caret(input);
                 if (e.originalEvent.data.indexOf(compositionData) == 0) {
                     resetMaskSet();
-                    caretPos = { begin: 0, end: 0 };
+                    caretPos = {begin: 0, end: 0};
                 }
                 var newData = e.originalEvent.data;
                 caret(input, caretPos.begin, caretPos.end);
@@ -1758,9 +1867,11 @@
                 }, 0);
                 compositionData = e.originalEvent.data;
             }
+
             function compositionEndEvent(e) {
                 //pickup by inputfallback
             }
+
             function mask(el) {
                 $el = $(el);
 
@@ -2103,9 +2214,9 @@
             //options default
             defaults: {
                 placeholder: "_",
-                optionalmarker: { start: "[", end: "]" },
-                quantifiermarker: { start: "{", end: "}" },
-                groupmarker: { start: "(", end: ")" },
+                optionalmarker: {start: "[", end: "]"},
+                quantifiermarker: {start: "{", end: "}"},
+                groupmarker: {start: "(", end: ")"},
                 alternatormarker: "|",
                 escapeChar: "\\",
                 mask: null,
@@ -2164,8 +2275,38 @@
                 postValidation: undefined //hook to postValidate the result from isValid.  Usefull for validating the entry as a whole.  args => buffer, opts => return true/false
             },
             keyCode: {
-                ALT: 18, BACKSPACE: 8, CAPS_LOCK: 20, COMMA: 188, COMMAND: 91, COMMAND_LEFT: 91, COMMAND_RIGHT: 93, CONTROL: 17, DELETE: 46, DOWN: 40, END: 35, ENTER: 13, ESCAPE: 27, HOME: 36, INSERT: 45, LEFT: 37, MENU: 93, NUMPAD_ADD: 107, NUMPAD_DECIMAL: 110, NUMPAD_DIVIDE: 111, NUMPAD_ENTER: 108,
-                NUMPAD_MULTIPLY: 106, NUMPAD_SUBTRACT: 109, PAGE_DOWN: 34, PAGE_UP: 33, PERIOD: 190, RIGHT: 39, SHIFT: 16, SPACE: 32, TAB: 9, UP: 38, WINDOWS: 91
+                ALT: 18,
+                BACKSPACE: 8,
+                CAPS_LOCK: 20,
+                COMMA: 188,
+                COMMAND: 91,
+                COMMAND_LEFT: 91,
+                COMMAND_RIGHT: 93,
+                CONTROL: 17,
+                DELETE: 46,
+                DOWN: 40,
+                END: 35,
+                ENTER: 13,
+                ESCAPE: 27,
+                HOME: 36,
+                INSERT: 45,
+                LEFT: 37,
+                MENU: 93,
+                NUMPAD_ADD: 107,
+                NUMPAD_DECIMAL: 110,
+                NUMPAD_DIVIDE: 111,
+                NUMPAD_ENTER: 108,
+                NUMPAD_MULTIPLY: 106,
+                NUMPAD_SUBTRACT: 109,
+                PAGE_DOWN: 34,
+                PAGE_UP: 33,
+                PERIOD: 190,
+                RIGHT: 39,
+                SHIFT: 16,
+                SPACE: 32,
+                TAB: 9,
+                UP: 38,
+                WINDOWS: 91
             },
             masksCache: {},
             escapeRegex: function (str) {
@@ -2175,12 +2316,19 @@
             format: function (value, options, metadata) {
                 var opts = $.extend(true, {}, $.inputmask.defaults, options);
                 resolveAlias(opts.alias, options, opts);
-                return maskScope({ "action": "format", "value": value, "metadata": metadata }, generateMaskSet(opts, options && options.definitions !== undefined), opts);
+                return maskScope({
+                    "action": "format",
+                    "value": value,
+                    "metadata": metadata
+                }, generateMaskSet(opts, options && options.definitions !== undefined), opts);
             },
             isValid: function (value, options) {
                 var opts = $.extend(true, {}, $.inputmask.defaults, options);
                 resolveAlias(opts.alias, options, opts);
-                return maskScope({ "action": "isValid", "value": value }, generateMaskSet(opts, options && options.definitions !== undefined), opts);
+                return maskScope({
+                    "action": "isValid",
+                    "value": value
+                }, generateMaskSet(opts, options && options.definitions !== undefined), opts);
             }
         };
 
@@ -2206,6 +2354,7 @@
                 }
                 return opts;
             }
+
             var opts = $.extend(true, {}, $.inputmask.defaults, options),
                 maskset;
 
@@ -2216,35 +2365,41 @@
                         return this.each(function () {
                             importAttributeOptions(this, opts)
                             maskset = generateMaskSet(opts, options && options.definitions !== undefined);
-                            if (maskset == undefined) { return this; }
-                            maskScope({ "action": "mask", "el": this }, maskset, opts);
+                            if (maskset == undefined) {
+                                return this;
+                            }
+                            maskScope({"action": "mask", "el": this}, maskset, opts);
                         });
                     case "unmaskedvalue":
                         var $input = $(this);
                         if ($input.data("_inputmask")) {
-                            return maskScope({ "action": "unmaskedvalue", "$input": $input });
+                            return maskScope({"action": "unmaskedvalue", "$input": $input});
                         } else return $input.val();
                     case "remove":
                         return this.each(function () {
                             var $input = $(this);
                             if ($input.data("_inputmask")) {
-                                maskScope({ "action": "remove", "el": this });
+                                maskScope({"action": "remove", "el": this});
                             }
                         });
                     case "getemptymask": //return the default (empty) mask value, usefull for setting the default value in validation
                         if (this.data("_inputmask")) {
-                            return maskScope({ "action": "getemptymask", "el": this });
+                            return maskScope({"action": "getemptymask", "el": this});
                         }
                         else return "";
                     case "hasMaskedValue": //check wheter the returned value is masked or not; currently only works reliable when using jquery.val fn to retrieve the value 
                         return this.data("_inputmask") ? !this.data("_inputmask")['opts'].autoUnmask : false;
                     case "isComplete":
                         if (this.data("_inputmask")) {
-                            return maskScope({ "action": "isComplete", "buffer": this[0]._valueGet().split(''), "el": this });
+                            return maskScope({
+                                "action": "isComplete",
+                                "buffer": this[0]._valueGet().split(''),
+                                "el": this
+                            });
                         } else return true;
                     case "getmetadata": //return mask metadata if exists
                         if (this.data("_inputmask")) {
-                            return maskScope({ "action": "getmetadata", "el": this });
+                            return maskScope({"action": "getmetadata", "el": this});
                         }
                         else return undefined;
                     default:
@@ -2259,8 +2414,10 @@
                         return this.each(function () {
                             importAttributeOptions(this, opts);
                             maskset = generateMaskSet(opts, options && options.definitions !== undefined);
-                            if (maskset == undefined) { return this; }
-                            maskScope({ "action": "mask", "el": this }, maskset, opts);
+                            if (maskset == undefined) {
+                                return this;
+                            }
+                            maskScope({"action": "mask", "el": this}, maskset, opts);
                         });
                 }
             } else if (typeof fn == "object") {
@@ -2269,8 +2426,10 @@
                 return this.each(function () {
                     importAttributeOptions(this, opts);
                     maskset = generateMaskSet(opts, fn && fn.definitions !== undefined);
-                    if (maskset == undefined) { return this; }
-                    maskScope({ "action": "mask", "el": this }, maskset, opts);
+                    if (maskset == undefined) {
+                        return this;
+                    }
+                    maskScope({"action": "mask", "el": this}, maskset, opts);
                 });
             } else if (fn == undefined) {
                 //look for data-inputmask atribute - the attribute should only contain optipns
@@ -2286,7 +2445,8 @@
                             resolveAlias(opts.alias, dataoptions, opts);
                             opts.alias = undefined;
                             $(this).inputmask("mask", opts);
-                        } catch (ex) { } //need a more relax parseJSON
+                        } catch (ex) {
+                        } //need a more relax parseJSON
                     }
                     if ($(this).attr("data-inputmask-mask") || $(this).attr("data-inputmask-alias")) {
                         opts = $.extend(true, {}, $.inputmask.defaults, {});

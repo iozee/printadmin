@@ -2,34 +2,34 @@ package ru.iozee.easprint.enums;
 
 /**
  * @author izerenev
- *         Date: 07.10.2014
+ * Date: 07.10.2014
  */
 public enum ServiceEnum implements IService {
 
-  NOTEBOOK("Блокнот"),
+    NOTEBOOK("Блокнот"),
 
-  BANNER("Баннер"),
+    BANNER("Баннер"),
 
-  VISITING_CARD("Визитка"),
+    VISITING_CARD("Визитка"),
 
-  BROCHURE("Брошюра"),
+    BROCHURE("Брошюра"),
 
-  LEAFLET("Лифлет"),
+    LEAFLET("Лифлет"),
 
-  BOOKLET("Буклет"),
+    BOOKLET("Буклет"),
 
-  CALENDAR("Календарь"),
+    CALENDAR("Календарь"),
 
-  STICKER("Наклейка");
+    STICKER("Наклейка");
 
-  private final String name;
+    private final String name;
 
-  ServiceEnum(String name) {
-    this.name = name;
-  }
+    ServiceEnum(String name) {
+        this.name = name;
+    }
 
-  public String getName() {
-    return name;
-  }
+    public String getName() {
+        return name;
+    }
 
 }

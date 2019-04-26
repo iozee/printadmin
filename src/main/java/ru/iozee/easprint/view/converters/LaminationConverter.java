@@ -13,13 +13,13 @@ import javax.faces.context.FacesContext;
 @Component
 public class LaminationConverter extends AbstractConverter {
 
-  @Autowired
-  private OrderService service;
+    @Autowired
+    private OrderService service;
 
-  public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (Strings.isNullOrEmpty(submittedValue)) {
-      return null;
+    public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
+        if (Strings.isNullOrEmpty(submittedValue)) {
+            return null;
+        }
+        return service.getEntityById(Integer.parseInt(submittedValue), Lamination.class);
     }
-    return service.getEntityById(Integer.parseInt(submittedValue), Lamination.class);
-  }
 }

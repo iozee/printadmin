@@ -8,8 +8,8 @@ import javax.persistence.QueryHint;
 
 public interface LaminationDao extends CrudRepository<Lamination, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<Lamination> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<Lamination> findAll();
 
 }

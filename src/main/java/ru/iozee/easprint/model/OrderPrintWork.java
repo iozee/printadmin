@@ -12,7 +12,7 @@ import java.util.List;
 
 /**
  * @author izerenev
- *         Date: 29.09.2014
+ * Date: 29.09.2014
  */
 @Entity
 @Table(name = "order_print_work")
@@ -22,189 +22,189 @@ import java.util.List;
 @SelectBeforeUpdate
 public class OrderPrintWork extends CommonEntity implements IWork {
 
-  @Transient
-  private PrintOptionEnum printOption;
+    @Transient
+    private PrintOptionEnum printOption;
 
-  @Transient
-  private List<String> cmyk;
+    @Transient
+    private List<String> cmyk;
 
-  @Column(name = "noPrint")
-  private boolean noPrint;
+    @Column(name = "noPrint")
+    private boolean noPrint;
 
-  @Column(name = "isFullColor")
-  private boolean isFullColor;
+    @Column(name = "isFullColor")
+    private boolean isFullColor;
 
-  @Column(name = "bw")
-  private boolean bw;
+    @Column(name = "bw")
+    private boolean bw;
 
-  @Column(name = "c")
-  private boolean c;
+    @Column(name = "c")
+    private boolean c;
 
-  @Column(name = "m")
-  private boolean m;
+    @Column(name = "m")
+    private boolean m;
 
-  @Column(name = "y")
-  private boolean y;
+    @Column(name = "y")
+    private boolean y;
 
-  @Column(name = "k")
-  private boolean k;
+    @Column(name = "k")
+    private boolean k;
 
-  public PrintOptionEnum getPrintOption() {
-    if (printOption != null) {
-      return printOption;
+    public PrintOptionEnum getPrintOption() {
+        if (printOption != null) {
+            return printOption;
+        }
+        if (bw) {
+            return PrintOptionEnum.B_W;
+        }
+        if (isFullColor) {
+            return PrintOptionEnum.FULL_COLOR;
+        }
+        if (noPrint) {
+            return PrintOptionEnum.NO_PRINT;
+        }
+        if (c || m || y || k) {
+            return PrintOptionEnum.CMYK;
+        }
+        return PrintOptionEnum.NO_PRINT;
     }
-    if (bw) {
-      return PrintOptionEnum.B_W;
+
+    public void setPrintOption(PrintOptionEnum printOption) {
+        this.printOption = printOption;
+        switch (printOption) {
+            case FULL_COLOR:
+                noPrint = false;
+                isFullColor = true;
+                bw = false;
+                c = false;
+                m = false;
+                y = false;
+                k = false;
+                return;
+            case B_W:
+                noPrint = false;
+                isFullColor = false;
+                bw = true;
+                c = false;
+                m = false;
+                y = false;
+                k = false;
+                return;
+            case NO_PRINT:
+                noPrint = true;
+                isFullColor = false;
+                bw = false;
+                c = false;
+                m = false;
+                y = false;
+                k = false;
+                return;
+            case CMYK:
+                noPrint = false;
+                isFullColor = false;
+                bw = false;
+                c = false;
+                m = false;
+                y = false;
+                k = false;
+                return;
+        }
     }
-    if (isFullColor) {
-      return PrintOptionEnum.FULL_COLOR;
+
+    public List<String> getCmyk() {
+        if (cmyk != null) {
+            return cmyk;
+        }
+        return new ArrayList<String>(4) {{
+            if (c) {
+                add("c");
+            }
+            if (m) {
+                add("m");
+            }
+            if (y) {
+                add("y");
+            }
+            if (k) {
+                add("k");
+            }
+        }};
     }
-    if (noPrint) {
-      return PrintOptionEnum.NO_PRINT;
+
+    public void setCmyk(List<String> cmyk) {
+        this.cmyk = cmyk;
+        for (String color : cmyk) {
+            if ("c".equals(color)) {
+                c = true;
+                continue;
+            }
+            if ("m".equals(color)) {
+                m = true;
+                continue;
+            }
+            if ("y".equals(color)) {
+                y = true;
+                continue;
+            }
+            if ("k".equals(color)) {
+                k = true;
+            }
+        }
     }
-    if (c || m || y || k) {
-      return PrintOptionEnum.CMYK;
+
+    public boolean isNoPrint() {
+        return noPrint;
     }
-    return PrintOptionEnum.NO_PRINT;
-  }
 
-  public void setPrintOption(PrintOptionEnum printOption) {
-    this.printOption = printOption;
-    switch (printOption) {
-      case FULL_COLOR:
-        noPrint = false;
-        isFullColor = true;
-        bw = false;
-        c = false;
-        m = false;
-        y = false;
-        k = false;
-        return;
-      case B_W:
-        noPrint = false;
-        isFullColor = false;
-        bw = true;
-        c = false;
-        m = false;
-        y = false;
-        k = false;
-        return;
-      case NO_PRINT:
-        noPrint = true;
-        isFullColor = false;
-        bw = false;
-        c = false;
-        m = false;
-        y = false;
-        k = false;
-        return;
-      case CMYK:
-        noPrint = false;
-        isFullColor = false;
-        bw = false;
-        c = false;
-        m = false;
-        y = false;
-        k = false;
-        return;
+    public void setNoPrint(boolean noPrint) {
+        this.noPrint = noPrint;
     }
-  }
 
-  public List<String> getCmyk() {
-    if (cmyk != null) {
-      return cmyk;
+    public boolean isFullColor() {
+        return isFullColor;
     }
-    return new ArrayList<String>(4) {{
-      if (c) {
-        add("c");
-      }
-      if (m) {
-        add("m");
-      }
-      if (y) {
-        add("y");
-      }
-      if (k) {
-        add("k");
-      }
-    }};
-  }
 
-  public void setCmyk(List<String> cmyk) {
-    this.cmyk = cmyk;
-    for (String color : cmyk) {
-      if ("c".equals(color)) {
-        c = true;
-        continue;
-      }
-      if ("m".equals(color)) {
-        m = true;
-        continue;
-      }
-      if ("y".equals(color)) {
-        y = true;
-        continue;
-      }
-      if ("k".equals(color)) {
-        k = true;
-      }
+    public void setIsFullColor(boolean fullColor) {
+        this.isFullColor = fullColor;
     }
-  }
 
-  public boolean isNoPrint() {
-    return noPrint;
-  }
+    public boolean isBw() {
+        return bw;
+    }
 
-  public void setNoPrint(boolean noPrint) {
-    this.noPrint = noPrint;
-  }
+    public void setBw(boolean bw) {
+        this.bw = bw;
+    }
 
-  public boolean isFullColor() {
-    return isFullColor;
-  }
+    public boolean isC() {
+        return c;
+    }
 
-  public void setIsFullColor(boolean fullColor) {
-    this.isFullColor = fullColor;
-  }
+    public void setC(boolean c) {
+        this.c = c;
+    }
 
-  public boolean isBw() {
-    return bw;
-  }
+    public boolean isM() {
+        return m;
+    }
 
-  public void setBw(boolean bw) {
-    this.bw = bw;
-  }
+    public void setM(boolean m) {
+        this.m = m;
+    }
 
-  public boolean isC() {
-    return c;
-  }
+    public boolean isY() {
+        return y;
+    }
 
-  public void setC(boolean c) {
-    this.c = c;
-  }
+    public void setY(boolean y) {
+        this.y = y;
+    }
 
-  public boolean isM() {
-    return m;
-  }
+    public boolean isK() {
+        return k;
+    }
 
-  public void setM(boolean m) {
-    this.m = m;
-  }
-
-  public boolean isY() {
-    return y;
-  }
-
-  public void setY(boolean y) {
-    this.y = y;
-  }
-
-  public boolean isK() {
-    return k;
-  }
-
-  public void setK(boolean k) {
-    this.k = k;
-  }
+    public void setK(boolean k) {
+        this.k = k;
+    }
 
 }

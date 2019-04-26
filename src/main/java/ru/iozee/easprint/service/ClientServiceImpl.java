@@ -13,43 +13,43 @@ import java.util.List;
 @Transactional
 public class ClientServiceImpl implements ClientService, Serializable {
 
-  @Autowired
-  private ClientDao dao;
+    @Autowired
+    private ClientDao dao;
 
-  @Override
-  public Client getById(int id) {
-    return dao.findOne(id);
-  }
+    @Override
+    public Client getById(int id) {
+        return dao.findOne(id);
+    }
 
-  @Override
-  @Transactional(readOnly = true)
-  public Iterable<Client> getAll() {
-    return dao.findAll();
-  }
+    @Override
+    @Transactional(readOnly = true)
+    public Iterable<Client> getAll() {
+        return dao.findAll();
+    }
 
-  @Override
-  public List<Client> getAllByCriteria(ClientCriteria criteria) {
-    return dao.getAllByCriteria(criteria);
-  }
+    @Override
+    public List<Client> getAllByCriteria(ClientCriteria criteria) {
+        return dao.getAllByCriteria(criteria);
+    }
 
-  @Override
-  public int getCountByCriteria(ClientCriteria criteria) {
-    return dao.getCountByCriteria(criteria);
-  }
+    @Override
+    public int getCountByCriteria(ClientCriteria criteria) {
+        return dao.getCountByCriteria(criteria);
+    }
 
-  @Override
-  public Client create(Client client) {
-    return dao.save(client);
-  }
+    @Override
+    public Client create(Client client) {
+        return dao.save(client);
+    }
 
-  @Override
-  public void update(Client client) {
-    dao.save(client);
-  }
+    @Override
+    public void update(Client client) {
+        dao.save(client);
+    }
 
-  @Override
-  public void delete(Client client) {
-    dao.delete(client);
-  }
+    @Override
+    public void delete(Client client) {
+        dao.delete(client);
+    }
 
 }

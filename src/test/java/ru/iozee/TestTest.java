@@ -41,116 +41,116 @@ import static org.junit.Assert.assertTrue;
 @Log
 public class TestTest {
 
-  @Autowired
-  @Lazy
-  private AuthenticationManager authenticationManager;
+    @Autowired
+    @Lazy
+    private AuthenticationManager authenticationManager;
 
-  @Autowired
-  @Lazy
-  private OrderService orderService;
+    @Autowired
+    @Lazy
+    private OrderService orderService;
 
-  @Autowired
-  @Lazy
-  private ClientService clientService;
+    @Autowired
+    @Lazy
+    private ClientService clientService;
 
-  @Autowired
-  @Lazy
-  private ServiceService serviceService;
+    @Autowired
+    @Lazy
+    private ServiceService serviceService;
 
-  @Autowired
-  @Lazy
-  private SessionFactory sessionFactory;
+    @Autowired
+    @Lazy
+    private SessionFactory sessionFactory;
 
-  @Before
-  public void setUp() {
-    login("igor", "qqqq");
-    log.info("------- Test setup finished -------");
-  }
-
-  @After
-  public void tearDown() {
-    SecurityContextHolder.clearContext();
-  }
-
-  @Test
-  public void getAllOrdersQDSL() {
-    orderService.getAllByCriteria(new OrderCriteria());
-    log.info("cache hit count " + sessionFactory.getStatistics().getSecondLevelCacheHitCount());
-  }
-
-  @Test
-  public void getAllOrdersSession() {
-    sessionFactory.getCurrentSession().createCriteria(Order.class).list();
-  }
-
-  @Test
-  public void testOrderCriteria() {
-    List<Order> filtered = orderService.getAllByCriteria(OrderCriteria.builder().status(OrderStatusEnum.IN_WORK).orderId("11").build());
-    List<Order> unfiltered = orderService.getAllByCriteria(new OrderCriteria());
-    assertTrue(filtered.size() < unfiltered.size());
-  }
-
-  @Test
-  public void testClient() {
-    Client client = clientService.getAll().iterator().next();
-    orderService.getOrdersByClient(client);
-  }
-
-  @Test
-  public void test1LevelCache() {
-    Session session = sessionFactory.getCurrentSession();
-    Order order1 = session.get(Order.class, 46);
-    Order order2 = session.get(Order.class, 46);
-    assertTrue(order1 == order2);
-  }
-
-  @Test
-  public void test2LevelCache() {
-    log.info("Testing 2 level cache...");
-    sessionFactory.getStatistics().clear();
-    Session session = sessionFactory.getCurrentSession();
-    session.getTransaction().commit();
-    session.close();
-    int timesToRead = 3;
-    getRole(timesToRead);
-    assertEquals(sessionFactory.getStatistics().getSecondLevelCachePutCount(), 1);
-    assertEquals(sessionFactory.getStatistics().getSecondLevelCacheHitCount(), 2);
-    assertEquals(sessionFactory.getStatistics().getSecondLevelCacheMissCount(), 1);
-  }
-
-  @Test
-  public void testQueryCacheSpringData() {
-    serviceService.getAllServices();
-    serviceService.getAllServices();
-    serviceService.getAllServices();
-
-    serviceService.getAllMaterials();
-    serviceService.getAllMaterials();
-    serviceService.getAllMaterials();
-
-    assertEquals(sessionFactory.getStatistics().getQueryCacheHitCount(), 4);
-  }
-
-  @Test
-  public void testOrdersByServices() {
-    val services = Lists.newArrayList(serviceService.getById(7));
-    OrderCriteria criteria = OrderCriteria.builder().services(services).build();
-    assertEquals(orderService.getCountByCriteria(criteria), 5);
-  }
-
-  private void getRole(int times) {
-    for (int i = 0; i < times; i++) {
-      Session session = sessionFactory.openSession();
-      Transaction tr = session.beginTransaction();
-      session.get(Role.class, 1); // should hit cache
-      tr.commit();
-      session.close();
+    @Before
+    public void setUp() {
+        login("igor", "qqqq");
+        log.info("------- Test setup finished -------");
     }
-  }
 
-  private void login(String name, String password) {
-    Authentication auth = new UsernamePasswordAuthenticationToken(name, password);
-    SecurityContextHolder.getContext().setAuthentication(authenticationManager.authenticate(auth));
-  }
+    @After
+    public void tearDown() {
+        SecurityContextHolder.clearContext();
+    }
+
+    @Test
+    public void getAllOrdersQDSL() {
+        orderService.getAllByCriteria(new OrderCriteria());
+        log.info("cache hit count " + sessionFactory.getStatistics().getSecondLevelCacheHitCount());
+    }
+
+    @Test
+    public void getAllOrdersSession() {
+        sessionFactory.getCurrentSession().createCriteria(Order.class).list();
+    }
+
+    @Test
+    public void testOrderCriteria() {
+        List<Order> filtered = orderService.getAllByCriteria(OrderCriteria.builder().status(OrderStatusEnum.IN_WORK).orderId("11").build());
+        List<Order> unfiltered = orderService.getAllByCriteria(new OrderCriteria());
+        assertTrue(filtered.size() < unfiltered.size());
+    }
+
+    @Test
+    public void testClient() {
+        Client client = clientService.getAll().iterator().next();
+        orderService.getOrdersByClient(client);
+    }
+
+    @Test
+    public void test1LevelCache() {
+        Session session = sessionFactory.getCurrentSession();
+        Order order1 = session.get(Order.class, 46);
+        Order order2 = session.get(Order.class, 46);
+        assertTrue(order1 == order2);
+    }
+
+    @Test
+    public void test2LevelCache() {
+        log.info("Testing 2 level cache...");
+        sessionFactory.getStatistics().clear();
+        Session session = sessionFactory.getCurrentSession();
+        session.getTransaction().commit();
+        session.close();
+        int timesToRead = 3;
+        getRole(timesToRead);
+        assertEquals(sessionFactory.getStatistics().getSecondLevelCachePutCount(), 1);
+        assertEquals(sessionFactory.getStatistics().getSecondLevelCacheHitCount(), 2);
+        assertEquals(sessionFactory.getStatistics().getSecondLevelCacheMissCount(), 1);
+    }
+
+    @Test
+    public void testQueryCacheSpringData() {
+        serviceService.getAllServices();
+        serviceService.getAllServices();
+        serviceService.getAllServices();
+
+        serviceService.getAllMaterials();
+        serviceService.getAllMaterials();
+        serviceService.getAllMaterials();
+
+        assertEquals(sessionFactory.getStatistics().getQueryCacheHitCount(), 4);
+    }
+
+    @Test
+    public void testOrdersByServices() {
+        val services = Lists.newArrayList(serviceService.getById(7));
+        OrderCriteria criteria = OrderCriteria.builder().services(services).build();
+        assertEquals(orderService.getCountByCriteria(criteria), 5);
+    }
+
+    private void getRole(int times) {
+        for (int i = 0; i < times; i++) {
+            Session session = sessionFactory.openSession();
+            Transaction tr = session.beginTransaction();
+            session.get(Role.class, 1); // should hit cache
+            tr.commit();
+            session.close();
+        }
+    }
+
+    private void login(String name, String password) {
+        Authentication auth = new UsernamePasswordAuthenticationToken(name, password);
+        SecurityContextHolder.getContext().setAuthentication(authenticationManager.authenticate(auth));
+    }
 
 }

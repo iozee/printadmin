@@ -15,15 +15,15 @@ import java.io.Serializable;
 @Transactional(readOnly = true)
 public class MyUserDetailsService implements UserDetailsService, Serializable {
 
-  @Autowired
-  private UserDao dao;
+    @Autowired
+    private UserDao dao;
 
-  @Override
-  public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
-    User user = dao.findByName(name);
-    if (user != null) {
-      return new UserData(user, true, true, true, dao.getUserAuthorities(user));
+    @Override
+    public UserDetails loadUserByUsername(String name) throws UsernameNotFoundException {
+        User user = dao.findByName(name);
+        if (user != null) {
+            return new UserData(user, true, true, true, dao.getUserAuthorities(user));
+        }
+        return null;
     }
-    return null;
-  }
 }

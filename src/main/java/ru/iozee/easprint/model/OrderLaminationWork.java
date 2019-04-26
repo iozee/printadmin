@@ -16,33 +16,33 @@ import javax.persistence.*;
 @SelectBeforeUpdate
 public class OrderLaminationWork extends CommonEntity implements IWork {
 
-  /**
-   * двусторонняя ламинация
-   */
-  @Column(name = "isBothSide", nullable = false)
-  private Boolean bothSide;
+    /**
+     * двусторонняя ламинация
+     */
+    @Column(name = "isBothSide", nullable = false)
+    private Boolean bothSide;
 
-  /**
-   * Ссылка на вид ламинации
-   */
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "lamination")
-  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
-  private Lamination lamination;
+    /**
+     * Ссылка на вид ламинации
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "lamination")
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
+    private Lamination lamination;
 
-  public Lamination getLamination() {
-    return lamination;
-  }
+    public Lamination getLamination() {
+        return lamination;
+    }
 
-  public void setLamination(Lamination coverLamination) {
-    this.lamination = coverLamination;
-  }
+    public void setLamination(Lamination coverLamination) {
+        this.lamination = coverLamination;
+    }
 
-  public Boolean getBothSide() {
-    return bothSide;
-  }
+    public Boolean getBothSide() {
+        return bothSide;
+    }
 
-  public void setBothSide(Boolean isBothSide) {
-    this.bothSide = isBothSide;
-  }
+    public void setBothSide(Boolean isBothSide) {
+        this.bothSide = isBothSide;
+    }
 }

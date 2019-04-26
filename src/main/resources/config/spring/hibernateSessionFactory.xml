@@ -13,75 +13,77 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd
 http://www.springframework.org/schema/cache
 http://www.springframework.org/schema/cache/spring-cache.xsd">
 
-  <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao"/>
+    <jpa:repositories base-package="ru.iozee.easprint.dao, ru.iozee.common.dao"/>
 
-  <bean id="sessionFactory" class="org.springframework.orm.jpa.vendor.HibernateJpaSessionFactoryBean">
-    <property name="entityManagerFactory" ref="entityManagerFactory"/>
-  </bean>
+    <bean id="sessionFactory" class="org.springframework.orm.jpa.vendor.HibernateJpaSessionFactoryBean">
+        <property name="entityManagerFactory" ref="entityManagerFactory"/>
+    </bean>
 
-  <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-    <property name="dataSource" ref="pooledDataSource"/>
-    <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
-    <property name="jpaVendorAdapter">
-      <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-        <property name="generateDdl" value="false"/>
-        <property name="showSql" value="true"/>
-        <property name="database" value="MYSQL"/>
-      </bean>
-    </property>
-    <property name="jpaProperties">
-      <map>
-        <entry key="javax.persistence.sharedCache.mode" value="ENABLE_SELECTIVE"/>
+    <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+        <property name="dataSource" ref="pooledDataSource"/>
+        <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.easprint.model"/>
+        <property name="jpaVendorAdapter">
+            <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+                <property name="generateDdl" value="false"/>
+                <property name="showSql" value="true"/>
+                <property name="database" value="MYSQL"/>
+            </bean>
+        </property>
+        <property name="jpaProperties">
+            <map>
+                <entry key="javax.persistence.sharedCache.mode" value="ENABLE_SELECTIVE"/>
 
-        <entry key="hibernate.cache.use_query_cache" value="false"/>
-        <entry key="hibernate.cache.use_second_level_cache" value="false"/>
-        <entry key="hibernate.cache.region.factory_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
-        <entry key="hibernate.cache.provider_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+                <entry key="hibernate.cache.use_query_cache" value="false"/>
+                <entry key="hibernate.cache.use_second_level_cache" value="false"/>
+                <entry key="hibernate.cache.region.factory_class"
+                       value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
+                <entry key="hibernate.cache.provider_class" value="org.hibernate.cache.ehcache.EhCacheRegionFactory"/>
 
-        <entry key="hibernate.dialect" value="${hibernate.dialect}"/>
-        <entry key="hibernate.show_sql" value="${hibernate.show_sql}"/>
-        <entry key="hibernate.format_sql" value="${hibernate.format_sql}"/>
-        <entry key="hibernate.use_sql_comments" value="${hibernate.use_sql_comments}"/>
-        <entry key="hibernate.enable_lazy_load_no_trans" value="true"/>
+                <entry key="hibernate.dialect" value="${hibernate.dialect}"/>
+                <entry key="hibernate.show_sql" value="${hibernate.show_sql}"/>
+                <entry key="hibernate.format_sql" value="${hibernate.format_sql}"/>
+                <entry key="hibernate.use_sql_comments" value="${hibernate.use_sql_comments}"/>
+                <entry key="hibernate.enable_lazy_load_no_trans" value="true"/>
 
-        <entry key="hibernate.temp.use_jdbc_metadata_defaults" value="false"/>
-        <entry key="hibernate.query.substitutions" value="true 1, false 0"/>
-        <entry key="hibernate.generate_statistics" value="true"/>
-        <!--<entry key="hibernate.hbm2ddl.auto" value="update/>-->
-        <entry key="org.hibernate.envers.audit_strategy" value="org.hibernate.envers.strategy.DefaultAuditStrategy"/>
-        <entry key="org.hibernate.envers.audit_table_prefix" value="aud_"/>
-        <entry key="org.hibernate.envers.audit_table_suffix" value=""/>
-        <entry key="org.hibernate.envers.store_data_at_delete" value="true"/>
+                <entry key="hibernate.temp.use_jdbc_metadata_defaults" value="false"/>
+                <entry key="hibernate.query.substitutions" value="true 1, false 0"/>
+                <entry key="hibernate.generate_statistics" value="true"/>
+                <!--<entry key="hibernate.hbm2ddl.auto" value="update/>-->
+                <entry key="org.hibernate.envers.audit_strategy"
+                       value="org.hibernate.envers.strategy.DefaultAuditStrategy"/>
+                <entry key="org.hibernate.envers.audit_table_prefix" value="aud_"/>
+                <entry key="org.hibernate.envers.audit_table_suffix" value=""/>
+                <entry key="org.hibernate.envers.store_data_at_delete" value="true"/>
 
-        <entry key="hibernate.current_session_context_class"
-               value="org.springframework.orm.hibernate5.SpringSessionContext"/>
+                <entry key="hibernate.current_session_context_class"
+                       value="org.springframework.orm.hibernate5.SpringSessionContext"/>
 
-      </map>
-    </property>
-  </bean>
+            </map>
+        </property>
+    </bean>
 
-  <bean id="transactionManager" class="org.springframework.orm.hibernate5.HibernateTransactionManager">
-    <property name="sessionFactory" ref="sessionFactory"/>
-  </bean>
+    <bean id="transactionManager" class="org.springframework.orm.hibernate5.HibernateTransactionManager">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
 
-  <tx:annotation-driven transaction-manager="transactionManager"/>
-  <cache:annotation-driven/>
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+    <cache:annotation-driven/>
 
-  <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager">
-    <property name="cacheManager" ref="ehcache"/>
-  </bean>
+    <bean id="cacheManager" class="org.springframework.cache.ehcache.EhCacheCacheManager">
+        <property name="cacheManager" ref="ehcache"/>
+    </bean>
 
-  <bean id="ehcache" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
-    <property name="configLocation" value="classpath:ehcache.xml"/>
-    <property name="shared" value="true"/>
-  </bean>
+    <bean id="ehcache" class="org.springframework.cache.ehcache.EhCacheManagerFactoryBean">
+        <property name="configLocation" value="classpath:ehcache.xml"/>
+        <property name="shared" value="true"/>
+    </bean>
 
-  <bean id="jmxExporter" class="org.springframework.jmx.export.MBeanExporter">
-    <property name="beans">
-      <map>
-        <entry key="Hibernate:type=statistics" value-ref="hibernateStatisticsFactoryBean"/>
-      </map>
-    </property>
-  </bean>
+    <bean id="jmxExporter" class="org.springframework.jmx.export.MBeanExporter">
+        <property name="beans">
+            <map>
+                <entry key="Hibernate:type=statistics" value-ref="hibernateStatisticsFactoryBean"/>
+            </map>
+        </property>
+    </bean>
 
 </beans>

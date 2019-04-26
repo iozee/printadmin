@@ -8,7 +8,7 @@ import java.util.Set;
 
 /**
  * @author izerenev
- *         Date: 10.06.2014
+ * Date: 10.06.2014
  */
 @Entity
 @Table(name = "order_item_status")
@@ -16,25 +16,25 @@ import java.util.Set;
 @Immutable
 public class OrderItemStatus extends NamedCommonEntity {
 
-  @Column(name = "code")
-  private String code;
+    @Column(name = "code")
+    private String code;
 
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "orderItemStatus")
-  private Set<OrderItemStatusLink> orderItemStatusLinks;
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "orderItemStatus")
+    private Set<OrderItemStatusLink> orderItemStatusLinks;
 
-  public String getCode() {
-    return code;
-  }
+    public String getCode() {
+        return code;
+    }
 
-  public void setCode(String code) {
-    this.code = code;
-  }
+    public void setCode(String code) {
+        this.code = code;
+    }
 
-  public Set<OrderItemStatusLink> getOrderItemStatusLinks() {
-    return orderItemStatusLinks;
-  }
+    public Set<OrderItemStatusLink> getOrderItemStatusLinks() {
+        return orderItemStatusLinks;
+    }
 
-  public void setOrderItemStatusLinks(Set<OrderItemStatusLink> orderItemStatusLinks) {
-    this.orderItemStatusLinks = orderItemStatusLinks;
-  }
+    public void setOrderItemStatusLinks(Set<OrderItemStatusLink> orderItemStatusLinks) {
+        this.orderItemStatusLinks = orderItemStatusLinks;
+    }
 }

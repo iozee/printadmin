@@ -14,64 +14,64 @@ import java.util.List;
 
 /**
  * @author izerenev
- *         Date: 04.09.2014
+ * Date: 04.09.2014
  */
 @ManagedBean
 @RequestScoped
 public class LogMB {
 
-  private static final Logger LOG = LoggerFactory.getLogger(LogMB.class);
+    private static final Logger LOG = LoggerFactory.getLogger(LogMB.class);
 
-  private List<String> logList;
+    private List<String> logList;
 
-  private int lastTimeEntryCount;
+    private int lastTimeEntryCount;
 
-  private int newEntryCount;
+    private int newEntryCount;
 
-  @PostConstruct
-  private void updateLog() {
-    try {
-      logList = new ArrayList<String>();
-      File file = getLogFile();
-      BufferedReader br = new BufferedReader(new FileReader(file));
-      String line;
-      while ((line = br.readLine()) != null) {
-        if (!"".equals(line)) {
-          logList.add(line);
+    @PostConstruct
+    private void updateLog() {
+        try {
+            logList = new ArrayList<String>();
+            File file = getLogFile();
+            BufferedReader br = new BufferedReader(new FileReader(file));
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (!"".equals(line)) {
+                    logList.add(line);
+                }
+            }
+            if (logList.isEmpty()) {
+                return;
+            }
+            br.close();
+            newEntryCount = logList.size() - lastTimeEntryCount;
+            lastTimeEntryCount = logList.size();
+            int fromIndex = logList.size() <= 20 ? logList.size() : 20;
+            logList = new ArrayList<String>(logList.subList(logList.size() - fromIndex, logList.size()));
+            Collections.reverse(logList);
+        } catch (IOException e) {
+            LOG.error(e.getMessage(), e);
         }
-      }
-      if (logList.isEmpty()) {
-        return;
-      }
-      br.close();
-      newEntryCount = logList.size() - lastTimeEntryCount;
-      lastTimeEntryCount = logList.size();
-      int fromIndex = logList.size() <= 20 ? logList.size() : 20;
-      logList = new ArrayList<String>(logList.subList(logList.size() - fromIndex, logList.size()));
-      Collections.reverse(logList);
-    } catch (IOException e) {
-      LOG.error(e.getMessage(), e);
     }
-  }
 
-  public void clearLog() throws FileNotFoundException {
-    logList = new ArrayList<String>();
-    lastTimeEntryCount = 0;
-    newEntryCount = 0;
-    PrintWriter writer = new PrintWriter(getLogFile());
-    writer.print("");
-    writer.close();
-  }
+    public void clearLog() throws FileNotFoundException {
+        logList = new ArrayList<String>();
+        lastTimeEntryCount = 0;
+        newEntryCount = 0;
+        PrintWriter writer = new PrintWriter(getLogFile());
+        writer.print("");
+        writer.close();
+    }
 
-  private File getLogFile() {
-    return new File(IozeeApplication.getServletContext().getRealPath("WEB-INF/logs/boneCP.log"));
-  }
+    private File getLogFile() {
+        return new File(IozeeApplication.getServletContext().getRealPath("WEB-INF/logs/boneCP.log"));
+    }
 
-  public List<String> getLogList() {
-    return logList;
-  }
+    public List<String> getLogList() {
+        return logList;
+    }
 
-  public int getNewEntryCount() {
-    return newEntryCount;
-  }
+    public int getNewEntryCount() {
+        return newEntryCount;
+    }
 }

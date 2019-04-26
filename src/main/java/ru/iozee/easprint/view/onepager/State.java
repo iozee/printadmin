@@ -9,22 +9,22 @@ import java.io.Serializable;
 @ViewScoped
 public class State implements Serializable {
 
-  private enum Page {
-    ORDERS
-  }
+    private enum Page {
+        ORDERS
+    }
 
-  @PostConstruct
-  private void init() {
-    page = "orders";
-  }
+    @PostConstruct
+    private void init() {
+        page = "orders";
+    }
 
-  private String page;
+    private String page;
 
-  public String getPage() {
-    return page;
-  }
+    public String getPage() {
+        return page;
+    }
 
-  public void setPage(String page) {
-    this.page = page;
-  }
+    public void setPage(String page) {
+        this.page = page;
+    }
 }

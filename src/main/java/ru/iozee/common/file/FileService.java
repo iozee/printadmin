@@ -6,8 +6,8 @@ import java.io.InputStream;
 
 public interface FileService {
 
-  File getFileById(String id);
+    File getFileById(String id);
 
-  String uploadFile(InputStream inputStream, String path) throws IOException;
+    String uploadFile(InputStream inputStream, String path) throws IOException;
 
 }

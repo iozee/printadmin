@@ -8,8 +8,8 @@ import java.util.List;
 
 public interface OrderItemDaoSpec {
 
-  List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem);
+    List<TimelineEntry> getTimelineEntriesByOrderItem(OrderItem orderItem);
 
-  List<TimelineEntry> getTimelineEntriesByOrder(Order order);
+    List<TimelineEntry> getTimelineEntriesByOrder(Order order);
 
 }

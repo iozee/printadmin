@@ -8,8 +8,8 @@ import javax.persistence.QueryHint;
 
 public interface MaterialDao extends CrudRepository<Material, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<Material> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<Material> findAll();
 
 }

@@ -13,39 +13,39 @@ import java.io.Serializable;
 @Transactional
 public class ServiceServiceImpl implements ServiceService, Serializable {
 
-  @Autowired
-  private ServiceDao serviceDao;
+    @Autowired
+    private ServiceDao serviceDao;
 
-  @Autowired
-  private MaterialDao materialDao;
+    @Autowired
+    private MaterialDao materialDao;
 
-  @Override
-  @Transactional(readOnly = true)
-  public Service getById(int id) {
-    return serviceDao.findOne(id);
-  }
+    @Override
+    @Transactional(readOnly = true)
+    public Service getById(int id) {
+        return serviceDao.findOne(id);
+    }
 
-  public Service create(Service service) {
-    return serviceDao.save(service);
-  }
+    public Service create(Service service) {
+        return serviceDao.save(service);
+    }
 
-  public void update(Service service) {
-    serviceDao.save(service);
-  }
+    public void update(Service service) {
+        serviceDao.save(service);
+    }
 
-  public void delete(Service service) {
-    serviceDao.delete(service);
-  }
+    public void delete(Service service) {
+        serviceDao.delete(service);
+    }
 
-  @Override
-  @Transactional(readOnly = true)
-  public Iterable<Material> getAllMaterials() {
-    return materialDao.findAll();
-  }
+    @Override
+    @Transactional(readOnly = true)
+    public Iterable<Material> getAllMaterials() {
+        return materialDao.findAll();
+    }
 
-  @Override
-  @Transactional(readOnly = true)
-  public Iterable<Service> getAllServices() {
-    return serviceDao.findAll();
-  }
+    @Override
+    @Transactional(readOnly = true)
+    public Iterable<Service> getAllServices() {
+        return serviceDao.findAll();
+    }
 }

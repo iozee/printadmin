@@ -22,63 +22,63 @@ import java.util.Map;
 @ViewScoped
 public class OrderSearchMB implements Serializable {
 
-  private OrderService orderService;
+    private OrderService orderService;
 
-  private LazyDataModel<Order> lazyDataModel;
+    private LazyDataModel<Order> lazyDataModel;
 
-  private OrderCriteria orderCriteria;
+    private OrderCriteria orderCriteria;
 
-  @PostConstruct
-  private void init() {
-    orderService = MyBeansFactory.getInstance().getOrderService();
-    orderCriteria = OrderCriteria
-            .builder()
-            .limit(20)
-            .offset(0)
-            .sortField("dateCreated")
-            .sortOrder(MySortOrder.DESCENDING)
-            .build();
-    initDataModel();
-  }
+    @PostConstruct
+    private void init() {
+        orderService = MyBeansFactory.getInstance().getOrderService();
+        orderCriteria = OrderCriteria
+                .builder()
+                .limit(20)
+                .offset(0)
+                .sortField("dateCreated")
+                .sortOrder(MySortOrder.DESCENDING)
+                .build();
+        initDataModel();
+    }
 
-  public LazyDataModel<Order> getLazyDataModel() {
-    return lazyDataModel;
-  }
+    public LazyDataModel<Order> getLazyDataModel() {
+        return lazyDataModel;
+    }
 
-  private void initDataModel() {
-    lazyDataModel = new LazyDataModel<Order>() {
-      @Override
-      public Order getRowData(String rowKey) {
-        return orderService.getById(Integer.valueOf(rowKey));
-      }
+    private void initDataModel() {
+        lazyDataModel = new LazyDataModel<Order>() {
+            @Override
+            public Order getRowData(String rowKey) {
+                return orderService.getById(Integer.valueOf(rowKey));
+            }
 
-      @Override
-      public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
+            @Override
+            public List<Order> load(int first, int pageSize, String sortField, SortOrder sortOrder, Map<String, Object> filters) {
 
-        List<Order> result = orderService.getAllByCriteria(orderCriteria);
-        lazyDataModel.setRowCount(orderService.getCountByCriteria(orderCriteria));
-        return result;
-      }
-    };
-  }
+                List<Order> result = orderService.getAllByCriteria(orderCriteria);
+                lazyDataModel.setRowCount(orderService.getCountByCriteria(orderCriteria));
+                return result;
+            }
+        };
+    }
 
-  public OrderCriteria getOrderCriteria() {
-    return orderCriteria;
-  }
+    public OrderCriteria getOrderCriteria() {
+        return orderCriteria;
+    }
 
-  public String convertDate(Date date) {
-    return new SimpleDateFormat("dd.MM.yyyy").format(date);
-  }
+    public String convertDate(Date date) {
+        return new SimpleDateFormat("dd.MM.yyyy").format(date);
+    }
 
-  public boolean containsService(ServiceEnum serviceEnum) {
-    return orderCriteria.containsService(serviceEnum);
-  }
+    public boolean containsService(ServiceEnum serviceEnum) {
+        return orderCriteria.containsService(serviceEnum);
+    }
 
-  public void removeService(ServiceEnum serviceEnum) {
-    orderCriteria.removeService(serviceEnum);
-  }
+    public void removeService(ServiceEnum serviceEnum) {
+        orderCriteria.removeService(serviceEnum);
+    }
 
-  public void resetSearch(){
-    orderCriteria.clear();
-  }
+    public void resetSearch() {
+        orderCriteria.clear();
+    }
 }

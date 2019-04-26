@@ -2,21 +2,21 @@ package ru.iozee.easprint.enums;
 
 /**
  * @author izerenev
- *         Date: 23.09.2014
+ * Date: 23.09.2014
  */
 public enum OrientationEnum {
-  NA(), LANDSCAPE("Альбомная"), PORTRAIT("Портретная");
+    NA(), LANDSCAPE("Альбомная"), PORTRAIT("Портретная");
 
-  private String name;
+    private String name;
 
-  OrientationEnum(String name) {
-    this.name = name;
-  }
+    OrientationEnum(String name) {
+        this.name = name;
+    }
 
-  OrientationEnum() {
-  }
+    OrientationEnum() {
+    }
 
-  public String getName() {
-    return name;
-  }
+    public String getName() {
+        return name;
+    }
 }

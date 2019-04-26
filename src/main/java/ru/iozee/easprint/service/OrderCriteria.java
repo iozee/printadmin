@@ -20,75 +20,75 @@ import java.util.List;
 @NoArgsConstructor
 public final class OrderCriteria extends CommonCriteria implements ICriteria {
 
-  private String orderId;
+    private String orderId;
 
-  private Date startDate;
+    private Date startDate;
 
-  private Date endDate;
+    private Date endDate;
 
-  private BigDecimal costFrom;
+    private BigDecimal costFrom;
 
-  private BigDecimal costTo;
+    private BigDecimal costTo;
 
-  private Client client;
+    private Client client;
 
-  private OrderStatusEnum status;
+    private OrderStatusEnum status;
 
-  private List<Service> services;
+    private List<Service> services;
 
-  @Builder
-  private OrderCriteria(int limit, int offset, String sortField, MySortOrder sortOrder, String orderId, Date startDate, Date endDate, BigDecimal costFrom, BigDecimal costTo, Client client, OrderStatusEnum status, List<Service> services) {
-    super(limit, offset, sortField, sortOrder);
-    this.orderId = orderId;
-    this.startDate = startDate;
-    this.endDate = endDate;
-    this.costFrom = costFrom;
-    this.costTo = costTo;
-    this.client = client;
-    this.status = status;
-    this.services = services;
-  }
-
-  /**
-   * Reset search criteria
-   */
-  public void clear() {
-    orderId = null;
-    client = null;
-    startDate = null;
-    endDate = null;
-    costFrom = null;
-    costTo = null;
-    status = null;
-    services = null;
-  }
-
-  @Override
-  public boolean isEmpty() {
-    return Strings.isNullOrEmpty(orderId) &&
-        client == null &&
-        startDate == null &&
-        endDate == null &&
-        costFrom == null &&
-        costTo == null &&
-        status == null &&
-        (services == null || services.isEmpty());
-  }
-
-  public boolean containsService(ServiceEnum serviceEnum) {
-    if (services == null) {
-      return false;
+    @Builder
+    private OrderCriteria(int limit, int offset, String sortField, MySortOrder sortOrder, String orderId, Date startDate, Date endDate, BigDecimal costFrom, BigDecimal costTo, Client client, OrderStatusEnum status, List<Service> services) {
+        super(limit, offset, sortField, sortOrder);
+        this.orderId = orderId;
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.costFrom = costFrom;
+        this.costTo = costTo;
+        this.client = client;
+        this.status = status;
+        this.services = services;
     }
-    return services.stream()
-        .filter(service -> service.getCode().equals(serviceEnum.toString()))
-        .findAny()
-        .isPresent();
-  }
 
-  public void removeService(ServiceEnum serviceEnum) {
-    if (services == null) {
-      return;
+    /**
+     * Reset search criteria
+     */
+    public void clear() {
+        orderId = null;
+        client = null;
+        startDate = null;
+        endDate = null;
+        costFrom = null;
+        costTo = null;
+        status = null;
+        services = null;
     }
-    services.removeIf(service -> service.getCode().equals(serviceEnum.toString()));
-  }
+
+    @Override
+    public boolean isEmpty() {
+        return Strings.isNullOrEmpty(orderId) &&
+                client == null &&
+                startDate == null &&
+                endDate == null &&
+                costFrom == null &&
+                costTo == null &&
+                status == null &&
+                (services == null || services.isEmpty());
+    }
+
+    public boolean containsService(ServiceEnum serviceEnum) {
+        if (services == null) {
+            return false;
+        }
+        return services.stream()
+                .filter(service -> service.getCode().equals(serviceEnum.toString()))
+                .findAny()
+                .isPresent();
+    }
+
+    public void removeService(ServiceEnum serviceEnum) {
+        if (services == null) {
+            return;
+        }
+        services.removeIf(service -> service.getCode().equals(serviceEnum.toString()));
+    }
 }

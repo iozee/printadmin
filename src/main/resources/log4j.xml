@@ -2,54 +2,54 @@
 <!DOCTYPE log4j:configuration SYSTEM "log4j.dtd" >
 <log4j:configuration>
 
-  <appender name="consoleAppender" class="org.apache.log4j.ConsoleAppender">
-    <layout class="org.apache.log4j.PatternLayout">
-      <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
-    </layout>
-  </appender>
+    <appender name="consoleAppender" class="org.apache.log4j.ConsoleAppender">
+        <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
+        </layout>
+    </appender>
 
-  <appender name="hibernateFileAppender" class="org.apache.log4j.RollingFileAppender">
-    <param name="File" value="${app-root}/WEB-INF/logs/hibernate.log"/>
-    <param name="Encoding" value="UTF-8"/>
-    <param name="MaxFileSize" value="5MB"/>
-    <param name="MaxBackupIndex" value="20"/>
-    <layout class="org.apache.log4j.PatternLayout">
-      <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
-    </layout>
-  </appender>
+    <appender name="hibernateFileAppender" class="org.apache.log4j.RollingFileAppender">
+        <param name="File" value="${app-root}/WEB-INF/logs/hibernate.log"/>
+        <param name="Encoding" value="UTF-8"/>
+        <param name="MaxFileSize" value="5MB"/>
+        <param name="MaxBackupIndex" value="20"/>
+        <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
+        </layout>
+    </appender>
 
-  <appender name="hikariCPFileAppender" class="org.apache.log4j.RollingFileAppender">
-    <param name="File" value="${app-root}/WEB-INF/logs/hikariCP.log"/>
-    <param name="Encoding" value="UTF-8"/>
-    <param name="MaxFileSize" value="5MB"/>
-    <param name="MaxBackupIndex" value="20"/>
-    <layout class="org.apache.log4j.PatternLayout">
-      <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
-    </layout>
-  </appender>
+    <appender name="hikariCPFileAppender" class="org.apache.log4j.RollingFileAppender">
+        <param name="File" value="${app-root}/WEB-INF/logs/hikariCP.log"/>
+        <param name="Encoding" value="UTF-8"/>
+        <param name="MaxFileSize" value="5MB"/>
+        <param name="MaxBackupIndex" value="20"/>
+        <layout class="org.apache.log4j.PatternLayout">
+            <param name="ConversionPattern" value="%d{ISO8601} %-5p %c - %m%n"/>
+        </layout>
+    </appender>
 
-  <logger name="org.hibernate">
-    <level value="WARN"/>
-    <appender-ref ref="hibernateFileAppender"/>
-  </logger>
+    <logger name="org.hibernate">
+        <level value="WARN"/>
+        <appender-ref ref="hibernateFileAppender"/>
+    </logger>
 
-  <logger name="org.hibernate.SQL">
-    <level value="DEBUG"/>
-  </logger>
+    <logger name="org.hibernate.SQL">
+        <level value="DEBUG"/>
+    </logger>
 
-  <logger name="com.zaxxer.hikari" additivity="false">
-    <level value="WARN"/>
-    <appender-ref ref="hikariCPFileAppender"/>
-  </logger>
+    <logger name="com.zaxxer.hikari" additivity="false">
+        <level value="WARN"/>
+        <appender-ref ref="hikariCPFileAppender"/>
+    </logger>
 
-  <logger name="org.springframework" additivity="false">
-    <level value="WARN"/>
-    <appender-ref ref="consoleAppender"/>
-  </logger>
+    <logger name="org.springframework" additivity="false">
+        <level value="WARN"/>
+        <appender-ref ref="consoleAppender"/>
+    </logger>
 
-  <root>
-    <priority value="INFO"/>
-    <appender-ref ref="consoleAppender"/>
-  </root>
+    <root>
+        <priority value="INFO"/>
+        <appender-ref ref="consoleAppender"/>
+    </root>
 
 </log4j:configuration>

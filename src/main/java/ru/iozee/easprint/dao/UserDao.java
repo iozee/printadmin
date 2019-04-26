@@ -5,6 +5,6 @@ import ru.iozee.easprint.model.User;
 
 public interface UserDao extends CrudRepository<User, Integer>, UserDaoSpec {
 
-  User findByName(String name);
+    User findByName(String name);
 
 }

@@ -8,8 +8,8 @@ import javax.persistence.QueryHint;
 
 public interface MachineDao extends CrudRepository<Machine, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<Machine> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<Machine> findAll();
 
 }

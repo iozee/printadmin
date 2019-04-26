@@ -9,7 +9,7 @@ import javax.persistence.Table;
 
 /**
  * @author izerenev
- *         Date: 08.05.2014
+ * Date: 08.05.2014
  */
 @Entity
 @Table(name = "machine")

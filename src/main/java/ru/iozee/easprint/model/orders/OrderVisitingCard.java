@@ -16,7 +16,7 @@ import javax.persistence.Table;
 
 /**
  * @author izerenev
- *         Date: 25.12.2014
+ * Date: 25.12.2014
  */
 @Entity
 @Table(name = "order_visiting_card")
@@ -27,81 +27,81 @@ import javax.persistence.Table;
 @SelectBeforeUpdate
 public class OrderVisitingCard extends OrderItem {
 
-  @ManyToOne(fetch = FetchType.LAZY, optional = false)
-  @LazyToOne(LazyToOneOption.NO_PROXY)
-  @JoinColumn(name = "material", nullable = false)
-  @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
-  private Material material;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @LazyToOne(LazyToOneOption.NO_PROXY)
+    @JoinColumn(name = "material", nullable = false)
+    @Audited(targetAuditMode = RelationTargetAuditMode.NOT_AUDITED)
+    private Material material;
 
-  @Column(name = "width", nullable = false)
-  private Integer width;
+    @Column(name = "width", nullable = false)
+    private Integer width;
 
-  @Column(name = "height", nullable = false)
-  private Integer height;
+    @Column(name = "height", nullable = false)
+    private Integer height;
 
-  @OneToOne(fetch = FetchType.LAZY, optional = false)
-  @LazyToOne(LazyToOneOption.NO_PROXY)
-  @JoinColumn(name = "facePrint", nullable = false)
-  @Cascade(CascadeType.SAVE_UPDATE)
-  private OrderPrintWork facePrint;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @LazyToOne(LazyToOneOption.NO_PROXY)
+    @JoinColumn(name = "facePrint", nullable = false)
+    @Cascade(CascadeType.SAVE_UPDATE)
+    private OrderPrintWork facePrint;
 
-  @OneToOne(fetch = FetchType.LAZY, optional = false)
-  @LazyToOne(LazyToOneOption.NO_PROXY)
-  @JoinColumn(name = "backPrint", nullable = false)
-  @Cascade(CascadeType.SAVE_UPDATE)
-  private OrderPrintWork backPrint;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @LazyToOne(LazyToOneOption.NO_PROXY)
+    @JoinColumn(name = "backPrint", nullable = false)
+    @Cascade(CascadeType.SAVE_UPDATE)
+    private OrderPrintWork backPrint;
 
-  @OneToOne(fetch = FetchType.LAZY, optional = false)
-  @LazyToOne(LazyToOneOption.NO_PROXY)
-  @JoinColumn(name = "lamination", nullable = false)
-  @Cascade(CascadeType.SAVE_UPDATE)
-  private OrderLaminationWork lamination;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @LazyToOne(LazyToOneOption.NO_PROXY)
+    @JoinColumn(name = "lamination", nullable = false)
+    @Cascade(CascadeType.SAVE_UPDATE)
+    private OrderLaminationWork lamination;
 
-  public OrderLaminationWork getLamination() {
-    return lamination;
-  }
+    public OrderLaminationWork getLamination() {
+        return lamination;
+    }
 
-  public void setLamination(OrderLaminationWork lamination) {
-    this.lamination = lamination;
-  }
+    public void setLamination(OrderLaminationWork lamination) {
+        this.lamination = lamination;
+    }
 
-  public Material getMaterial() {
-    return material;
-  }
+    public Material getMaterial() {
+        return material;
+    }
 
-  public void setMaterial(Material material) {
-    this.material = material;
-  }
+    public void setMaterial(Material material) {
+        this.material = material;
+    }
 
-  public Integer getWidth() {
-    return width;
-  }
+    public Integer getWidth() {
+        return width;
+    }
 
-  public void setWidth(Integer width) {
-    this.width = width;
-  }
+    public void setWidth(Integer width) {
+        this.width = width;
+    }
 
-  public Integer getHeight() {
-    return height;
-  }
+    public Integer getHeight() {
+        return height;
+    }
 
-  public void setHeight(Integer height) {
-    this.height = height;
-  }
+    public void setHeight(Integer height) {
+        this.height = height;
+    }
 
-  public OrderPrintWork getFacePrint() {
-    return facePrint;
-  }
+    public OrderPrintWork getFacePrint() {
+        return facePrint;
+    }
 
-  public void setFacePrint(OrderPrintWork facePrint) {
-    this.facePrint = facePrint;
-  }
+    public void setFacePrint(OrderPrintWork facePrint) {
+        this.facePrint = facePrint;
+    }
 
-  public OrderPrintWork getBackPrint() {
-    return backPrint;
-  }
+    public OrderPrintWork getBackPrint() {
+        return backPrint;
+    }
 
-  public void setBackPrint(OrderPrintWork backPrint) {
-    this.backPrint = backPrint;
-  }
+    public void setBackPrint(OrderPrintWork backPrint) {
+        this.backPrint = backPrint;
+    }
 }

@@ -5,7 +5,8 @@ import org.hibernate.annotations.Immutable;
 import ru.iozee.common.model.NamedCommonEntity;
 
 import javax.persistence.*;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -17,35 +18,35 @@ import java.util.stream.Collectors;
 @Immutable
 public class OrderItemStatusLink extends NamedCommonEntity {
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "orderItemStatusId", nullable = false)
-  private OrderItemStatus orderItemStatus;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "orderItemStatusId", nullable = false)
+    private OrderItemStatus orderItemStatus;
 
-  /**
-   * Next order item status
-   */
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "nextOrderItemStatusId", nullable = false)
-  private OrderItemStatus nextStatus;
+    /**
+     * Next order item status
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "nextOrderItemStatusId", nullable = false)
+    private OrderItemStatus nextStatus;
 
-  /**
-   * Transition security
-   */
-  @OneToMany(fetch = FetchType.LAZY, mappedBy = "orderItemStatusLink")
-  @BatchSize(size = 2)
-  private Set<OrderItemStatusLinkSecurity> orderItemStatusLinkSecurities;
+    /**
+     * Transition security
+     */
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "orderItemStatusLink")
+    @BatchSize(size = 2)
+    private Set<OrderItemStatusLinkSecurity> orderItemStatusLinkSecurities;
 
-  public OrderItemStatus getNextStatus() {
-    return nextStatus;
-  }
+    public OrderItemStatus getNextStatus() {
+        return nextStatus;
+    }
 
-  public void setNextStatus(OrderItemStatus nextStatus) {
-    this.nextStatus = nextStatus;
-  }
+    public void setNextStatus(OrderItemStatus nextStatus) {
+        this.nextStatus = nextStatus;
+    }
 
-  public Set<Role> getRoles() {
-    return orderItemStatusLinkSecurities.stream()
-        .map(OrderItemStatusLinkSecurity::getRole)
-        .collect(Collectors.toCollection(HashSet::new));
-  }
+    public Set<Role> getRoles() {
+        return orderItemStatusLinkSecurities.stream()
+                .map(OrderItemStatusLinkSecurity::getRole)
+                .collect(Collectors.toCollection(HashSet::new));
+    }
 }

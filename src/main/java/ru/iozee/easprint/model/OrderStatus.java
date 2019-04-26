@@ -7,7 +7,7 @@ import javax.persistence.*;
 
 /**
  * @author izerenev
- *         Date: 10.06.2014
+ * Date: 10.06.2014
  */
 @Entity
 @Table(name = "order_status")
@@ -15,15 +15,15 @@ import javax.persistence.*;
 @Immutable
 public class OrderStatus extends NamedCommonEntity {
 
-  @Column(name = "code")
-  private String code;
+    @Column(name = "code")
+    private String code;
 
-  public String getCode() {
-    return code;
-  }
+    public String getCode() {
+        return code;
+    }
 
-  public void setCode(String code) {
-    this.code = code;
-  }
+    public void setCode(String code) {
+        this.code = code;
+    }
 
 }

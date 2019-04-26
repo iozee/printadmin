@@ -1,33 +1,33 @@
 <?xml version="1.0"?>
 <!DOCTYPE facelet-taglib PUBLIC
-    "-//Sun Microsystems, Inc.//DTD Facelet Taglib 1.0//EN"
-    "http://java.sun.com/dtd/facelet-taglib_1_0.dtd">
+        "-//Sun Microsystems, Inc.//DTD Facelet Taglib 1.0//EN"
+        "http://java.sun.com/dtd/facelet-taglib_1_0.dtd">
 <facelet-taglib>
 
-  <namespace>http://iozee.ru/spring/security/tags</namespace>
+    <namespace>http://iozee.ru/spring/security/tags</namespace>
 
-  <function>
-    <function-name>isManager</function-name>
-    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
-    <function-signature>boolean isManager()</function-signature>
-  </function>
+    <function>
+        <function-name>isManager</function-name>
+        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-signature>boolean isManager()</function-signature>
+    </function>
 
-  <function>
-    <function-name>isPrePress</function-name>
-    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
-    <function-signature>boolean isPrePress()</function-signature>
-  </function>
+    <function>
+        <function-name>isPrePress</function-name>
+        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-signature>boolean isPrePress()</function-signature>
+    </function>
 
-  <function>
-    <function-name>isSA</function-name>
-    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
-    <function-signature>boolean isSA()</function-signature>
-  </function>
+    <function>
+        <function-name>isSA</function-name>
+        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-signature>boolean isSA()</function-signature>
+    </function>
 
-  <function>
-    <function-name>isAuthorized</function-name>
-    <function-class>ru.iozee.common.security.SecurityUtils</function-class>
-    <function-signature>boolean isLoggedIn()</function-signature>
-  </function>
+    <function>
+        <function-name>isAuthorized</function-name>
+        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-signature>boolean isLoggedIn()</function-signature>
+    </function>
 
 </facelet-taglib>

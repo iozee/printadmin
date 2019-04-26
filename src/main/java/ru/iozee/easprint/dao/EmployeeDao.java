@@ -8,8 +8,8 @@ import javax.persistence.QueryHint;
 
 public interface EmployeeDao extends CrudRepository<Employee, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<Employee> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<Employee> findAll();
 
 }

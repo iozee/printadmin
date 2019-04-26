@@ -10,12 +10,12 @@ import ru.iozee.common.dao.MySortOrder;
 @NoArgsConstructor
 public abstract class CommonCriteria implements ICriteria {
 
-  private int limit;
+    private int limit;
 
-  private int offset;
+    private int offset;
 
-  private String sortField;
+    private String sortField;
 
-  private MySortOrder sortOrder;
+    private MySortOrder sortOrder;
 
 }

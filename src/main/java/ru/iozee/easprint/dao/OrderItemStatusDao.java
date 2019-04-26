@@ -8,10 +8,10 @@ import javax.persistence.QueryHint;
 
 public interface OrderItemStatusDao extends CrudRepository<OrderItemStatus, Integer> {
 
-  @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
-  @Override
-  Iterable<OrderItemStatus> findAll();
+    @QueryHints({@QueryHint(name = "org.hibernate.cacheable", value = "true")})
+    @Override
+    Iterable<OrderItemStatus> findAll();
 
-  OrderItemStatus getStatusByCode(String status);
+    OrderItemStatus getStatusByCode(String status);
 
 }

@@ -2,27 +2,27 @@ package ru.iozee.easprint.service.orders.helpers;
 
 /**
  * @author izerenev
- *         Date: 18.09.2014
+ * Date: 18.09.2014
  */
 public class Format {
 
-  private Integer width;
+    private Integer width;
 
-  private Integer height;
+    private Integer height;
 
-  public Integer getWidth() {
-    return width;
-  }
+    public Integer getWidth() {
+        return width;
+    }
 
-  public void setWidth(Integer width) {
-    this.width = width;
-  }
+    public void setWidth(Integer width) {
+        this.width = width;
+    }
 
-  public Integer getHeight() {
-    return height;
-  }
+    public Integer getHeight() {
+        return height;
+    }
 
-  public void setHeight(Integer height) {
-    this.height = height;
-  }
+    public void setHeight(Integer height) {
+        this.height = height;
+    }
 }

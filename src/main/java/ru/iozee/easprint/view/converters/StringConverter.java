@@ -9,11 +9,11 @@ import javax.faces.context.FacesContext;
 @Component
 public class StringConverter extends AbstractConverter {
 
-  public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
-    if (submittedValue == null || submittedValue.equals("")) {
-      return null;
+    public Object getAsObject(FacesContext facesContext, UIComponent component, String submittedValue) {
+        if (submittedValue == null || submittedValue.equals("")) {
+            return null;
+        }
+        return submittedValue;
     }
-    return submittedValue;
-  }
 
 }

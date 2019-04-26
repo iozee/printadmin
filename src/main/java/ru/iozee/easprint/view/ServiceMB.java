@@ -13,24 +13,24 @@ import java.io.Serializable;
 @ViewScoped
 public class ServiceMB implements Serializable {
 
-  private Service service;
+    private Service service;
 
-  private ServiceService serviceService;
+    private ServiceService serviceService;
 
-  @PostConstruct
-  private void init() {
-    serviceService = MyBeansFactory.getInstance().getServiceService();
-  }
+    @PostConstruct
+    private void init() {
+        serviceService = MyBeansFactory.getInstance().getServiceService();
+    }
 
-  public Service getService() {
-    return service;
-  }
+    public Service getService() {
+        return service;
+    }
 
-  public void setService(Service service) {
-    this.service = service;
-  }
+    public void setService(Service service) {
+        this.service = service;
+    }
 
-  public Iterable<Service> getAllServices() {
-    return serviceService.getAllServices();
-  }
+    public Iterable<Service> getAllServices() {
+        return serviceService.getAllServices();
+    }
 }
