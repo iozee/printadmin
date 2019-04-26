@@ -21,7 +21,7 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
     @Autowired
     private SessionFactory sessionFactory;
 
-    SessionFactory getSessionFactory() {
+    private SessionFactory getSessionFactory() {
         return sessionFactory;
     }
 
@@ -31,6 +31,7 @@ public abstract class QCommonHibernateRepository<Entity extends CommonEntity, QE
         return new HibernateQueryFactory(getSessionFactory().getCurrentSession()).selectFrom(getEntity());
     }
 
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     @PostConstruct
     private void init() {
         getSessionFactory();

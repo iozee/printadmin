@@ -147,7 +147,7 @@ public class QOrderRepository extends QCommonHibernateRepository<Order, QOrder, 
         }
     }
 
-    public void addClientCondition(JPQLQuery<Order> query, Client client) {
+    private void addClientCondition(JPQLQuery<Order> query, Client client) {
         if (client != null) {
             query.where(getEntity().client.eq(client));
         }
