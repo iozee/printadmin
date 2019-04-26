@@ -1,7 +1,5 @@
 package ru.iozee.common.utils;
 
-import org.primefaces.context.RequestContext;
-
 import javax.faces.application.FacesMessage;
 import javax.faces.context.FacesContext;
 
@@ -20,7 +18,7 @@ public class ViewUtils {
 
     public static void changesSavedMessage() {
         showMessage("Изменения сохранены");
-        RequestContext.getCurrentInstance().execute("formEdited = false;");
+        // todo RequestContext.getCurrentInstance().execute("formEdited = false;");
     }
 
     public static void showError() {
@@ -28,6 +26,6 @@ public class ViewUtils {
     }
 
     public static void executeJavaScript(String script) {
-        RequestContext.getCurrentInstance().execute(script);
+        // todo RequestContext.getCurrentInstance().execute(script);
     }
 }

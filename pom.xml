@@ -15,12 +15,12 @@
         <spring-data>2.1.6.RELEASE</spring-data>
         <hibernate>5.4.2.Final</hibernate>
         <querydsl>4.2.1</querydsl>
-        <jsf>2.2.12</jsf>
-        <primefaces>6.0</primefaces>
+        <jsf>2.2.19</jsf>
+        <primefaces>7.0</primefaces>
         <primefaces-theme>1.0.10</primefaces-theme>
-        <primefaces-extensions>6.0.0</primefaces-extensions>
-        <omnifaces>1.14</omnifaces>
-        <hikariCP>2.5.0</hikariCP>
+        <primefaces-extensions>7.0</primefaces-extensions>
+        <omnifaces>1.14.1</omnifaces>
+        <hikariCP>3.3.1</hikariCP>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 

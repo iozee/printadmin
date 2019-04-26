@@ -1,6 +1,5 @@
 package ru.iozee.easprint.view;
 
-import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.timeline.TimelineSelectEvent;
 import org.primefaces.model.timeline.TimelineEvent;
@@ -156,7 +155,7 @@ public class OrderCreationMB implements Serializable {
         try {
             orderService.create(order, orderItemList);
             ViewUtils.showMessage("Заказ номер " + order.getOrderId() + " успешно создан");
-            RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
+            // todo RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
         } catch (Exception e) {
             LOG.error(e.getMessage(), e);
             ViewUtils.showError();
@@ -220,7 +219,7 @@ public class OrderCreationMB implements Serializable {
         orderItemService.createOrderItem(orderItem);
         //orderService.refreshOrderInSession(order);
         ViewUtils.showMessage("Позиция успешно добавлена к заказу " + order.getOrderId());
-        RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
+        // todo RequestContext.getCurrentInstance().execute("PF('addOrderDialog').hide(); formEdited = false;");
     }
 
     public void deleteOrderItem() {
@@ -249,7 +248,7 @@ public class OrderCreationMB implements Serializable {
         orderItemService.setStatus(newStatus, orderItem);
         //orderService.refreshOrderInSession(order);
         if (newStatus.getCode().equals(OrderItemStatusEnum.COMPLETE.name())) {
-            RequestContext.getCurrentInstance().update("orderTableForm");
+            // todo RequestContext.getCurrentInstance().update("orderTableForm");
         }
         ViewUtils.showMessage("Статус позиции заказа изменен на \"" + newStatus.getName() + "\"");
     }
@@ -264,7 +263,7 @@ public class OrderCreationMB implements Serializable {
 
     public BigDecimal getTotalOrderCost() {
         BigDecimal result = BigDecimal.ZERO;
-        getOrderItemList().forEach(orderItem -> result.add(orderItem.getCost()));
+        getOrderItemList().forEach(orderItem -> result.add(orderItem.getCost())); // todo
         return result;
     }
 

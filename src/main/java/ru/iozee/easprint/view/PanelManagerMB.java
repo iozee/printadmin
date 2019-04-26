@@ -1,7 +1,6 @@
 package ru.iozee.easprint.view;
 
 import com.google.common.base.Strings;
-import org.primefaces.context.RequestContext;
 import org.primefaces.event.SelectEvent;
 import ru.iozee.common.utils.ViewUtils;
 
@@ -107,7 +106,7 @@ public class PanelManagerMB implements Serializable {
                     execute.append("document.getElementById('").append(panel.getCode()).append("Inner').setAttribute('style', 'display:none !important');");
                 });
         if (!execute.toString().equals("")) {
-            RequestContext.getCurrentInstance().execute(execute.toString());
+            // todo RequestContext.getCurrentInstance().execute(execute.toString());
         }
     }
 
@@ -119,17 +118,17 @@ public class PanelManagerMB implements Serializable {
 
         if (!wasRendered) {
             // if it's queried for the first time - render panel
-            RequestContext.getCurrentInstance().update(panelCode);
+            // todo RequestContext.getCurrentInstance().update(panelCode);
             ViewUtils.showMessage("Rendering " + panelCode);
         } else {
             // else just update the content
             if (!Strings.isNullOrEmpty(updateIds)) {
-                RequestContext.getCurrentInstance().update(updateIds);
+                // todo RequestContext.getCurrentInstance().update(updateIds);
                 ViewUtils.showMessage("Updating " + updateIds);
             }
             if (!wasVisible) {
                 // and showing it if it was hidden
-                RequestContext.getCurrentInstance().execute("document.getElementById('" + targetPanel.getCode() + "Inner').setAttribute('style', 'display:block !important');");
+                // todo RequestContext.getCurrentInstance().execute("document.getElementById('" + targetPanel.getCode() + "Inner').setAttribute('style', 'display:block !important');");
                 //RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form.filter(\":hidden\").show();");
                 ViewUtils.showMessage("and showing it");
             }
@@ -142,15 +141,15 @@ public class PanelManagerMB implements Serializable {
 
     public void showOrderFromClientHistory(SelectEvent event) {
         updateAndShowPanel(PanelCode.ORDERS);
-        RequestContext.getCurrentInstance().execute("jQuery(\"#" + PanelCode.ORDERS + " form:not(#orderForm)\").hide();");
+        // todo RequestContext.getCurrentInstance().execute("jQuery(\"#" + PanelCode.ORDERS + " form:not(#orderForm)\").hide();");
         //showExternalDialog(PanelCode.ORDERS, ":orderForm:orderDialog");
         ViewUtils.showMessage("selected");
     }
 
     private void showExternalDialog(String panelCode, String dialogId) {
-        RequestContext.getCurrentInstance().update(dialogId);
+        // todo RequestContext.getCurrentInstance().update(dialogId);
         String[] parts = dialogId.split(":");
-        RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form:not(#" + parts[1] + ")\").filter(\":visible\").hide();");
-        RequestContext.getCurrentInstance().execute("PF(\"" + parts[2] + "\").show()");
+        // todo RequestContext.getCurrentInstance().execute("jQuery(\"#" + panelCode + " form:not(#" + parts[1] + ")\").filter(\":visible\").hide();");
+        // todo RequestContext.getCurrentInstance().execute("PF(\"" + parts[2] + "\").show()");
     }
 }

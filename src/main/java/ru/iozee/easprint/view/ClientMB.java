@@ -1,6 +1,5 @@
 package ru.iozee.easprint.view;
 
-import org.primefaces.context.RequestContext;
 import ru.iozee.common.MyBeansFactory;
 import ru.iozee.common.utils.ViewUtils;
 import ru.iozee.easprint.model.Client;
@@ -51,7 +50,7 @@ public class ClientMB implements Serializable {
             return;
         }
         clientService.create(client);
-        RequestContext.getCurrentInstance().execute("PF('addClientDialog').hide();");
+        // todo RequestContext.getCurrentInstance().execute("PF('addClientDialog').hide();");
         ViewUtils.showMessage("Клиент добавлен в базу данных");
     }
 
