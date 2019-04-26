@@ -75,7 +75,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
     @Override
     @Transactional(readOnly = true)
     public OrderStatus getStatusById(int id) {
-        return orderStatusDao.findOne(id);
+        return orderStatusDao.findById(id).orElseThrow(IllegalArgumentException::new);
     }
 
     @Override
@@ -120,10 +120,10 @@ public class OrderServiceImpl implements OrderService, Serializable {
     @Transactional(readOnly = true)
     public <Entity extends CommonEntity> Entity getEntityById(int id, Class<Entity> cls) {
         if (cls == Material.class) {
-            return (Entity) materialDao.findOne(id);
+            return (Entity) materialDao.findById(id).orElseThrow(IllegalArgumentException::new);
         }
         if (cls == Lamination.class) {
-            return (Entity) laminationDao.findOne(id);
+            return (Entity) laminationDao.findById(id).orElseThrow(IllegalArgumentException::new);
         }
         throw new IllegalArgumentException();
     }
@@ -131,7 +131,7 @@ public class OrderServiceImpl implements OrderService, Serializable {
     @Override
     @Transactional(readOnly = true)
     public Order getById(int id) {
-        return orderDao.findOne(id);
+        return orderDao.findById(id).orElseThrow(IllegalArgumentException::new);
     }
 
     @Override

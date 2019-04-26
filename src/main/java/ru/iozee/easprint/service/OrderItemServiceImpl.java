@@ -74,11 +74,7 @@ public class OrderItemServiceImpl implements OrderItemService, Serializable {
     @Override
     @Transactional(readOnly = true)
     public OrderItemStatus getItemStatusById(int id) {
-        OrderItemStatus status = orderItemStatusDao.findOne(id);
-        if (status == null) {
-            throw new IllegalArgumentException("Error getting order item status by id: " + id);
-        }
-        return status;
+        return orderItemStatusDao.findById(id).orElseThrow(() -> new IllegalArgumentException("Error getting order item status by id: " + id));
     }
 
     @Override

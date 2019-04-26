@@ -10,11 +10,11 @@
     <packaging>war</packaging>
 
     <properties>
-        <spring>4.2.1.RELEASE</spring>
-        <spring-security>4.0.2.RELEASE</spring-security>
-        <spring-data>1.9.0.RELEASE</spring-data>
-        <hibernate>5.1.2.Final</hibernate>
-        <querydsl>4.1.3</querydsl>
+        <spring>5.1.6.RELEASE</spring>
+        <spring-security>5.1.5.RELEASE</spring-security>
+        <spring-data>2.1.6.RELEASE</spring-data>
+        <hibernate>5.4.2.Final</hibernate>
+        <querydsl>4.2.1</querydsl>
         <jsf>2.2.12</jsf>
         <primefaces>6.0</primefaces>
         <primefaces-theme>1.0.10</primefaces-theme>

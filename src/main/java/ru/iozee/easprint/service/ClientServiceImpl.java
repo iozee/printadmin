@@ -18,7 +18,7 @@ public class ClientServiceImpl implements ClientService, Serializable {
 
     @Override
     public Client getById(int id) {
-        return dao.findOne(id);
+        return dao.findById(id).orElseThrow(IllegalArgumentException::new);
     }
 
     @Override

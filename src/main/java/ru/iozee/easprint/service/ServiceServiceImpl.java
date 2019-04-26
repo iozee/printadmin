@@ -22,7 +22,7 @@ public class ServiceServiceImpl implements ServiceService, Serializable {
     @Override
     @Transactional(readOnly = true)
     public Service getById(int id) {
-        return serviceDao.findOne(id);
+        return serviceDao.findById(id).orElseThrow(IllegalArgumentException::new);
     }
 
     public Service create(Service service) {
