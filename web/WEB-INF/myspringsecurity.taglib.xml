@@ -8,25 +8,25 @@
 
     <function>
         <function-name>isManager</function-name>
-        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-class>ru.iozee.printadmin.security.SecurityUtils</function-class>
         <function-signature>boolean isManager()</function-signature>
     </function>
 
     <function>
         <function-name>isPrePress</function-name>
-        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-class>ru.iozee.printadmin.security.SecurityUtils</function-class>
         <function-signature>boolean isPrePress()</function-signature>
     </function>
 
     <function>
         <function-name>isSA</function-name>
-        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-class>ru.iozee.printadmin.security.SecurityUtils</function-class>
         <function-signature>boolean isSA()</function-signature>
     </function>
 
     <function>
         <function-name>isAuthorized</function-name>
-        <function-class>ru.iozee.common.security.SecurityUtils</function-class>
+        <function-class>ru.iozee.printadmin.security.SecurityUtils</function-class>
         <function-signature>boolean isLoggedIn()</function-signature>
     </function>
 

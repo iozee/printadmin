@@ -20,14 +20,14 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import org.springframework.test.context.web.WebAppConfiguration;
 import org.springframework.transaction.annotation.Transactional;
-import ru.iozee.easprint.enums.OrderStatusEnum;
-import ru.iozee.easprint.model.Client;
-import ru.iozee.easprint.model.Order;
-import ru.iozee.easprint.model.Role;
-import ru.iozee.easprint.service.ClientService;
-import ru.iozee.easprint.service.OrderCriteria;
-import ru.iozee.easprint.service.OrderService;
-import ru.iozee.easprint.service.ServiceService;
+import ru.iozee.printadmin.enums.OrderStatusEnum;
+import ru.iozee.printadmin.model.Client;
+import ru.iozee.printadmin.model.Order;
+import ru.iozee.printadmin.model.Role;
+import ru.iozee.printadmin.service.ClientService;
+import ru.iozee.printadmin.service.OrderCriteria;
+import ru.iozee.printadmin.service.OrderService;
+import ru.iozee.printadmin.service.ServiceService;
 
 import java.util.List;
 
