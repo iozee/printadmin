@@ -108,7 +108,7 @@
         <listener-class>org.springframework.web.context.request.RequestContextListener</listener-class>
     </listener>
     <listener>
-        <listener-class>ru.iozee.printadmin.Config</listener-class>
+        <listener-class>com.iozee.printadmin.Config</listener-class>
     </listener>
     <listener>
         <listener-class>org.springframework.security.web.session.HttpSessionEventPublisher</listener-class>

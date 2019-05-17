@@ -1,0 +1,32 @@
+package com.iozee.printadmin.view.order;
+
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+@ManagedBean
+@ViewScoped
+public class PrintWorkMB implements Serializable {
+
+    private List<String> colors = new ArrayList<String>(4);
+
+    private String printOption;
+
+    public List<String> getColors() {
+        return colors;
+    }
+
+    public void setColors(List<String> colors) {
+        this.colors = colors;
+    }
+
+    public String getPrintOption() {
+        return printOption;
+    }
+
+    public void setPrintOption(String printOption) {
+        this.printOption = printOption;
+    }
+}

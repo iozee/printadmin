@@ -3,10 +3,10 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
 http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean name="orderService" class="ru.iozee.printadmin.service.OrderServiceImpl"/>
-    <bean name="orderItemService" class="ru.iozee.printadmin.service.OrderItemServiceImpl"/>
-    <bean name="clientService" class="ru.iozee.printadmin.service.ClientServiceImpl"/>
-    <bean name="serviceService" class="ru.iozee.printadmin.service.ServiceServiceImpl"/>
-    <bean name="userService" class="ru.iozee.printadmin.service.MyUserDetailsService"/>
+    <bean name="orderService" class="com.iozee.printadmin.service.OrderServiceImpl"/>
+    <bean name="orderItemService" class="com.iozee.printadmin.service.OrderItemServiceImpl"/>
+    <bean name="clientService" class="com.iozee.printadmin.service.ClientServiceImpl"/>
+    <bean name="serviceService" class="com.iozee.printadmin.service.ServiceServiceImpl"/>
+    <bean name="userService" class="com.iozee.printadmin.service.MyUserDetailsService"/>
 
 </beans>

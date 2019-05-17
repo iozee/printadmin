@@ -13,7 +13,7 @@ http://www.springframework.org/schema/data/jpa/spring-jpa.xsd
 http://www.springframework.org/schema/cache
 http://www.springframework.org/schema/cache/spring-cache.xsd">
 
-    <jpa:repositories base-package="ru.iozee.printadmin.dao, ru.iozee.common.dao"/>
+    <jpa:repositories base-package="com.iozee.printadmin.dao"/>
 
     <bean id="sessionFactory" class="org.springframework.orm.jpa.vendor.HibernateJpaSessionFactoryBean">
         <property name="entityManagerFactory" ref="entityManagerFactory"/>
@@ -21,7 +21,7 @@ http://www.springframework.org/schema/cache/spring-cache.xsd">
 
     <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
         <property name="dataSource" ref="pooledDataSource"/>
-        <property name="packagesToScan" value="ru.iozee.common.model, ru.iozee.printadmin.model"/>
+        <property name="packagesToScan" value="com.iozee.printadmin.model"/>
         <property name="jpaVendorAdapter">
             <bean class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
                 <property name="generateDdl" value="false"/>

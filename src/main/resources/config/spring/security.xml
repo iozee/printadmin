@@ -60,7 +60,7 @@
 
     </http>
 
-    <b:bean id="myUserService" class="ru.iozee.printadmin.service.MyUserDetailsService"/>
+    <b:bean id="myUserService" class="com.iozee.printadmin.service.MyUserDetailsService"/>
 
     <b:bean id="springSHAPasswordEncoder"
             class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
@@ -69,7 +69,7 @@
         <b:property name="errorPage" value="/accessDenied"/>
     </b:bean>
 
-    <b:bean id="authenticationEntryPoint" class="ru.iozee.printadmin.security.AjaxAwareAuthenticationEntryPoint">
+    <b:bean id="authenticationEntryPoint" class="com.iozee.printadmin.security.AjaxAwareAuthenticationEntryPoint">
         <b:constructor-arg value="/login.xhtml"/>
     </b:bean>
 

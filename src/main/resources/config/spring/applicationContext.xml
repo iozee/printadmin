@@ -10,19 +10,17 @@ http://www.springframework.org/schema/context/spring-context.xsd
 http://www.springframework.org/schema/aop
 http://www.springframework.org/schema/aop/spring-aop.xsd">
 
-    <bean class="ru.iozee.printadmin.IozeeApplication"/>
+    <bean class="com.iozee.printadmin.IozeeApplication"/>
 
-    <bean class="ru.iozee.printadmin.MyBeansFactory"/>
+    <bean class="com.iozee.printadmin.MyBeansFactory"/>
 
     <context:annotation-config/>
 
-    <context:component-scan base-package="ru.iozee.printadmin.view.converters"/>
+    <context:component-scan base-package="com.iozee.printadmin.view.converters"/>
 
     <!-- dao -->
-    <context:component-scan base-package="ru.iozee.common.dao"/>
-    <context:component-scan base-package="ru.iozee.common.criteria"/>
-    <context:component-scan base-package="ru.iozee.printadmin.criteria"/>
-    <context:component-scan base-package="ru.iozee.printadmin.dao"/>
+    <context:component-scan base-package="com.iozee.printadmin.criteria"/>
+    <context:component-scan base-package="com.iozee.printadmin.dao"/>
 
 
     <!-- To enable @Autowired -->
