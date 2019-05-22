@@ -1,13 +1,13 @@
 package com.iozee.printadmin.view;
 
-import org.primefaces.model.LazyDataModel;
-import org.primefaces.model.SortOrder;
 import com.iozee.printadmin.MyBeansFactory;
 import com.iozee.printadmin.dao.MySortOrder;
 import com.iozee.printadmin.enums.ServiceEnum;
 import com.iozee.printadmin.model.Order;
 import com.iozee.printadmin.service.OrderCriteria;
 import com.iozee.printadmin.service.OrderService;
+import org.primefaces.model.LazyDataModel;
+import org.primefaces.model.SortOrder;
 
 import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;

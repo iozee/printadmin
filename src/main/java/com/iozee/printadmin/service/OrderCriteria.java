@@ -1,15 +1,15 @@
 package com.iozee.printadmin.service;
 
 import com.google.common.base.Strings;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
 import com.iozee.printadmin.dao.MySortOrder;
 import com.iozee.printadmin.enums.OrderStatusEnum;
 import com.iozee.printadmin.enums.ServiceEnum;
 import com.iozee.printadmin.model.Client;
 import com.iozee.printadmin.model.Service;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -79,10 +79,7 @@ public final class OrderCriteria extends CommonCriteria implements ICriteria {
         if (services == null) {
             return false;
         }
-        return services.stream()
-                .filter(service -> service.getCode().equals(serviceEnum.toString()))
-                .findAny()
-                .isPresent();
+        return services.stream().anyMatch(service -> service.getCode().equals(serviceEnum.toString()));
     }
 
     public void removeService(ServiceEnum serviceEnum) {
