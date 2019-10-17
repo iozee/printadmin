@@ -34,7 +34,7 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
     <bean class="liquibase.integration.spring.SpringLiquibase">
         <property name="dataSource" ref="dataSource"/>
-        <property name="changeLog" value="classpath:/config/database/liquibase/users.xml"/>
+        <property name="changeLog" value="classpath:/config/database/liquibase/_all.xml"/>
         
         <!--
         contexts specifies the runtime contexts to use.

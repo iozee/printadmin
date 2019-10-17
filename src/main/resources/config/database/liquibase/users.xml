@@ -12,28 +12,17 @@
                 <constraints nullable="false"/>
             </column>
             <column name="NAME" type="VARCHAR(255)">
-                <constraints nullable="false"/>
+                <constraints nullable="false" unique="true"/>
             </column>
             <column name="PASSWORD" type="VARCHAR(255)">
                 <constraints nullable="false"/>
             </column>
+            <column name="ENABLED" type="BOOLEAN" defaultValueBoolean="false"/>
             <column name="EMAIL" type="VARCHAR(255)"/>
             <column name="CREATED" type="TIMESTAMP"/>
             <column name="MODIFIED" type="TIMESTAMP"/>
         </createTable>
 
-    </changeSet>
-
-    <changeSet id="account" author="iozee">
-        <createTable tableName="ACCOUNT">
-            <column name="ID" autoIncrement="true" type="BIGINT">
-                <constraints nullable="false"/>
-            </column>
-            <column name="NAME" type="VARCHAR(255)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="ENABLED" type="BOOLEAN" defaultValueBoolean="false"/>
-        </createTable>
     </changeSet>
 
 </databaseChangeLog>

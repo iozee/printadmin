@@ -17,7 +17,7 @@ http://www.springframework.org/schema/context/spring-context.xsd">
         <property name="poolName" value="springHikariCP"/>
         <property name="connectionTestQuery" value="SELECT 1"/>
         <property name="dataSourceClassName" value="${jdbc.dataSourceClassName}"/>
-
+        <property name="maximumPoolSize" value="5"/>
         <property name="dataSourceProperties">
             <props>
                 <prop key="url">${jdbc.url}</prop>
