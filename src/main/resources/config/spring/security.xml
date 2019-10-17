@@ -62,8 +62,7 @@
 
     <b:bean id="myUserService" class="com.iozee.printadmin.service.MyUserDetailsService"/>
 
-    <b:bean id="springSHAPasswordEncoder"
-            class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
+    <b:bean id="springSHAPasswordEncoder" class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder"/>
 
     <b:bean id="accessDeniedHandler" class="org.springframework.security.web.access.AccessDeniedHandlerImpl">
         <b:property name="errorPage" value="/accessDenied"/>

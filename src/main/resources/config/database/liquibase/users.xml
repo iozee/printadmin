@@ -23,6 +23,10 @@
             <column name="MODIFIED" type="TIMESTAMP"/>
         </createTable>
 
+        <sql>
+            INSERT INTO USER (ID, NAME, PASSWORD, ENABLED, EMAIL, CREATED, MODIFIED) VALUES (1, '1', '$2y$12$mmDxfJ0jaByreTOzYkKfr.YAjSVlkKJ/kSecLaQYhdWcV0/6NsiF.', true, null, NOW(), null);
+        </sql>
+
     </changeSet>
 
 </databaseChangeLog>
