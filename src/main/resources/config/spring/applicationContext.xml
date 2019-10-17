@@ -22,14 +22,10 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
     <context:component-scan base-package="com.iozee.printadmin.criteria"/>
     <context:component-scan base-package="com.iozee.printadmin.dao"/>
 
-
     <!-- To enable @Autowired -->
     <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
 
-
     <aop:config proxy-target-class="true"/>
-
-    <context:property-placeholder location="classpath:/config/database/db.properties"/>
 
     <import resource="dataSource.xml"/>
     <import resource="hibernateSessionFactory.xml"/>
