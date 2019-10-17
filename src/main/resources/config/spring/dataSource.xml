@@ -6,9 +6,9 @@ http://www.springframework.org/schema/beans/spring-beans.xsd
 http://www.springframework.org/schema/context
 http://www.springframework.org/schema/context/spring-context.xsd">
 
-    <context:property-placeholder location="classpath:/config/database/derby.properties"/>
+    <context:property-placeholder location="classpath:/config/database/h2.properties"/>
 
-    <bean id="pooledDataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
+    <bean id="dataSource" class="com.zaxxer.hikari.HikariDataSource" destroy-method="close">
         <constructor-arg ref="hikariConfig"/>
     </bean>
 
@@ -21,12 +21,6 @@ http://www.springframework.org/schema/context/spring-context.xsd">
         <property name="dataSourceProperties">
             <props>
                 <prop key="url">${jdbc.url}</prop>
-                <prop key="user">${jdbc.username}</prop>
-                <prop key="password">${jdbc.password}</prop>
-                <prop key="cachePrepStmts">true</prop>
-                <prop key="prepStmtCacheSize">250</prop>
-                <prop key="prepStmtCacheSqlLimit">2048</prop>
-                <prop key="useServerPrepStmts">true</prop>
             </props>
         </property>
 

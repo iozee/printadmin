@@ -21,6 +21,7 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
     <!-- dao -->
     <context:component-scan base-package="com.iozee.printadmin.criteria"/>
     <context:component-scan base-package="com.iozee.printadmin.dao"/>
+    <context:component-scan base-package="com.iozee.printadmin.service"/>
 
     <!-- To enable @Autowired -->
     <bean class="org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor"/>
@@ -29,6 +30,16 @@ http://www.springframework.org/schema/aop/spring-aop.xsd">
 
     <import resource="dataSource.xml"/>
     <import resource="hibernateSessionFactory.xml"/>
-    <import resource="services.xml"/>
+    <!--<import resource="services.xml"/>-->
+
+    <bean class="liquibase.integration.spring.SpringLiquibase">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="changeLog" value="classpath:/config/database/liquibase/users.xml"/>
+        
+        <!--
+        contexts specifies the runtime contexts to use.
+        -->
+        <property name="contexts" value="test, production"/>
+    </bean>
 
 </beans>
