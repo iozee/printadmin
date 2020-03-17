@@ -9,7 +9,7 @@
         <el-resolver>org.springframework.web.jsf.el.SpringBeanFacesELResolver</el-resolver>
 
         <message-bundle>
-            ru.iozee.messages
+            com.iozee.messages
         </message-bundle>
 
         <action-listener>org.primefaces.application.DialogActionListener</action-listener>

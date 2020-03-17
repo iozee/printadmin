@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet author="iozee" id="oreder_banner">
+
+        <createTable tableName="ORDER_BANNER">
+            <column name="ID" autoIncrement="true" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="MATERIAL" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="WIDTH" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="HEIGHT" type="INT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="PRINT" type="INT">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+
+        <sql>
+            INSERT INTO `order_banner` VALUES (45,2,44,43,41),(46,2,4,4,42),(47,2,4,4,43),(48,2,4,4,44),(49,2,7,7,45),(77,1,1,1,97);
+        </sql>
+
+    </changeSet>
+
+</databaseChangeLog>

@@ -6,7 +6,14 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
 
     <include file="config/database/liquibase/users.xml"/>
+    <include file="config/database/liquibase/role.xml"/>
     <include file="config/database/liquibase/accounts.xml"/>
     <include file="config/database/liquibase/clients.xml"/>
+    <include file="config/database/liquibase/user_role.xml"/>
+    <include file="config/database/liquibase/employee.xml"/>
+    <include file="config/database/liquibase/lamination.xml"/>
+    <include file="config/database/liquibase/machine.xml"/>
+    <include file="config/database/liquibase/material.xml"/>
+    <include file="config/database/liquibase/order_banner.xml"/>
 
 </databaseChangeLog>
