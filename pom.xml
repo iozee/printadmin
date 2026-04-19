@@ -45,7 +45,6 @@
             <id>qiiip-repo</id>
             <url>http://qiiip.org/mavenRepo</url>
         </repository>
-
     </repositories>
 
     <build>
